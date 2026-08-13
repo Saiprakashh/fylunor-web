@@ -1,0 +1,16 @@
+{
+  "name": "Fylunor — Document Workspace",
+  "short_name": "Fylunor",
+  "description": "Your complete intelligent document workspace. Create, scan, convert, sign and manage documents — all on your device.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1A1918",
+  "theme_color": "#1A1918",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
