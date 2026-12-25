@@ -98,6 +98,7 @@ EDITORS.sheet = () => ({
     const [w, h] = SheetCalc.size(this.sheet);
     this.cols = Math.max(26, w + 4, this.sel.c2 + 3);
     this.rows = Math.max(100, h + 40, this.sel.r2 + 20) + this.more;
+    this.grow = Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16);   // larger text, wider columns; the file keeps the plain width
     this.lefts = [0];
     for (let c = 0; c < this.cols; c++) this.lefts.push(this.lefts[c] + this.width(c));
     this.view = null; this.where = null;
@@ -114,7 +115,7 @@ EDITORS.sheet = () => ({
   /** As wide as asked, or as the numbers in it need. A name may be cut short;
    *  an amount with its end missing is a wrong amount. Only the screen's width
    *  changes: the sheet, and an Excel file made from it, keep their own. */
-  width(c) { return Math.max(this.sheet.width[colName(c)] || 96, this.need?.[`${this.book.at}/${c}`] || 0); },
+  width(c) { return Math.max(Math.round((this.sheet.width[colName(c)] || 96) * (this.grow || 1)), this.need?.[`${this.book.at}/${c}`] || 0); },
   span(text, bold) {
     const css = this.face ||= (s => [`${s.fontSize} ${s.fontFamily}`, document.createElement('canvas').getContext('2d')])(getComputedStyle(this.table));
     css[1].font = `${bold ? 700 : 400} ${css[0]}`;
@@ -130,7 +131,7 @@ EDITORS.sheet = () => ({
     if (!this.view && top + tall > (total - 12) * H) { this.more += 200; this.measure(); return this.render(true); }
     const r0 = Math.max(fr, Math.floor(top / H) - 6 + fr), r1 = Math.min(total, Math.ceil((top + tall) / H) + 6);
     let c0 = fc, c1;
-    while (c0 < this.cols - 1 && L[c0 + 1] < left - 100 + L[fc]) c0++;
+    while (c0 < this.cols - 1 && L[c0 + 1] < left - 440 + L[fc]) c0++;   // far enough back for words that run on
     for (c1 = c0; c1 < this.cols && L[c1] < left + wide + 100; c1++);
     const now = [r0, r1, c0, c1, fr, fc].join();
     if (!force && now === this.shown) return;
@@ -142,17 +143,26 @@ EDITORS.sheet = () => ({
     const row = (r, i, stuck) => {
       const at = stuck ? `top:${(i + 1) * H}px;` : '';
       let h = `<tr><th class="rowhead${r >= box.r0 && r <= box.r1 ? ' lit' : ''}${stuck ? ' stay' : ''}" data-row="${r}" style="${at}">${r + 1}</th>`;
+      let runs = -1;
       list.forEach((c, j) => {
         if (j === fc) h += gap ? `<td class="sh-gap${stuck ? ' stay' : ''}" style="${at}"></td>` : '';
         const ref = refOf(c, r), s = sheet.style[ref], raw = sheet.cells[ref], v = raw === undefined ? null : SheetCalc.value(ref), text = raw === undefined ? '' : SheetCalc.show(ref);
         let cls = '', css = at;
         if (v instanceof XErr) cls += ' err'; else if ((typeof v === 'number' || v instanceof XDate || (s?.nf === 'date' && v !== null)) && s?.nf !== 'text') cls += ' num';
         if (cls && text) { const w = Math.min(420, Math.ceil(this.span(text, s?.b))); if (w > this.width(c)) { (this.need ||= {})[`${this.book.at}/${c}`] = w; grew = true; } }
+        /* Words too long for their cell run on over the empty ones beside it, as on paper. */
+        let words = text ? esc(String(text)) : '';
+        if (words && j >= fc && typeof v === 'string' && (!s?.al || s.al === 'l') && text.length * 11 > this.width(c)) {
+          const w = this.span(text, s?.b); let n = c + 1;
+          if (w > this.width(c)) while (n < this.cols && L[n] - L[c] < w && [undefined, ''].includes(sheet.cells[refOf(n, r)])) n++;
+          if (n > c + 1) { runs = n - 1; cls += ' runs'; words = `<span style="max-width:${L[n] - L[c] - 14}px">${words}</span>`; }
+        }
+        if (c < runs) cls += ' under';
         if (j < fc) { cls += ' hold'; css += `left:${46 + L[c]}px;`; }
         if (stuck) cls += ' stay';
         if (c === sel.c && r === sel.r) cls += ' on'; else if (inCol(c) && r >= box.r0 && r <= box.r1) cls += ' in';
         if (s) { if (s.b) css += 'font-weight:700;'; if (s.i) css += 'font-style:italic;'; if (s.u) css += 'text-decoration:underline;'; if (s.bg) { css += `--fill:${s.bg};`; cls += ' fill'; } if (s.c) css += `color:${s.c};`; if (s.al) css += `text-align:${{ l: 'left', c: 'center', r: 'right' }[s.al]};`; }
-        h += `<td data-ref="${ref}"${cls ? ` class="${cls.slice(1)}"` : ''}${css ? ` style="${css}"` : ''}>${text ? esc(String(text)) : ''}</td>`;
+        h += `<td data-ref="${ref}"${cls ? ` class="${cls.slice(1)}"` : ''}${css ? ` style="${css}"` : ''}>${words}</td>`;
       });
       return h + (rest ? `<td class="sh-gap${stuck ? ' stay' : ''}" style="${at}"></td>` : '') + '</tr>';
     };
@@ -613,7 +623,7 @@ EDITORS.sheet = () => ({
       }
       case 'wide': {
         const width = { ...this.sheet.width };
-        for (let c = b.c0; c <= Math.min(b.c1, this.cols - 1); c++) width[colName(c)] = +val ? Math.min(420, Math.max(40, this.width(c) + 16 * val)) : this.fits(c);
+        for (let c = b.c0; c <= Math.min(b.c1, this.cols - 1); c++) width[colName(c)] = +val ? Math.min(420, Math.max(40, Math.round(this.width(c) / this.grow) + 16 * val)) : Math.ceil(this.fits(c) / this.grow);
         return this.put(this.swap({ ...this.sheet, width }));
       }
       case 'freeze': { const f = [...this.sheet.frozen], i = val === 'row' ? 0 : 1; f[i] = f[i] ? 0 : 1; this.put(this.swap({ ...this.sheet, frozen: f })); return this.openPanel('cells'); }
@@ -747,10 +757,17 @@ const SheetOut = {
         for (const cols of groups) {
           const head = Math.max(sheet.frozen[0], sheet.style.A1?.b ? 1 : 0); let page, y;
           const draw = async r => {
-            let at = m;
-            for (const c of cols) {
-              const ref = refOf(c, r), st = sheet.style[ref] || {}, cw = wide[c] * k, text = String(SheetCalc.show(ref, s)), v = SheetCalc.value(ref, s);
-              page.drawRectangle({ x: at, y: y - rowH, width: cw, height: rowH, borderWidth: .4, borderColor: L.rgb(.78, .84, .83), ...(st.bg ? { color: rgb(st.bg) } : {}) });
+            let at = m, done = -1;
+            for (const [i, c] of cols.entries()) {
+              if (i <= done) continue;
+              const ref = refOf(c, r), st = sheet.style[ref] || {}, own = wide[c] * k, text = String(SheetCalc.show(ref, s)), v = SheetCalc.value(ref, s); let cw = own;
+              /* Words too long for their cell run on over the empty ones beside it, as on the screen. */
+              if (text && typeof v === 'string' && (!st.al || st.al === 'l')) {
+                const t = text.replace(/\s*\n\s*/g, ' '); let need; try { need = (st.b ? bold : font).widthOfTextAtSize(t, size); } catch { need = PdfMark.measure({ text: t, size }).w; }
+                for (done = i; need > cw - 6 && done + 1 < cols.length; done++) { const next = refOf(cols[done + 1], r); if (![undefined, ''].includes(sheet.cells[next]) || sheet.style[next]?.bg) break; cw += wide[cols[done + 1]] * k; }
+              }
+              if (st.bg) page.drawRectangle({ x: at, y: y - rowH, width: own, height: rowH, color: rgb(st.bg) });
+              page.drawRectangle({ x: at, y: y - rowH, width: cw, height: rowH, borderWidth: .4, borderColor: L.rgb(.78, .84, .83) });
               if (text) {
                 const f = st.b ? bold : font, room = cw - 6; let t = text.replace(/\s*\n\s*/g, ' '), tw = 0, ok = true;
                 try { tw = f.widthOfTextAtSize(t, size); } catch { ok = false; }

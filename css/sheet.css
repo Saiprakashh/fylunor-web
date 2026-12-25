@@ -26,6 +26,9 @@ table.sheetgrid thead th.hold { z-index: 6; }
 table.sheetgrid th.lit { background: #CFEFE6; color: #0B4A42; }
 table.sheetgrid td.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.sheetgrid td.err { color: #B42318; }
+table.sheetgrid td.runs { overflow: visible; text-overflow: clip; }
+table.sheetgrid td.runs > span { display: inline-block; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+table.sheetgrid td.under { border-right-color: transparent; }
 table.sheetgrid td.fill { background: var(--fill); }
 table.sheetgrid td.in { background: linear-gradient(rgba(20, 184, 146, .17), rgba(20, 184, 146, .17)), var(--fill, #fff); }
 table.sheetgrid td.on { outline: 2px solid #0B7A6B; outline-offset: -2px; box-shadow: inset 0 0 0 3px #fff; }

@@ -227,7 +227,10 @@ const State = {
 };
 
 /** The clock and battery: dark ones over a light page, light ones over a dark one. */
-function statusIcons(light) { window.Capacitor?.Plugins?.SystemBars?.setStyle?.({ style: light ? 'LIGHT' : 'DARK', bar: 'StatusBar' })?.catch?.(() => {}); }
+function statusIcons(light) { window.Capacitor?.Plugins?.SystemBars?.setStyle?.({ style: light ? 'LIGHT' : 'DARK' })?.catch?.(() => {});
+  /* The strip under the page, where the phone has its own line or buttons, is in the colour
+     of the page. It used to be black whatever the page was. */
+  window.Capacitor?.Plugins?.ScreenEdge?.paint?.({ color: light ? '#EFFFFA' : '#052F2E', light })?.catch?.(() => {}); }
 
 function applyPrefs(prefs) {
   const root = document.documentElement;

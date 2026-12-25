@@ -96,7 +96,7 @@ const Library = {
   },
   drawSheet(host, csv) {
     const rows = String(csv).split(/\r?\n/).slice(0, 12).map(r => r.split(',').slice(0, 5)), n = Math.max(...rows.map(r => r.length));
-    host.innerHTML = `<div class="lb-sheet" style="--n:${n}">${Array.from({ length: 15 }, (_, i) => Array.from({ length: n }, (_, k) => { const v = (rows[i]?.[k] || '').replace(/"/g, ''); return `<i${i ? '' : ' class="h"'}>${esc(v[0] === '=' ? '0' : v)}</i>`; }).join('')).join('')}</div>`;
+    host.innerHTML = `<div class="lb-sheet" style="--n:${n}">${Array.from({ length: 15 }, (_, i) => { const cells = Array.from({ length: n }, (_, k) => (rows[i]?.[k] || '').replace(/"/g, '')); let out = ''; for (let k = 0; k < n;) { const v = cells[k]; let wide = 1; while (i && v[0] !== '=' && wide * 44 / n < v.length && k + wide < n && !cells[k + wide]) wide++;   /* long words run on, as in the sheet */ out += `<i${i ? '' : ' class="h"'}${wide > 1 ? ` style="grid-column:span ${wide}"` : ''}>${esc(v[0] === '=' ? '0' : v)}</i>`; k += wide; } return out; }).join('')}</div>`;
   },
   shape(t) { return t.kind !== 'sheet' && t.page?.orient === 'landscape' ? 'land' : ''; },
 
