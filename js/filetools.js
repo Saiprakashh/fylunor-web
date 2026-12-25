@@ -243,10 +243,3 @@ ToolKit.add({
   'text-new': { title: 'Plain text', sub: '', open: () => Editor.open('text') }
 });
 FileTools.mime = n => ({ pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', bmp: 'image/bmp', csv: 'text/csv', txt: 'text/plain' }[Formats.ext(n)] || '');
-
-/* =========================================================
-   Doors to tools that already have a screen of their own
-   ========================================================= */
-ToolKit.add(Object.fromEntries([
-  ['pdf-to-doc', 'PDF to Word', 'The words, headings and tables of a PDF, to edit as a document.', f => /^(pdf|scan)$/.test(f.kind), rec => DocEdit.fromStored(rec.id), '.pdf,application/pdf']
-].map(([id, title, sub, of, then, accept]) => [id, { title, sub, of, then, accept, takes: 'any' }])));

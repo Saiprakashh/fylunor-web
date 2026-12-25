@@ -59,7 +59,9 @@ class Pptx {
     return this.docs.get(name);
   }
   /** What was changed in a part, put back into the file. */
+  /** While many things are put on one slide (`wait` is its name), it is written once, at the end. */
   keep(name) {
+    if (name === this.wait) return;
     const s = new XMLSerializer().serializeToString(this.docs.get(name));
     this.parts.set(name, s.startsWith('<?xml') ? s : `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n${s}`);
   }
@@ -528,8 +530,9 @@ class Pptx {
       defs += `<marker id="${id}${k}" viewBox="0 0 10 10" refX="${/oval|diamond/.test(line[k]) ? 5 : 8}" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse" fill="${line.c.hex}">${shape}</marker>`;
       ends += ` marker-${at}="url(#${id}${k})"`;
     }
-    s.setAttribute('viewBox', `0 0 ${Math.max(w, .01)} ${Math.max(h, .01)}`); s.setAttribute('preserveAspectRatio', 'none');
-    if (extra) s.style.cssText = extra;
+    s.setAttribute('viewBox', `0 0 ${Math.max(w, 1)} ${Math.max(h, 1)}`); s.setAttribute('preserveAspectRatio', 'none');
+    // A level or upright line has no height or no width, and a picture without either is not drawn at all.
+    s.style.cssText = `${w < 1 ? 'min-width:1px;' : ''}${h < 1 ? 'min-height:1px;' : ''}${extra}`;
     s.innerHTML = `${defs ? `<defs>${defs}</defs>` : ''}<path d="${d}" fill="${paint}" fill-rule="evenodd" stroke="${line ? Pptx.css(line.c) : 'none'}"${line ? ` stroke-width="${line.w}"${line.dash ? ` stroke-dasharray="${line.dash.map(n => n * line.w).join(' ')}"` : ''}` : ''}${ends}/>`;
     return s;
   }

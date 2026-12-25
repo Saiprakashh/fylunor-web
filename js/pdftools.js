@@ -1,5 +1,5 @@
-/* Fylunor — what the PDF tools share for drawing on a page, and the tools that make
- * something else out of a PDF: pictures, slides, text and tables. Moving and cutting
+/* Fylunor — what the PDF tools share for drawing on a page. The tools that make
+ * something else out of a PDF are in js/pdfinto.js. Moving and cutting
  * pages is in js/pdfpages.js. Headers, watermarks and safety are in js/pdfmarks.js,
  * js/pdfinside.js, js/pdfblack.js and js/pdfcut.js.
  *
@@ -90,61 +90,6 @@ const PdfDraw = {
     write(root); ctx.assign(root.ref, ctx.obj({ Type: 'Outlines', First: root.kids[0].ref, Last: root.kids[root.kids.length - 1].ref, Count: all(root) })); doc.catalog.set(N('Outlines'), root.ref); doc.catalog.set(N('PageMode'), N('UseOutlines'));
   }
 };
-
-/* =========================================================
-   Into something else
-   ========================================================= */
-ToolKit.add({
-  'pdf-pictures': {
-    title: 'Take out pictures', sub: 'Every picture in the PDF, as its own file.', takes: 'pdf', sample: 0, go: 'Take them out',
-    fields: [{ id: 'min', type: 'pick', label: 'Leave out small ones', options: [[100, 'Under 100 dots wide'], [0, 'Take everything']] }],
-    async run([f], v, { say }) {
-      const L = PdfDraw.L, N = s => L.PDFName.of(s), doc = f.doc, ctx = doc.context, list = [], masks = new Set(); let lost = 0;
-      for (const [ref, o] of ctx.enumerateIndirectObjects()) if (o instanceof L.PDFRawStream && o.dict.lookup(N('Subtype')) === N('Image')) { const s = o.dict.get(N('SMask')) || o.dict.get(N('Mask')); if (s instanceof L.PDFRef) masks.add(s); list.push([ref, o]); }
-      const pics = list.filter(([ref, o]) => !masks.has(ref) && o.dict.lookup(N('ImageMask')) !== L.PDFBool.True), out = []; let i = 0;
-      for (const [, o] of pics) {
-        const w = o.dict.lookup(N('Width'))?.asNumber?.() || 0, h = o.dict.lookup(N('Height'))?.asNumber?.() || 0; await say(`Picture ${++i} of ${pics.length}`, i / pics.length); if (!w || !h || Math.max(w, h) < +v.min) continue;
-        const fl = o.dict.lookup(N('Filter')), only = fl instanceof L.PDFArray ? fl.size() === 1 && fl.lookup(0) : fl, cs = o.dict.lookup(N('ColorSpace')), rgb = cs === N('DeviceRGB') || cs === N('DeviceGray') || (cs instanceof L.PDFArray && cs.lookup(0) === N('ICCBased') && [1, 3].includes(cs.lookup(1)?.dict?.lookup(N('N'))?.asNumber?.())), num = String(out.length + 1).padStart(String(pics.length).length, '0');
-        if (only === N('DCTDecode') && rgb && !o.dict.has(N('SMask')) && !o.dict.has(N('Decode'))) { out.push({ name: `${ToolKit.base(f.name)} picture ${num}.jpg`, kind: 'image', blob: new Blob([o.contents], { type: 'image/jpeg' }) }); continue; }
-        try { const one = await L.PDFDocument.create(), p = one.addPage([w, h]), ref = one.context.register(L.PDFObjectCopier.for(ctx, one.context).copy(o)); p.pushOperators(L.pushGraphicsState(), L.concatTransformationMatrix(w, 0, 0, h, 0, 0), L.drawObject(p.node.newXObject('P', ref)), L.popGraphicsState()); const pdf = await PdfView.open(await one.save()); try { const c = (await PdfView.renderPage(pdf, 1, { scale: Math.min(1, 5000 / Math.max(w, h)) })).canvas; out.push({ name: `${ToolKit.base(f.name)} picture ${num}.png`, kind: 'image', blob: await canvasBlob(c, 'image/png') }); } finally { PdfView.close(pdf); } } catch (err) { console.warn(err); lost++; }
-      }
-      return { files: out, note: out.length ? lost ? `${lost} could not be read.` : '' : 'There are no pictures in this PDF. If it is a drawing, use “PDF to pictures”.' };
-    }
-  },
-  'pdf-to-pics': {
-    title: 'PDF to pictures', sub: 'Every page as a picture.', takes: 'pdf', sample: 0,
-    fields: [{ id: 'type', type: 'pick', label: 'Kind', options: [['jpeg', 'JPG'], ['png', 'PNG'], ['webp', 'WebP']] }, { id: 'dpi', type: 'pick', label: 'Sharpness', options: [[100, 'For a screen'], [200, 'For printing'], [300, 'As sharp as it goes']], value: 200 }, { id: 'long', type: 'switch', label: 'One long picture', hint: 'All the pages under each other' }, ...PdfDraw.WHICH],
-    async run([f], v, { say }) {
-      const pdf = await PdfView.open(f.bytes.slice()), out = [], cs = [], list = PdfDraw.which(v, f.pages), type = `image/${v.type}`, ext = v.type === 'jpeg' ? 'jpg' : v.type;
-      try { for (const [k, i] of list.entries()) { await say(`Page ${i + 1}`, k / list.length); const one = await pdf.getPage(i + 1), vp = one.getViewport({ scale: 1 }), c = (await PdfView.renderPage(pdf, i + 1, { scale: Math.min(+v.dpi / 72, v.long ? Math.min(1400 / vp.width, 14000 / list.length / vp.height) : 5000 / Math.max(vp.width, vp.height)) })).canvas; if (v.long) cs.push(c); else out.push({ name: PdfDraw.name(f, `page ${i + 1}`, ext), kind: 'image', blob: await canvasBlob(c, type, .9) }); } } finally { PdfView.close(pdf); }
-      if (v.long) { const w = Math.max(...cs.map(c => c.width)), c = Pic.canvas(w, cs.reduce((n, x) => n + x.height, 0)), g = c.getContext('2d'); let y = 0; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); for (const x of cs) { g.drawImage(x, (w - x.width) / 2, y); y += x.height; } out.push({ name: PdfDraw.name(f, 'long', ext), kind: 'image', blob: await Pic.encode(c, type, .9) }); }
-      return out;
-    }
-  },
-  'pdf-to-slides': {
-    title: 'PDF to PowerPoint', sub: 'Every page becomes a slide.', takes: 'pdf', sample: 0,
-    fields: [{ type: 'note', label: 'The page is a picture on each slide, and its words go into the notes. To change the words themselves, use “PDF to Word”.' }, { id: 'dpi', type: 'pick', label: 'Sharpness', options: [[150, 'Good'], [220, 'Sharper, larger file']] }],
-    async run([f], v, { say }) {
-      const pdf = await PdfView.open(f.bytes.slice()), slides = []; let W = 0, H = 0; const text = await PdfView.textPages(f.bytes.slice());
-      try { for (let i = 1; i <= f.pages; i++) { await say(`Page ${i} of ${f.pages}`, i / f.pages); const r = await PdfView.renderPage(pdf, i, { dpi: +v.dpi }); if (!W) { W = r.width * 96 / 72; H = r.height * 96 / 72; } const k = Math.min(W / r.width, H / r.height); slides.push({ items: [{ kind: 'pic', x: (W - r.width * k) / 2, y: (H - r.height * k) / 2, w: r.width * k, h: r.height * k, blob: await canvasBlob(r.canvas, 'image/jpeg', .86) }], notes: String(text[i - 1]?.text ?? text[i - 1] ?? '') }); } } finally { PdfView.close(pdf); }
-      const p = await SlideBuild.make({ w: W, h: H, slides }); try { return [{ name: PdfDraw.name(f, '', 'pptx'), kind: 'deck', blob: await p.save() }]; } finally { p.close(); }
-    }
-  },
-  'pdf-to-text': {
-    title: 'PDF to text', sub: 'Only the words.', takes: 'pdf', sample: 0,
-    async run([f]) { const t = (await PdfView.extractText(f.bytes.slice())).trim(); return t ? [{ name: PdfDraw.name(f, '', 'txt'), kind: 'text', blob: new Blob([t], { type: 'text/plain' }) }] : { files: [], note: 'There are no words in this PDF, only pictures of them. Use OCR to read those.' }; }
-  },
-  'pdf-to-sheet': {
-    title: 'PDF table to Excel', sub: 'The tables in a PDF, as a spreadsheet you can add up.', takes: 'pdf', sample: 0,
-    fields: [...PdfDraw.WHICH, { id: 'one', type: 'switch', label: 'All pages on one sheet', hint: 'For one table that runs over several pages', value: true }],
-    async run([f], v) {
-      const pages = await PdfView.positionedText(f.bytes.slice()), sheets = []; let any = false;
-      for (const i of PdfDraw.which(v, f.pages)) { const rows = PdfDraw.grid(pages[i].items); if (!rows.length) continue; any = true; const s = v.one && sheets[0] || SheetBook.blank(v.one ? 'Sheet 1' : `Page ${i + 1}`), from = s.next || 0; if (!sheets.includes(s)) sheets.push(s); rows.forEach((r, y) => r.forEach((t, x) => { if (t) s.cells[refOf(x, from + y)] = /^[=']/.test(t) ? `'${t}` : t; })); s.next = from + rows.length; }
-      if (!any) return { files: [], note: 'There are no words in this PDF. If it is a scan, use “Photo to sheet”.' }; sheets.forEach(s => delete s.next); const content = SheetBook.save({ sheets, at: 0 }), blob = new Blob([content], { type: 'text/csv' });
-      return { files: [{ name: ToolKit.base(f.name), kind: 'sheet', blob, content }], note: 'Check it against the PDF: a table without lines can be read wrongly.' };
-    }
-  }
-});
 
 Object.assign(PdfDraw, {
   /** How much of a picture is not paper, 0 to 1. */

@@ -24,8 +24,8 @@ const SlideBuild = {
       for (const e of PtKids(tree, 'sp')) e.remove();
       if (s.own) p.xml(part).documentElement.setAttribute('showMasterSp', 0);
       if (s.bg) await p.background(part, s.bg);
-      let had = false;
-      for (const it of s.items) { await this.put(p, part, had ? { ...it, title: '' } : it); had ||= Boolean(it.title); }
+      let had = false; p.wait = part;
+      try { for (const it of s.items) { await this.put(p, part, had ? { ...it, title: '' } : it); had ||= Boolean(it.title); } } finally { p.wait = ''; }
       p.keep(part);
       if (s.notes?.trim()) p.setNotes(part, s.notes);
       if (s.hidden) p.hide(part, true);
@@ -36,7 +36,7 @@ const SlideBuild = {
   hex(c, op) { return `<a:solidFill><a:srgbClr val="${c.slice(1).toUpperCase()}"${op < 1 ? `><a:alpha val="${Math.round(op * 1e5)}"/></a:srgbClr>` : '/>'}</a:solidFill>`; },
   look(r, tag = 'a:rPr') {
     const e = Office.x;
-    return `<${tag} lang="en-IN"${r.sz ? ` sz="${Math.round(r.sz * 100)}"` : ''}${r.b ? ' b="1"' : r.b === false ? ' b="0"' : ''}${r.i ? ' i="1"' : ''}${r.u ? ' u="sng"' : ''}${r.up ? ` baseline="${r.up * 1000}"` : ''}>${r.c ? this.hex(r.c) : ''}${r.font ? `<a:latin typeface="${e(r.font)}"/><a:cs typeface="${e(r.font)}"/>` : ''}</${tag}>`;
+    return `<${tag} lang="en-IN"${r.sz ? ` sz="${Math.round(r.sz * 100)}"` : ''}${r.b ? ' b="1"' : r.b === false ? ' b="0"' : ''}${r.i ? ' i="1"' : ''}${r.u ? ' u="sng"' : ''}${r.s ? ' strike="sngStrike"' : ''}${r.up ? ` baseline="${r.up * 1000}"` : ''}>${r.c ? this.hex(r.c) : ''}${r.font ? `<a:latin typeface="${e(r.font)}"/><a:cs typeface="${e(r.font)}"/>` : ''}</${tag}>`;
   },
   words(it) {
     const emu = n => Math.round(n * PX), ins = it.inset || [9.6, 4.8, 9.6, 4.8];

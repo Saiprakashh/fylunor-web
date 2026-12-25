@@ -176,12 +176,15 @@ const TOOL_CATEGORIES = [
     id: 'pdfout', label: 'PDF into something else', icon: 'i-convert',
     short: 'PDF to…', say: 'Word, Excel, PowerPoint, pictures or text',
     tools: [
-      { id: 'pdf-to-doc',    label: 'PDF to Word',     icon: 'i-doc', find: 'docx edit convert' },
-      { id: 'pdf-to-sheet',  label: 'PDF to Excel',    icon: 'i-sheet', find: 'xlsx csv table convert' },
-      { id: 'pdf-to-slides', label: 'PDF to PowerPoint', icon: 'i-deck', find: 'pptx slides convert' },
-      { id: 'pdf-to-pics',   label: 'PDF to pictures', icon: 'i-image', find: 'jpg png images long convert' },
-      { id: 'pdf-pictures',  label: 'Take out pictures', icon: 'i-extract', find: 'extract images' },
-      { id: 'pdf-to-text',   label: 'PDF to text',     icon: 'i-type', find: 'txt extract words' }
+      { id: 'pdf-to-doc',    label: 'PDF to Word',     icon: 'i-doc', find: 'docx odt rtf edit convert same look' },
+      { id: 'pdf-to-sheet',  label: 'PDF to Excel',    icon: 'i-sheet', find: 'xlsx csv table convert bank statement balance' },
+      { id: 'pdf-to-slides', label: 'PDF to PowerPoint', icon: 'i-deck', find: 'pptx slides convert editable' },
+      { id: 'pdf-to-pics',   label: 'PDF to pictures', icon: 'i-image', find: 'jpg png webp images long convert transparent thumbnails' },
+      { id: 'pdf-pictures',  label: 'Take out pictures', icon: 'i-extract', find: 'extract images photos logos' },
+      { id: 'pdf-to-text',   label: 'PDF to text',     icon: 'i-type', find: 'txt markdown md extract copy words' },
+      { id: 'pdf-to-web',    label: 'E-book or web page', icon: 'i-book', find: 'epub html kindle reader reflow convert' },
+      { id: 'pdf-notes',     label: 'Comments to a list', icon: 'i-marker', find: 'highlights annotations notes summary export review' },
+      { id: 'pdf-links',     label: 'Links to a list', icon: 'i-link', find: 'urls web addresses emails extract' }
     ]
   },
   {
@@ -841,7 +844,8 @@ const ROW_ART = {
 const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
   'pdf-markup': 'Type, draw, highlight and add photos',
-  'pdf-to-doc': 'Words, tables and pictures you can edit', 'scan-table': 'A photo of a table, as cells you can edit',
+  'pdf-to-doc': 'Words, tables and pictures you can edit', 'pdf-to-sheet': 'Tables with real numbers and dates',
+  'pdf-notes': 'Everything marked or written on it', 'scan-table': 'A photo of a table, as cells you can edit',
   'sheet-new': 'Empty, or from a ready template'
 };
 

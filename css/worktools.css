@@ -146,3 +146,19 @@
   .lt-sift #lt-more { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .lt-who summary svg { transition: none; } }
+
+/* ---------- PDF into something else ---------- */
+.pi-sheet { max-height: min(40dvh, 380px); overflow: auto; overscroll-behavior: contain; background: #fff; }
+.pi-sheet table { border-collapse: separate; border-spacing: 0; font-size: .78rem; color: #1c2423; }
+.pi-sheet td, .pi-sheet th { height: 27px; padding: 3px 8px; border-right: 1px solid #dbe3e1; border-bottom: 1px solid #dbe3e1; white-space: nowrap; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+.pi-sheet td { font-variant-numeric: tabular-nums; }
+.pi-sheet th { background: #eef3f2; color: #4c5b58; font-weight: 500; text-align: center; min-width: 34px; }
+.pi-sheet thead th { position: sticky; top: 0; z-index: 2; }
+.pi-sheet tbody th, .pi-sheet thead th:first-child { position: sticky; left: 0; z-index: 1; }
+.pi-sheet thead th:first-child { z-index: 3; }
+.pi-sheet .tiny { position: sticky; left: 0; width: max-content; max-width: 100%; padding: 10px 12px; color: #4c5b58; }
+.pi-laid { white-space: pre; overflow-wrap: normal; font-size: .72rem; }
+.pi-book { max-height: min(40dvh, 380px); overflow-y: auto; overscroll-behavior: contain; background: #fff; }
+.pi-notes small i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--c); box-shadow: 0 0 0 1px var(--line-strong); }
+.tk-view .tk-page.is-clear { background: repeating-conic-gradient(#d5dfdd 0 25%, #fff 0 50%) 0 0 / 18px 18px; }
+.wk-list.is-pics small { color: #4c5b58; }

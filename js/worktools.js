@@ -168,7 +168,7 @@ ToolKit.add({
             return { name: `${base}.pptx`, kind: 'deck', blob: await p.save() };
           } finally { p.close(); }
         }
-        const bytes = new Uint8Array(await Work.pdf(f)).slice(); return ToolKit.T['pdf-to-slides'].run([{ name: f.name, bytes, pages: await PdfOps.pageCount(bytes) }], { dpi: 150 }, { say });
+        const bytes = new Uint8Array(await Work.pdf(f)).slice(); return ToolKit.T['pdf-to-slides'].run([{ name: f.name, bytes, pages: await PdfOps.pageCount(bytes) }], { way: 'pic', notes: true, dpi: 150 }, { say });
       }
       const html = await Work.html(f), wide = sheet && f.book.sheets.some(s => SheetCalc.size(s)[0] > 7); return DocOut.file(to, { name: f.name, html, page: f.page || (wide ? { orient: 'landscape', margin: 'narrow' } : null) });
     }
