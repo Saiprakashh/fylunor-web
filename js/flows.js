@@ -522,7 +522,7 @@ const ProtectFlow = {
   unlockSheet(error) {
     Sheet.open(`
       <h2 id="sheet-title">This PDF is protected</h2>
-      <p class="sheet-sub">Enter its password to remove the protection.</p>
+      <p class="sheet-sub">You get a copy that opens without it. This file stays locked.</p>
       ${error ? `<div class="rec" data-tone="danger" style="margin-top:var(--s4)">
         <span class="glyph">${icon('i-warn')}</span>
         <span class="rec-body"><span class="t">${esc(error)}</span></span>
@@ -544,11 +544,13 @@ const ProtectFlow = {
     try {
       const out = await PdfSec.unlock(this.bytes, pw);
       const name = (this.rec?.name || 'Document').replace(/\.pdf$/i, '').replace(/ \(protected\)$/, '') + ' (unlocked).pdf';
-      await Storage.save({ name, kind: 'pdf', bucket: 'recent' }, out);
+      const rec = await Storage.save({ name, kind: 'pdf', bucket: 'recent' }, out);
       Sheet.close();
       await Workspace.reload();
-      App.refresh();
-      toast('Unlocked and saved as a new file');
+      /* The copy is opened. Staying on the locked file, which still says that it
+         has a password, looked as if the password had not worked. */
+      await Editor.open('pdf', rec.id);
+      toast('Unlocked. This is a copy, and the locked file is still there.');
     } catch (err) {
       this.unlockSheet(err.message);
     }

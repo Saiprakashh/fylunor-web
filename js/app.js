@@ -7,6 +7,8 @@ const App = {
 
   /* ---------- routing ---------- */
   show(id) {
+    // Where the list was, for coming back to the same place in it.
+    if (this.screen === 'app' && id !== 'app') this.left = { tab: this.tab, y: window.scrollY };
     $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === `screen-${id}`));
     $('#navbar').hidden = id !== 'app';
     this.screen = id;
@@ -16,6 +18,13 @@ const App = {
     /* Leaving an editor is the moment a held-back update can be applied without
        interrupting anyone. See the service worker block at the end of this file. */
     this.applyUpdate?.();
+  },
+
+  /** Back from a file: the list is where it was, not at its top. */
+  goBack() {
+    const { tab, y } = this.left || {};
+    this.left = null;
+    if (y && tab === this.tab) window.scrollTo(0, y);
   },
 
   showTab(tab) {
@@ -1853,6 +1862,19 @@ document.addEventListener('DOMContentLoaded', () => {
      for one idea, rather than a second that does nothing most of the time. */
   $('#editor-split-open')?.addEventListener('click', () => Split.open ? Split.close() : SplitFlow.pick());
   $('#editor-title').addEventListener('input', () => Editor.markDirty());
+
+  /* "Go" on the phone's keyboard, in a pop-up that asks for a password: on to the
+     second box, or the same as pressing the button. */
+  const go = { 'pw-1': '#pw-2', 'pw-2': 'pw-apply', 'pw-unlock': 'pw-unlock', 'vault-pass2': 'vault-create', 'ds-pw': '#ds-pw2', 'ds-pw2': '', 'pp-pw': '' };
+  $('#sheet').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    const to = e.target.id === 'vault-pass' && $('#vault-pass2') ? '#vault-pass2' : go[e.target.id];
+    if (to === undefined) return;
+    e.preventDefault();
+    if (to[0] === '#') $(to).focus();
+    else if (to) ACTIONS[to]();
+    else e.target.blur();
+  });
 
   $('#scrim').addEventListener('click', () => Sheet.close());
   document.addEventListener('keydown', e => {

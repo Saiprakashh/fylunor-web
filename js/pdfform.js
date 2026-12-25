@@ -60,7 +60,7 @@ const PdfForm = {
     /* "Name: ________ Age: ____": each run of dots or underscores, called by the words before it. */
     for (const l of lines) {
       const runs = [...l.full.matchAll(/(?:[_…]|\.(?=[.\s]*\.)|(?<=\.\s?)\.){4,}/g)].filter(m => m[0].replace(/\s/g, '').length >= 4); let from = 0; if (!runs.length) { if (/[^\s_.…]/.test(l.text)) texts.push(l); continue; }
-      for (const m of runs) { const x = this.along(l, m.index), x2 = this.along(l, m.index + m[0].length), t = l.full.slice(from, m.index); if (/[^\s_.…]/.test(t)) texts.push({ ...l, x: this.along(l, from), w: x - this.along(l, from), text: t, cut: t }); const h = Math.max(14, l.size * 1.4); if (x2 - x > 14) add({ kind: 'text', x: x + 1, y: l.base - h + l.size * .2, w: x2 - x - 2, h, dots: true }); from = m.index + m[0].length; }
+      for (const m of runs) { const x = this.along(l, m.index), x2 = this.along(l, m.index + m[0].length), t = l.full.slice(from, m.index); if (/[^\s_.…]/.test(t)) texts.push({ ...l, x: this.along(l, from), w: x - this.along(l, from), text: t, cut: t }); const h = Math.max(14, l.size * 1.4); if (x2 - x > 14) add({ kind: 'text', x: x + 1, y: l.base - h + l.size * .2, w: x2 - x - 2, h, dots: true, size: l.size }); from = m.index + m[0].length; }
       const t = l.full.slice(from); if (/[^\s_.…]/.test(t)) texts.push({ ...l, x: this.along(l, from), w: l.x + l.w - this.along(l, from), text: t, cut: t });
     }
     const empty = b => !texts.some(l => over({ x: b.x + 1, y: b.y + 1, w: b.w - 2, h: b.h - 2 }, { x: l.x, y: l.y + l.h * .2, w: l.w, h: l.h * .6 })), pics = r.pics.map(p => ({ x: p.box[0], y: p.box[1], w: p.box[2], h: p.box[3] })).filter(p => p.w < W * .7), free = b => empty(b) && !pics.some(p => over(b, p)), cells = [];
@@ -104,8 +104,8 @@ const PdfForm = {
       const page = doc.getPage(b.page);
       if (b.kind === 'tick') { const s = Math.min(b.w, b.h), x = b.x + (b.w - s) / 2, y = b.y + (b.h - s) / 2; page.pushOperators(L.pushGraphicsState(), L.concatTransformationMatrix(...PdfMark.view(page).m), L.setStrokingRgbColor(...[1, 3, 5].map(c => parseInt(ink.slice(c, c + 2), 16) / 255)), L.setLineWidth(Math.max(1, s * .13)), L.setLineCap(1), L.setLineJoin(1), L.moveTo(x + s * .18, y + s * .54), L.lineTo(x + s * .42, y + s * .8), L.lineTo(x + s * .86, y + s * .2), L.stroke(), L.popGraphicsState()); continue; }
       if (b.kind === 'comb') { const w = b.w / b.cells; for (const [i, c] of [...String(a)].slice(0, b.cells).entries()) if (c !== ' ') await PdfDraw.words(doc, page, c, { x: b.x + w * (i + .5), y: b.y + b.h / 2, size: Math.min(b.h * .66, w * .9, 13), colour: ink }); continue; }
-      const many = b.kind === 'long', size = PdfMark.fits(String(a), b.w, b.h, many, b.dots ? 10.5 : 11), lines = many ? PdfMark.wrap(String(a), size, b.w - 6) : [String(a)];
-      for (const [i, t] of lines.entries()) if (t.trim()) await PdfDraw.words(doc, page, t, { x: b.x + 3, y: many ? b.y + 3 + size * (.6 + i * PdfMark.LINE) : b.kind === 'text' && !b.cell ? b.y + b.h - size * .56 : b.y + b.h / 2, size, colour: ink, align: 0 });
+      const many = b.kind === 'long', size = PdfMark.fits(String(a), b.w, b.h, many, b.dots ? Math.min(12, Math.max(9, b.size || 10.5)) : 11), lines = many ? PdfMark.wrap(String(a), size, b.w - 6) : [String(a)];
+      for (const [i, t] of lines.entries()) if (t.trim()) await PdfDraw.words(doc, page, t, { x: b.x + 3, y: many ? b.y + 3 + size * (.6 + i * PdfMark.LINE) : b.kind === 'text' && !b.cell ? b.y + b.h - size * .56 - (b.dots ? 1.6 : 0) : b.y + b.h / 2, size, colour: ink, align: 0 });
     }
     const missed = await PdfMark.answer(doc, real); let out = new Uint8Array(await PdfMark.bytes(doc)); if (lock) out = new Uint8Array((await PdfMark.flatten(out)).bytes); return { bytes: out, done, missed };
   },

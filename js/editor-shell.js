@@ -232,6 +232,7 @@ const Editor = {
       await Workspace.reload();
       App.show('app');
       Dashboard.renderAll();
+      App.goBack();
     }
   },
 
