@@ -127,7 +127,7 @@ const Sheet = {
     // Drop the content once it's off screen: a closed sheet's markup would
     // otherwise keep live nodes (and their ids) in the document.
     setTimeout(() => {
-      if (!this.isOpen) $('#sheet-content').innerHTML = '';
+      if (!this.isOpen) { $('#sheet-content').innerHTML = ''; ToolKit.rest(); }
     }, 400);
   },
   get isOpen() { return $('#sheet').classList.contains('on'); }

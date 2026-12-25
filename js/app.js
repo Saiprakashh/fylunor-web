@@ -1056,28 +1056,13 @@ const ACTIONS = {
   'sig-font'(el) { SignFlow.setFont(+el.dataset.i); },
   'sig-pick'() { SignFlow.pickImage(); },
   'sig-next'() { SignFlow.next(); },
-  'sig-use'(el) { SignFlow.useSaved(+el.dataset.i); },
-  'sig-new'() { SignFlow.capture(); },
-  'sig-forget'() { SignFlow.forgetSaved(); },
+  'sig-back'() { SignFlow.back(); },
   'sig-toggle-remember'(el) { el.classList.toggle('on'); },
 
   async 'pdf-pick'(el) {
     Sheet.close();
-    if (el.dataset.do in PDF_OPEN) {
-      await Editor.open('pdf', el.dataset.id || null);
-      if (!el.dataset.id) await Editor.active.openFile();
-      const [act, val] = PDF_OPEN[el.dataset.do].split(':');
-      return act && Editor.active?.bytes ? Editor.active.act(act, val) : undefined;
-    }
-    const rec = await Storage.get(el.dataset.id);
-    const bytes = await Storage.bytes(el.dataset.id);
-    if (!bytes) return toast('Could not read that file');
-    if (el.dataset.do === 'sign') return SignFlow.start(bytes, rec);
-    if (el.dataset.do === 'portal') return PortalFlow.start(rec);
-    if (el.dataset.do === 'privacy') return PrivacyFlow.start(rec);
-    if (el.dataset.do === 'export') return ExportFlow.start(rec);
-    if (el.dataset.do === 'compress') return CompressFlow.start(bytes, rec);
-    return ProtectFlow.start(bytes, rec);
+    await Editor.open('pdf', el.dataset.id || null);
+    if (!el.dataset.id) await Editor.active.openFile();
   },
 
   'convert-run'(el) { ConvertFlow.run(el.dataset.id); },
@@ -1282,26 +1267,6 @@ const ACTIONS = {
   'ver-back'() { VersionsFlow.refresh(); },
   'ver-mark'() { VersionsFlow.mark(); },
 
-  /* Export Centre */
-  'exp-preset'(el) { ExportFlow.runPreset(el.dataset.id); },
-  'exp-custom'() { ExportFlow.custom(); },
-  'exp-format'(el) { ExportFlow.setFormat(el.dataset.v); },
-  'exp-quality'(el) { ExportFlow.setQuality(el.dataset.v); },
-  'exp-toggle'(el) { el.classList.toggle('on'); },
-  'exp-run'() { ExportFlow.runCustom(); },
-  'exp-back'() { ExportFlow.render(); },
-  'exp-save'() { ExportFlow.save(); },
-  'exp-download'() { ExportFlow.download(); },
-  'exp-share'() { ExportFlow.share(); },
-
-  /* Compress */
-  'cmp-preset'(el) { CompressFlow.setPreset(el.dataset.id); },
-  'cmp-size'(el) { CompressFlow.setSize(Number(el.dataset.bytes)); },
-  'cmp-toggle-text'(el) { el.classList.toggle('on'); },
-  'cmp-run'() { CompressFlow.run(); },
-  'cmp-save'() { CompressFlow.save(); },
-  'cmp-again'() { CompressFlow.render(); },
-
   /* Protect */
   'pw-apply'() { ProtectFlow.apply(); },
   'pw-unlock'() { ProtectFlow.unlock(); },
@@ -1412,7 +1377,6 @@ const TOOL_ROUTES = {
   invoice: ['invoice-new'],
   resume: ['resume'],
   sheet: ['sheet-new', 'sheet-csv', 'sheet-expense', 'sheet-budget', 'sheet-charts'],
-  pdf: ['pdf-markup', 'pdf-fill', 'pdf-merge', 'pdf-split', 'pdf-compress', 'pdf-convert', 'pdf-export', 'portal', 'privacy', 'pdf-sign', 'pdf-protect', 'pdf-organise', 'img-pdf'],
   image: ['img-resize', 'img-compress', 'img-convert', 'img-bg', 'img-passport'],
   scan: ['scan-doc', 'scan-receipt', 'scan-id', 'scan-book', 'scan-board', 'scan-ocr', 'scan-table']
 };
@@ -1444,24 +1408,12 @@ function runTool(id) {
   if (id === 'letter' || id === 'report') return Library.open(id);
   if (Gallery.SETS[kind]) return Gallery.open(kind);
   // Conversion tools share the one Convert panel
-  if (id === 'pdf-convert' || id === 'img-convert' || id === 'img-pdf') return ConvertFlow.open();
+  if (id === 'img-convert') return ConvertFlow.open();
   if (id === 'sheet-csv') return openSheetFile();
   if (id === 'sheet-charts') return openChart();
   if (id === 'img-passport') return PhotoMaker.start();
   if (IMAGE_PANELS[id]) return openImageAt(IMAGE_PANELS[id]);
-  // Sign, protect and compress act on an existing PDF
   if (id === 'doc-edit') return DocEdit.start();
-  if (id === 'pdf-markup') return pickPdf('markup');
-  if (id === 'pdf-fill') return pickPdf('fill');
-  if (id === 'pdf-merge') return pickPdf('merge');
-  if (id === 'pdf-split') return pickPdf('split');
-  if (id === 'pdf-organise') return pickPdf('pages');
-  if (id === 'pdf-sign') return pickPdf('sign');
-  if (id === 'pdf-protect') return pickPdf('protect');
-  if (id === 'pdf-compress') return pickPdf('compress');
-  if (id === 'pdf-export') return pickPdf('export');
-  if (id === 'portal') return pickPdf('portal');
-  if (id === 'privacy') return pickPdf('privacy');
 
   Editor.open(kind, null, seeds[id] || null);
 }
@@ -1475,46 +1427,21 @@ async function openImageAt(panel) {
   Editor.active?.start?.(panel);
 }
 
-/** These open the PDF editor, straight at the part that was asked for. */
-const PDF_OPEN = { open: '', markup: 'tool:mark', fill: '', merge: 'merge', split: 'pages', pages: 'pages' };
-
-/** Choose which stored PDF to sign or protect. */
-function pickPdf(what) {
-  /* Export renders more than PDFs — images and the four JSON-backed editors all
-     have a PDF exporter, so offering only PDFs here would hide most of them. */
-  const pdfs = ['export', 'portal', 'privacy'].includes(what)
-    ? State.files.filter(f => ExportCentre.supports(f.kind) || f.kind === 'scan')
-    : State.files.filter(f => f.kind === 'pdf' || f.kind === 'scan');
-  if (!pdfs.length) {
-    toast(what === 'export' ? 'Nothing to export yet — create or import a file first' : 'No PDFs yet — import one or make a scan first');
-    return Editor.open('pdf');
-  }
-  const copy = {
-    open: ['Open which PDF?', 'From the files kept here.'],
-    markup: ['Write on which PDF?', 'Highlight, draw, type and tick.'],
-    fill: ['Fill in which form?', 'Tap a box to fill it. On a form without boxes, type anywhere with Text.'],
-    merge: ['Which PDF comes first?', 'Then choose the PDFs to add after it.'],
-    split: ['Take pages from which PDF?', 'Choose pages and keep them as a new file.'],
-    pages: ['Sort the pages of which PDF?', 'Move, turn, copy or delete pages.'],
-    sign: ['Sign which PDF?', 'A visible signature drawn onto the page.'],
-    protect: ['Protect which PDF?', 'AES-256 password protection, applied on this device.'],
-    compress: ['Compress which PDF?', 'Make the file smaller without uploading it anywhere.'],
-    export: ['Export which file?', 'Presets for upload limits, print, grayscale and page images.'],
-    portal: ['Prepare which file?', 'Check it against what an upload form requires, and fix what can be fixed.'],
-    privacy: ['Share which file safely?', 'Make a copy with information removed, watermarked for one recipient.']
-  }[what];
+/** Choose which of the PDFs kept here to open. */
+function pickPdf() {
+  const pdfs = State.files.filter(f => (f.kind === 'pdf' || f.kind === 'scan') && !f.vault && !f.deletedAt);
   Sheet.open(`
-    <h2 id="sheet-title">${copy[0]}</h2>
-    <p class="sheet-sub">${copy[1]}</p>
+    <h2 id="sheet-title">Open which PDF?</h2>
+    <p class="sheet-sub">From the files kept here.</p>
     <div class="section" style="margin-top:var(--s4)">
       ${pdfs.map(f => `
-        <button class="rec" data-act="pdf-pick" data-do="${what}" data-id="${f.id}">
+        <button class="rec" data-act="pdf-pick" data-id="${f.id}">
           <span class="glyph">${icon('i-pdf')}</span>
           <span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${esc(f.edited)} · ${humanSize(f.size)}</span></span>
           <span class="go">${icon('i-chev')}</span>
         </button>`).join('')}
     </div>
-    ${PDF_OPEN[what] !== undefined ? `<button class="btn btn-ghost" style="width:100%;margin-top:var(--s4)" data-act="pdf-pick" data-do="${what}">Choose another file</button>` : ''}`);
+    <button class="btn btn-ghost" style="width:100%;margin-top:var(--s4)" data-act="pdf-pick">Choose another file</button>`);
 }
 
 /** Choose which stored file to run OCR on. */
@@ -1926,19 +1853,11 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#editor-split-open')?.addEventListener('click', () => Split.open ? Split.close() : SplitFlow.pick());
   $('#editor-title').addEventListener('input', () => Editor.markDirty());
 
-  /* signature placement screen */
-  $('#sign-back').addEventListener('click', () => SignFlow.exit());
-  $('#sign-apply').addEventListener('click', () => SignFlow.apply());
-  $('#sign-prev').addEventListener('click', () => SignFlow.gotoPage(-1));
-  $('#sign-next').addEventListener('click', () => SignFlow.gotoPage(1));
-  SignFlow.initDrag();
-
   $('#scrim').addEventListener('click', () => Sheet.close());
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (Sheet.isOpen) return Sheet.close();
     if (Dashboard.selecting) return ACTIONS['sel-cancel']();
-    if (App.screen === 'sign') return SignFlow.exit();
     /* §55. Escape peels one layer at a time: the second pane before the editor
        itself, so closing a companion never also throws away the document. */
     if (App.screen === 'editor' && Split.open) return Split.close();
@@ -2026,7 +1945,7 @@ if ('serviceWorker' in navigator) {
   App.applyUpdate = () => {
     if (!updateWaiting) return;
     // Anything in progress: leave them alone and try again on the way out.
-    if (App.screen === 'editor' || App.screen === 'sign') return;
+    if (App.screen === 'editor') return;
     if (typeof Editor !== 'undefined' && Editor.dirty) return;
     if (typeof Sheet !== 'undefined' && Sheet.isOpen) return;
     updateWaiting = false;

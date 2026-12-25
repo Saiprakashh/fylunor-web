@@ -73,21 +73,31 @@ const PdfMark = {
       return pad(lo(xs), lo(ys), hi(xs), hi(ys), k.w / 2 + 1);
     }
     if (k.t === 'text') { const m = this.measure(k); return [k.x, k.y, m.w, m.h]; }
-    if (k.t === 'box') return pad(k.x, k.y, k.x + k.bw, k.y + k.bh, k.w / 2 + .5);
+    if (k.t === 'box' || k.t === 'oval') return pad(k.x, k.y, k.x + k.bw, k.y + k.bh, k.w / 2 + .5);
+    if (k.t === 'cover' || k.t === 'pic') return [k.x, k.y, k.bw, k.bh];
+    if (k.t === 'line' || k.t === 'arrow') return pad(Math.min(k.x, k.x2), Math.min(k.y, k.y2), Math.max(k.x, k.x2), Math.max(k.y, k.y2), k.t === 'arrow' ? this.head(k) : k.w / 2 + 1);
     return [k.x, k.y, k.s, k.s];
   },
   shift(k, dx, dy) {
     if (k.t === 'hl') k.rects = k.rects.map(([x, y, w, h]) => [x + dx, y + dy, w, h]);
     else if (k.t === 'ink') k.lines = k.lines.map(l => l.map((v, i) => v + (i % 2 ? dy : dx)));
-    else { k.x += dx; k.y += dy; }
+    else { k.x += dx; k.y += dy; if (k.x2 !== undefined) { k.x2 += dx; k.y2 += dy; } }
   },
   /** Grow or shrink from the top left corner. */
   grow(k, by) {
     if (k.t === 'text') k.size = Math.min(96, Math.max(5, k.size * by));
-    else if (k.t === 'box') { k.bw = Math.max(6, k.bw * by); k.bh = Math.max(6, k.bh * by); }
+    else if (k.bw) { k.bw = Math.max(6, k.bw * by); k.bh = Math.max(6, k.bh * by); }
+    else if (k.x2 !== undefined) { k.x2 = k.x + (k.x2 - k.x) * by; k.y2 = k.y + (k.y2 - k.y) * by; }
     else if (k.t === 'ink') { const [x, y] = this.box(k); k.lines = k.lines.map(l => l.map((v, i) => i % 2 ? y + (v - y) * by : x + (v - x) * by)); }
     else if (k.s) k.s = Math.min(200, Math.max(6, k.s * by));
   },
+
+  /** The shapes that are drawn by pulling from one corner to the other. */
+  PULL: ['box', 'oval', 'line', 'arrow', 'cover'],
+  head: k => 5 + k.w * 2.6,
+  /** A straight line, and the two short ones that make it an arrow, as pen strokes. */
+  strokes(k) { const l = [[k.x, k.y, k.x2, k.y2]]; if (k.t === 'arrow') { const a = Math.atan2(k.y2 - k.y, k.x2 - k.x), r = this.head(k); l.push([k.x2 - r * Math.cos(a - .5), k.y2 - r * Math.sin(a - .5), k.x2, k.y2, k.x2 - r * Math.cos(a + .5), k.y2 - r * Math.sin(a + .5)]); } return l; },
+  round(k) { const rx = k.bw / 2, ry = k.bh / 2, cx = k.x + rx, cy = k.y + ry, q = .5523; return { at: [cx + rx, cy], c: [[rx, ry * q, rx * q, ry, 0, ry], [-rx * q, ry, -rx, ry * q, -rx, 0], [-rx, -ry * q, -rx * q, -ry, 0, -ry], [rx * q, -ry, rx, -ry * q, rx, 0]].map(a => a.map((v, i) => v + (i % 2 ? cy : cx))) }; },
 
   /** A mark as SVG, for the page on screen. */
   svg(k, i) {
@@ -103,7 +113,10 @@ const PdfMark = {
     }
     if (k.t === 'dot') return `<circle ${own} cx="${n(k.x + k.s / 2)}" cy="${n(k.y + k.s / 2)}" r="${n(k.s * .32)}" fill="${k.c}"/>`;
     if (k.t === 'box') return `<rect ${own} x="${n(k.x)}" y="${n(k.y)}" width="${n(k.bw)}" height="${n(k.bh)}" fill="transparent" stroke="${k.c}" stroke-width="${n(k.w)}"/>`;
-    const lines = k.t === 'ink' ? k.lines : this.sign(k), w = k.t === 'ink' ? k.w : k.s * .12;
+    if (k.t === 'oval') return `<ellipse ${own} cx="${n(k.x + k.bw / 2)}" cy="${n(k.y + k.bh / 2)}" rx="${n(k.bw / 2)}" ry="${n(k.bh / 2)}" fill="transparent" stroke="${k.c}" stroke-width="${n(k.w)}"/>`;
+    if (k.t === 'cover') return `<rect ${own} x="${n(k.x)}" y="${n(k.y)}" width="${n(k.bw)}" height="${n(k.bh)}" fill="${k.c}"/>`;
+    if (k.t === 'pic') return `<image ${own} x="${n(k.x)}" y="${n(k.y)}" width="${n(k.bw)}" height="${n(k.bh)}" href="${esc(k.src)}" preserveAspectRatio="none"/>`;
+    const far = k.x2 !== undefined, lines = k.t === 'ink' ? k.lines : far ? this.strokes(k) : this.sign(k), w = k.t === 'ink' || far ? k.w : k.s * .12;
     return `<g ${own} fill="none" stroke="${k.c}" stroke-width="${n(w)}" stroke-linecap="round" stroke-linejoin="round">${lines.map(l => `<path d="${path(l)}"/>`).join('')}</g>`;
   },
   rule: (k, y, h) => k.style === 'strike' ? y + h * .55 : y + h * .94,
@@ -123,7 +136,7 @@ const PdfMark = {
   },
 
   async drawing(doc, k, font) {
-    const n = this.n, col = this.rgb(k.c), res = {};
+    const n = this.n, col = k.c ? this.rgb(k.c) : '0 0 0', res = {};
     const path = l => this.curve(l, k.t !== 'ink').map((s, j) => j ? `${s.map(n).join(' ')} c` : `${n(s[0])} ${n(s[1])} m`).join(' ') + ' S';
     let s = '';
     if (k.t === 'hl') {
@@ -148,6 +161,13 @@ const PdfMark = {
       s = `${col} rg ${n(cx + r)} ${n(cy)} m ` + [[r, q, q, r, 0, r], [-q, r, -r, q, -r, 0], [-r, -q, -q, -r, 0, -r], [q, -r, r, -q, r, 0]]
         .map(a => a.map((v, i) => n(v + (i % 2 ? cy : cx))).join(' ') + ' c').join(' ') + ' f';
     } else if (k.t === 'box') s = `${col} RG ${n(k.w)} w ${[k.x, k.y, k.bw, k.bh].map(n).join(' ')} re S`;
+    else if (k.t === 'cover') s = `${col} rg ${[k.x, k.y, k.bw, k.bh].map(n).join(' ')} re f`;
+    else if (k.t === 'oval') { const o = this.round(k); s = `${col} RG ${n(k.w)} w ${o.at.map(n).join(' ')} m ${o.c.map(a => a.map(n).join(' ') + ' c').join(' ')} s`; }
+    else if (k.t === 'line' || k.t === 'arrow') s = `${col} RG ${n(k.w)} w 1 J 1 j ` + this.strokes(k).map(path).join(' ');
+    else if (k.t === 'pic') {
+      const raw = Uint8Array.from(atob(k.src.split(',')[1]), c => c.charCodeAt(0)), im = await doc[/^data:image\/png/.test(k.src) ? 'embedPng' : 'embedJpg'](raw);
+      res.XObject = { P: im.ref }; s = `q ${n(k.bw)} 0 0 ${n(-k.bh)} ${n(k.x)} ${n(k.y + k.bh)} cm /P Do Q`;
+    }
     else s = `${col} RG ${n(k.t === 'ink' ? k.w : k.s * .12)} w 1 J 1 j ` + (k.t === 'ink' ? k.lines : this.sign(k)).map(path).join(' ');
     return { s, res };
   },
@@ -167,17 +187,19 @@ const PdfMark = {
         const form = ctx.register(ctx.flateStream(s, { Type: 'XObject', Subtype: 'Form', BBox: [b[0], b[1], b[0] + b[2], b[1] + b[3]], Matrix: m, Resources: ctx.obj(res) }));
         const rect = this.rect(m, b), flat = (x, y) => this.at(m, x, y);
         const dict = {
-          Type: 'Annot', Rect: rect, F: 4, AP: { N: form }, P: pages[i].ref, C: this.rgb(k.c).split(' ').map(Number),
-          Subtype: k.t === 'hl' ? { highlight: 'Highlight', underline: 'Underline', strike: 'StrikeOut' }[k.style] : { ink: 'Ink', text: 'FreeText', box: 'Square' }[k.t] || 'Stamp'
+          Type: 'Annot', Rect: rect, F: 4, AP: { N: form }, P: pages[i].ref, ...(k.c ? { C: this.rgb(k.c).split(' ').map(Number) } : {}),
+          Subtype: k.t === 'hl' ? { highlight: 'Highlight', underline: 'Underline', strike: 'StrikeOut' }[k.style] : { ink: 'Ink', text: 'FreeText', box: 'Square', cover: 'Square', oval: 'Circle', line: 'Line', arrow: 'Line' }[k.t] || 'Stamp'
         };
         if (k.t === 'hl') dict.QuadPoints = k.rects.flatMap(([x, y, w, h]) => [...flat(x, y), ...flat(x + w, y), ...flat(x, y + h), ...flat(x + w, y + h)]);
         if (k.t === 'ink') dict.InkList = k.lines.map(l => { const o = []; for (let j = 0; j < l.length; j += 2) o.push(...flat(l[j], l[j + 1])); return o; });
-        const a = ctx.obj(dict);
+        if (k.x2 !== undefined) { dict.L = [...flat(k.x, k.y), ...flat(k.x2, k.y2)]; if (k.t === 'arrow') dict.LE = ['None', 'OpenArrow']; }
+        const a = ctx.obj(dict), { src, ...note } = k;
+        if (src) a.set(PDFName.of('FyPic'), this.lib.PDFString.of(src));       // letters and digits only, so it is kept as it is
         if (k.t === 'text') {
           a.set(PDFName.of('Contents'), PDFHexString.fromText(k.text));
           a.set(PDFName.of('DA'), this.lib.PDFString.of(`/Helv ${this.n(k.size)} Tf ${this.rgb(k.c)} rg`));
         }
-        a.set(PDFName.of(this.KEY), PDFHexString.fromText(JSON.stringify({ ...k, at: rect.map(v => Math.round(v)) })));
+        a.set(PDFName.of(this.KEY), PDFHexString.fromText(JSON.stringify({ ...note, at: rect.map(v => Math.round(v)) })));
         pages[i].node.addAnnot(ctx.register(a));
       }
     }
@@ -199,7 +221,8 @@ const PdfMark = {
         const a = doc.context.lookup(list.get(i));
         if (!(a instanceof PDFDict) || !a.has(key)) continue;
         try {
-          const { at, ...k } = JSON.parse(a.lookup(key).decodeText());
+          const { at, ...k } = JSON.parse(a.lookup(key).decodeText()), src = a.lookup(PDFName.of('FyPic'));
+          if (k.t === 'pic') { if (!src) continue; k.src = src.asString(); }
           const now = a.lookup(PDFName.of('Rect')).asArray().map(v => v.asNumber());
           if (now.some((v, j) => Math.abs(v - at[j]) > 1.5)) continue;
           out.unshift(k); found++;

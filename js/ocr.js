@@ -42,7 +42,11 @@ const OCR = {
     onProgress?.({ stage: 'Starting the OCR engine', progress: 0 });
 
     // oem 1 = LSTM only, matching the lstm-only core we vendor.
-    this.worker = await Tesseract.createWorker('eng', 1, {
+    // Left alone, the engine never answers when one of its files cannot be had. Asked this way it says so.
+    this.worker = await new Promise((ok, no) => Tesseract.createWorker('eng', 1, {
+      errorHandler: e => { console.warn('The reading engine stopped', e); no(new Error('The words could not be read. Please try again.')); },
+      // The file is packed, but its name does not say so: Android's build unpacks and renames every .gz, and then it is not found.
+      gzip: false,
       workerPath: `${OCR_BASE}/worker.min.js`,
       // The single-file build with the wasm embedded. The split .js + .wasm
       // pair cannot resolve its own sibling from inside the blob-URL worker.
@@ -55,7 +59,7 @@ const OCR = {
                         recognizing_text: 'Reading text' }[m.status] || m.status;
         onProgress({ stage, progress: m.progress ?? 0 });
       }
-    });
+    }).then(ok, no));
     return this.worker;
   },
 

@@ -80,7 +80,7 @@ EDITORS.pdf = () => ({
   past: [], ahead: [], locked: false,
   look: {
     mark: { c: '#FFE14D', style: 'highlight' }, pen: { c: '#1D4ED8', w: 2 },
-    text: { c: '#111111', size: 12 }, stamp: { c: '#111111', t: 'tick', s: 16 }
+    text: { c: '#111111', size: 12 }, stamp: { c: '#111111', t: 'tick', s: 16 }, shape: { c: '#C81E1E', t: 'arrow', w: 2 }
   },
 
   toolbar() {
@@ -91,7 +91,7 @@ EDITORS.pdf = () => ({
       <div class="doc-ctx" id="pe-ctx" hidden></div>
       <div class="doc-bar pe-bar" role="toolbar" aria-label="PDF tools">
         <span class="doc-history">${b('undo', 'i-undo', 'Undo')}${b('redo', 'i-redo', 'Redo')}<span class="doc-sep"></span></span>
-        ${t('mark', 'i-marker', 'Highlight')}${t('pen', 'i-pencil', 'Draw')}${t('text', 'i-type', 'Text')}${t('stamp', 'i-check', 'Tick')}
+        ${t('mark', 'i-marker', 'Highlight')}${t('pen', 'i-pencil', 'Draw')}${t('text', 'i-type', 'Text')}${t('stamp', 'i-check', 'Tick')}${t('shape', 'i-shapes', 'Shapes')}
         <span class="doc-sep"></span>
         <button class="etool pe-tool" type="button" data-pdf="pages">${icon('i-organise')}<span>Pages</span></button>
         <button class="etool pe-tool" type="button" data-pdf="panel" data-val="more" aria-expanded="false">${icon('i-more')}<span>More</span></button>
@@ -376,7 +376,7 @@ EDITORS.pdf = () => ({
     if (k) {
       html = (k.t === 'hl' ? '' : chip('grow', '.87', icon('i-minus'), 0, 'Smaller') + chip('grow', '1.15', icon('i-plus'), 0, 'Larger')) +
         (k.t === 'text' ? chip('retype', '', 'Edit') : '') + chip('delete', '', icon('i-trash') + 'Delete') +
-        dots(k.t === 'hl' && k.style === 'highlight' ? PDF_INKS : PDF_PENS, k.c) + done;
+        (k.t === 'pic' || k.t === 'cover' ? '' : dots(k.t === 'hl' && k.style === 'highlight' ? PDF_INKS : PDF_PENS, k.c)) + done;
     } else if (this.tool === 'mark') {
       const l = this.look.mark;
       html = [['highlight', '<mark>A</mark>', 'Highlight'], ['underline', '<u>A</u>', 'Underline'], ['strike', '<s>A</s>', 'Cross out'], ['copy', icon('i-copy'), 'Copy words']].map(([v, g, n]) => chip('style', v, g, l.style === v, n)).join('') +
@@ -389,7 +389,11 @@ EDITORS.pdf = () => ({
       html = chip('today', '', 'Date') + chip('size', '-1', icon('i-minus'), 0, 'Smaller') + `<output class="pe-size">${Math.round(l.size)}</output>` + chip('size', '1', icon('i-plus'), 0, 'Larger') + dots(PDF_PENS, l.c) + done;
     } else if (this.tool === 'stamp') {
       const l = this.look.stamp;
-      html = [['tick', 'i-check', 'Tick'], ['cross', 'i-close', 'Cross'], ['dot', 'i-dot', 'Dot'], ['box', 'i-square', 'Box']].map(([v, ic, n]) => chip('shape', v, icon(ic), l.t === v, n)).join('') + dots(PDF_PENS, l.c) + done;
+      html = [['tick', 'i-check', 'Tick'], ['cross', 'i-close', 'Cross'], ['dot', 'i-dot', 'Dot']].map(([v, ic, n]) => chip('shape', v, icon(ic), l.t === v, n)).join('') + dots(PDF_PENS, l.c) + done;
+    } else if (this.tool === 'shape') {
+      const l = this.look.shape, g = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+      html = [['arrow', '<path d="M5 19 19 5M9 5h10v10"/>', 'Arrow'], ['line', '<path d="M5 19 19 5"/>', 'Line'], ['box', '<rect x="4" y="6" width="16" height="12" rx="1"/>', 'Box'], ['oval', '<ellipse cx="12" cy="12" rx="9" ry="6.5"/>', 'Circle']].map(([v, d, n]) => chip('shape', v, g(d), l.t === v, n)).join('') + chip('shape', 'cover', 'White-out', l.t === 'cover') +
+        (l.t === 'cover' ? '' : [[1, 'Fine'], [2, 'Medium'], [4.5, 'Thick']].map(([w, n]) => chip('width', w, `<i class="pe-dash" style="height:${w + 1}px"></i>`, l.w === w, n)).join('') + dots(PDF_PENS, l.c)) + done;
     }
     el.innerHTML = html; el.hidden = !html;
   },
@@ -423,7 +427,7 @@ EDITORS.pdf = () => ({
     if (this.picked?.page === s.page && this.under(s) === this.picked.at) { g.drag = true; g.was = JSON.stringify(this.marks[s.page][this.picked.at]); }
     else if (this.tool === 'pen') { g.k = { t: 'ink', lines: [[s.x, s.y]], ...this.look.pen }; }
     else if (this.tool === 'mark') { g.from = s; this.learn(s.page); }
-    else if (this.tool === 'stamp' && this.look.stamp.t === 'box') g.k = { t: 'box', x: s.x, y: s.y, bw: 0, bh: 0, c: this.look.stamp.c, w: 1.5 };
+    else if (this.tool === 'shape') { const { t, c, w } = this.look.shape; g.k = t === 'line' || t === 'arrow' ? { t, x: s.x, y: s.y, x2: s.x, y2: s.y, c, w } : { t, x: s.x, y: s.y, bw: 0, bh: 0, c: t === 'cover' ? '#FFFFFF' : c, w: t === 'cover' ? 0 : w }; }
     if (this.tool !== 'read' || g.drag) try { this.stage.setPointerCapture(e.pointerId); } catch { /* already lifted */ }
   },
   move(e) {
@@ -446,7 +450,10 @@ EDITORS.pdf = () => ({
         if (Math.hypot(a - line[line.length - 2], b - line[line.length - 1]) > .6) line.push(a, b);
       }
       this.sketch(g);
-    } else if (g.k?.t === 'box') { Object.assign(g.k, { x: Math.min(g.x0, x), y: Math.min(g.y0, y), bw: Math.abs(x - g.x0), bh: Math.abs(y - g.y0) }); this.sketch(g); }
+    } else if (g.k?.x2 !== undefined) {
+      // Nearly level or upright means level or upright.
+      const a = Math.abs(x - g.x0), b = Math.abs(y - g.y0); g.k.x2 = a < b * .06 ? g.x0 : x; g.k.y2 = b < a * .06 ? g.y0 : y; this.sketch(g);
+    } else if (g.k && 'bw' in g.k) { Object.assign(g.k, { x: Math.min(g.x0, x), y: Math.min(g.y0, y), bw: Math.abs(x - g.x0), bh: Math.abs(y - g.y0) }); this.sketch(g); }
     else if (g.from) { g.k = this.across(g.page, g.x0, g.y0, x, y); this.sketch(g); }
   },
   sketch(g) {
@@ -460,7 +467,7 @@ EDITORS.pdf = () => ({
     if (g.drag) { if (g.far) this.noted(); return; }
     if (g.k && (g.far || g.k.t === 'ink')) {
       if (g.k.copy) { this.paint(g.page); return this.copy(g.k.copy); }
-      if (g.k.t === 'box' && (g.k.bw < 4 || g.k.bh < 4)) return this.paint(g.page);
+      if (('bw' in g.k && (g.k.bw < 4 || g.k.bh < 4)) || (g.k.x2 !== undefined && Math.hypot(g.k.x2 - g.k.x, g.k.y2 - g.k.y) < 6)) return this.paint(g.page);
       if (g.k.t !== 'hl' || g.k.rects.length) this.add(g.page, g.k, false);
       return;
     }
@@ -469,7 +476,8 @@ EDITORS.pdf = () => ({
     if (j >= 0) return this.pick(g.page, j);
     if (this.picked) { this.picked = null; this.paint(g.page); this.context(); if (this.tool !== 'text') return; }
     if (this.tool === 'text') return this.type(g.page, { t: 'text', x: g.x, y: Math.max(0, g.y - this.look.text.size * .6), text: '', ...this.look.text });
-    if (this.tool === 'stamp' && this.look.stamp.t !== 'box') { const { t, c, s } = this.look.stamp; return this.add(g.page, { t, c, s, x: g.x - s / 2, y: g.y - s / 2 }, false); }
+    if (this.tool === 'shape') return toast('Press and pull to draw it');
+    if (this.tool === 'stamp') { const { t, c, s } = this.look.stamp; return this.add(g.page, { t, c, s, x: g.x - s / 2, y: g.y - s / 2 }, false); }
     if (this.tool === 'mark') toast(this.look.mark.style === 'copy' ? 'Drag across the words to copy them' : 'Drag across the words');
   },
   drop() { const g = this.go; this.go = null; this.skip = false; if (!g) return; if (g.drag) this.marks[g.page][this.picked.at] = JSON.parse(g.was); this.paint(g.page); },
@@ -663,8 +671,8 @@ EDITORS.pdf = () => ({
     more() {
       const tile = (act, ic, label) => `<button type="button" class="dp-tile" data-pdf="${act}">${icon(ic)}${label}</button>`;
       return `<div class="dp-tiles">
-        ${tile('find', 'i-search', 'Find words')}${tile('sign', 'i-sign', 'Sign')}${tile('numbers', 'i-hash', 'Page numbers')}
-        ${tile('merge', 'i-merge', 'Add a PDF')}${tile('images', 'i-image', 'Add pictures')}${tile('final', 'i-lock', 'Fixed copy')}
+        ${tile('find', 'i-search', 'Find words')}${tile('words', 'i-write', 'Change words')}${tile('photo', 'i-camera', 'Put a photo on')}${tile('rubber', 'i-track', 'Stamp')}${tile('sign', 'i-sign', 'Sign')}${tile('numbers', 'i-hash', 'Page numbers')}
+        ${tile('merge', 'i-merge', 'Add a PDF')}${tile('images', 'i-image', 'Pictures as pages')}${tile('final', 'i-lock', 'Fixed copy')}
         ${tile('compress', 'i-compress', 'Make smaller')}${tile('protect', 'i-shield', 'Password')}${tile('ocr', 'i-ocr', 'Read the text')}
         ${tile('open', 'i-import', 'Open another')}</div>`;
     },
@@ -704,7 +712,7 @@ EDITORS.pdf = () => ({
   async act(a, val) {
     const needs = !['open', 'images', 'stored', 'unlock', 'panel', 'merge'].includes(a);
     if (needs && !this.bytes) return toast('Open a PDF first');
-    const changes = ['tool', 'pages', 'sign', 'numbers', 'merge', 'compress', 'final'].includes(a) || (a === 'images' && this.bytes);
+    const changes = ['tool', 'photo', 'words', 'rubber', 'pages', 'sign', 'numbers', 'merge', 'compress', 'final'].includes(a) || (a === 'images' && this.bytes);
     if (changes && this.locked) return toast('Unlock this PDF first, with Password in More');
     if (this.busy) return;
     try {
@@ -723,7 +731,8 @@ EDITORS.pdf = () => ({
         case 'colour': return this.restyle({ c: val });
         case 'width': return this.restyle({ w: +val });
         case 'size': return this.restyle({ size: Math.min(96, Math.max(5, Math.round((this.typing?.k.size || this.look.text.size) + +val))) });
-        case 'shape': this.look.stamp.t = val; return this.context();
+        case 'shape': this.look[this.tool].t = val; if (val === 'cover') toast('This only covers. To take words out for good, use Black out.'); return this.context();
+        case 'photo': return await this.photo();
         case 'style': {
           const l = this.look.mark, was = l.style === 'highlight';
           l.style = val;
@@ -745,7 +754,7 @@ EDITORS.pdf = () => ({
           return n && this.goTo(Math.min(this.pages.length, Math.max(1, +n || 1)));
         }
         case 'open': return await this.openFile();
-        case 'stored': return pickPdf('open');
+        case 'stored': return pickPdf();
         case 'merge': this.closePanel(); return this.bytes ? await this.mergeIn() : await this.openFile();
         case 'images': this.closePanel(); return await this.pictures();
         case 'pages': this.closePanel(); return await PdfPages.open(this);
@@ -753,11 +762,11 @@ EDITORS.pdf = () => ({
         case 'final': return await this.fixed();
         case 'unlock': return ProtectFlow.start(this.held.slice(0), Editor.rec);
       }
-      const flow = { sign: SignFlow, protect: ProtectFlow, compress: CompressFlow }[a];
-      if (flow || a === 'ocr') {
+      const tool = { sign: 'pdf-sign', protect: 'pdf-protect', compress: 'pdf-compress', words: 'pdf-edit', rubber: 'pdf-stamp' }[a];
+      if (tool || a === 'ocr') {
         this.closePanel(); this.stopTyping();
         await Editor.save();
-        return flow ? flow.start(await this.whole(), Editor.rec) : OcrFlow.runOnFile(Editor.rec.id);
+        return tool ? ToolKit.on(tool, Editor.rec) : OcrFlow.runOnFile(Editor.rec.id);
       }
     } catch (err) { console.error(err); toast(err.message || 'That did not work'); }
   },
@@ -806,6 +815,15 @@ EDITORS.pdf = () => ({
     const add = await Promise.all(files.map(f => f.arrayBuffer()));
     if (add.some(b => PdfSec.isEncrypted(new Uint8Array(b)))) return toast('One of those has a password. Unlock it first.');
     await this.change(async b => (await PdfOps.merge([b, ...add])).arrayBuffer(), files.length === 1 ? 'Added at the end' : `${files.length} files added at the end`);
+  },
+  /** A photo or logo on the page, to drag and size like any other mark. */
+  async photo() {
+    this.closePanel(); this.stopTyping(); const f = await pickFile('image/*'); if (!f) return;
+    const im = await ToolKit.decode(f), z = Math.min(1, 1100 / Math.max(im.width, im.height)), c = Pic.canvas(im.width * z, im.height * z), g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height);
+    // A logo keeps its see-through parts. A photo is kept as a JPG, which is far smaller.
+    const d = /png|webp|gif|svg/.test(f.type) ? g.getImageData(0, 0, c.width, c.height).data : null, clear = d && d.some((v, i) => i % 4 === 3 && v < 250), src = c.toDataURL(clear ? 'image/png' : 'image/jpeg', .84), i = this.now - 1, p = this.pages[i], w = Math.min(p.w * .4, c.width), h = w * c.height / c.width;
+    const y = (this.stage.scrollTop + this.stage.clientHeight * .4 - p.el.offsetTop) / p.scale - h / 2; if (this.tool !== 'read') this.setTool('read');
+    this.add(i, { t: 'pic', x: (p.w - w) / 2, y: Math.max(8, Math.min(p.h - h - 8, y)), bw: w, bh: h, src }, true); toast('Drag it to its place');
   },
   async pictures() {
     const files = await pickFile('image/*', true);

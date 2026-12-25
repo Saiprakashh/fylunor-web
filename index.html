@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="css/deck.css">
 <link rel="stylesheet" href="css/toolkit.css">
 <link rel="stylesheet" href="css/worktools.css">
+<link rel="stylesheet" href="css/pdfpower.css">
 <link rel="stylesheet" href="css/form.css">
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="css/openfile.css">
@@ -642,37 +643,6 @@
     </div>
   </section>
 
-  <!-- ================= SIGNATURE PLACEMENT ================= -->
-  <section class="screen" id="screen-sign">
-    <header class="etop">
-      <button class="icon-btn" id="sign-back" aria-label="Cancel signing">
-        <svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg>
-      </button>
-      <div class="etop-title">
-        <div class="etop-name">Place your signature</div>
-        <div class="etop-sub"><span id="sign-pageno">Page 1</span></div>
-      </div>
-      <button class="btn btn-primary btn-sm" id="sign-apply">Apply</button>
-    </header>
-    <div class="etools">
-      <div class="etool-group">
-        <!-- aria-label as well as title: these hold only an SVG chevron, so
-             without it a screen reader announces "button" and nothing else.
-             `title` alone is not a reliable accessible name. -->
-        <button class="etool" id="sign-prev" title="Previous page" aria-label="Previous page"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
-        <button class="etool" id="sign-next" title="Next page" aria-label="Next page"><svg><use href="#i-chev"/></svg></button>
-      </div>
-      <div class="etool-group"><span class="etool-note">Drag to move · drag the corner to resize</span></div>
-    </div>
-    <div class="ebody sign-body">
-      <div class="sign-stage" id="sign-canvas-host"></div>
-      <div class="sign-box" id="sign-box" hidden>
-        <img id="sign-sig" alt="Your signature">
-        <span class="sign-handle"></span>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <!-- Both of these live outside #app for the same reason: the screen transition
@@ -826,6 +796,8 @@
 <script src="js/docout.js"></script>
 <script src="js/toolkit.js"></script>
 <script src="js/pdftools.js"></script>
+<script src="js/pdfink.js"></script>
+<script src="js/pdfstage.js"></script>
 <script src="js/filetools.js"></script>
 <script src="js/doctext.js"></script>
 <script src="js/docfrompdf.js"></script>
@@ -914,6 +886,7 @@
 <script src="js/signatures.js"></script>
 <script src="js/signing.js"></script>
 <script src="js/sign.js"></script>
+<script src="js/pdfsign.js"></script>
 <script src="js/livepaper.js"></script>
 <script src="js/loginui.js"></script>
 <script src="js/guide.js"></script>
@@ -924,6 +897,9 @@
 <script src="js/navbar.js"></script>
 <script src="js/worktools.js"></script>
 <script src="js/letters.js"></script>
+<script src="js/pdfpower.js"></script>
+<script src="js/pdfform.js"></script>
+<script src="js/pdfedit.js"></script>
 <script src="js/listen.js"></script>
 <script src="js/printsheet.js"></script>
 <script src="js/comparesheet.js"></script>

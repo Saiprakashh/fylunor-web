@@ -106,18 +106,25 @@ const TOOL_CATEGORIES = [
     id: 'pdf', label: 'PDF', icon: 'i-pdf',
     short: 'PDF', say: 'The everyday PDF jobs',
     tools: [
-      { id: 'pdf-markup',   label: 'Write on PDF', icon: 'i-pencil' },
-      { id: 'pdf-fill',     label: 'Fill a form',  icon: 'i-form' },
-      { id: 'pdf-merge',    label: 'Merge',    icon: 'i-merge' },
-      { id: 'pdf-split',    label: 'Split',    icon: 'i-split' },
-      { id: 'pdf-compress', label: 'Compress', icon: 'i-compress' },
-      { id: 'pdf-convert',  label: 'Convert',  icon: 'i-convert' },
-      { id: 'pdf-export',   label: 'Export',   icon: 'i-share' },
-      { id: 'portal',       label: 'Portal',   icon: 'i-check' },
-      { id: 'privacy',      label: 'Privacy Share', icon: 'i-shield' },
-      { id: 'pdf-sign',     label: 'Sign',     icon: 'i-sign' },
-      { id: 'pdf-protect',  label: 'Protect',  icon: 'i-lock', find: 'password lock encrypt secure' },
-      { id: 'pdf-organise', label: 'Organise', icon: 'i-organise', find: 'reorder delete pages' }
+      { id: 'pdf-markup',   label: 'Write on PDF', icon: 'i-pencil', find: 'annotate highlight draw arrow line circle comment photo white out cover' },
+      { id: 'pdf-edit',     label: 'Change words', icon: 'i-write', find: 'edit text correct typo replace find rewrite' },
+      { id: 'pdf-fill',     label: 'Fill a form',  icon: 'i-form', find: 'answer boxes blanks application' },
+      { id: 'pdf-sign',     label: 'Sign',     icon: 'i-sign', find: 'signature initials date esign' },
+      { id: 'pdf-stamp',    label: 'Stamp',    icon: 'i-track', find: 'paid approved received copy rubber seal date' },
+      { id: 'pdf-merge',    label: 'Merge',    icon: 'i-merge', find: 'join combine put together' },
+      { id: 'pdf-split',    label: 'Split',    icon: 'i-split', find: 'cut take out extract pages separate' },
+      { id: 'pdf-organise', label: 'Organise', icon: 'i-organise', find: 'reorder delete pages rotate move copy insert' },
+      { id: 'pdf-compress', label: 'Compress', icon: 'i-compress', find: 'smaller reduce size kb mb' },
+      { id: 'pdf-convert',  label: 'Convert',  icon: 'i-convert', find: 'to pdf from pdf word excel jpg' },
+      { id: 'pdf-export',   label: 'Export',   icon: 'i-share', find: 'whatsapp email print archive upload' },
+      { id: 'portal',       label: 'Portal',   icon: 'i-check', find: 'upload form limit requirements' },
+      { id: 'privacy',      label: 'Privacy Share', icon: 'i-shield', find: 'redact watermark safe copy' },
+      { id: 'pdf-protect',  label: 'Protect',  icon: 'i-lock', find: 'password lock encrypt secure permissions' },
+      { id: 'pdf-ocr',      label: 'Make searchable', icon: 'i-ocr', find: 'scan read words text recognise ocr' },
+      { id: 'pdf-clean',    label: 'Clean a scan', icon: 'i-sparkle', find: 'straighten deskew white background punch holes' },
+      { id: 'pdf-find',     label: 'Find in many PDFs', icon: 'i-search', find: 'search all files words collect pages' },
+      { id: 'pdf-many',     label: 'Fill for many', icon: 'i-rows', find: 'bulk form spreadsheet excel list everyone' },
+      { id: 'pdf-form',     label: 'Make a form', icon: 'i-select', find: 'fillable fields boxes create' }
     ]
   },
   {
@@ -818,7 +825,7 @@ const ROW_ART = {
 };
 const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
-  'pdf-markup': 'Type, draw and highlight',
+  'pdf-markup': 'Type, draw, highlight and add photos',
   'pdf-to-doc': 'Words, tables and pictures you can edit', 'scan-table': 'A photo of a table, as cells you can edit',
   'sheet-new': 'Empty, or from a ready template'
 };

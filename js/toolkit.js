@@ -14,6 +14,7 @@
  *   sample                 how many pages the picture needs; 0 for no picture
  *   run(files, v, ctx)     files [{ name, bytes, blob }] → [{ name, blob, kind }] or { files, note }
  *   own(job)               a screen of the tool's own, in place of fields and picture
+ *   pro                    a part of Pro that has to be on; one: an own() screen that works on a single file
  *   act(job, what, button), typed(job, input)   its own buttons (data-tk="own") and boxes (data-own)
  * }
  * takes: 'work' is any kind of file, read by js/work.js.
@@ -35,12 +36,15 @@ const ToolKit = {
     any: { of: f => !f.props?.preservedOriginal, accept: '*/*', icon: 'i-files', one: 'file', many: 'files' }
   },
 
+  /** The sheet has gone: open pages take a lot of memory, so they are let go. */
+  rest() { const j = this.job; PdfStage.close(); if (j?.board) PdfBoard.close(j); if (j?.pdf) { PdfView.close(j.pdf); j.pdf = null; } },
   /** A tool opened from one file. */
   on(id, rec) { return this.start(id, [rec]).catch(err => { console.warn(err); toast(err.message || 'That did not work'); }); },
   /** @param given files already chosen, when a tool is opened from a file */
   async start(id, given = null) {
     const def = this.T[id];
     this.job = { id, def, files: [], v: {}, turn: 0 };
+    if (def.pro && !State.can(def.pro)) return Sheets.upgrade(def.pro);
     if (def.open) return def.open(this.job);
     if (def.then && given) return def.then(given[0]);
     if (given) { for (const f of given) await this.take(f); return this.ready() ? this.setUp() : this.choose(); }
@@ -48,7 +52,7 @@ const ToolKit = {
     return this.choose();
   },
   /** The tools that can work on one file by itself, as they are listed on the Tools screen. */
-  forFile(f) { return TOOL_CATEGORIES.flatMap(c => c.tools).filter(t => { const d = this.T[t.id]; return d && !d.open && !d.then && !d.two && !d.own && (d.min || 1) < 2 && d.takes !== 'none' && d.takes !== 'any' && (d.of || this.KIND[d.takes].of)(f); }); },
+  forFile(f) { return TOOL_CATEGORIES.flatMap(c => c.tools).filter(t => { const d = this.T[t.id]; return d && !d.open && !d.then && !d.two && (!d.own || d.one) && (d.min || 1) < 2 && d.takes !== 'none' && d.takes !== 'any' && (d.of || this.KIND[d.takes].of)(f); }); },
   offer(rec) {
     this.show(`${this.head('More tools', rec.name)}<div class="create-grid" style="margin-top:var(--s4)">${this.forFile(rec).map(t => `<button class="create-item" data-tk="with" data-k="${t.id}"><span class="glyph">${icon(t.icon)}</span><span>${esc(t.label)}</span></button>`).join('')}</div>`);
     this.job = { files: [], v: {}, def: {}, rec };

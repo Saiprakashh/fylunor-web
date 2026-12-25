@@ -1,4 +1,4 @@
-/* Fylunor — PDF signing: capture a signature, place it on a page, flatten it in.
+/* Fylunor — making a signature: drawn, typed, or from a photo.
  *
  * This is a visible signature (an image drawn onto the page), not a
  * cryptographic digital signature. The UI says so — the two are easy to
@@ -18,80 +18,24 @@ function capture(el, e) {
 }
 
 const SignFlow = {
-  pdfBytes: null,
-  rec: null,
   sigBlob: null,
   sigUrl: null,
-  pdf: null,
-  pageNumber: 1,
-  pageCount: 1,
-  placement: null,     // { left, top, width, height } in canvas CSS pixels
   mode: 'draw',
+  job: null,           // { first, after(blob, id), back() }: who asked for a signature
 
-  /* ---------- entry ---------- */
+  /** Sign a PDF. The placing is a tool of its own (js/pdfsign.js). */
+  start(bytes, rec) { return ToolKit.on('pdf-sign', rec?.id ? rec : new File([bytes], rec?.name || 'Document.pdf', { type: 'application/pdf' })); },
 
-  async start(bytes, rec) {
-    this.pdfBytes = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-    this.rec = rec;
-    if (PdfSec.isEncrypted(this.pdfBytes)) {
-      return toast('Unlock this PDF before signing it');
-    }
-    const saved = await this.savedSignatures();
-    if (saved.length) this.chooseExisting(saved);
-    else this.capture();
-  },
-
-  /* Records now, not loose blobs — see signatures.js for why. */
-  async savedSignatures() {
-    try {
-      const list = await Signatures.list();
-      const out = [];
-      for (const rec of list) {
-        const blob = await Signatures.blob(rec.id);
-        if (blob) out.push({ ...rec, blob });
-      }
-      return out;
-    } catch { return []; }
-  },
-
-  async chooseExisting(saved) {
-    this.saved = saved;
-    const urls = saved.map(s => URL.createObjectURL(s.blob));
-    this.savedUrls = urls;
-    Sheet.open(`
-      <h2 id="sheet-title">Choose a signature</h2>
-      <p class="sheet-sub">Saved on this device only.</p>
-      <div class="sig-saved">
-        ${urls.map((u, i) => `
-          <button class="sig-card" data-act="sig-use" data-i="${i}" title="${esc(saved[i].name)}">
-            <img src="${u}" alt="${esc(saved[i].name)}">
-          </button>`).join('')}
-      </div>
-      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
-        <button class="btn btn-ghost" data-act="sig-new">Draw a new one</button>
-        <button class="btn btn-quiet" data-act="sig-forget">Forget saved signatures</button>
-      </div>`);
-  },
-
-  async useSaved(i) {
-    const saved = this.saved || await this.savedSignatures();
-    if (!saved[i]) return;
-    this.setSignature(saved[i].blob);
-    this.place();
-  },
-
-  async forgetSaved() {
-    for (const rec of await Signatures.list()) await Signatures.remove(rec.id);
-    toast('Saved signatures removed');
-    this.capture();
-  },
+  /** Make one, and hand it to whoever asked. */
+  make(job) { this.job = job; this.sigBlob = null; this.capture(); },
+  back() { const j = this.job; this.job = null; j?.back(); },
 
   /* ---------- capture ---------- */
 
   capture() {
     Sheet.open(`
-      <h2 id="sheet-title">Your signature</h2>
-      <p class="sheet-sub">A visible signature image — not a cryptographic one.</p>
+      <h2 id="sheet-title">Your ${this.job?.first ? 'initials' : 'signature'}</h2>
+      <p class="sheet-sub">Draw it, type it, or use a photo of it.</p>
 
       <div class="cat-tabs" style="margin-top:var(--s4)">
         ${[['draw', 'Draw'], ['type', 'Type'], ['image', 'Image']].map(([id, label]) =>
@@ -106,8 +50,8 @@ const SignFlow = {
       </label>
 
       <div style="display:grid;gap:var(--s2);margin-top:var(--s4)">
-        <button class="btn btn-primary" data-act="sig-next">Place on the page</button>
-        <button class="btn btn-quiet" data-act="close-sheet">Cancel</button>
+        <button class="btn btn-primary" data-act="sig-next">Put it on the page</button>
+        <button class="btn btn-quiet" data-act="sig-back">Go back</button>
       </div>`);
     this.renderMode();
   },
@@ -126,8 +70,8 @@ const SignFlow = {
       this.initPad();
     } else if (this.mode === 'type') {
       host.innerHTML = `
-        <label class="form-field"><span>Your name</span>
-          <input id="sig-text" type="text" placeholder="Nani" autocomplete="off">
+        <label class="form-field"><span>Your ${this.job?.first ? 'initials' : 'name'}</span>
+          <input id="sig-text" type="text" autocomplete="off">
         </label>
         <div class="sig-fonts" id="sig-fonts">
           ${SIG_FONTS.map((f, i) => `<button class="${i === 0 ? 'on' : ''}" data-act="sig-font" data-i="${i}" style="font-family:${f.stack}">${f.sample}</button>`).join('')}
@@ -164,25 +108,27 @@ const SignFlow = {
     this.padCtx = ctx;
     this.padDirty = false;
 
-    let drawing = false, last = null;
+    let drawing = false, last = null, end = null;      // `end` is where the ink has got to
     const pos = e => {
       const r = canvas.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
     canvas.addEventListener('pointerdown', e => {
-      drawing = true; last = pos(e); this.padDirty = true;
+      drawing = true; last = end = pos(e); this.padDirty = true;
       capture(canvas, e);
       ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + .01, last.y); ctx.stroke();
     });
     canvas.addEventListener('pointermove', e => {
       if (!drawing) return;
-      const p = pos(e);
-      // Quadratic smoothing through the midpoint keeps strokes from looking jagged
-      const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
-      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y); ctx.stroke();
-      last = p;
+      // A quick finger gives several places at once. The curve runs from halfway to halfway, each starting where the one before it ended, so the line has no gaps.
+      const all = e.getCoalescedEvents?.() || [];
+      for (const p of (all.length ? all : [e]).map(pos)) {
+        const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
+        ctx.beginPath(); ctx.moveTo(end.x, end.y); ctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y); ctx.stroke();
+        last = p; end = mid;
+      }
     });
-    const stop = () => { drawing = false; };
+    const stop = () => { if (drawing) { ctx.beginPath(); ctx.moveTo(end.x, end.y); ctx.lineTo(last.x, last.y); ctx.stroke(); } drawing = false; };
     canvas.addEventListener('pointerup', stop);
     canvas.addEventListener('pointercancel', stop);
     canvas.addEventListener('pointerleave', stop);
@@ -306,166 +252,17 @@ const SignFlow = {
 
   async next() {
     try {
-      const blob = await this.buildSignature();
-      this.setSignature(blob);
-      if ($('#sig-remember')?.classList.contains('on')) {
-        await Signatures.save(blob, { source: this.mode || 'drawn' });
-      }
-      this.place();
+      const blob = await this.buildSignature(), j = this.job; let id = null;
+      if ($('#sig-remember')?.classList.contains('on')) id = (await Signatures.save(blob, j?.first ? { name: 'Initials', source: 'initials' } : { source: this.mode || 'drawn' })).id;
+      this.job = null; await j?.after(blob, id);
     } catch (err) { toast(err.message); }
-  },
-
-  /* ---------- placement ---------- */
-
-  async place() {
-    this.pageNumber = 1;
-    Sheet.close();
-    App.show('sign');
-    $('#sign-sig').src = this.sigUrl;
-    try {
-      this.pdf = await PdfView.open(this.pdfBytes);
-      this.pageCount = this.pdf.numPages;
-      await this.renderPage();
-    } catch (err) {
-      toast(err.message || 'Could not open that PDF');
-      this.exit();
-    }
-  },
-
-  async renderPage() {
-    const host = $('#sign-canvas-host');
-    host.innerHTML = '<p class="tiny" style="padding:var(--s6)">Rendering…</p>';
-    const { canvas, width, height } = await PdfView.renderPage(this.pdf, this.pageNumber, 1000);
-    this.pagePoints = { width, height };
-    canvas.id = 'sign-canvas';
-    canvas.className = 'sign-canvas';
-    host.innerHTML = '';
-    host.appendChild(canvas);
-
-    $('#sign-pageno').textContent = `Page ${this.pageNumber} of ${this.pageCount}`;
-    $('#sign-prev').disabled = this.pageNumber <= 1;
-    $('#sign-next').disabled = this.pageNumber >= this.pageCount;
-
-    // Default: bottom-right, a sensible signature width
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width * 0.28;
-    const img = new Image();
-    img.onload = () => {
-      const h = w * (img.naturalHeight / img.naturalWidth);
-      this.placement = { left: rect.width - w - rect.width * 0.08, top: rect.height - h - rect.height * 0.08, width: w, height: h };
-      this.paint();
-      $('#sign-box')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    };
-    img.src = this.sigUrl;
-  },
-
-  paint() {
-    const box = $('#sign-box');
-    const canvas = $('#sign-canvas');
-    if (!box || !canvas || !this.placement) return;
-    const host = $('#sign-canvas-host').getBoundingClientRect();
-    const c = canvas.getBoundingClientRect();
-    const offX = c.left - host.left, offY = c.top - host.top;
-    box.hidden = false;
-    box.style.left = `${offX + this.placement.left}px`;
-    box.style.top = `${offY + this.placement.top}px`;
-    box.style.width = `${this.placement.width}px`;
-    box.style.height = `${this.placement.height}px`;
-  },
-
-  initDrag() {
-    const box = $('#sign-box');
-    if (!box || box.dataset.wired) return;
-    box.dataset.wired = '1';
-
-    let mode = null, start = null, base = null;
-    const onDown = e => {
-      const canvas = $('#sign-canvas');
-      if (!canvas) return;
-      mode = e.target.closest('.sign-handle') ? 'resize' : 'move';
-      start = { x: e.clientX, y: e.clientY };
-      base = { ...this.placement };
-      capture(box, e);
-      e.preventDefault();
-    };
-    const onMove = e => {
-      if (!mode) return;
-      const canvas = $('#sign-canvas');
-      const rect = canvas.getBoundingClientRect();
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (mode === 'move') {
-        this.placement.left = clamp(base.left + dx, 0, rect.width - this.placement.width);
-        this.placement.top = clamp(base.top + dy, 0, rect.height - this.placement.height);
-      } else {
-        const ratio = base.height / base.width;
-        const w = clamp(base.width + dx, rect.width * 0.06, rect.width - base.left);
-        this.placement.width = w;
-        this.placement.height = w * ratio;
-        this.placement.top = Math.min(base.top, rect.height - this.placement.height);
-      }
-      this.paint();
-    };
-    const stop = () => { mode = null; };
-    box.addEventListener('pointerdown', onDown);
-    box.addEventListener('pointermove', onMove);
-    box.addEventListener('pointerup', stop);
-    box.addEventListener('pointercancel', stop);
-  },
-
-  async gotoPage(delta) {
-    const next = this.pageNumber + delta;
-    if (next < 1 || next > this.pageCount) return;
-    this.pageNumber = next;
-    await this.renderPage();
-  },
-
-  /* ---------- apply ---------- */
-
-  async apply() {
-    if (!this.placement) return;
-    const canvas = $('#sign-canvas');
-    const rect = canvas.getBoundingClientRect();
-    const { width: pw, height: ph } = this.pagePoints;
-
-    // CSS pixels within the rendered page → PDF points, origin bottom-left
-    const sx = pw / rect.width, sy = ph / rect.height;
-    const x = this.placement.left * sx;
-    const w = this.placement.width * sx;
-    const h = this.placement.height * sy;
-    const y = ph - (this.placement.top * sy) - h;
-
-    try {
-      const { PDFDocument } = PdfOps.lib;
-      const doc = await PDFDocument.load(this.pdfBytes.slice(0));
-      const png = await doc.embedPng(await this.sigBlob.arrayBuffer());
-      const page = doc.getPages()[this.pageNumber - 1];
-      page.drawImage(png, { x, y, width: w, height: h });
-      const out = new Blob([await doc.save()], { type: 'application/pdf' });
-
-      const name = (this.rec?.name || 'Document').replace(/\.pdf$/i, '') + ' (signed).pdf';
-      await Storage.save({ name, kind: 'pdf', bucket: 'recent' }, out);
-      await Workspace.reload();
-      this.exit();
-      App.refresh();
-      toast('Signed and saved as a new file');
-    } catch (err) {
-      toast('Could not sign: ' + (err.message || err));
-    }
-  },
-
-  exit() {
-    if (this.pdf) PdfView.close(this.pdf);
-    this.pdf = null;
-    this.savedUrls?.forEach(u => URL.revokeObjectURL(u));
-    this.savedUrls = null;
-    App.show('app');
   }
 };
 
 const SIG_FONTS = [
-  { stack: "'Segoe Script','Bradley Hand','Snell Roundhand',cursive", sample: 'Nani' },
-  { stack: "'Brush Script MT','Segoe Script',cursive", sample: 'Nani' },
-  { stack: "Georgia,'Times New Roman',serif", sample: 'Nani' }
+  { stack: "'Segoe Script','Bradley Hand','Snell Roundhand',cursive", sample: 'Signature' },
+  { stack: "'Brush Script MT','Segoe Script',cursive", sample: 'Signature' },
+  { stack: "Georgia,'Times New Roman',serif", sample: 'Signature' }
 ];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

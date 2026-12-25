@@ -26,6 +26,8 @@ const PdfSec = {
       s.onload = () => {
         const f = globalThis.exports?.Module;
         if (typeof f !== 'function') return reject(new Error('qpdf did not expose a module factory'));
+        // Taken away again: another library that finds it would hide itself in there.
+        delete globalThis.exports;
         this.factory = f;
         resolve(f);
       };

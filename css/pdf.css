@@ -67,6 +67,6 @@
 .pp-tools { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: var(--s3); }
 .pp-tools button { min-height: 54px; display: grid; justify-items: center; align-content: center; gap: 4px; border-radius: 12px; color: var(--text); background: var(--surface); }
 .pp-tools button:disabled { opacity: .38; }
-.pp-tools span { font-size: .66rem; font-weight: 600; }
+.pp-tools span { font-size: .7rem; font-weight: 600; }
 .pp-tools svg { width: 18px; height: 18px; }
 .pp-tools [data-pp="left"] svg { transform: rotate(180deg); }

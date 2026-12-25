@@ -229,38 +229,6 @@
 }
 .pdf-empty .glyph { width: 56px; height: 56px; border-radius: 18px; }
 
-/* ---------- signature placement ---------- */
-#screen-sign.is-active {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  grid-template-columns: minmax(0, 1fr);
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--bg);
-}
-.sign-body { position: relative; display: grid; place-items: start center; padding: var(--s4); }
-.sign-stage { position: relative; }
-.sign-canvas {
-  /* Fit the whole page on screen so the signature box is never below the fold */
-  display: block; max-width: 100%; width: auto; height: auto;
-  max-height: calc(100dvh - 190px);
-  border-radius: var(--r-sm); box-shadow: var(--shadow-2);
-  background: #fff;
-}
-.sign-box {
-  position: absolute; cursor: grab; touch-action: none;
-  border: 1.5px dashed var(--accent);
-  border-radius: 4px; background: var(--accent-soft);
-}
-.sign-box:active { cursor: grabbing; }
-.sign-box img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; }
-.sign-handle {
-  position: absolute; right: -9px; bottom: -9px;
-  width: 20px; height: 20px; border-radius: 50%;
-  background: var(--brand-grad); border: 2px solid var(--bg);
-  cursor: nwse-resize; touch-action: none;
-}
-
 /* ---------- signature capture ---------- */
 .sig-pad-wrap { position: relative; }
 .sig-pad {
