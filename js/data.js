@@ -156,13 +156,17 @@ const TOOL_CATEGORIES = [
     tools: [
       { id: 'pdf-header',     label: 'Header and footer', icon: 'i-letterhead', find: 'page numbers date' },
       { id: 'pdf-water',      label: 'Watermark',      icon: 'i-watermark', find: 'draft logo stamp' },
+      { id: 'pdf-strip',      label: 'Remove headers and watermarks', icon: 'i-autofix', find: 'watermark logo footer page numbers delete take off' },
+      { id: 'pdf-highlight',  label: 'Highlight words', icon: 'i-marker', find: 'mark underline strike find every search' },
       { id: 'pdf-bates',      label: 'Filing numbers', icon: 'i-numbers', find: 'bates stamping court legal' },
       { id: 'pdf-letterhead', label: 'Put on letterhead', icon: 'i-letterhead', find: 'background overlay stationery' },
-      { id: 'pdf-redact',     label: 'Black out words', icon: 'i-erase', find: 'redact hide censor remove private' },
+      { id: 'pdf-redact',     label: 'Black out words', icon: 'i-erase', find: 'redact hide censor remove private aadhaar pan phone account number' },
+      { id: 'pdf-hidden',     label: 'Remove hidden things', icon: 'i-shield', find: 'sanitize clean metadata comments scripts layers private' },
+      { id: 'pdf-signed',     label: 'Check signatures', icon: 'i-check', find: 'digital signature verify dsc certificate valid changed' },
       { id: 'pdf-flat',       label: 'Flatten',        icon: 'i-bucket', find: 'forms annotations lock' },
-      { id: 'pdf-colours',    label: 'Black and white', icon: 'i-sun', find: 'grayscale grey dark mode invert colour ink' },
-      { id: 'pdf-details',    label: 'Details',        icon: 'i-tag', find: 'metadata title author properties' },
-      { id: 'pdf-bookmarks',  label: 'Bookmarks',      icon: 'i-contents', find: 'outline contents' },
+      { id: 'pdf-colours',    label: 'Black and white', icon: 'i-sun', find: 'grayscale grey dark mode invert colour ink cream night' },
+      { id: 'pdf-details',    label: 'Details',        icon: 'i-tag', find: 'metadata title author properties fonts version how it opens' },
+      { id: 'pdf-bookmarks',  label: 'Bookmarks',      icon: 'i-contents', find: 'outline contents table headings automatic' },
       { id: 'pdf-attach',     label: 'Files inside',   icon: 'i-files', find: 'attachments attach embed' },
       { id: 'pdf-unlock',     label: 'Remove password', icon: 'i-lock', find: 'unlock lock decrypt open' },
       { id: 'pdf-repair',     label: 'Repair',         icon: 'i-settings', find: 'fix damaged broken corrupt' }
@@ -654,7 +658,7 @@ const PRO_FEATURES = {
   'redact': {
     label: 'Permanent redaction',
     detail: 'Removes words from a PDF outright rather than covering them, and checks the result before handing it back.',
-    where: 'A PDF → Redact',
+    where: 'Tools → Black out words',
     free: '—', pro: 'Remove and verify'
   },
   'checklists': {

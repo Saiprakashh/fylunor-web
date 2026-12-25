@@ -853,7 +853,7 @@ const ACTIONS = {
       case 'health': return HealthFlow.start(rec);
       case 'signing': return SigningFlow.open(rec);
       case 'merge': return ToolKit.on('doc-letters', rec);
-      case 'redact': return RedactFlow.start(rec);
+      case 'redact': return ToolKit.on('pdf-redact', rec);
       case 'cleanup': return CleanupFlow.start(rec);
       case 'review': return ReviewFlow.start(rec);
       case 'brand': return BrandFlow.applyTo(rec);
@@ -1245,11 +1245,6 @@ const ACTIONS = {
   'cu-apply'() { CleanupFlow.apply(); },
   'cu-back'() { CleanupFlow.render(); },
 
-  /* Redaction */
-  'rd-find'() { RedactFlow.find(); },
-  'rd-mode'(el) { RedactFlow.mode = el.dataset.v; RedactFlow.preview(); },
-  'rd-apply'() { RedactFlow.apply(); },
-  'rd-back'() { RedactFlow.render(); },
 
   /* Storage cleaner */
   'cl-open'() { CleanerFlow.open(); },

@@ -92,8 +92,8 @@ const PdfInk = {
    * Go through a page in the order it is drawn.
    * @returns { shows, rules, boxes, pics, sure } in points from the top left, as the page is seen
    */
-  walk(doc, page, letters = null) {
-    const L = this.L, N = this.N, mul = this.mul, seen = this.inv(PdfMark.view(page).m), got = { shows: [], rules: [], boxes: [], pics: [], owners: new Map() };
+  walk(doc, page, letters = null, all = false) {
+    const L = this.L, N = this.N, mul = this.mul, seen = this.inv(PdfMark.view(page).m), got = { shows: [], rules: [], boxes: [], pics: [], paints: [], inline: [], owners: new Map() };
     let k = 0;
     const go = (owner, m, deep, base) => {
       const res = n => { const d = owner.res?.lookup?.(N(n)); return d instanceof L.PDFDict ? d : null; }; let path = [], cur = [0, 0];
@@ -112,8 +112,14 @@ const PdfInk = {
         }
         path = [];
       };
+      let pen = []; const quad = (M, P) => { const Q = P.map(([x, y]) => PdfMark.at(mul(M, seen), x, y)), X = Q.map(p => p[0]), Y = Q.map(p => p[1]); return [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; };
       for (const o of owner.orders ||= this.orders(owner.bytes)) {
         const A = o.args, n = j => typeof A[j] === 'number' ? A[j] : 0;
+        if (all) {                                    // every shape, and how much of the page it covers
+          if (/^[mlcvy]$/.test(o.op)) { for (let j = 0; j + 1 < A.length; j += 2) pen.push([n(j), n(j + 1)]); } else if (o.op === 're') pen.push([n(0), n(1)], [n(0) + n(2), n(1) + n(3)]);
+          else if (/^(S|s|f|F|f\*|B|B\*|b|b\*|n)$/.test(o.op)) { if (o.op !== 'n' && pen.length && pen.length < 5e4) got.paints.push({ owner, a: o.a, b: o.b, n: pen.length, box: quad(g.m, pen) }); pen = []; }
+          else if (o.op === 'BI') got.inline.push({ owner, a: o.a, b: o.b, box: quad(g.m, [[0, 0], [1, 0], [0, 1], [1, 1]]) });
+        }
         switch (o.op) {
           case 'q': past.push({ ...g }); break;
           case 'Q': if (past.length) g = past.pop(); break;
@@ -148,7 +154,7 @@ const PdfInk = {
           case 'n': path = []; break;
           case 'Do': {
             const d = res('XObject'), key = N(A[0]?.name || ''), ref = d?.get(key), x = d?.lookup(key), kind = x?.dict?.lookup(N('Subtype'));
-            if (kind === N('Image')) { const a = PdfMark.at(mul(g.m, seen), 0, 0), b = PdfMark.at(mul(g.m, seen), 1, 1), M = g.m; got.pics.push({ ref, x, box: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])], wide: Math.hypot(M[0], M[1]), high: Math.hypot(M[2], M[3]) }); }
+            if (kind === N('Image')) { const a = PdfMark.at(mul(g.m, seen), 0, 0), b = PdfMark.at(mul(g.m, seen), 1, 1), M = g.m; got.pics.push({ ref, x, box: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])], wide: Math.hypot(M[0], M[1]), high: Math.hypot(M[2], M[3]), m: M, res: d, key: A[0]?.name }); }
             else if (kind === N('Form') && deep < 12) {
               let o2 = got.owners.get(ref); if (!o2) got.owners.set(ref, o2 = { ref, bytes: this.bytesOf(x), res: x.dict.lookup(N('Resources')) || owner.res, dict: x.dict });
               const M = x.dict.lookup(N('Matrix'))?.asArray?.().map(v => doc.context.lookup(v).asNumber()) || [1, 0, 0, 1, 0, 0];

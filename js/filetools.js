@@ -248,6 +248,5 @@ FileTools.mime = n => ({ pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image
    Doors to tools that already have a screen of their own
    ========================================================= */
 ToolKit.add(Object.fromEntries([
-  ['pdf-redact', 'Black out words', 'Cover names, numbers and pictures so they are gone for good.', f => /^(pdf|scan)$/.test(f.kind), rec => RedactFlow.start(rec), '.pdf,application/pdf'],
   ['pdf-to-doc', 'PDF to Word', 'The words, headings and tables of a PDF, to edit as a document.', f => /^(pdf|scan)$/.test(f.kind), rec => DocEdit.fromStored(rec.id), '.pdf,application/pdf']
 ].map(([id, title, sub, of, then, accept]) => [id, { title, sub, of, then, accept, takes: 'any' }])));

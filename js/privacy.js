@@ -79,33 +79,28 @@ const Privacy = {
       }
       bytes = new Uint8Array(await redaction.blob.arrayBuffer());
       done.push(`removed ${redaction.found} occurrence${redaction.found === 1 ? '' : 's'} on page${redaction.pages.length === 1 ? '' : 's'} ${redaction.pages.join(', ')}`);
-      /* Rasterising to redact already flattens the page. Flattening again would
-         re-render an image of an image for no gain. */
-      if (redaction.mode === 'raster') done.push('pages flattened by the redaction');
     }
 
     const mark = this.watermarkText(opts.watermark);
-    const alreadyFlat = redaction?.mode === 'raster';
-    const needsExport = opts.stripMetadata || mark || opts.password || (opts.flatten && !alreadyFlat);
+    const needsExport = opts.stripMetadata || mark || opts.password || opts.flatten;
 
     let blob = redaction?.blob || new Blob([bytes], { type: 'application/pdf' });
 
     if (needsExport) {
       onProgress?.('Preparing the copy');
-      const out = await ExportCentre.build(bytes, {
-        format: 'pdf',
-        stripMetadata: opts.stripMetadata,
-        watermark: mark,
-        password: opts.password || '',
-        // 'balanced' rasterises, which is what flattening means here; 'max'
-        // leaves the page objects alone.
-        quality: (opts.flatten && !alreadyFlat) ? 'balanced' : 'max',
-        baseName: 'copy'
-      }, p => onProgress?.(p.stage));
-      blob = out.files[0].blob;
+      // 'max' leaves the page objects alone.
+      const pass = async (b, o) => (await ExportCentre.build(b, { format: 'pdf', stripMetadata: opts.stripMetadata, quality: 'max', baseName: 'copy', ...o }, p => onProgress?.(p.stage))).files[0].blob;
+      blob = opts.flatten && !mark ? blob : await pass(bytes, { watermark: mark, password: opts.flatten ? '' : opts.password || '' });
+      /* Flat means that no word can be selected, so the pages become pictures with
+         nothing behind them. The watermark goes on first, to be part of the picture,
+         and the password last. */
+      if (opts.flatten) {
+        const flat = await PdfCut.photos(new Uint8Array(await blob.arrayBuffer()), { mute: true, say: async t => onProgress?.(t) });
+        blob = await pass(new Uint8Array(flat.bytes), { password: opts.password || '' });
+      }
       if (opts.stripMetadata) done.push('metadata stripped');
       if (mark) done.push(`watermarked “${mark}”`);
-      if (opts.flatten && !alreadyFlat) done.push('flattened');
+      if (opts.flatten) done.push('flattened');
       if (opts.password) done.push('password protected');
     }
 

@@ -95,12 +95,14 @@ const ToolKit = {
     if (!blob?.size) throw new Error('That file is empty.');
     const f = { id, name, kind, blob };
     if (def.takes === 'pdf') {
+      if (def.pics && this.job.files.length && /^image\//.test(blob.type || FileTools.mime(name))) blob = new Blob([await PdfSet.sheet(blob)], { type: 'application/pdf' });
       f.bytes = new Uint8Array(await blob.arrayBuffer());
       if (!/%PDF-/.test(String.fromCharCode(...f.bytes.subarray(0, 1024)))) throw new Error(`${name} is not a PDF.`);
       if (PdfSec.isEncrypted(f.bytes) && !def.raw) {
-        const pass = await Dialog.ask({ title: 'This PDF is locked', message: `Type the password for ${name}. The password stays on this device, and what is made here will not have one.`, type: 'password', ok: 'Open it' });
-        if (!pass) return false;
-        f.bytes = new Uint8Array(await (await PdfSec.unlock(f.bytes, pass)).arrayBuffer()); f.wasLocked = true;
+        // One password often opens the whole set, so the last one that worked is tried first.
+        const open = async p => new Uint8Array(await (await PdfSec.unlock(f.bytes, p)).arrayBuffer()); let got = this.job.pass ? await open(this.job.pass).catch(() => null) : null;
+        if (!got) { const free = await PdfView.open(f.bytes.slice()).then(p => { PdfView.close(p); return true; }, () => false), pass = await Dialog.ask({ title: free ? 'This PDF has limits set by its maker' : 'This PDF is locked', message: free ? `Anyone can open ${name}, but its maker does not allow changes without their password. Type the maker’s password, or ask them for a copy without limits.` : `Type the password for ${name}. The password stays on this device, and what is made here will not have one.`, type: 'password', ok: 'Open it' }); if (!pass) return false; got = await open(pass); this.job.pass = pass; }
+        f.bytes = got; f.wasLocked = true;
       }
       if (!def.raw) { f.doc = await PdfMark.load(f.bytes); f.pages = f.doc.getPageCount(); }
     } else if (def.takes === 'image') { f.img = await this.decode(blob); f.w = f.img.width; f.h = f.img.height; }

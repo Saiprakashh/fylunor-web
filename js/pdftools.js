@@ -1,6 +1,7 @@
-/* Fylunor — the PDF tools: header and footer, filing numbers, watermark, letterhead,
- * details, bookmarks, pictures, text, tables and repair. Tools that move, cut and
- * lay out pages are in js/pdfpages.js.
+/* Fylunor — what the PDF tools share for drawing on a page, and the tools that make
+ * something else out of a PDF: pictures, slides, text and tables. Moving and cutting
+ * pages is in js/pdfpages.js. Headers, watermarks and safety are in js/pdfmarks.js,
+ * js/pdfinside.js, js/pdfblack.js and js/pdfcut.js.
  *
  * Every tool draws in the page "as seen": top left is 0,0 however the page is
  * turned inside the file. Words stay words wherever the PDF fonts allow it.
@@ -91,101 +92,9 @@ const PdfDraw = {
 };
 
 /* =========================================================
-   On the page
+   Into something else
    ========================================================= */
 ToolKit.add({
-  'pdf-header': {
-    title: 'Header and footer', sub: 'The same line at the top or bottom of every page.', takes: 'pdf', sample: 1, go: 'Add to the pages',
-    fields: [{ id: 'tl', type: 'text', label: 'Top left', placeholder: 'Nothing' }, { id: 'tc', type: 'text', label: 'Top middle', value: '{file}', placeholder: 'Nothing' }, { id: 'tr', type: 'text', label: 'Top right', placeholder: 'Nothing' }, { id: 'bl', type: 'text', label: 'Bottom left', value: '{date}', placeholder: 'Nothing' }, { id: 'bc', type: 'text', label: 'Bottom middle', placeholder: 'Nothing' }, { id: 'br', type: 'text', label: 'Bottom right', value: 'Page {page} of {pages}', placeholder: 'Nothing', hint: '{page}, {pages}, {date} and {file} are filled in for you.' }, { id: 'size', type: 'range', label: 'Size of the words', min: 6, max: 18, value: 9, say: n => `${n} pt` }, { id: 'ink', type: 'colour', label: 'Colour', options: PdfDraw.INKS }, { id: 'from', type: 'number', label: 'First page number', min: 0, max: 99999, value: 1 }, ...PdfDraw.WHICH],
-    async run([f], v, { say, sample }) {
-      const doc = await PdfMark.load(f.bytes), list = sample ? [0] : PdfDraw.which(v, f.pages), first = list[0], pages = doc.getPages(), n = f.whole || f.pages, last = +v.from + (sample ? PdfDraw.which(v, n).length : list.length) - 1;
-      for (const i of list) { await say(`Page ${i + 1}`, i / f.pages); const p = pages[i], { w, h } = PdfMark.view(p), e = Math.max(18, w * .045); for (const [k, x, al] of [['l', e, 0], ['c', w / 2, .5], ['r', w - e, 1]]) for (const [t, y] of [['t', Math.max(14, h * .03)], ['b', h - Math.max(14, h * .03)]]) { const s = String(v[t + k] || '').replace(/\{page\}/gi, +v.from + list.indexOf(i)).replace(/\{pages\}/gi, last).replace(/\{date\}/gi, PdfDraw.day()).replace(/\{file\}/gi, ToolKit.base(f.name)).trim(); if (s) await PdfDraw.words(doc, p, s, { x, y, size: +v.size, colour: v.ink, align: al }); } }
-      return first === undefined ? { files: [], note: 'No page matches that choice.' } : [PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(f, 'with header'))];
-    }
-  },
-  'pdf-bates': {
-    title: 'Filing numbers', sub: 'A running number on every page, across many files. Courts and offices call these Bates numbers.', takes: 'pdf', many: true, sample: 1, go: 'Number the pages',
-    fields: job => [...(job.files.length > 1 ? [{ type: 'order', label: 'Order of the files' }] : []), { id: 'pre', type: 'text', label: 'Before the number', value: 'DOC-', placeholder: 'Nothing' }, { id: 'from', type: 'number', label: 'Start at', min: 0, value: 1 }, { id: 'wide', type: 'pick', label: 'Digits', options: [[4, '0001'], [6, '000001'], [8, '00000001']], value: 6 }, { id: 'post', type: 'text', label: 'After the number', placeholder: 'Nothing' }, { id: 'at', type: 'place', label: 'Where on the page', options: [['tl', 'Top left'], ['tc', 'Top middle'], ['tr', 'Top right'], ['bl', 'Bottom left'], ['bc', 'Bottom middle'], ['br', 'Bottom right']], value: 'br' }, { id: 'size', type: 'range', label: 'Size', min: 6, max: 18, value: 10, say: n => `${n} pt` }, { id: 'ink', type: 'colour', label: 'Colour', options: PdfDraw.INKS }],
-    async run(files, v, { say, sample }) {
-      let n = Math.round(+v.from); const out = [], start = n, label = k => `${v.pre}${String(k).padStart(+v.wide, '0')}${v.post}`;
-      for (const f of sample ? files.slice(0, 1) : files) { const doc = await PdfMark.load(f.bytes); await say(f.name, out.length / files.length); for (const p of doc.getPages()) { const { w, h } = PdfMark.view(p), e = Math.max(18, w * .04); await PdfDraw.words(doc, p, label(n++), { x: v.at[1] === 'l' ? e : v.at[1] === 'c' ? w / 2 : w - e, y: v.at[0] === 't' ? e : h - e, size: +v.size, colour: v.ink, align: { l: 0, c: .5, r: 1 }[v.at[1]] }); } out.push(PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(f, 'numbered'))); }
-      return { files: out, note: `Numbered from ${label(start)} to ${label(n - 1)}. Next time, start at ${n}.` };
-    }
-  },
-  'pdf-water': {
-    title: 'Watermark', sub: 'Words or a picture across every page.', takes: 'pdf', sample: 1, go: 'Add the watermark',
-    fields: [{ id: 'kind', type: 'pick', label: 'Use', options: [['words', 'Words'], ['pic', 'A picture']] }, { id: 'text', type: 'text', label: 'Words', value: 'DRAFT', when: v => v.kind === 'words' }, { id: 'pic', type: 'file', label: 'Picture', when: v => v.kind === 'pic' }, { id: 'how', type: 'pick', label: 'Place', options: [['one', 'Once, across the page'], ['flat', 'Once, straight'], ['all', 'All over the page']] }, { id: 'size', type: 'range', label: 'Size', min: 10, max: 100, value: 60, say: n => `${n}%` }, { id: 'op', type: 'range', label: 'How strong', min: 5, max: 100, value: 18, say: n => `${n}%` }, { id: 'ink', type: 'colour', label: 'Colour', options: PdfDraw.INKS, value: '#C62828', when: v => v.kind === 'words' }, { id: 'under', type: 'switch', label: 'Behind the words of the page', hint: 'A scanned page covers what is behind it' }, ...PdfDraw.WHICH],
-    async run([f], v, { say, sample }) {
-      const L = PdfDraw.L, doc = await PdfMark.load(f.bytes), pages = doc.getPages(), pic = v.kind === 'pic' ? v.pic && await doc.embedPng(v.pic.bytes) : null; if (v.kind === 'pic' && !pic) { if (sample) return { files: [], note: 'Choose a picture to see it here.' }; throw new Error('Choose the picture first.'); } if (v.kind === 'words' && !v.text.trim()) { if (sample) return { files: [], note: 'Type the words to see them here.' }; throw new Error('Type the words first.'); }
-      const helv = await doc.embedFont(L.StandardFonts.HelveticaBold);
-      for (const i of sample ? [0] : PdfDraw.which(v, f.pages)) {
-        await say(`Page ${i + 1}`, i / f.pages); const p = pages[i], { w, h, m } = PdfMark.view(p), tile = v.how === 'all', angle = v.how === 'flat' ? 0 : tile ? -30 : -Math.atan2(h, w) * 180 / Math.PI, room = (v.how === 'one' ? Math.hypot(w, h) * .86 : w * .96) * v.size / 100 * (tile ? .45 : 1), t = v.text.trim();
-        const size = pic ? 0 : Math.min(room / (PdfDraw.fits(t) ? helv.widthOfTextAtSize(t, 1) : t.length * .55), h * .5), tall = pic ? room * v.pic.h / v.pic.w : size * 1.2, spots = tile ? [] : [[w / 2, h / 2]];
-        if (tile) for (let r = 0, y = tall; y < h + tall; y += Math.max(tall * 2.2, room * .7), r++) for (let x = r % 2 ? 0 : room * .6; x < w + room; x += room * 1.3) spots.push([x, y]);
-        for (const [x, y] of spots) if (pic) { const a = v.how === 'one' ? angle : tile ? angle : 0, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); PdfDraw.put(doc, p, [L.pushGraphicsState(), L.concatTransformationMatrix(...m), L.setGraphicsState(PdfDraw.see(doc, p, v.op / 100)), L.concatTransformationMatrix(c * room, s * room, s * tall, -c * tall, x - room / 2 * c - tall / 2 * s, y - room / 2 * s + tall / 2 * c), L.drawObject(p.node.newXObject('FyW', pic.ref)), L.popGraphicsState()], v.under); } else await PdfDraw.words(doc, p, t, { x, y, size, colour: v.ink, opacity: v.op / 100, angle, bold: true, under: v.under });
-      }
-      return [PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(f, 'watermarked'))];
-    }
-  },
-  'pdf-letterhead': {
-    title: 'Put on a letterhead', sub: 'One PDF laid behind or over another.', takes: 'pdf', two: ['First, the pages with the writing.', 'Now the letterhead or background.'], min: 2, sample: 1, go: 'Put them together',
-    fields: [{ id: 'over', type: 'pick', label: 'The second file goes', options: [['', 'Behind the writing'], ['1', 'Over the writing']] }, { id: 'rep', type: 'pick', label: 'Which of its pages', options: [['last', 'In turn, then the last again'], ['first', 'Its first page on all'], ['once', 'In turn, then none']] }, ...PdfDraw.WHICH.map(f => f.id === 'which' ? { ...f, label: 'On which pages' } : f)],
-    async run([a, b], v, { sample }) {
-      const L = PdfDraw.L, doc = await PdfMark.load(a.bytes), back = await PdfDraw.flat(b), bp = back.getPages(), leaves = [];
-      for (const [k, i] of (sample ? [0] : PdfDraw.which(v, a.pages)).entries()) { const n = v.rep === 'first' ? 0 : v.rep === 'once' ? k : Math.min(k, bp.length - 1); if (!bp[n]) break; const leaf = leaves[n] ||= await PdfDraw.leaf(doc, bp[n]), p = doc.getPage(i), { w, h, m } = PdfMark.view(p); if (!leaf.ref) continue; PdfDraw.put(doc, p, [L.pushGraphicsState(), L.concatTransformationMatrix(...m), ...(() => { const same = Math.abs(w / h / (leaf.w / leaf.h) - 1) < .04, k = Math.min(w / leaf.w, h / leaf.h), a = same ? w / leaf.w : k, d = same ? h / leaf.h : k; return [L.concatTransformationMatrix(a, 0, 0, -d, (w - leaf.w * a) / 2, h - (h - leaf.h * d) / 2)]; })(), L.drawObject(p.node.newXObject('FyB', leaf.ref)), L.popGraphicsState()], !v.over); }
-      return [PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(a, 'on letterhead'))];
-    }
-  },
-  'pdf-flat': {
-    title: 'Flatten', sub: 'Answers, comments and marks become part of the page, so nobody can change them.', takes: 'pdf', many: true, sample: 0,
-    async run(files) { const out = []; let n = 0; for (const f of files) { const r = await PdfMark.flatten(f.bytes); n += r.done; if (r.done) out.push(PdfDraw.pdf(r.bytes, PdfDraw.name(f, 'flat'))); } return { files: out, note: n ? `${n} item${n === 1 ? ' was' : 's were'} drawn into the page${n === 1 ? '' : 's'}.` : 'There are no answers, comments or marks to flatten.' }; }
-  }
-});
-
-/* =========================================================
-   What is inside
-   ========================================================= */
-ToolKit.add({
-  'pdf-details': {
-    title: 'Details', sub: 'The title, author and other facts kept inside a PDF.', takes: 'pdf', sample: 0, go: 'Save the details',
-    fields: ({ files: [{ doc }] }) => [{ id: 'clear', type: 'switch', label: 'Remove all of it', hint: 'Nothing about who made it or with what program' }, ...[['title', 'Title', doc.getTitle()], ['author', 'Author', doc.getAuthor()], ['subject', 'About', doc.getSubject()], ['keys', 'Search words', doc.getKeywords()]].map(([id, label, value]) => ({ id, type: 'text', label, value: value || '', when: v => !v.clear })), { type: 'note', label: `Made with ${doc.getCreator() || doc.getProducer() || 'a program it does not name'}${doc.getCreationDate() ? ` on ${PdfDraw.day(doc.getCreationDate())}` : ''}.` }],
-    async run([f], v) {
-      const L = PdfDraw.L, doc = await PdfMark.load(f.bytes); doc.catalog.delete(L.PDFName.of('Metadata'));
-      if (v.clear) { doc.context.trailerInfo.Info = undefined; for (const p of doc.getPages()) for (const k of ['Metadata', 'PieceInfo', 'LastModified']) p.node.delete(L.PDFName.of(k)); doc.catalog.delete(L.PDFName.of('PieceInfo')); } else { doc.setTitle(v.title); doc.setAuthor(v.author); doc.setSubject(v.subject); doc.setKeywords(v.keys ? [v.keys] : []); doc.setModificationDate(new Date()); }
-      PdfMark.prune(doc); return [PdfDraw.pdf(await PdfMark.bytes(doc), f.name)];
-    }
-  },
-  'pdf-bookmarks': {
-    title: 'Bookmarks', sub: 'The list beside a PDF that jumps to its parts.', takes: 'pdf', sample: 0, go: 'Save the bookmarks',
-    prepare(job) { job.had = PdfDraw.outline(job.files[0].doc); },
-    fields: job => [{ id: 'list', type: 'area', rows: 10, label: 'One on each line, with its page at the end', value: job.had.map(b => `${'  '.repeat(b.lvl)}${b.t} ${b.at + 1}`).join('\n'), placeholder: 'Introduction 1\nFirst part 3\n  A smaller part 4', hint: 'Start a line with two spaces to put it under the one above. Leave it empty to remove all bookmarks.' }],
-    async run([f], v) {
-      const list = v.list.split('\n').filter(l => l.trim()).map(l => { const m = /^(\s*)(.*\S)\s+(\d+)\s*$/.exec(l.replace(/\t/g, '  ')); if (!m) throw new Error(`“${l.trim()}” has no page number at the end.`); if (+m[3] < 1 || +m[3] > f.pages) throw new Error(`“${l.trim()}”: this file has ${f.pages} page${f.pages === 1 ? '' : 's'}.`); return { t: m[2], at: +m[3] - 1, lvl: m[1].length >> 1 }; });
-      const doc = await PdfMark.load(f.bytes); PdfDraw.setOutline(doc, list); PdfMark.prune(doc); return { files: [PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(f, 'bookmarked'))], note: list.length ? `${list.length} bookmark${list.length === 1 ? '' : 's'}.` : 'All bookmarks were removed.' };
-    }
-  },
-  'pdf-attach': {
-    title: 'Files inside a PDF', sub: 'Take out files attached to a PDF, or put some in.', takes: 'pdf', sample: 0, go: 'Do it',
-    prepare(job) { job.in = PdfDraw.attached(job.files[0].doc); },
-    fields: job => [{ type: 'note', label: job.in.length ? `Inside now: ${job.in.map(a => a.name).join(', ')}.` : 'There are no files inside this PDF.' }, { id: 'do', type: 'pick', label: 'What to do', options: [...(job.in.length ? [['out', 'Take them out']] : []), ['in', 'Put files in']] }],
-    async run([f], v) {
-      if (v.do === 'out') return PdfDraw.attached(f.doc).map(a => ({ name: a.name, blob: new Blob([a.bytes()]), kind: null }));
-      const add = await pickFile('*/*', true); if (!add?.length) return { files: [], note: 'No file was chosen.' }; const doc = await PdfMark.load(f.bytes); PdfDraw.attach(doc, await Promise.all(add.map(async x => ({ name: x.name, type: x.type, bytes: new Uint8Array(await x.arrayBuffer()), at: new Date(x.lastModified) }))));
-      return { files: [PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(f, 'with files'))], note: `Put in ${add.map(x => x.name).join(', ')}.` };
-    }
-  },
-  'pdf-repair': {
-    title: 'Repair', sub: 'For a PDF that will not open, or that other programs complain about.', takes: 'pdf', raw: true, sample: 0,
-    async run([f], v, { say }) {
-      await say('Reading what is left of it', .3); let out; try { const mod = await PdfSec.run(['--object-streams=generate', '/in.pdf', '/out.pdf'], { '/in.pdf': f.bytes }); out = mod.FS.readFile('/out.pdf'); } catch { try { const doc = await PdfOps.lib.PDFDocument.load(f.bytes, { ignoreEncryption: false, throwOnInvalidObject: false }); if (doc.getPageCount()) out = await doc.save(); } catch { /* said below */ } }
-      if (!out) throw new Error('Too much of this file is missing to put it right. If it was sent to you, ask for it to be sent again.');
-      const n = await PdfView.pageCount(out.slice()); return { files: [PdfDraw.pdf(out, PdfDraw.name(f, 'repaired'))], note: `${n} page${n === 1 ? '' : 's'} could be read. Look through them: a page that was cut off cannot be brought back.` };
-    }
-  },
-  'pdf-unlock': {
-    title: 'Remove a password', sub: 'For a PDF whose password you know.', takes: 'pdf', sample: 0,
-    async run([f]) { return f.wasLocked ? [PdfDraw.pdf(f.bytes, PdfDraw.name(f, 'unlocked'))] : { files: [], note: 'This PDF has no password.' }; }
-  },
   'pdf-pictures': {
     title: 'Take out pictures', sub: 'Every picture in the PDF, as its own file.', takes: 'pdf', sample: 0, go: 'Take them out',
     fields: [{ id: 'min', type: 'pick', label: 'Leave out small ones', options: [[100, 'Under 100 dots wide'], [0, 'Take everything']] }],
@@ -201,13 +110,7 @@ ToolKit.add({
       }
       return { files: out, note: out.length ? lost ? `${lost} could not be read.` : '' : 'There are no pictures in this PDF. If it is a drawing, use “PDF to pictures”.' };
     }
-  }
-});
-
-/* =========================================================
-   Into something else
-   ========================================================= */
-ToolKit.add({
+  },
   'pdf-to-pics': {
     title: 'PDF to pictures', sub: 'Every page as a picture.', takes: 'pdf', sample: 0,
     fields: [{ id: 'type', type: 'pick', label: 'Kind', options: [['jpeg', 'JPG'], ['png', 'PNG'], ['webp', 'WebP']] }, { id: 'dpi', type: 'pick', label: 'Sharpness', options: [[100, 'For a screen'], [200, 'For printing'], [300, 'As sharp as it goes']], value: 200 }, { id: 'long', type: 'switch', label: 'One long picture', hint: 'All the pages under each other' }, ...PdfDraw.WHICH],
@@ -239,15 +142,6 @@ ToolKit.add({
       for (const i of PdfDraw.which(v, f.pages)) { const rows = PdfDraw.grid(pages[i].items); if (!rows.length) continue; any = true; const s = v.one && sheets[0] || SheetBook.blank(v.one ? 'Sheet 1' : `Page ${i + 1}`), from = s.next || 0; if (!sheets.includes(s)) sheets.push(s); rows.forEach((r, y) => r.forEach((t, x) => { if (t) s.cells[refOf(x, from + y)] = /^[=']/.test(t) ? `'${t}` : t; })); s.next = from + rows.length; }
       if (!any) return { files: [], note: 'There are no words in this PDF. If it is a scan, use “Photo to sheet”.' }; sheets.forEach(s => delete s.next); const content = SheetBook.save({ sheets, at: 0 }), blob = new Blob([content], { type: 'text/csv' });
       return { files: [{ name: ToolKit.base(f.name), kind: 'sheet', blob, content }], note: 'Check it against the PDF: a table without lines can be read wrongly.' };
-    }
-  },
-  'pdf-colours': {
-    title: 'Black and white', sub: 'Saves coloured ink, or makes a dark copy for reading at night.', takes: 'pdf', sample: 1,
-    fields: [{ id: 'to', type: 'pick', label: 'Make it', options: [['grey', 'Grey'], ['bw', 'Only black and white'], ['dark', 'Light words on dark']] }, { id: 'at', type: 'range', label: 'Darker or lighter', min: 60, max: 230, value: 150, say: n => String(n), when: v => v.to === 'bw' }, { type: 'note', label: 'The pages become pictures, with the words kept so they can still be searched.' }],
-    async run([f], v, { say, sample }) {
-      const L = PdfDraw.L, out = await L.PDFDocument.create(), pdf = await PdfView.open(f.bytes.slice()), font = await out.embedFont(L.StandardFonts.Helvetica), text = sample ? [] : await PdfView.positionedText(f.bytes.slice());
-      try { for (let i = 1; i <= f.pages; i++) { await say(`Page ${i} of ${f.pages}`, i / f.pages); const r = await PdfView.renderPage(pdf, i, { dpi: sample ? 90 : v.to === 'bw' ? 220 : 170 }), g = r.canvas.getContext('2d'), d = g.getImageData(0, 0, r.canvas.width, r.canvas.height), a = d.data; for (let j = 0; j < a.length; j += 4) { let n = a[j] * .299 + a[j + 1] * .587 + a[j + 2] * .114; n = v.to === 'bw' ? n > v.at ? 255 : 0 : v.to === 'dark' ? 24 + (255 - n) * .84 : n; a[j] = a[j + 1] = a[j + 2] = n; } g.putImageData(d, 0, 0); const png = v.to === 'bw', b = await (await canvasBlob(r.canvas, png ? 'image/png' : 'image/jpeg', .82)).arrayBuffer(), im = png ? await out.embedPng(b) : await out.embedJpg(b), p = out.addPage([r.width, r.height]); p.drawImage(im, { x: 0, y: 0, width: r.width, height: r.height }); for (const t of text[i - 1]?.items || []) if (PdfDraw.fits(t.str)) { const w = font.widthOfTextAtSize(t.str, t.size) || 1; p.drawText(t.str, { x: t.x, y: t.y, size: t.width > 0 && w > t.width ? t.size * t.width / w : t.size, font, opacity: 0 }); } } } finally { PdfView.close(pdf); }
-      return [PdfDraw.pdf(await out.save(), PdfDraw.name(f, { grey: 'grey', bw: 'black and white', dark: 'dark' }[v.to]))];
     }
   }
 });

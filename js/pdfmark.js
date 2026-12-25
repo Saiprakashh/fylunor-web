@@ -339,7 +339,7 @@ const PdfMark = {
    * Draw marks, answers and other people's comments into the pages themselves,
    * so nothing can be moved or changed afterwards. Links keep working.
    */
-  async flatten(bytes) {
+  async flatten(bytes, what = 'all') {
     const L = this.lib, N = s => L.PDFName.of(s), doc = await this.load(bytes);
     let done = 0;
     for (const page of doc.getPages()) {
@@ -348,7 +348,7 @@ const PdfMark = {
       for (let i = 0; i < list.size();) {
         const a = doc.context.lookup(list.get(i));
         const kind = a?.lookup?.(N('Subtype'))?.asString?.();
-        if (!a || kind === '/Link') { i++; continue; }
+        if (!a || kind === '/Link' || (what === 'form' && kind !== '/Widget') || (what === 'notes' && kind === '/Widget')) { i++; continue; }
         list.remove(i);
         const flags = a.lookup(N('F'))?.asNumber?.() || 0;
         if (kind === '/Popup' || flags & 2 || flags & 32) continue;
@@ -367,7 +367,7 @@ const PdfMark = {
         done++;
       }
     }
-    doc.catalog.delete(N('AcroForm'));
+    if (what !== 'notes') doc.catalog.delete(N('AcroForm'));
     this.prune(doc);
     return { bytes: await this.bytes(doc), done };
   },
