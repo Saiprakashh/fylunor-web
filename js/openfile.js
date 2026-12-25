@@ -298,10 +298,19 @@ const OpenFile = {
     const p = Packs.zip(new Uint8Array(await f.arrayBuffer())), pdf = p.find(x => /^preview\.pdf$/i.test(x.name)), pic = p.find(x => /^preview\.jpg$/i.test(x.name)) || p.find(x => /^thumbnail\.jpg$/i.test(x.name)), got = pdf || pic; if (!got) return null;
     return { file: new File([await got.get()], f.name.replace(/\.[^.]+$/, pdf ? '.pdf' : '.jpg')), note: `${pdf ? 'Opened as pages to read' : 'Only a picture of the first page is inside the file'}. To change the words, ${Formats.KEPT[Formats.ext(f.name)].replace(/^This is an Apple \w+ file\. /, '').replace(/^In/, 'in')}` };
   },
+  /** Thrown when somebody closes the pop-up of a file that is still being opened. */
+  STOP: new Error('Stopped. The file was not opened'),
+  alive: null, rested: 0,
+  /** Called often inside a long reading: lets the screen answer, and ends the reading once its pop-up was closed. */
+  async rest() {
+    if (performance.now() - this.rested < 40) return;
+    await new Promise(done => setTimeout(done)); this.rested = performance.now();
+    if (this.alive && !this.alive()) throw this.STOP;
+  },
   async password(name, open) {
     for (let again = false; ; again = true) {
       const pass = await Dialog.ask({ title: again ? 'That is not the password' : 'This file has a password', message: `Type the password for ${name}. It is used on this device and never kept.`, type: 'password', placeholder: 'Password', ok: 'Open it' }); if (!pass) return null;
-      DocEdit.busy('Opening', name); try { const r = await open(pass); if (Sheet.isOpen) Sheet.close(); return r; } catch (err) { if (Sheet.isOpen) Sheet.close(); if (err.message !== Packs.WRONG) throw err; }
+      DocEdit.busy('Opening', name); const here = Sheet.still(); let r; try { r = await open(pass); } catch (err) { if (!here()) throw this.STOP; Sheet.close(); if (err.message !== Packs.WRONG) throw err; continue; } if (!here()) throw this.STOP; Sheet.close(); return r;
     }
   },
   /** A locked Word, Excel or PowerPoint file without its lock. @returns null when nobody knew the password */
@@ -324,7 +333,7 @@ const OpenFile = {
 
   /** What is inside a packed file. Anything in it can be opened by itself. */
   async inside(f, items = null, title = '') {
-    if (!items) { DocEdit.busy('Looking inside', f.name); try { items = await Packs.list(f); } catch (err) { Sheet.close(); return toast(err.message); } }
+    if (!items) { DocEdit.busy('Looking inside', f.name); const here = Sheet.still(); try { items = await Packs.list(f); } catch (err) { if (!here()) return; Sheet.close(); return toast(err.message); } if (!here()) return; }
     if (!items.length) { if (Sheet.isOpen) Sheet.close(); return toast('There is nothing inside'); }
     const short = items.short; items = PackJoin.sorted(items);
     let pass = this.pass?.of === f ? this.pass.word : null; const locked = items.some(i => i.locked), pics = items.filter(x => PackJoin.PIC.test(x.name)), pdfs = items.filter(x => /\.pdf$/i.test(x.name)), picked = new Set(), urls = []; let find = '', choose = false;
@@ -346,7 +355,7 @@ const OpenFile = {
     draw(); const gone = setInterval(() => { if (el.isConnected && Sheet.isOpen) return; clearInterval(gone); eye.disconnect(); urls.forEach(u => URL.revokeObjectURL(u)); items.forEach(x => { x.url = null; }); }, 800);
     const get = async list => {
       if (list.some(x => x.locked) && !pass) { const first = list.find(x => x.locked); pass = await this.password(f.name, async p => { await first.get(p); return p; }); if (!pass) return null; this.pass = { of: f, word: pass }; }
-      const out = []; for (const x of list) { try { out.push(new File([await x.get(pass)], x.name, { type: FileTools.mime(x.name) })); } catch (err) { if (list.length === 1) throw err; console.warn(x.name, err); } } return out;
+      const here = Sheet.still(), out = []; for (const x of list) { try { out.push(new File([await x.get(pass)], x.name, { type: FileTools.mime(x.name) })); } catch (err) { if (list.length === 1) throw err; console.warn(x.name, err); } if (!here()) throw this.STOP; } return out;
     };
     const find1 = $('#of-find'); if (find1) find1.oninput = () => { find = find1.value.trim().toLowerCase(); draw(); };
     el.onclick = async e => {
@@ -357,10 +366,10 @@ const OpenFile = {
       try {
         if (join) {
           const from = join === 'pdfs' ? pdfs : pics, list = some.length > 1 ? from.filter(x => some.includes(x)) : from; if (list.length < 2) return toast(`Choose two or more ${join === 'pdfs' ? 'PDFs' : 'pictures'}`); const got = await get(list); if (!got) return;
-          DocEdit.busy('Making one PDF', `${got.length} ${join === 'pdfs' ? 'PDFs' : 'pictures'}`); const r = await PackJoin[join](got), rec = await Storage.save({ name: `${(title || f.name).replace(/\.[^.]+$/, '')}.pdf`, kind: 'pdf', bucket: 'recent' }, new Blob([r.bytes], { type: 'application/pdf' })); if (Sheet.isOpen) Sheet.close(); await Workspace.reload(); App.refresh(); await Editor.open('pdf', rec.id); return toast(r.bad ? `${r.bad} could not be read and ${r.bad === 1 ? 'was' : 'were'} left out` : `One PDF with ${r.pages} page${r.pages === 1 ? '' : 's'}`);
+          DocEdit.busy('Making one PDF', `${got.length} ${join === 'pdfs' ? 'PDFs' : 'pictures'}`); const here = Sheet.still(), r = await PackJoin[join](got); if (!await here.settled()) return toast('Stopped. Nothing was made'); const rec = await Storage.save({ name: `${(title || f.name).replace(/\.[^.]+$/, '')}.pdf`, kind: 'pdf', bucket: 'recent' }, new Blob([r.bytes], { type: 'application/pdf' })); if (Sheet.isOpen) Sheet.close(); await Workspace.reload(); App.refresh(); await Editor.open('pdf', rec.id); return toast(r.bad ? `${r.bad} could not be read and ${r.bad === 1 ? 'was' : 'were'} left out` : `One PDF with ${r.pages} page${r.pages === 1 ? '' : 's'}`);
         }
         const got = await get(one ? [items[+one.dataset.i]] : choose ? some : items.slice(0, 200)); if (!got) return; if (Sheet.isOpen) Sheet.close(); if (!one) return importFiles(got); await openAny('', got[0]);
-      } catch (err) { console.warn(err); if (join && Sheet.isOpen) Sheet.close(); toast(err.message || 'That could not be opened'); }
+      } catch (err) { if (err !== this.STOP) { console.warn(err); if (join && Sheet.isOpen) Sheet.close(); } toast(err.message || 'That could not be opened'); }
     };
   },
   icon(n) { const k = this.MEDIA.test(n) ? 'media' : Packs.is(n) ? 'pack' : /\.[a-z0-9]+$/i.test(n) ? kindFromName(n) : ''; return { sheet: 'i-sheet', pdf: 'i-pdf', image: 'i-image', deck: 'i-deck', media: 'i-speaker', pack: 'i-organise' }[k] || 'i-doc'; },
@@ -374,7 +383,7 @@ const OpenFile = {
   async again(rec) {
     const f = new File([await Storage.blob(rec.id)], rec.name); if (Packs.is(rec.name)) return this.inside(f); if (this.MEDIA.test(rec.name)) return this.play(f); if (OpenMore.FONT.test(rec.name)) return OpenMore.font(f);
     if (/\.(eml|msg)$/i.test(rec.name)) { const l = await this.attached(f); return l.length ? this.inside(f, l, 'Attached files') : toast('Nothing is attached to it'); } if (rec.props?.locked) return openAny('', f, rec);
-    DocEdit.busy('Looking for words', rec.name); let r; try { r = await OpenMore.strings(f); } finally { if (Sheet.isOpen) Sheet.close(); } const copy = await Storage.save({ name: rec.name.replace(/\.[^.]+$/, ''), kind: 'doc', bucket: 'recent', folderId: rec.folderId || null }, r.content); await Workspace.reload(); App.refresh(); await Editor.open('doc', copy.id); toast(r.note.split('. ')[0]);
+    DocEdit.busy('Looking for words', rec.name); const here = Sheet.still(); let r; try { r = await OpenMore.strings(f); } catch (err) { if (!here()) return; Sheet.close(); throw err; } if (!here()) return; Sheet.close(); const copy = await Storage.save({ name: rec.name.replace(/\.[^.]+$/, ''), kind: 'doc', bucket: 'recent', folderId: rec.folderId || null }, r.content); await Workspace.reload(); App.refresh(); await Editor.open('doc', copy.id); toast(r.note.split('. ')[0]);
   },
   play(f, fresh = false) {
     const film = /\.(mp4|m4v|webm|mov|3gp|mkv)$/i.test(f.name), type = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', opus: 'audio/ogg', ogg: 'audio/ogg', oga: 'audio/ogg', flac: 'audio/flac', amr: 'audio/amr', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/mp4', webm: 'video/webm', '3gp': 'video/3gpp', mkv: 'video/x-matroska' }[Formats.ext(f.name)], url = URL.createObjectURL(new Blob([f], { type }));

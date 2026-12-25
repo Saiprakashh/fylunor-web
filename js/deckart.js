@@ -222,11 +222,11 @@ Object.assign(Pptx.prototype, {
     for (const t of all) { sec ? t.setAttribute('advTm', Math.round(sec * 1000)) : t.removeAttribute('advTm'); if (!sec && !PtKids(t).length && !t.attributes.length) t.remove(); } this.keep(slide);
   },
 
-  /** Large pictures inside, made only as large as a big screen needs. @returns bytes saved */
+  /** Large pictures inside, made only as large as a big screen needs. Stops when `say` returns false. @returns bytes saved */
   async slim(say = () => {}) {
     let saved = 0; const list = [...this.parts].filter(([k, v]) => /^ppt\/media\/.+\.(jpe?g|png)$/i.test(k) && v instanceof Uint8Array && v.length > 250000);
     for (const [i, [name, bytes]] of list.entries()) {
-      say(i + 1, list.length); const png = /png$/i.test(name); let im; try { im = await createImageBitmap(new Blob([bytes], { type: png ? 'image/png' : 'image/jpeg' })); } catch { continue; }
+      if (say(i + 1, list.length) === false) break; const png = /png$/i.test(name); let im; try { im = await createImageBitmap(new Blob([bytes], { type: png ? 'image/png' : 'image/jpeg' })); } catch { continue; }
       const k = Math.min(1, 1920 / Math.max(im.width, im.height)), c = Pic.canvas(im.width * k, im.height * k), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, c.width, c.height); im.close(); let clear = false; if (png) { const d = g.getImageData(0, 0, c.width, c.height).data; for (let q = 3; q < d.length && !clear; q += 4) clear = d[q] < 250; }
       const out = new Uint8Array(await (await canvasBlob(c, clear ? 'image/png' : 'image/jpeg', .82)).arrayBuffer()); if (out.length > bytes.length * .9) continue; saved += bytes.length - out.length; if (clear || !png) { this.parts.set(name, out); this.urls.delete(name); continue; }
       const to = this.free('ppt/media/image', 'jpg'), was = name.split('/').pop(), now = to.split('/').pop(); this.parts.set(to, out); this.typed(to, 'image/jpeg');

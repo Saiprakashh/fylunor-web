@@ -43,7 +43,7 @@ const XlsxRead = {
       const el = xml(rels[id] || '');
       if (el?.localName !== 'worksheet') continue;                    // a chart on a tab of its own
       if (s.getAttribute('state')) hidden++;
-      sheets.push(this.sheet(el, s.getAttribute('name') || `Sheet ${sheets.length + 1}`, j));
+      sheets.push(await this.sheet(el, s.getAttribute('name') || `Sheet ${sheets.length + 1}`, j));
     }
     if (!sheets.length) throw new Error('That Excel file has no sheets in it.');
     const at = Math.min(sheets.length - 1, Math.max(0, Number(this.all(wb, 'workbookView')[0]?.getAttribute('activeTab')) || 0));
@@ -51,15 +51,16 @@ const XlsxRead = {
 
     /* A formula this app cannot work out gives way to the answer Excel saved. */
     SheetCalc.use(book);
-    sheets.forEach((sheet, i) => {
+    for (const [i, sheet] of sheets.entries()) {
       for (const [ref, was] of Object.entries(sheet.kept)) {
         const f = sheet.cells[ref];
         if (!f || f[0] !== '=') continue;
         const now = SheetCalc.value(ref, i);
         if (now instanceof XErr && !/^#/.test(was)) { sheet.cells[ref] = was; j.lost++; }
+        await OpenFile.rest();
       }
       delete sheet.kept;
-    });
+    }
     SheetCalc.use(book);
     const rows = sheets.map(s => SheetCalc.size(s)[1]).reduce((a, b) => a + b, 0), charts = [...files.keys()].some(k => /\/charts\/chart/.test(k)), pics = [...files.keys()].some(k => /\/media\//.test(k));
     const left = [charts && 'charts', pics && 'pictures', j.merged && 'joined cells'].filter(Boolean);
@@ -76,7 +77,7 @@ const XlsxRead = {
   /** Text that may be split into runs; reading guides over it are not text. */
   say(el) { return this.kids(el, 't').map(t => t.textContent).join('') + this.kids(el, 'r').map(r => this.kid(r, 't')?.textContent || '').join(''); },
 
-  sheet(el, name, j) {
+  async sheet(el, name, j) {
     const s = { ...SheetBook.blank(name), kept: {} }, shared = {};
     for (const c of this.kids(this.kid(el, 'cols'), 'col')) {
       const w = Number(c.getAttribute('width')), from = +c.getAttribute('min') - 1, to = Math.min(+c.getAttribute('max') - 1, from + 60);
@@ -87,17 +88,20 @@ const XlsxRead = {
     if (this.kid(el, 'mergeCells')) j.merged++;
 
     let r = -1;
-    for (const row of this.kids(this.kid(el, 'sheetData'), 'row')) {
+    for (let row = this.kid(el, 'sheetData')?.firstElementChild; row; row = row.nextElementSibling) {
+      if (row.localName !== 'row') continue;
+      await OpenFile.rest();
       r = row.getAttribute('r') ? row.getAttribute('r') - 1 : r + 1;
       let c = -1;
-      for (const cell of row.children) {
+      for (let cell = row.firstElementChild; cell; cell = cell.nextElementSibling) {
         if (cell.localName !== 'c') continue;
         const at = cell.getAttribute('r');
         c = at ? refAt(at)[0] : c + 1;
         const ref = refOf(c, r), look = j.looks[cell.getAttribute('s') || 0], type = cell.getAttribute('t') || 'n';
         if (look && Object.keys(look).length) s.style[ref] = look;
-        const v = this.kid(cell, 'v')?.textContent ?? '', f = this.kid(cell, 'f');
-        let raw = type === 's' ? j.words[+v] ?? '' : type === 'inlineStr' ? this.say(this.kid(cell, 'is')) : type === 'b' ? (v === '1' ? 'TRUE' : 'FALSE') : v;
+        let v = '', f = null, is = null;                              // straight through: there can be hundreds of thousands of cells
+        for (let k = cell.firstElementChild; k; k = k.nextElementSibling) { const n = k.localName; if (n === 'v') v = k.textContent; else if (n === 'f') f = k; else if (n === 'is') is = k; }
+        let raw = type === 's' ? j.words[+v] ?? '' : type === 'inlineStr' ? this.say(is) : type === 'b' ? (v === '1' ? 'TRUE' : 'FALSE') : v;
         if (type === 'n' && raw !== '') {
           const n = Number(raw);
           // Whole days are dates here. A time of day on its own stays as Excel's fraction.

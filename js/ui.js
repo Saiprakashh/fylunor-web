@@ -99,7 +99,12 @@ const Sheet = {
   /** For work that is waited for. Take it right after the waiting pop-up opens; it says
       false once that pop-up was closed or something else opened, and then the result
       must not appear, nor be kept where the next file's would be. */
-  still() { const turn = this.turn; return () => this.turn === turn; },
+  still() {
+    const turn = this.turn, from = performance.now(), here = () => this.turn === turn;
+    /** The same, asked right before something is saved. After long work a tap may still be waiting to be heard. */
+    here.settled = async () => { if (performance.now() - from > 250) await new Promise(done => setTimeout(done, 80)); return here(); };
+    return here;
+  },
   /** @param wear what this one pop-up wears, when that is not what was tapped: { is, tone } */
   open(html, wear = null) {
     Face.once = wear; this.turn++;

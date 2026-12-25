@@ -71,13 +71,16 @@ const DocEdit = {
     }
     if (Formats.READABLE[ext] !== 'doc') return openAny('', f);         // not a document: the editor that suits it
     this.busy('Opening', f.name);
+    const here = OpenFile.alive = Sheet.still();
     let out;
     try { out = await Formats.read(f); }
     catch (err) {
+      if (!await here.settled()) return toast(OpenFile.STOP.message);
       await Storage.save({ name: f.name, kind: 'doc', bucket: 'recent', props: { preservedOriginal: true, format: ext, why: err.message || '' } }, f);
       await Workspace.reload(); App.refresh();
       return Sheets.imported([{ name: f.name, note: err.message || 'It could not be read, so it was kept as it is.' }], 1);
     }
+    if (!await here.settled()) return toast(OpenFile.STOP.message);
     const copy = await Storage.save({ name: f.name.replace(/\.[^.]+$/, ''), kind: 'doc', bucket: 'recent', props: out.page ? { page: out.page } : {} }, out.content);
     const kept = await Storage.save({ name: f.name, kind: 'doc', bucket: 'recent', props: { preservedOriginal: true, convertedTo: copy.id, format: ext } }, f);
     return this.show(copy, out.note, kept);
@@ -103,7 +106,7 @@ const DocEdit = {
       Sheet.close();
       return toast(/password/i.test(`${err?.name}${err?.message}`) ? 'That password did not open the PDF' : 'That PDF could not be read');
     }
-    if (!here()) return;                     // closed while it was being read: nothing is made
+    if (!await here.settled()) return;       // closed while it was being read: nothing is made
     if (out.scanned) {
       if (password) { Sheet.close(); return toast('These pages are pictures. Take the password off first, then try again'); }
       toast('These pages are pictures, so their words are read first');
@@ -113,6 +116,11 @@ const DocEdit = {
     return this.show(copy, out.note, rec);
   },
 
+  /** For work in steps: shows each one, and says false once the pop-up was closed, when the rest is left out. */
+  steps() {
+    let here = null;
+    return { show: (title, name) => { if (here && !here()) return false; DocEdit.busy(title, name); here = Sheet.still(); return true; }, open: () => Boolean(here?.()), end: () => { if (here?.()) Sheet.close(); } };
+  },
   busy(title, name) {
     Sheet.open(`<h2 id="sheet-title">${esc(title)}</h2><p class="sheet-sub">${esc(name)}</p><p class="tiny" id="de-said" aria-live="polite" style="margin-top:var(--s4)">One moment</p>`);
   },

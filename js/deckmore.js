@@ -69,7 +69,7 @@ const DeckMore = {
       case 'photos': return this.fromPhotos();
       case 'check': return this.check();
       case 'slim': {
-        this.busy = true; let n = 0; try { this.stopTyping(); DocEdit.busy('Making the file smaller', 'Looking at the pictures'); n = await p.slim((i, all) => DocEdit.busy('Making the file smaller', `Picture ${i} of ${all}`)); } finally { this.busy = false; Sheet.close(); } if (!n) return toast('The pictures are already small'); this.changed(true); return toast(`${humanSize(n)} smaller. It still looks the same on a big screen.`);
+        this.busy = true; let n = 0, whole = true; const job = DocEdit.steps(); try { this.stopTyping(); job.show('Making the file smaller', 'Looking at the pictures'); n = await p.slim((i, all) => job.show('Making the file smaller', `Picture ${i} of ${all}`)); } finally { this.busy = false; whole = job.open(); job.end(); } if (!n) return toast(whole ? 'The pictures are already small' : 'Stopped. Nothing was changed'); this.changed(true); return toast(`${humanSize(n)} smaller. It still looks the same on a big screen.`);
       }
       case 'practise': this.stopTyping(); this.closePanel(); return SlideShow.open(p, 0, n => this.go(n), { practise: times => this.keepTimes(times) });
       case 'alone': {
@@ -199,12 +199,12 @@ const DeckMore = {
   /** Put a list of slides in, after this one, or in place of an untouched beginning. */
   async lay(list, name = '') {
     if (!list.length) return toast('There were no words to use'); if (list.length > 200) { list = list.slice(0, 200); toast('Only the first 200 slides were made'); }
-    const p = this.p, bare = !this.touched && p.slides.length === 1 && !p.readSlide(p.slides[0]).title; this.busy = true;
+    const p = this.p, bare = !this.touched && p.slides.length === 1 && !p.readSlide(p.slides[0]).title; const job = DocEdit.steps(); let made = 0; this.busy = true;
     try {
-      DocEdit.busy('Making the slides', `${list.length} slides`); if (name && !/^h/.test(list[0]?.layout) && bare && list[0].layout !== 'title') list.unshift({ layout: 'title', title: name.replace(/\.[a-z0-9]{1,5}$/i, '') }); let at = this.at;
-      for (const s of list) { if (s.layout !== 'pic') { PptxNew.slide(p, s, ++at); continue; } const blob = await (await fetch(s.pic)).blob(); await this.photo(++at, [{ blob, name: s.title }], Boolean(s.title)); }
-      if (bare) { p.dropSlide(0); this.at = 0; } else this.at++; if (name && /^Untitled|^$/.test($('#editor-title').value)) $('#editor-title').value = name.replace(/\.[a-z0-9]{1,5}$/i, '');
-    } finally { this.busy = false; Sheet.close(); } this.picked = null; this.changed(true); toast(`${list.length} slide${list.length === 1 ? '' : 's'} made`);
+      job.show('Making the slides', `${list.length} slides`); if (name && !/^h/.test(list[0]?.layout) && bare && list[0].layout !== 'title') list.unshift({ layout: 'title', title: name.replace(/\.[a-z0-9]{1,5}$/i, '') }); let at = this.at;
+      for (const s of list) { if (!job.open()) break; made++; if (s.layout !== 'pic') { PptxNew.slide(p, s, ++at); continue; } const blob = await (await fetch(s.pic)).blob(); await this.photo(++at, [{ blob, name: s.title }], Boolean(s.title)); }
+      if (made) { if (bare) { p.dropSlide(0); this.at = 0; } else this.at++; } if (made && name && /^Untitled|^$/.test($('#editor-title').value)) $('#editor-title').value = name.replace(/\.[a-z0-9]{1,5}$/i, '');
+    } finally { this.busy = false; job.end(); } if (!made) return toast('Stopped. Nothing was changed'); this.picked = null; this.changed(true); toast(made < list.length ? `Stopped after ${made} of ${list.length} slides` : `${made} slide${made === 1 ? '' : 's'} made`);
   },
   async photo(at, set, named) {
     const p = this.p, part = p.addSlide(PptxNew.layoutFor(p, named && set.length === 1 ? 'titleOnly' : 'blank'), at); let top = 0; if (named && set.length === 1) { p.draw(part); const t = p.things.find(x => /itle/.test(x.ph || '')); if (t) { p.setWords(t, set[0].name); top = t.y + t.h + 8; } }
@@ -214,9 +214,9 @@ const DeckMore = {
   async fromPhotos() {
     this.stopTyping(); this.closePanel(true); const files = await pickFile('image/*', true); if (!files.length) return;
     const how = await Dialog.choose({ title: `${files.length} photo${files.length === 1 ? '' : 's'}`, message: 'How many on a slide?', options: [{ value: '1', label: 'One, as large as it goes', icon: 'i-image' }, { value: '1n', label: 'One, with its name above', icon: 'i-caption' }, ...(files.length > 1 ? [{ value: '2', label: 'Two', icon: 'i-columns' }] : []), ...(files.length > 2 ? [{ value: '4', label: 'Four', icon: 'i-organise' }] : [])] }); if (!how) return;
-    const p = this.p, per = parseInt(how, 10), bare = !this.touched && p.slides.length === 1 && !p.readSlide(p.slides[0]).title; let at = this.at, bad = 0, n = 0; this.busy = true;
+    const p = this.p, per = parseInt(how, 10), bare = !this.touched && p.slides.length === 1 && !p.readSlide(p.slides[0]).title; const job = DocEdit.steps(); let at = this.at, bad = 0, n = 0; this.busy = true;
     try { const ok = []; for (const f of files) { let g = f; if (OpenFile.HEIC.test(f.name)) g = await OpenFile.heic(f); try { if (!g) throw 0; await this.sized(g); ok.push({ blob: g, name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') }); } catch { bad++; } }
-      for (let i = 0; i < ok.length; i += per) { DocEdit.busy('Adding the photos', `${i + 1} of ${ok.length}`); await this.photo(++at, ok.slice(i, i + per), how === '1n'); n++; } if (n) { if (bare) { p.dropSlide(0); this.at = 0; } else this.at++; } } finally { this.busy = false; Sheet.close(); }
+      for (let i = 0; i < ok.length; i += per) { if (!job.show('Adding the photos', `${i + 1} of ${ok.length}`)) break; await this.photo(++at, ok.slice(i, i + per), how === '1n'); n++; } if (n) { if (bare) { p.dropSlide(0); this.at = 0; } else this.at++; } } finally { this.busy = false; job.end(); }
     if (n) { this.picked = null; this.changed(true); } toast(bad ? `${bad} photo${bad === 1 ? '' : 's'} could not be read` : `${n} slide${n === 1 ? '' : 's'} added`);
   },
 

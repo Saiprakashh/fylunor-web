@@ -1692,17 +1692,22 @@ async function importFiles(dropped = null) {
  * whole. The rest are read into something editable, and the ORIGINAL is kept beside
  * it. §4: preserve the original, say why it cannot be edited, and offer conversion.
  * Losing the .odt someone imported would be the single worst outcome here.
+ * @param wait for a file with a pop-up that can be closed: `still` is asked before the first
+ *             save, and OpenFile.STOP thrown when it says no; `again()` shows the pop-up anew.
+ *             Once one file of a pair is saved, the other always follows.
  * @returns {{rec, note, n}} `rec` is the one to open, none when there is nothing to edit
  */
-async function bringIn(f, old = null, reader = null) {
+async function bringIn(f, old = null, reader = null, wait = null) {
+  let begun = false;
+  const go = async () => { if (!begun && wait && !await wait.still.settled()) throw OpenFile.STOP; begun = true; };
   f = await OpenFile.right(f);
   /* Read by way of another file: a locked one opened, a scan as pages, a photo the
      browser cannot show. What came is kept beside what was made from it. */
   const via = async (g, note, more = {}) => {
-    const got = await bringIn(g), props = { ...(old?.props || {}), preservedOriginal: true, convertedTo: got.rec?.id, format: Formats.ext(f.name), ...more };
+    const got = await bringIn(g, null, null, wait), props = { ...(old?.props || {}), preservedOriginal: true, convertedTo: got.rec?.id, format: Formats.ext(f.name), ...more };
     await Storage.save(old ? { ...old, props } : { name: f.name, kind: kindFromName(f.name), bucket: 'recent', props }, f); return { rec: got.rec, note: note || got.note, n: got.n + (old ? 0 : 1) };
   };
-  const save = (more, body) => Storage.save({ name: f.name, kind: kindFromName(f.name), bucket: 'recent', ...more }, body);
+  const save = async (more, body) => { await go(); return Storage.save({ name: f.name, kind: kindFromName(f.name), bucket: 'recent', ...more }, body); };
   const keep = async why => ({ kept: await save({ props: { preservedOriginal: true, format: Formats.ext(f.name), why } }, f), note: why, n: 1 });
   try {
     if (OpenFile.HEIC.test(f.name)) { const g = await OpenFile.heic(f); return g ? via(g, 'Opened as a JPG copy. The original is kept too.') : keep('This is an iPhone photo (HEIC). It opens in the Fylunor app on an Android phone, but not in this browser.'); }
@@ -1712,8 +1717,8 @@ async function bringIn(f, old = null, reader = null) {
     if (OpenMore.RAW.test(f.name)) { const g = await OpenMore.camera(f); return await via(g.file, `Opened as a JPG, ${g.w} × ${g.h}. The original is kept too.`); }
     if (OpenFile.APPLE.test(f.name)) { const g = await OpenFile.apple(f); if (g) return via(g.file, g.note); }
     const lock = /\.(doc|dot|xls|xlt|ppt|pps|pot)[xm]?$/i.test(f.name) && await OfficeLock.of(f);
-    if (lock) { const g = await OpenFile.unlock(f, lock); if (g) return via(g, 'Opened as a copy without its password. The locked original is kept too.', { locked: true }); if (old) return { note: 'It is still locked.', n: 0 }; const why = 'This file has a password. Open it again and type the password to use it.'; await save({ props: { preservedOriginal: true, format: Formats.ext(f.name), locked: true, why } }, f); return { note: why, n: 1 }; }
-  } catch (err) { console.warn(err); return old ? { note: err.message, n: 0 } : keep(err.message || 'It could not be read, so it was kept as it is.'); }
+    if (lock) { const g = await OpenFile.unlock(f, lock).catch(err => { if (err !== OpenFile.STOP || wait) throw err; return null; }); wait?.again(); if (g) return via(g, 'Opened as a copy without its password. The locked original is kept too.', { locked: true }); if (old) return { note: 'It is still locked.', n: 0 }; const why = 'This file has a password. Open it again and type the password to use it.'; await save({ props: { preservedOriginal: true, format: Formats.ext(f.name), locked: true, why } }, f); return { note: why, n: 1 }; }
+  } catch (err) { if (err === OpenFile.STOP) throw err; console.warn(err); return old ? { note: err.message, n: 0 } : keep(err.message || 'It could not be read, so it was kept as it is.'); }
   if (reader || Formats.canRead(f.name)) {
     let out;
     try { out = await (reader ? reader(f) : Formats.read(f)); }
@@ -1745,16 +1750,22 @@ async function openAny(accept = '*/*', given = null, old = null) {
   let f = given || await pickFile(accept);
   if (!f) return;
   if (!f.size) return toast('That file is empty');
+  Face.now ||= 'home/import';                              // sent here by another app, so nothing was tapped
   f = await OpenFile.right(f);
   if (Packs.is(f.name)) return OpenFile.inside(f);
   if (OpenFile.MEDIA.test(f.name)) return OpenFile.play(f, !old);
   if (OpenMore.FONT.test(f.name)) return OpenMore.font(f).catch(err => toast(err.message));
   const how = old ? undefined : await OpenMore.ask(f);
   if (how === null) return;
-  DocEdit.busy('Opening', f.name);
+  const wait = { again() { DocEdit.busy('Opening', f.name); this.still = OpenFile.alive = Sheet.still(); } };
+  wait.again();
   let got;
-  try { got = await bringIn(f, old, how); } finally { if (Sheet.isOpen) Sheet.close(); }
+  try { got = await bringIn(f, old, how, wait); }
+  catch (err) { if (err === OpenFile.STOP) return toast(err.message); if (wait.still()) Sheet.close(); throw err; }
+  finally { OpenFile.alive = null; }
   await Workspace.reload(); App.refresh();
+  if (!wait.still()) return toast('Stopped. The file is in Files');       // closed in the moment it was being saved
+  Sheet.close();
   if (!got.rec && old) return toast(got.note);
   if (!got.rec) return got.kept ? Sheets.preservedOriginal(got.kept) : Sheets.imported([{ name: f.name, note: got.note }], 1);
   await Editor.open(got.rec.kind, got.rec.id);

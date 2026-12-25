@@ -641,7 +641,7 @@
 
 /* ---------- batch selection ---------- */
 .selbar {
-  position: fixed; left: 0; right: 0; z-index: 55;
+  position: fixed; left: 0; right: 0; z-index: 35;      /* over the tab bar, under every pop-up: what it asks must be answerable */
   bottom: 0; padding: var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));
   display: grid; gap: var(--s2);
   background: color-mix(in srgb, var(--bg-2) 94%, transparent);
