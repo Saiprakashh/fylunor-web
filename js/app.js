@@ -1305,7 +1305,7 @@ const ACTIONS = {
 
   /* OCR */
   ocr(el) { OcrFlow.runOnFile(el.dataset.id, { straightTo: el.dataset.to || null }); },
-  'ocr-cancel'() { OcrFlow.cancelled = true; Sheet.close(); toast('OCR cancelled'); },
+  'ocr-cancel'() { Sheet.close(); toast('Stopped. Nothing was changed'); },
   'ocr-save-doc'() { OcrFlow.saveAsDocument(); },
   'ocr-searchable'() { OcrFlow.saveSearchablePdf(); },
   'ocr-copy'() { OcrFlow.copyText(); },

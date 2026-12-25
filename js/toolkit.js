@@ -161,13 +161,13 @@ const ToolKit = {
   async make() {
     const job = this.job, { def } = job; this.setting = false; clearTimeout(this.timer); job.turn++;
     this.show(`${this.head(def.title, 'Working…')}<p class="tiny" id="tk-say" style="margin-top:var(--s5)" role="status">Starting</p><div class="ocr-bar" style="margin-top:var(--s2)"><i id="tk-bar" style="width:6%"></i></div>`);
-    const say = async (text, part) => { const s = $('#tk-say'), b = $('#tk-bar'); if (s) s.textContent = text; if (b && part) b.style.width = `${Math.round(6 + part * 94)}%`; await new Promise(r => setTimeout(r)); };
+    const here = Sheet.still(), say = async (text, part) => { const s = $('#tk-say'), b = $('#tk-bar'); if (s) s.textContent = text; if (b && part) b.style.width = `${Math.round(6 + part * 94)}%`; await new Promise(r => setTimeout(r)); };
     try {
       await say('Starting', .02);
-      const got = await def.run(job.files, job.v, { say, sample: false }); if (job !== this.job) return;
+      const got = await def.run(job.files, job.v, { say, sample: false }); if (job !== this.job || !here()) return;
       job.out = Array.isArray(got) ? { files: got } : got; this.done();
     } catch (err) {
-      console.warn(err); if (job !== this.job) return;
+      console.warn(err); if (job !== this.job || !here()) return;
       this.show(`${this.head('That did not work', err.message || 'Something went wrong. Your file has not been changed.')}<div class="tk-foot">${def.fields ? '<button class="btn btn-ghost" data-tk="back">Change the settings</button>' : ''}<button class="btn btn-quiet" data-act="close-sheet">Close</button></div>`);
     }
   },

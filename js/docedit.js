@@ -94,13 +94,16 @@ const DocEdit = {
       if (!password) return;
     }
     this.busy('Reading the PDF', rec.name);
+    const here = Sheet.still();
     let out;
     try { out = await DocFromPdf.read(bytes, { password, onProgress: (i, n) => { const o = $('#de-said'); if (o && n > 1) o.textContent = `Page ${i} of ${n}`; } }); }
     catch (err) {
       console.warn(err);
+      if (!here()) return;
       Sheet.close();
       return toast(/password/i.test(`${err?.name}${err?.message}`) ? 'That password did not open the PDF' : 'That PDF could not be read');
     }
+    if (!here()) return;                     // closed while it was being read: nothing is made
     if (out.scanned) {
       if (password) { Sheet.close(); return toast('These pages are pictures. Take the password off first, then try again'); }
       toast('These pages are pictures, so their words are read first');

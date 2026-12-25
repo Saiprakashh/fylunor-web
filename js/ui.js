@@ -95,9 +95,14 @@ function backupChip(status) {
    Overlays: bottom sheet + toast
    ========================================================= */
 const Sheet = {
+  turn: 0,          // changes whenever a pop-up opens or closes
+  /** For work that is waited for. Take it right after the waiting pop-up opens; it says
+      false once that pop-up was closed or something else opened, and then the result
+      must not appear, nor be kept where the next file's would be. */
+  still() { const turn = this.turn; return () => this.turn === turn; },
   /** @param wear what this one pop-up wears, when that is not what was tapped: { is, tone } */
   open(html, wear = null) {
-    Face.once = wear;
+    Face.once = wear; this.turn++;
     // Opened while someone is writing, the keyboard would cover its buttons.
     if (document.activeElement?.isContentEditable) document.activeElement.blur();
     $('#sheet-content').innerHTML = html;
@@ -108,6 +113,7 @@ const Sheet = {
     Ads.sync();
   },
   close() {
+    this.turn++;
     if ($('#sp-now')) Speech.stop();         // however it was closed, the voice goes with it
     $('#sheet').classList.remove('on');
     $('#scrim').classList.remove('on');

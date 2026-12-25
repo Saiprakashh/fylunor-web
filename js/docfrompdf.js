@@ -224,7 +224,7 @@ const DocFromPdf = {
 
   /** What is written again on every page belongs to the page setup, not the text. */
   edges(pages) {
-    const drop = new Set(), out = { drop, header: '', footer: '', numbers: false }, same = new Map();
+    const drop = new Set(), out = { drop, header: '', footer: '', numbers: false }, same = new Map(), said = [];
     const tidy = s => s.replace(/\d+/g, '#').replace(/\s+/g, ' ').trim();
     pages.forEach((p, n) => {
       const labelled = p.tree && p.items.some(t => t.art), all = this.lines(p.items);
@@ -246,10 +246,13 @@ const DocFromPdf = {
       if (!art && !(often > 1 && often >= pages.length * .5) && !(page && k[0] === 'F' && /[a-z/]/i.test(body))) continue;
       for (const x of list) for (const t of x.l.items) drop.add(t);
       if (page) { out.numbers = true; continue; }
+      if (!art) for (const x of list) said.push(...x.l.items);
       if (/#/.test(body) && new Set(list.map(x => x.text)).size > 1) out.numbers = true;
       const text = new Set(list.map(x => x.text)).size > 1 ? body.replace(/\s*[|\u2013\u2014-]?\s*(page )?#( ?(of|\/) ?#)?\s*$/i, '').replace(/#/g, '').trim() : list[0].text, side = k[0] === 'T' ? 'header' : 'footer', max = side === 'header' ? 90 : 70;
       if (text && !out[side].includes(text)) out[side] = [out[side], text].filter(Boolean).join(' \u00B7 ').slice(0, max);
     }
+    // One line a page and nothing else, like a set of signs: then those lines are the text.
+    if (said.length && !pages.some(p => p.items.some(t => !t.art && t.str.trim() && !drop.has(t)))) { for (const t of said) drop.delete(t); out.header = out.footer = ''; }
     return out;
   },
 

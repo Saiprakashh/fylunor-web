@@ -23,16 +23,20 @@ const DuplicateFlow = {
       <h2 id="sheet-title">Looking for duplicates</h2>
       <p class="sheet-sub" id="dupe-status">Comparing your files…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i id="dupe-bar" style="width:6%"></i></div>`);
+    const here = Sheet.still();
 
     try {
-      this.groups = await Storage.findDuplicates((done, total) => {
+      const groups = await Storage.findDuplicates((done, total) => {
         const pct = total ? Math.round((done / total) * 100) : 100;
         const bar = $('#dupe-bar'), status = $('#dupe-status');
         if (bar) bar.style.width = `${Math.max(6, pct)}%`;
         if (status) status.textContent = `Comparing ${done} of ${total} possible matches…`;
       });
+      if (!here()) return;
+      this.groups = groups;
     } catch (err) {
       console.error('Duplicate scan failed', err);
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not finish the scan</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong reading your files.')}</p>
@@ -131,7 +135,11 @@ const DuplicateFlow = {
    OCR
    ========================================================= */
 const OcrFlow = {
-  cancelled: false,
+  /* One reading. It redraws its pop-up with every step, so closing that pop-up has to
+     stop the reading: otherwise the next step would open it again. */
+  job: null,
+  begin() { return this.job = { here: null }; },
+  stopped(job) { return job !== this.job || Boolean(job.here && !job.here()); },
 
   /** Run OCR over a stored file (scan, image, or a PDF built from images). */
   /**
@@ -145,14 +153,15 @@ const OcrFlow = {
     const rec = await Storage.get(id);
     if (!rec) return toast('File not found');
 
-    const pages = await this.pagesFor(rec);
+    const job = this.begin(), pages = await this.pagesFor(rec, job);
+    if (this.stopped(job)) return;
     if (!pages.length) return toast('Nothing in that file to read');
     this.straightTo = straightTo;
     return this.run(pages, rec);
   },
 
-  /** Turn a stored record into a list of image blobs OCR can read. */
-  async pagesFor(rec) {
+  /** Turn a stored record into a list of image blobs OCR can read. Shows how far it is only for a job of its own. */
+  async pagesFor(rec, job = null) {
     if (rec.kind === 'image') {
       const blob = await Storage.blob(rec.id, 'image/png');
       return blob ? [blob] : [];
@@ -168,8 +177,8 @@ const OcrFlow = {
         toast('Unlock this PDF before reading it');
         return [];
       }
-      this.render({ stage: 'Rendering pages', progress: 0, page: 1, pages: 1 });
-      return PdfView.rasterise(bytes, { onProgress: p => this.render(p) });
+      if (job) this.render({ stage: 'Rendering pages', progress: 0, page: 1, pages: 1 }, job);
+      return PdfView.rasterise(bytes, { onProgress: p => { if (job) this.render(p, job); } });
     }
     return [];
   },
@@ -179,7 +188,7 @@ const OcrFlow = {
        table would still offer the previous scan's table, which is the kind of
        stale-state bug nobody reports because it looks like it worked. */
     this.structure = null;
-    this.cancelled = false;
+    const job = this.begin();
 
     /* Free reads the first few pages rather than refusing the document. The
        count that was skipped is reported with the result, so a short answer is
@@ -188,17 +197,17 @@ const OcrFlow = {
     this.skipped = Math.max(0, pages.length - cap);
     if (this.skipped) pages = pages.slice(0, cap);
 
-    this.render({ stage: 'Starting', progress: 0, page: 1, pages: pages.length });
+    this.render({ stage: 'Starting', progress: 0, page: 1, pages: pages.length }, job);
 
     try {
       const results = [];
       for (const [i, blob] of pages.entries()) {
-        if (this.cancelled) return;
+        if (this.stopped(job)) return;
         const r = await OCR.recognize(blob, p =>
-          this.render({ ...p, page: i + 1, pages: pages.length }));
+          this.render({ ...p, page: i + 1, pages: pages.length }, job));
         results.push({ blob, ocr: r });
       }
-      if (this.cancelled) return;
+      if (this.stopped(job)) return;
 
       const text = results.map(r => r.ocr.text).join('\n\n').trim();
       const confidence = Math.round(results.reduce((a, r) => a + r.ocr.confidence, 0) / results.length);
@@ -241,6 +250,7 @@ const OcrFlow = {
       App.refresh();
     } catch (err) {
       console.error(err);
+      if (this.stopped(job)) return;
       Sheet.open(`
         <h2 id="sheet-title">OCR failed</h2>
         <p class="sheet-sub">${esc(err.message || 'The OCR engine could not start.')}</p>
@@ -248,7 +258,8 @@ const OcrFlow = {
     }
   },
 
-  render({ stage, progress, page, pages }) {
+  render({ stage, progress, page, pages }, job) {
+    if (this.stopped(job)) return;
     const pct = Math.round((progress || 0) * 100);
     Sheet.open(`
       <h2 id="sheet-title">Reading text</h2>
@@ -256,6 +267,7 @@ const OcrFlow = {
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:${pct}%"></i></div>
       <p class="tiny" style="margin-top:var(--s3)">The OCR engine is about 6 MB and downloads once, then works offline.</p>
       <button class="btn btn-quiet" style="margin-top:var(--s5)" data-act="ocr-cancel">Cancel</button>`);
+    job.here = Sheet.still();
   },
 
   renderDone(text, confidence, pageCount) {
@@ -587,8 +599,10 @@ const ConvertFlow = {
     if (!rec) return;
     const bytes = await Storage.bytes(rec.id);
     if (PdfSec.isEncrypted(new Uint8Array(bytes))) return toast('Unlock this PDF first');
-    OcrFlow.render({ stage: 'Rendering pages', progress: 0, page: 1, pages: 1 });
-    const pages = await PdfView.rasterise(bytes, { onProgress: p => OcrFlow.render(p) });
+    const job = OcrFlow.begin();
+    OcrFlow.render({ stage: 'Rendering pages', progress: 0, page: 1, pages: 1 }, job);
+    const pages = await PdfView.rasterise(bytes, { onProgress: p => OcrFlow.render(p, job) });
+    if (OcrFlow.stopped(job)) return;
     const base = rec.name.replace(/\.pdf$/i, '');
     for (const [i, blob] of pages.entries()) {
       await Storage.save({ name: `${base} — page ${i + 1}.jpg`, kind: 'image', bucket: 'recent' }, blob);
@@ -697,9 +711,14 @@ const CompressFlow = {
       <p class="sheet-sub">Looking at the file…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.info = await PdfCompress.analyse(this.bytes);
+      const info = await PdfCompress.analyse(this.bytes);
+      if (!here()) return;
+      this.info = info;
     } catch (err) {
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not read that PDF</h2>
         <p class="sheet-sub">${esc(err.message || 'The file may be damaged.')}</p>
@@ -962,10 +981,14 @@ const ExportFlow = {
       <p class="sheet-sub">Reading the file…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.bytes = await ExportCentre.sourcePdf(rec);
+      const bytes = await ExportCentre.sourcePdf(rec);
+      if (!here()) return;
+      this.bytes = bytes;
     } catch (err) {
-      return this.fail(err.message || 'Could not read that file.');
+      return here() && this.fail(err.message || 'Could not read that file.');
     }
     if (!this.bytes) {
       return this.fail(ExportCentre.supports(rec?.kind)
@@ -2451,15 +2474,19 @@ const BundleFlow = {
       <div class="ocr-bar" style="margin-top:var(--s3)"><i style="width:30%"></i></div>`);
     const stage = p => { const el = $('#bd-stage'); if (el) el.textContent = p.name ? `${p.stage} — ${p.name}` : p.stage; };
 
+    const here = Sheet.still();
     try {
       const resolved = await Bundle.resolve(o.items, stage);
+      if (!here()) return;
       const bad = resolved.filter(r => r.type === 'file' && !r.pages);
-      this.result = o.output === 'zip'
+      const result = o.output === 'zip'
         ? { ...(await Bundle.zip(resolved, o, stage)), kind: 'zip' }
         : { ...(await Bundle.single(resolved, o, stage)), kind: 'pdf' };
-      this.result.skipped = bad.map(b => b.name);
+      if (!here()) return;
+      this.result = { ...result, skipped: bad.map(b => b.name) };
       this.renderResult();
     } catch (err) {
+      if (!here()) return;
       Sheet.open(`<h2 id="sheet-title">Could not build that</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
         <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
@@ -2676,9 +2703,12 @@ const WatchedFlow = {
       <p class="sheet-sub">Looking at what is in there…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     let scan;
-    try { scan = await Watched.scan(w); }
+    try { scan = await Watched.scan(w); if (!here()) return; }
     catch (err) {
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">${esc(w.name)}</h2>
         <p class="sheet-sub">${esc(err.message)}</p>
@@ -3050,14 +3080,19 @@ const VerifyFlow = {
       <p class="sheet-sub" id="vf-status">Asking Drive what it holds…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i id="vf-bar" style="width:6%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.report = await Verify.run({ deep }, ({ what, index, total }) => {
+      const report = await Verify.run({ deep }, ({ what, index, total }) => {
         const bar = $('#vf-bar'), st = $('#vf-status');
         if (st && what) st.textContent = what;
         if (bar && total) bar.style.width = `${Math.max(6, Math.round(((index + 1) / total) * 100))}%`;
       });
+      if (!here()) return;
+      this.report = report;
     } catch (err) {
       if (!/Sign in with Google/.test(err.message || '')) console.error('Verify failed', err);
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not check</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
@@ -3543,11 +3578,15 @@ const HealthFlow = {
       <p class="sheet-sub">Reading the document. Nothing is being changed.</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     let report;
     try {
       report = await Health.inspect(rec);
+      if (!here()) return;
     } catch (err) {
       console.error('Health check failed', err);
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not check this document</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
@@ -3870,8 +3909,10 @@ const ArchiveFlow = {
       <p class="sheet-sub" id="ar-status">Reading your documents…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i id="ar-bar" style="width:6%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.result = await Archive.build(this.files, {
+      const result = await Archive.build(this.files, {
         title: this.title,
         note: this.note,
         folderName: id => State.folderById(id)?.name || ''
@@ -3881,8 +3922,11 @@ const ArchiveFlow = {
         if (bar) bar.style.width = `${Math.max(6, pct)}%`;
         if (status) status.textContent = `${stage} ${index + 1} of ${total}${name ? ` — ${name}` : ''}`;
       });
+      if (!here()) return;
+      this.result = result;
     } catch (err) {
       console.error('Archive failed', err);
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not build the archive</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
@@ -4051,12 +4095,17 @@ const PrivacyFlow = {
       <p class="sheet-sub" id="pv-stage">Starting</p>
       <div class="ocr-bar" style="margin-top:var(--s3)"><i style="width:35%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.result = await Privacy.build(this.rec, o, stage => {
+      const result = await Privacy.build(this.rec, o, stage => {
         const el = $('#pv-stage'); if (el) el.textContent = stage;
       });
+      if (!here()) return;
+      this.result = result;
       this.renderResult();
     } catch (err) {
+      if (!here()) return;
       Sheet.open(`
         <h2 id="sheet-title">Nothing was saved</h2>
         <p class="sheet-sub">${esc(err.message || 'The copy could not be made.')}</p>
@@ -4171,10 +4220,14 @@ const PortalFlow = {
     Sheet.open(`<h2 id="sheet-title">Checking…</h2>
       <p class="sheet-sub">${esc(this.rec.name)} against ${esc(this.req.name)}</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:45%"></i></div>`);
+    const here = Sheet.still();
     try {
-      this.facts = await Portal.inspect(this.rec);
+      const facts = await Portal.inspect(this.rec);
+      if (!here()) return;
+      this.facts = facts;
       this.checks = Portal.checks(this.facts, this.req);
     } catch (err) {
+      if (!here()) return;
       return Sheet.open(`<h2 id="sheet-title">Could not read that file</h2>
         <p class="sheet-sub">${esc(err.message || 'It may be damaged or password protected.')}</p>
         <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
@@ -4219,6 +4272,7 @@ const PortalFlow = {
   async fix() {
     Sheet.open(`<h2 id="sheet-title">Fixing…</h2><p class="sheet-sub" id="pt-stage">Starting</p>
       <div class="ocr-bar" style="margin-top:var(--s3)"><i style="width:35%"></i></div>`);
+    const here = Sheet.still();
     try {
       const out = await Portal.repair(this.rec, this.req, this.checks, stage => {
         const el = $('#pt-stage'); if (el) el.textContent = stage;
@@ -4226,9 +4280,11 @@ const PortalFlow = {
       /* The point of the feature: read back what actually came out rather than
          assuming the fix did what it intended. */
       const facts = await this.inspectBlob(out);
+      if (!here()) return;
       this.result = { ...out, facts, checks: Portal.checks(facts, this.req) };
       this.renderChecks(true);
     } catch (err) {
+      if (!here()) return;
       Sheet.open(`<h2 id="sheet-title">Could not fix that</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
         <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
@@ -4824,8 +4880,11 @@ const ReviewFlow = {
       <p class="sheet-sub">Loading what was read…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     const saved = rec.props?.ocrPages;
     const blobs = await OcrFlow.pagesFor(rec).catch(() => []);
+    if (!here()) return;
     if (!saved?.length || !blobs.length) {
       return Sheet.open(`
         <h2 id="sheet-title">Nothing to review yet</h2>
@@ -4967,6 +5026,7 @@ const ReviewFlow = {
   async exportPdf() {
     Sheet.open(`<h2 id="sheet-title">Building the PDF…</h2>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:45%"></i></div>`);
+    const here = Sheet.still();
     try {
       const bytes = await OCR.searchablePdf(this.pages);
       const base = (this.rec.name || 'Scan').replace(/\.[a-z0-9]+$/i, '');
@@ -4978,7 +5038,7 @@ const ReviewFlow = {
     } catch (err) {
       toast('Could not build the PDF: ' + (err.message || 'unknown error'));
     }
-    this.render();
+    if (here()) this.render();
   },
 
   exportText() {
@@ -5022,10 +5082,14 @@ const CleanupFlow = {
       <p class="sheet-sub">Looking at the page…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.pages = await this.sourcePages(rec);
+      const pages = await this.sourcePages(rec);
+      if (!here()) return;
+      this.pages = pages;
     } catch (err) {
-      return this.fail(err.message || 'Could not read that file.');
+      return here() && this.fail(err.message || 'Could not read that file.');
     }
     if (!this.pages.length) {
       return this.fail(rec.kind === 'scan'
@@ -5035,6 +5099,7 @@ const CleanupFlow = {
 
     try {
       const canvas = await Cleanup.toCanvas(this.pages[0]);
+      if (!here()) return;
       this.report = Cleanup.analyse(canvas);
       /* Two extra findings, both measured on the same downscaled copy the rest
          of the analysis uses. Neither acts on its own: holes are only filled
@@ -5279,12 +5344,16 @@ const RedactFlow = {
       <p class="sheet-sub">Reading the file…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
       const raw = await Storage.bytes(rec.id);
+      if (!here()) return;
       this.bytes = new Uint8Array(raw);
       if (PdfSec.isEncrypted(this.bytes)) return this.fail('Unlock this PDF before redacting it.');
       this.art = Redact.analyse(this.bytes);
     } catch (err) {
+      if (!here()) return;
       return this.fail(err.message || 'Could not read that file.');
     }
     this.render();
@@ -5327,9 +5396,14 @@ const RedactFlow = {
       <h2 id="sheet-title">Searching…</h2>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:45%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.hits = await Redact.find(this.bytes, this.phrases);
+      const hits = await Redact.find(this.bytes, this.phrases);
+      if (!here()) return;
+      this.hits = hits;
     } catch (err) {
+      if (!here()) return;
       return this.fail(err.message || 'Could not read the text in that PDF.');
     }
     this.preview();
@@ -5464,10 +5538,14 @@ const PrintFlow = {
       <p class="sheet-sub">Preparing…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.bytes = await ExportCentre.sourcePdf(rec);
+      const bytes = await ExportCentre.sourcePdf(rec);
+      if (!here()) return;
+      this.bytes = bytes;
     } catch (err) {
-      return this.fail(err.message || 'Could not read that file.');
+      return here() && this.fail(err.message || 'Could not read that file.');
     }
     if (!this.bytes) {
       return this.fail(ExportCentre.supports(rec?.kind)
@@ -5475,9 +5553,9 @@ const PrintFlow = {
         : 'Printing cannot render this kind of file yet — documents and spreadsheets have no PDF renderer.');
     }
 
-    try {
-      this.pageCount = await PdfOps.pageCount(this.bytes);
-    } catch { this.pageCount = 0; }
+    const pages = await PdfOps.pageCount(this.bytes).catch(() => 0);
+    if (!here()) return;
+    this.pageCount = pages;
 
     this.render();
   },
@@ -6111,11 +6189,16 @@ const CleanerFlow = {
       <p class="sheet-sub" id="cl-stage">Adding it up…</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:35%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.survey = await Cleaner.survey(stage => {
+      const survey = await Cleaner.survey(stage => {
         const el = $('#cl-stage'); if (el) el.textContent = stage + '…';
       });
+      if (!here()) return;
+      this.survey = survey;
     } catch (err) {
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not survey storage</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
@@ -6372,9 +6455,14 @@ const BackupFlow = {
       <p class="sheet-sub">Comparing both copies. Nothing is written yet.</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
+    const here = Sheet.still();
+
     try {
-      this.plan = await Backup.restorePlan();
+      const plan = await Backup.restorePlan();
+      if (!here()) return;
+      this.plan = plan;
     } catch (err) {
+      if (!here()) return;
       return Sheet.open(`
         <h2 id="sheet-title">Could not read Drive</h2>
         <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
@@ -7023,10 +7111,12 @@ const SpeechFlow = {
     const bytes = new Uint8Array(await Storage.bytes(rec.id));
     if (PdfSec.isEncrypted(bytes)) return { error: 'This PDF is locked. Take its password off first, then it can be read.' };
     DocEdit.busy('Finding the words', rec.name);
+    const here = Sheet.still();
     try {
       const got = await DocFromPdf.read(bytes);
+      if (!here()) return { closed: true };
       return got.scanned ? { error: 'notext' } : { text: DocHtml.text(got.content) };
-    } catch (err) { console.warn(err); return { error: 'That PDF could not be read. It may be damaged.' }; }
+    } catch (err) { console.warn(err); return here() ? { error: 'That PDF could not be read. It may be damaged.' } : { closed: true }; }
   },
 
   fromDeck(slides) {
@@ -7074,6 +7164,7 @@ const SpeechFlow = {
     }
 
     const got = await this.textFor(rec);
+    if (got.closed) return;
 
     if (got.error === 'notext') {
       return Sheet.open(`
@@ -7419,11 +7510,14 @@ const CompareFlow = {
       <p class="sheet-sub">${esc(this.first.name)} and ${esc(other.name)}</p>
       <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
 
-    let r;
-    try { r = await Compare.run(this.first, other); }
-    catch (err) { return toast(err?.message || 'They could not be compared'); }
+    const here = Sheet.still(), first = this.first;
 
-    this.render(r, this.first, other);
+    let r;
+    try { r = await Compare.run(first, other); }
+    catch (err) { return here() && toast(err?.message || 'They could not be compared'); }
+    if (!here()) return;
+
+    this.render(r, first, other);
   },
 
   render(r, a, b) {
