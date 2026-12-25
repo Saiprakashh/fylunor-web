@@ -33,7 +33,7 @@ EDITORS.resume = () => ({
   author() { return this.data.name; },
   secOf(k) { return ['name', 'headline', 'email', 'phone', 'location', 'links', 'photo'].includes(k) ? 'about' : k; },
   firstOf(k) { return Cv.PARTS[k]?.a?.[0] || 'label'; },
-  stripWords() { return this.pages > 1 ? `${this.pages} pages` : ''; },
+  stripWords() { return !this.data.name?.trim() ? 'Start with your name' : this.pages > 1 ? `${this.pages} pages` : ''; },
 
   sections() {
     const d = this.data, f = Studio.f, out = [{ k: 'about', icon: 'i-user', title: 'Name and contact', note: d.name, html: () => `

@@ -102,6 +102,7 @@
 .shelf-card .file-thumb .thumb-img { object-position: top; }
 .shelf-card .file-thumb .type { left: 6px; bottom: 6px; color: #F7FFFC; background: #0B6157; border-color: transparent; }
 .shelf-name { font-size: var(--fs-sm); font-weight: 620; margin: var(--s2) 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root:is([data-text="large"], [data-text="larger"]) .shelf-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
 .shelf-meta { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-2); margin: 2px 4px 0; }
 .shelf-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shelf-meta svg { width: 14px; height: 14px; flex: none; color: var(--accent); }

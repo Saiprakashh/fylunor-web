@@ -48,6 +48,7 @@
 .sl-picks button.on { border-color: var(--accent); background: var(--accent-soft); }
 .sl-picks i { font-style: normal; position: relative; display: block; width: 100%; overflow: hidden; border-radius: 7px; background: #fff; pointer-events: none; }
 .sl-picks span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root:is([data-text="large"], [data-text="larger"]) .sl-picks span { white-space: normal; line-height: 1.2; }
 .sl-picks .sl-look { aspect-ratio: 16 / 9; display: flex; align-items: center; gap: 5px; padding: 0 10px; font-size: 22px; font-style: normal; font-weight: 700; }
 .sl-look s { width: 9px; height: 9px; border-radius: 50%; } .sl-look s:first-of-type { margin-left: auto; }
 .sl-bone { position: absolute; background: #7A8C8840; border-radius: 10px; }
@@ -165,3 +166,4 @@
 .sw-one textarea { display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-sm); line-height: 1.5; resize: none; outline: 0; } .sw-one textarea + textarea { border-top: 1px solid var(--line); }
 .sw-one .is-title { font-weight: 700; font-size: var(--fs-body); } .sw-one .is-note { color: var(--text-2); background: var(--bg-2); }
 .sw-foot { position: sticky; bottom: 0; margin-top: var(--s4); } .sw-foot .btn { width: 100%; box-shadow: 0 6px 18px rgba(1, 20, 18, .35); }
+@media (min-width: 700px) { #editor-tools .tx-bar .pe-tool { flex: none; max-width: none; padding: 0 8px; } }

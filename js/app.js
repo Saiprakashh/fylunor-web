@@ -152,10 +152,28 @@ const App = {
     }
 
     const email = $('#ret-email');
-    email.textContent = session.email || '';
+    /* A long address may break after a dot or before the @, not one letter from its end. */
+    email.innerHTML = esc(session.email || '').replace(/([.@_-])/g, m => m === '@' ? '<wbr>@' : `${m}<wbr>`);
     email.hidden = !session.email;
 
     this.show('returning');
+    this.fitName();
+  },
+
+  /** The name as large as its longest word allows, on two lines at most. */
+  fitName() {
+    const el = $('#ret-name'); if (this.screen !== 'returning' || !el.clientWidth) return;
+    const pen = document.createElement('canvas').getContext('2d'), s = getComputedStyle(el);
+    const fit = () => {
+      pen.font = `${s.fontWeight} 100px ${s.fontFamily}`;
+      const long = Math.max(...el.textContent.trim().split(/\s+/).map(t => pen.measureText(t).width));
+      if (!long) return;
+      el.style.removeProperty('--fit');
+      let px = Math.min(parseFloat(s.fontSize), Math.max(18, Math.floor(el.clientWidth / long * 98)));
+      const set = () => el.style.setProperty('--fit', `${px}px`); set();
+      while (px > 22 && el.offsetHeight > px * 2.5) { px -= 2; set(); }
+    };
+    fit(); document.fonts?.ready.then(fit);
   },
 
   finishOnboarding() {
@@ -1880,6 +1898,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   // The keyboard needs the room the bar takes.
   Ads.keyboardUp();                              // learns the full height before any keyboard comes
+  addEventListener('resize', () => App.fitName());
   window.visualViewport?.addEventListener('resize', () => document.documentElement.classList.toggle('kb-up', Ads.keyboardUp() && Boolean(document.activeElement?.matches('input, textarea, [contenteditable]'))));
   const find = $('#tab-files .search input'); let findSoon = 0;
   find.addEventListener('input', () => { clearTimeout(findSoon); findSoon = setTimeout(() => FileSearch.look(find.value), find.value.trim() ? 140 : 0); });

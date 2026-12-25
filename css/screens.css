@@ -393,7 +393,7 @@
   #screen-returning.is-active { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
   .ret-ground { display: grid; align-content: center; padding-top: var(--s5); }
   .ret-actions { margin-top: var(--s3); gap: var(--s2); }
-  .ret-ground .ret-name { font-size: 2.25rem; }
+  .ret-ground .ret-name { font-size: min(2.25rem, var(--fit, 100rem)); }
 }
 
 .brand-row {
@@ -428,9 +428,10 @@
 .ret-greet { display: grid; gap: var(--s1); text-align: center; min-width: 0; letter-spacing: var(--tracking-h); }
 .ret-hello { font-size: var(--fs-h2); font-weight: var(--w-label); color: var(--text-2); }
 .ret-hello[hidden] { display: none; }
-/* A name can be one long word with nowhere to break. */
+/* --fit is what the longest word of the name allows, measured when it is shown: a
+   long name is written smaller, never broken in the middle. */
 .ret-name {
-  font-family: var(--font-show); font-size: clamp(2.625rem, 14vw, 3.875rem); font-weight: 700; letter-spacing: -.012em;
+  font-family: var(--font-show); font-size: min(clamp(2.625rem, 14vw, 3.875rem), var(--fit, 100rem)); font-weight: 700; letter-spacing: -.012em;
   line-height: 1.08; overflow-wrap: anywhere;
 }
 
@@ -452,7 +453,7 @@
 .ret-photo .avatar-photo { border-radius: 50%; }
 .ret-email {
   font-size: var(--fs-sm); color: var(--text-2);
-  min-width: 0; overflow-wrap: anywhere;
+  min-width: 0; overflow-wrap: anywhere; text-wrap: balance;
 }
 .ret-email[hidden] { display: none; }
 .ret-switch {
@@ -533,6 +534,7 @@
   font-size: var(--fs-body); color: var(--text);
 }
 .search input::placeholder { color: var(--text-3); }
+.search input:placeholder-shown { text-overflow: ellipsis; }
 .search .icon-btn { width: 36px; height: 36px; background: var(--surface-2); border: 0; }
 .search .icon-btn svg { width: 17px; height: 17px; }
 
@@ -1439,3 +1441,6 @@ body.tour-open { overflow: hidden; }
   .tour-card.is-stepping .tour-body,
   .tour-card.is-stepping .tour-action { animation: none; }
 }
+
+/* On the green card of the guide the accent was too close to its ground. */
+:root:not([data-theme="light"]) #guide-count { color: var(--text); }
