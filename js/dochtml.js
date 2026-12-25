@@ -561,6 +561,8 @@ const DocHtml = {
   pageNo(page, i) { return i + (page.numFrom ?? 1); },
   /** Which of the four ways it is said. "Of 5" only makes sense counting from one. */
   numbered(page) { return page.numAs === 'of' && page.numFrom !== 1 ? 'page' : ['of', 'page', 'n', 'dash'].includes(page.numAs) ? page.numAs : 'of'; },
+  /** Is most of it written in Hindi or Telugu? One name in Telugu does not turn an English letter into a Telugu one. */
+  mostlyIndic(html) { const s = String(html || '').replace(/<[^>]*>|&[a-z#0-9]+;/gi, ' ').match(/[A-Za-z]+|[\u0900-\u0D7F]+/g) || []; return s.filter(w => w > '\u08FF').length * 2 > s.length; },
   /** What is written on page i: "Page 2 of 5", or with no English in it for Hindi and Telugu. */
   pageSays(page, i, total, indic) {
     if (!page.numbers || (!i && !page.numFirst)) return '';

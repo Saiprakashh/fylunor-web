@@ -38,7 +38,7 @@ const DocPdf = {
         return l.w <= wide ? l : line(Math.max(4.5, Math.floor(18 * wide / l.w) / 2));
       };
       // Said now, so that every word that has to be drawn is asked for before the file is written.
-      const total = job.pages.length, indic = this.INDIC.test(html), kept = new Map(), once = (text, wide) => { const k = `${wide}|${text}`; if (text && !kept.has(k)) kept.set(k, small(text, wide)); return text ? kept.get(k) : null; };
+      const total = job.pages.length, indic = DocHtml.mostlyIndic(html), kept = new Map(), once = (text, wide) => { const k = `${wide}|${text}`; if (text && !kept.has(k)) kept.set(k, small(text, wide)); return text ? kept.get(k) : null; };
       if (page.headLogo) await this.loadImage(job, page.headLogo);
       const pic = page.headLogo && job.images.get(page.headLogo);
       const edge = job.pages.map((q, n) => {

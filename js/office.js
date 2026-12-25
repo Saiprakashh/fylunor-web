@@ -95,7 +95,7 @@ const Office = {
        a header and a footer for each, and uses the left ones only when it is told to. */
     const outer = page.numbers && page.numAt === 'outer', lefts = page.evenAs === 'own' || outer;
     const says = type => { const p1 = { ...page, numFrom: 1, firstAs: type === 'first' ? page.firstAs : 'same', evenAs: type === 'even' ? page.evenAs : 'same' }; return DocHtml.edges(p1, type === 'even' ? 1 : 0); };
-    const hasFooter = Boolean((page.numbers && page.numAt !== 'top') || ['default', 'first', 'even'].some(t => says(t).footer)), indic = DocPdf.INDIC.test(html), ends = page.notesAt === 'end' && ctx.notes.length > 0;
+    const hasFooter = Boolean((page.numbers && page.numAt !== 'top') || ['default', 'first', 'even'].some(t => says(t).footer)), indic = DocHtml.mostlyIndic(html), ends = page.notesAt === 'end' && ctx.notes.length > 0;
     // The page number as Word keeps it, so it goes on counting there.
     // A cover is a page to Word, so the total is one too many: Word can take it off again.
     const cover = DocCover.of(page.cover), bit = (t, code = '') => `<w:r>${small}${code ? `<w:instrText xml:space="preserve">${code}</w:instrText>` : `<w:fldChar w:fldCharType="${t}"/>`}</w:r>`;

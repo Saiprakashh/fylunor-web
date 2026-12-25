@@ -2052,7 +2052,7 @@ const DocSheets = {
   },
 
   page(ed, at = '') {
-    const p = DocHtml.page(ed.page), indic = DocPdf.INDIC.test(ed.el.textContent), like = k => DocHtml.pageSays({ ...p, numbers: true, numAs: k, numFrom: 1 }, 0, 5, indic);
+    const p = DocHtml.page(ed.page), indic = DocHtml.mostlyIndic(ed.el.textContent.replace(/</g, ' ')), like = k => DocHtml.pageSays({ ...p, numbers: true, numAs: k, numFrom: 1 }, 0, 5, indic);
     // Starting from the margins the page has now.
     const cm = p.sides || Object.fromEntries(['t', 'r', 'b', 'l'].map(k => [k, Math.round((DocHtml.MARGINS[p.margin] || 72) / DocHtml.CM * 10) / 10]));
     const seg = (key, list) => `<div class="dp-seg" role="radiogroup">${list.map(([v, l]) =>
