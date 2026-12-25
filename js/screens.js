@@ -1026,6 +1026,7 @@ const Dashboard = {
             pro && !State.can(pro) ? '<span class="pf-pro">PRO</span>' : ''}</span></button>`).join('')}
       </div>
       <div class="pf-list">
+        ${row('my-details', 'tools/id', 'My details', MyDetails.say())}
         ${typeof Watched !== 'undefined' && Watched.supported ? row('wf-open', 'home/import', 'Watched folders', 'Bring in new files from a folder when you open Fylunor') : ''}
         ${row('customise', 'tools/nup', 'Customise quick access', 'Pin tools, move actions, hide groups')}
       </div>`);

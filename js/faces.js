@@ -24,7 +24,7 @@ const Face = {
     [/^(storage|cl-|find-dupes|dupe)/, 'home/storage'], [/^(folder|move-to|sel-move)/, 'kinds/folder'],
     [/^exp-/, 'tools/export'], [/^(expiry|ar-)/, 'i-clock'], [/^vault/, 'tools/protect'], [/^pw-/, 'tools/protect'],
     [/^(activity|act-)/, 'tools/replace'], [/^(cmp|split)/, 'tools/compare'], [/^ocr-/, 'tools/ocr'],
-    [/^(sg-|sig-)/, 'tools/sign'], [/^(pro-|upgrade|buy)/, 'i-sparkle'], [/^customise/, 'tools/nup'],
+    [/^(sg-|sig-)/, 'tools/sign'], [/^(pro-|upgrade|buy)/, 'i-sparkle'], [/^customise/, 'tools/nup'], [/^my-details/, 'tools/id'],
     [/^shortcuts/, 'i-quick'], [/^(convert)/, 'home/convert'], [/^rd-/, 'tools/redact'], [/^pt-/, 'tools/portal'],
     [/^(tag|file-tags|sel-tag)/, 'i-tag'], [/^sp-/, 'tools/read'], [/^voice/, 'i-mic'],
     [/^(trash|purged|sel-delete)/, 'i-trash'], [/^sel-/, 'i-select'], [/^setup-google/, 'i-user'], [/^perm/, 'i-shield']

@@ -118,14 +118,14 @@ const PdfForm = {
 ToolKit.add({
   'pdf-fill': {
     title: 'Fill a form', sub: 'Answer it as a list, or on the page.', takes: 'pdf', sample: 0, slow: 'Finding the places to fill in', one: true,
-    async prepare(job) { const f = job.files[0]; if (!job.places) { job.places = await PdfForm.places(f); job.real = job.places.some(b => b.name); job.a = Object.fromEntries(job.places.map(b => [b.id, b.kind === 'one' ? b.value === b.pick : b.value])); job.extra = 0; job.see = job.places.length ? 'list' : 'page'; job.known = await DocFill.known(); job.v.lock = false; job.v.keep = true; } },
+    async prepare(job) { const f = job.files[0]; if (!job.places) { job.places = await PdfForm.places(f); job.real = job.places.some(b => b.name); job.a = Object.fromEntries(job.places.map(b => [b.id, b.kind === 'one' ? b.value === b.pick : b.value])); job.extra = 0; job.see = job.places.length ? 'list' : 'page'; job.known = await DocFill.known(); job.v.lock = false; job.v.keep = State.data.prefs.keepDetails; } },
     own(job) {
       const n = job.places.length, list = job.see === 'list';
       ToolKit.show(`${ToolKit.head(this.title, job.files[0].name)}
         ${n ? `<div class="pq-top"><div class="tk-chips" role="group" aria-label="How to fill it">${[['list', 'As a list'], ['page', 'On the page']].map(([k, l]) => `<button type="button" class="chip${job.see === k ? ' on' : ''}" data-tk="own" data-o="see" data-v="${k}" aria-pressed="${job.see === k}">${l}</button>`).join('')}<button type="button" class="chip" data-tk="own" data-o="mine">${icon('i-user')} My details</button></div><p class="tk-hint" id="pq-say" role="status"></p></div>` : '<p class="tk-hint">No boxes were found here. Tap the page where you want to write.</p>'}
         ${list ? `<div class="pq-list">${this.list(job)}</div>` : `<div id="pq-one" class="sg-panel">${this.one(job)}</div>${PdfStage.html()}`}
         <div class="opt-row"><div style="flex:1"><div class="t">Fix the answers in place</div><div class="d">So nobody can change them afterwards</div></div><button class="switch${job.v.lock ? ' on' : ''}" role="switch" aria-checked="${job.v.lock}" aria-label="Fix the answers in place" data-tk="own" data-o="lock"><i></i></button></div>
-        <div class="opt-row"><div style="flex:1"><div class="t">Remember my name, address, phone and email</div><div class="d">On this device only. Never ID, card or account numbers.</div></div><button class="switch${job.v.keep ? ' on' : ''}" role="switch" aria-checked="${job.v.keep}" aria-label="Remember my name, address, phone and email" data-tk="own" data-o="keep"><i></i></button></div>
+        <div class="opt-row"><div style="flex:1"><div class="t">Remember my name, address, phone and email</div><div class="d">On this device only. Never ID, card or account numbers. <button type="button" class="fl-link" data-tk="own" data-o="details">See or change them</button></div></div><button class="switch${job.v.keep ? ' on' : ''}" role="switch" aria-checked="${job.v.keep}" aria-label="Remember my name, address, phone and email" data-tk="own" data-o="keep"><i></i></button></div>
         <div class="tk-foot is-held"><button class="btn btn-primary" data-tk="make" id="pq-go">Make the filled form</button></div>`);
       this.count(job); if (!list) this.stage(job);
     },
@@ -154,13 +154,14 @@ ToolKit.add({
     async act(job, o, el) {
       if (o === 'see') { job.see = el.dataset.v; return this.own(job); } if (o === 'lock' || o === 'keep') { job.v[o] = !job.v[o]; el.classList.toggle('on', job.v[o]); return el.setAttribute('aria-checked', job.v[o]); }
       if (o === 'tick') return this.tick(job, job.places.find(b => b.id === el.dataset.id));
-      if (o === 'mine') { let n = 0; for (const b of job.places) { if (job.a[b.id] || /tick|one/.test(b.kind)) continue; const k = PdfForm.key(b.label), v = k === 'date' ? PdfDraw.day() : k && job.known(k); if (v && !(b.most && String(v).length > b.most)) { job.a[b.id] = v; n++; } } const at = $('#sheet')?.scrollTop; this.own(job); if (at) $('#sheet').scrollTop = at; return toast(n ? `${PdfJobs.s(n, 'answer')} filled in. Check them.` : 'Nothing to fill in yet. Your name, address, phone and email are remembered from the next form you make.'); }
+      if (o === 'details') { const at = $('#sheet').scrollTop; PdfStage.close(); return MyDetails.open(async () => { job.known = await DocFill.known(); this.own(job); $('#sheet').scrollTop = at; }); }
+      if (o === 'mine') { let n = 0; for (const b of job.places) { if (job.a[b.id] || /tick|one/.test(b.kind)) continue; const k = PdfForm.key(b.label), v = k === 'date' ? PdfDraw.day() : k && job.known(k); if (v && !(b.most && String(v).length > b.most)) { job.a[b.id] = v; n++; } } const at = $('#sheet')?.scrollTop; this.own(job); if (at) $('#sheet').scrollTop = at; return toast(n ? `${PdfJobs.s(n, 'answer')} filled in. Check them.` : 'Nothing to fill in. Your saved details are under See or change them, below.'); }
       const b = job.places.find(b => b.id === job.sel); if (o === 'step') { const n = job.places[job.places.indexOf(b) + +el.dataset.v]; if (!n) return; job.sel = n.id; if (n.page !== PdfStage.now.at) await PdfStage.go(n.page); PdfStage.pick(n.id); PdfStage.see(n); this.show(job); return $('#pq-one [data-own]')?.focus({ preventScroll: true }); }
       if (o === 'today' && b) { job.a[b.id] = PdfDraw.day(); return this.again(job); } if (o === 'off' && b) { job.places.splice(job.places.indexOf(b), 1); delete job.a[b.id]; job.sel = null; return this.again(job); }
     },
     async run([f], v, { say }) {
       const job = ToolKit.job; await say('Writing the answers', .5); const { bytes, done, missed } = await PdfForm.write(f.bytes, job.places, job.a, { lock: v.lock }); if (!done && !v.lock) return { files: [], note: 'Nothing was filled in yet.' };
-      if (v.keep) DocFill.keep(job.places.map(b => [PdfForm.key(b.label), job.a[b.id]]).filter(([k, a]) => k && k !== 'date' && typeof a === 'string' && a.trim())); return { files: [PdfDraw.pdf(bytes, PdfDraw.name(f, '(filled)'))], note: missed.length ? `${PdfJobs.s(missed.length, 'answer')} could not be written: ${missed.slice(0, 5).join(', ')}. Use On the page to write there instead.` : '' };
+      const other = v.keep && DocFill.keep(job.places.map(b => [PdfForm.key(b.label), job.a[b.id]]).filter(([k, a]) => k && k !== 'date' && typeof a === 'string' && a.trim()), true); return { files: [PdfDraw.pdf(bytes, PdfDraw.name(f, '(filled)'))], note: other && !missed.length ? 'Your saved details were not changed. To change them, open My details in Profile.' : missed.length ? `${PdfJobs.s(missed.length, 'answer')} could not be written: ${missed.slice(0, 5).join(', ')}. Use On the page to write there instead.` : '' };
     }
   },
 

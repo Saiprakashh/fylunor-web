@@ -72,3 +72,20 @@ textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflo
 .tk-crop b[data-h="3"] { left: 100%; top: 100%; cursor: nwse-resize; }
 
 @media (prefers-reduced-motion: reduce) { .tk-wait { animation-duration: 3s; } .tk-view .tk-page { transition: none; } }
+
+/* ---------- My details (js/mydetails.js) ---------- */
+#md .cv-h { margin-top: var(--s5); }
+#md > .cv-h:first-child { margin-top: var(--s4); }
+.md-row { margin-top: var(--s3); }
+.md-row .tk-label { overflow-wrap: anywhere; }
+.md-in { position: relative; }
+#md .md-in .tk-text { padding-right: 50px; }
+#md textarea.tk-text { white-space: pre-wrap; display: block; resize: none; }
+.md-x { position: absolute; top: 0; right: 0; width: 46px; height: 46px; display: grid; place-items: center; color: var(--text-2); border-radius: 13px; }
+.md-x[hidden] { display: none; }
+.md-x svg { width: 18px; height: 18px; }
+.md-x:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+#md .md-keep { margin-top: var(--s6); border-bottom: 0; }
+.md-all { margin-top: var(--s3); display: grid; }
+.md-all .t { font-weight: 640; text-align: center; margin-bottom: var(--s2); }
+.md-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }

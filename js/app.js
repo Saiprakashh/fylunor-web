@@ -1221,6 +1221,7 @@ const ACTIONS = {
 
   /* Brand Kit */
   'brand-list'() { BrandFlow.list(); },
+  'my-details'() { MyDetails.open(); },
   'brand-new'() { BrandFlow.edit(null); },
   'brand-logo'() { BrandFlow.pickLogo(); },
   'brand-logo-clear'() { BrandFlow.clearLogo(); },

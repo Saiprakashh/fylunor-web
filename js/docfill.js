@@ -154,15 +154,23 @@ const DocFill = {
 
   /* ---------- answers worth keeping ----------
      A person's own name and address, so they are typed once. Kept on this
-     device only: not in the backup, and never a number that identifies them. */
-  KEEP: /^(your|my|company|school|shop|institute|business) /,
+     device only: not in the backup, and never a number that identifies them.
+     Only what is the same next time: "Your advice" and "Your marks" are not.
+     They are seen and changed in js/mydetails.js. */
+  KEEP: /^((your|my|company|school|shop|institute|business)( \p{L}+){0,3} (name|address|phone|phone number|email|city|town|area|website|gstin)|(your|my) (position|job))$/u,
   NEVER: /complained|applied|account|number|\bno\b|aadhaar|\bpan\b|card|password|class|roll|date|reason|salary|amount/,
   kept() { try { return JSON.parse(localStorage.getItem(this.KEPT)) || {}; } catch { return {}; } },
-  keep(values) {
-    const all = this.kept();
-    for (const [k, v] of values) { const e = this.en(k); if (v && this.KEEP.test(e) && (!this.NEVER.test(e) || /phone/.test(e))) all[k] = v; }
-    try { localStorage.setItem(this.KEPT, JSON.stringify(all)); } catch { /* private mode */ }
+  /** One name for one thing: a phone number and an email are the same in any script. */
+  own(k) { const e = this.en(k); return /phone|email/.test(e) ? e.replace(/ (number|no|id|address)$/, '') : k; },
+  /** Remembers what is not known yet. What is there stays: a form is often filled in for someone else.
+      @returns how many answers were different from what is saved */
+  keep(values, sure = State.data.prefs.keepDetails) {
+    const all = this.kept(); let other = 0;
+    if (sure) for (const [k0, v] of values) { const e = this.en(k0), k = this.own(k0); if (!v || !this.KEEP.test(e) || (this.NEVER.test(e) && !/phone/.test(e))) continue; if (!all[k]) all[k] = v; else if (all[k] !== v) other++; }
+    this.store(all); return other;
   },
+  set(k, v) { const all = this.kept(); if (String(v).trim()) all[k] = String(v).trim(); else delete all[k]; this.store(all); },
+  store(all) { try { if (Object.keys(all).length) localStorage.setItem(this.KEPT, JSON.stringify(all)); else this.forget(); } catch { /* private mode */ } },
   forget() { try { localStorage.removeItem(this.KEPT); } catch { /* nothing kept */ } },
 
   /** What can be answered already: from last time, or from the Brand Kit. */
@@ -173,7 +181,7 @@ const DocFill = {
       'company phone': biz.phone, 'company email': biz.email, 'company gstin': biz.taxId, ...this.kept()
     };
     // A phone number is the same in any script. A name is not.
-    return k => out[k] || (/phone|email/.test(this.en(k)) && out[this.en(k)]) || '';
+    return k => out[k] || out[this.own(k)] || '';
   },
 
   today() { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); },
@@ -186,19 +194,20 @@ const DocFill = {
   },
 
   /* ================= fill in the blanks ================= */
-  async ask(ed, { fresh = false } = {}) {
+  /** @param typed answers already given, when this comes back from My details */
+  async ask(ed, { fresh = false, typed = new Map() } = {}) {
     if (this.asks(ed.el).length) await this.learn(this.asks(ed.el));
     const asks = this.asks(ed.el);
     if (!asks.length) return fresh ? null : this.none(ed);
     const known = await this.known();
     if (Editor.active !== ed) return null;
-    const start = a => a.kind === 'date' ? (this.en(a.key) === 'date' ? this.today() : '') : known(a.key);
+    const start = a => typed.has(a.key) ? typed.get(a.key) : a.kind === 'date' ? (this.en(a.key) === 'date' ? this.today() : '') : known(a.key);
     const any = Object.keys(this.kept()).length > 0;
     Sheet.open(`
       <h2 id="sheet-title">Fill in the blanks</h2>
       <p class="sheet-sub">Answer what you know. Anything you leave empty stays marked in the document.</p>
       <div class="ds-form" id="fl-form">${asks.map((a, i) => `<label class="dp-label" for="fl-${i}">${esc(a.label)}</label>${this.input(a, `fl-${i}`, start(a))}`).join('')}
-        ${any ? '<p class="tiny">Your own details were kept on this device from last time. <button type="button" class="fl-link" id="fl-forget">Forget them</button></p>' : ''}
+        <p class="tiny">${any ? 'Your own details are filled in from last time.' : 'Your name and address are remembered on this device.'} <button type="button" class="fl-link" id="fl-mine">See or change them</button></p>
       </div>
       <div class="fl-go"><button type="button" class="btn btn-primary" id="fl-ok">Put them in</button>
         <button type="button" class="btn btn-ghost" id="fl-no">${fresh ? 'I will type it myself' : 'Not now'}</button></div>`);
@@ -207,18 +216,21 @@ const DocFill = {
       if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
       e.preventDefault(); const next = all[all.indexOf(e.target) + 1]; if (next) next.focus(); else $('#fl-ok').click();
     });
-    $('#fl-forget')?.addEventListener('click', e => { this.forget(); e.target.closest('p').textContent = 'Forgotten.'; for (const n of all) if (this.KEEP.test(this.en(n.dataset.k))) n.value = ''; });
+    $('#fl-mine').addEventListener('click', () => {
+      const own = new Map(asks.flatMap((a, i) => all[i].value !== start(a) || typed.has(a.key) ? [[a.key, all[i].value]] : []));
+      MyDetails.open(() => this.ask(ed, { fresh, typed: own }));
+    });
     $('#fl-no').addEventListener('click', () => Sheet.close());
     $('#fl-ok').addEventListener('click', () => {
       const kinds = new Map(asks.map(a => [a.key, a.kind]));
       const values = new Map(all.map(n => [n.dataset.k, this.dress(kinds.get(n.dataset.k), n.value, n.dataset.k)]).filter(x => x[1]));
       if (!values.size) return toast('Type at least one answer first');
-      this.keep(values);
+      const other = this.keep(values);
       if (this.spots(ed.el, this.RULES).every(s => { const r = this.rule(s.label); return !r || values.has(this.key(r[0])); })) this.rules(ed.el, k => values.get(this.key(k)) || '');
       this.fill(ed.el, values, ed);
       const left = this.asks(ed.el).length;
       Sheet.close(); ed.commit();
-      toast(left ? `${left} still to fill in` : 'All filled in');
+      toast((left ? `${left} still to fill in` : 'All filled in') + (other ? '. My details were not changed' : ''));
     });
     return true;
   },

@@ -38,7 +38,8 @@ const DEFAULT_STATE = {
     /* §56. Set once the person has been told that dictation sends their speech
        to their browser maker. Declared here so it survives the merge in load()
        and is not an undeclared key appearing out of nowhere. */
-    dictationAccepted: false
+    dictationAccepted: false,
+    keepDetails: true         // a name and address typed in a form are remembered for the next one
   }
 };
 
