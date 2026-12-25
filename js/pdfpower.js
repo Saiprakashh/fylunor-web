@@ -70,7 +70,7 @@ const PdfJobs = {
   /** "3, 4, 5, 9" → "3–5, 9" */
   span(list) { const out = []; for (const n of list) { const l = out[out.length - 1]; if (l && n === l[1] + 1) l[1] = n; else out.push([n, n]); } return out.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', '); },
   /** The words of each page, with where they are. */
-  async words(bytes) { const pdf = await PdfView.open(bytes.slice()), out = []; try { for (let i = 1; i <= pdf.numPages; i++) out.push((await (await pdf.getPage(i)).getTextContent()).items.map(t => t.str + (t.hasEOL ? '\n' : '')).join('')); } finally { PdfView.close(pdf); } return out; },
+  async words(bytes) { const pdf = await PdfView.open(bytes.slice()), out = []; try { for (let i = 1; i <= pdf.numPages; i++) out.push((await PdfView.wordsOn(await pdf.getPage(i))).items.map(t => t.str + (t.hasEOL ? '\n' : '')).join('')); } finally { PdfView.close(pdf); } return out; },
   /** Read a scan's words and put them, unseen, over the picture of them. The page looks the same. */
   async ocr(f, { all = false, most = Infinity, say = async () => {} } = {}) {
     const doc = await PdfMark.load(f.bytes), pdf = await PdfView.open(f.bytes.slice()), L = PdfDraw.L, had = await this.words(f.bytes), todo = had.map((t, i) => all || t.trim().length < 12 ? i : -1).filter(i => i >= 0), list = todo.slice(0, most); let words = 0;
@@ -164,7 +164,7 @@ ToolKit.add({
 
   'pdf-split': {
     title: 'Split', sub: 'Take pages out, or cut one PDF into many.', takes: 'pdf', sample: 0,
-    WAYS: [['take', 'Take pages out'], ['cut', 'Cut where I tap'], ['n', 'Every few pages'], ['range', 'My ranges'], ['mark', 'At bookmarks'], ['word', 'Where a word is'], ['blank', 'At blank pages'], ['size', 'By size']],
+    WAYS: [['take', 'Take pages out'], ['cut', 'Cut where I tap'], ['n', 'Every few pages'], ['range', 'My ranges'], ['mark', 'At bookmarks'], ['word', 'Where a word is'], ['blank', 'At blank pages'], ['odd', 'Odd and even'], ['size', 'By size']],
     own(job) {
       const b = PdfBoard.start(job), v = job.v; v.by ||= 'take'; v.n ||= 2; v.range ||= '1-2, 3-'; v.mb ||= 5; job.cuts ||= new Set(); job.outline ??= PdfDraw.outline(job.files[0].doc).filter(x => !x.lvl); const [f] = job.files, w = v.by;
       b.tap = w === 'cut' ? (_, i) => { if (i < b.cards.length - 1) job.cuts.has(i) ? job.cuts.delete(i) : job.cuts.add(i); this.paint(job); } : w === 'take' ? null : () => {}; b.chose = () => this.say(job);
@@ -176,7 +176,7 @@ ToolKit.add({
           range: `<input class="tk-text" data-own="range" value="${esc(v.range)}" placeholder="1-3, 4-8, 9-" aria-label="Ranges, one file for each"><p class="tk-hint">Each part between commas becomes a file.</p>`,
           size: `<label class="pb-ask">Largest file, in MB <input class="num-input" type="number" inputmode="decimal" min="0.1" step="0.1" data-own="mb" value="${v.mb}"></label>`,
           word: `<input class="tk-text" data-own="word" value="${esc(v.word || '')}" placeholder="Invoice no" aria-label="Word that starts a new file"><p class="tk-hint">A new file starts on every page that has these words, for bills or letters scanned in one go.</p>`,
-          blank: '<p class="tk-hint">Every blank page ends one file and starts the next. The blank pages are left out.</p>', cut: '<p class="tk-hint">Tap a page to cut after it. Tap it again to join.</p>', mark: ''
+          odd: '<p class="tk-hint">Two files: pages 1, 3, 5 and pages 2, 4, 6.</p>', blank: '<p class="tk-hint">Every blank page ends one file and starts the next. The blank pages are left out.</p>', cut: '<p class="tk-hint">Tap a page to cut after it. Tap it again to join.</p>', mark: ''
         }[w]}</div>
         ${PdfBoard.html()}
         ${w === 'take' ? `<div class="opt-row"><div style="flex:1"><div class="t">Each page as its own file</div></div><button class="switch${v.each ? ' on' : ''}" role="switch" aria-checked="${Boolean(v.each)}" aria-label="Each page as its own file" data-tk="own" data-o="each"><i></i></button></div><div class="opt-row"><div style="flex:1"><div class="t">Give me the other pages too</div><div class="d">As a second file</div></div><button class="switch${v.rest ? ' on' : ''}" role="switch" aria-checked="${Boolean(v.rest)}" aria-label="Give me the other pages too" data-tk="own" data-o="rest"><i></i></button></div>` : ''}
@@ -188,6 +188,7 @@ ToolKit.add({
       const { v, files: [f] } = job, n = f.pages, all = Array.from({ length: n }, (_, i) => i), by = v.by; if (by === 'cut') { const out = [[]]; for (const i of all) { out[out.length - 1].push(i); if (job.cuts.has(i) && i < n - 1) out.push([]); } return out; }
       if (by === 'n') { const k = Math.max(1, Math.round(v.n) || 1), out = []; for (let i = 0; i < n; i += k) out.push(all.slice(i, i + k)); return out; }
       if (by === 'range') try { return v.range.split(/[,;]+/).filter(s => s.trim()).map(s => PdfDraw.pages(s.trim(), n)); } catch { return []; }
+      if (by === 'odd') return [all.filter(i => i % 2 === 0), all.filter(i => i % 2)].filter(p => p.length);
       if (by === 'mark') { const at = [...new Set([0, ...job.outline.map(b => b.at)])].sort((a, b) => a - b); return at.map((a, i) => all.slice(a, at[i + 1] ?? n)); }
       return null;
     },
@@ -206,13 +207,13 @@ ToolKit.add({
       if (o === 'by') job.v.by = el.dataset.v; else job.v[o] = !job.v[o]; const at = $('#pb-grid').scrollTop; this.own(job); $('#pb-grid').scrollTop = at;
     },
     async run([f], v, { say }) {
-      const job = ToolKit.job, base = ToolKit.base(f.name), all = Array.from({ length: f.pages }, (_, i) => i), make = async (list, name) => PdfDraw.pdf(await PdfMark.pick(f.bytes, list), `${name}.pdf`);
+      const job = ToolKit.job, base = ToolKit.base(f.name), all = Array.from({ length: f.pages }, (_, i) => i), make = async (list, name) => PdfDraw.pdf(await PdfMark.pick(f.bytes, list, f.doc), `${name}.pdf`);
       if (v.by === 'take') {
         const list = this.chosen(job).map(i => i - 1), out = []; if (v.each) for (const [k, i] of list.entries()) { await say(`Page ${i + 1}`, k / list.length); out.push(await make([i], `${base} page ${i + 1}`)); } else out.push(await make(list, `${base} page${list.length > 1 ? 's' : ''} ${PdfJobs.span(list.map(i => i + 1)).replace(/–/g, '-').slice(0, 60)}`));
         const rest = all.filter(i => !list.includes(i)); if (v.rest && rest.length) out.push(await make(rest, `${base} the rest`)); return out;
       }
-      if (v.by === 'size') return ToolKit.T['pdf-cut'].run([f], { by: 'size', mb: Math.max(.05, +v.mb || 5) }, { say });
-      let parts = this.parts(job), names = null;
+      if (v.by === 'size') return PageKit.bySize(f, Math.max(.05, +v.mb || 5), say);
+      let parts = this.parts(job), names = null; if (v.by === 'odd') names = ['odd pages', 'even pages'];
       if (v.by === 'mark') { const t = new Map(job.outline.map(b => [b.at, b.t])); names = parts.map(p => t.get(p[0]) || 'Start'); }
       if (v.by === 'word') {
         const q = String(v.word || '').trim().toLowerCase().replace(/\s+/g, ' '); if (!q) throw new Error('Type the words that start a new file.'); await say('Reading the pages', .1); const text = (await PdfJobs.words(f.bytes)).map(t => t.replace(/\s+/g, ' ')), hit = text.map(t => t.toLowerCase().includes(q)); if (!text.some(t => t.trim())) throw new Error('This PDF is made of pictures, so its words cannot be found yet. Use Make searchable first.'); if (!hit.some(Boolean)) return { files: [], note: `“${v.word.trim()}” is not on any page.` };
@@ -220,7 +221,7 @@ ToolKit.add({
       }
       if (v.by === 'blank') { const pdf = await PdfView.open(f.bytes.slice()); parts = [[]]; try { for (const i of all) { await say(`Looking at page ${i + 1}`, i / f.pages * .7); if (PdfDraw.ink((await PdfView.renderPage(pdf, i + 1, { targetWidth: 240 })).canvas) <= .004) parts.push([]); else parts[parts.length - 1].push(i); } } finally { PdfView.close(pdf); } parts = parts.filter(p => p.length); if (parts.length < 2) return { files: [], note: 'There is no blank page between the pages of this file.' }; }
       if (parts.length > 500) throw new Error('That would make more than 500 files. Choose more pages in each.'); const out = [], wide = String(parts.length).length, clean = s => s.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70);
-      for (const [i, p] of parts.entries()) { await say(`File ${i + 1} of ${parts.length}`, i / parts.length); const a = p[0] + 1, b = p[p.length - 1] + 1; out.push(await make(p, names ? `${String(i + 1).padStart(wide, '0')} ${clean(names[i])}` : `${base} ${a === b ? `page ${a}` : `pages ${a}-${b}`}`)); }
+      for (const [i, p] of parts.entries()) { await say(`File ${i + 1} of ${parts.length}`, i / parts.length); const a = p[0] + 1, b = p[p.length - 1] + 1; out.push(await make(p, v.by === 'odd' ? `${base} ${names[i]}` : names ? `${String(i + 1).padStart(wide, '0')} ${clean(names[i])}` : `${base} ${a === b ? `page ${a}` : `pages ${a}-${b}`}`)); }
       return out;
     }
   }
@@ -335,7 +336,7 @@ ToolKit.add({
         if (o.as === 'jpeg' || o.as === 'png') { const pdf = await PdfView.open(b), n = pdf.numPages; try { for (let p = 1; p <= n; p++) { await tell(`Page ${p} of ${n}`, p / n); let c = (await PdfView.renderPage(pdf, p, { dpi: 170 })).canvas; if (v.grey && own) c = toGrayCanvas(c); out.push({ name: `${base}${n > 1 ? ` page ${String(p).padStart(String(n).length, '0')}` : ''}.${o.as === 'png' ? 'png' : 'jpg'}`, kind: 'image', blob: await canvasBlob(c, `image/${o.as}`, .9) }); } } finally { PdfView.close(pdf); } continue; }
         if (o.flat) b = new Uint8Array((await PdfMark.flatten(b)).bytes);
         if (o.words) { const r = await PdfJobs.ocr({ bytes: b }, { most: State.limit('ocrPages'), say: tell }); if (r.read) b = r.bytes; if (r.left) notes.push(`${PdfJobs.s(r.left, 'page')} of ${f.name} not read: the free plan reads ${FREE_LIMITS.ocrPages} at a time.`); }
-        if (o.paper) { const d = await PdfMark.load(b), sizes = new Set(d.getPages().map(p => { const { w, h } = PdfMark.view(p); return [w, h].map(Math.round).sort().join(); })); if (sizes.size > 1) { b = new Uint8Array(await (await ToolKit.T['pdf-size'].run([{ name: f.name, bytes: b, pages: d.getPageCount() }], { paper: 'a4', way: '', fit: 'fit', edge: 0 }, { say: async () => {} }))[0].blob.arrayBuffer()); notes.push(`${f.name} had pages of different sizes. They are all A4 now.`); } }
+        if (o.paper) { const d = await PdfMark.load(b), sizes = new Set(d.getPages().map(p => { const { w, h } = PdfMark.view(p); return [w, h].map(Math.round).sort().join(); })); if (sizes.size > 1) { b = new Uint8Array(await (await ToolKit.T['pdf-size'].run([{ name: f.name, bytes: b, pages: d.getPageCount() }], { paper: 'a4', way: '', fit: 'fit', edge: 0, which: 'all', quiet: true }, { say: async () => {} })).files[0].blob.arrayBuffer()); notes.push(`${f.name} had pages of different sizes. They are all A4 now.`); } }
         if (o.clear) b = new Uint8Array(await (await ToolKit.T['pdf-details'].run([{ name: f.name, bytes: b }], { clear: true }))[0].blob.arrayBuffer());
         if (o.top) { const r = await PdfCompress.under(b, o.top * 1048576, { grey: own && v.grey, say: tell }); b = r.bytes; if (!r.ok) notes.push(`${f.name} could only be brought down to ${humanSize(b.length)}.`); } else if (own && v.grey) b = (await PdfCompress.level(b, 'good', { grey: true })).bytes; else if (o.tight) b = (await PdfCompress.level(b, 'same')).bytes;
         out.push(PdfDraw.pdf(b, `${base}${{ web: ' for upload', mail: ' for email', chat: ' to send', print: ' for printing', keep: ' to keep' }[v.for] || ' export'}.pdf`));

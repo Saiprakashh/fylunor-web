@@ -119,6 +119,14 @@ const PdfView = {
     }
   },
 
+  /** The words that can be seen. A page cut by its crop box still holds the rest. */
+  async wordsOn(page, o) {
+    const got = await page.getTextContent(o), [a, b, c, d] = page.view, whole = i => { if (!i.transform) return true; const [p, q, , , x, y] = i.transform, l = Math.hypot(p, q) || 1, mx = x + (i.width || 0) / 2 * p / l, my = y + (i.width || 0) / 2 * q / l; return mx > a - 2 && mx < c + 2 && my > b - 2 && my < d + 2; };
+    if (got.items.every(whole)) return got; let last = null; const items = [];
+    for (const i of got.items) { if (whole(i)) items.push(last = i.type ? i : { ...i }); else if (i.hasEOL && last && !last.type) last.hasEOL = true; }
+    return { ...got, items };
+  },
+
   /**
    * Embedded text page by page, if the PDF has a text layer. Empty for scans.
    *
@@ -134,7 +142,7 @@ const PdfView = {
       const pages = [];
       for (let i = 1; i <= Math.min(pdf.numPages, most); i++) {
         const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
+        const content = await this.wordsOn(page);
         // pdf.js emits per-run items; hasEOL marks a line break
         let line = '';
         const lines = [];
@@ -167,7 +175,7 @@ const PdfView = {
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const vp = page.getViewport({ scale: 1 });
-        const content = await page.getTextContent();
+        const content = await this.wordsOn(page);
         const items = [];
         for (const it of content.items) {
           const str = it.str;
@@ -273,7 +281,7 @@ const PdfView = {
            text that close is clipped or forces the whole page to be scaled
            down. 14 points is a shade under 5mm. */
         const vp = page.getViewport({ scale: 1 });
-        const content = await page.getTextContent();
+        const content = await this.wordsOn(page);
         let closest = Infinity;
         for (const it of content.items) {
           if (!it.str?.trim()) continue;

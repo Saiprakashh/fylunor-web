@@ -132,16 +132,22 @@ const TOOL_CATEGORIES = [
     short: 'PDF pages', say: 'Cut, turn and lay out the pages',
     tools: [
       { id: 'pdf-crop',      label: 'Crop pages',      icon: 'i-crop', find: 'trim margin cut edges' },
-      { id: 'pdf-turn',      label: 'Turn pages',      icon: 'i-turn-r', find: 'rotate' },
-      { id: 'pdf-size',      label: 'Page size',       icon: 'i-pagesetup', find: 'resize a4 letter scale' },
+      { id: 'pdf-turn',      label: 'Turn pages',      icon: 'i-turn-r', find: 'rotate sideways upside down' },
       { id: 'pdf-cut',       label: 'Split into files', icon: 'i-split', find: 'bookmark size every ranges burst' },
-      { id: 'pdf-nup',       label: 'Pages per sheet', icon: 'i-columns', find: 'n-up 2 in 1 4 in 1 handout save paper' },
-      { id: 'pdf-booklet',   label: 'Booklet',         icon: 'i-book', find: 'fold print brochure imposition' },
-      { id: 'pdf-poster',    label: 'Poster',          icon: 'i-board', find: 'large tile enlarge' },
+      { id: 'pdf-nup',       label: 'Pages per sheet', icon: 'i-columns', find: 'n-up 2 in 1 4 in 1 handout save paper tickets cards copies notes' },
+      { id: 'pdf-halve',     label: 'Split double pages', icon: 'i-book', find: 'book scan two pages spread half left right cut in two' },
+      { id: 'pdf-straight',  label: 'Straighten pages', icon: 'i-align-j', find: 'crooked tilt deskew scan slant' },
+      { id: 'pdf-size',      label: 'Page size',       icon: 'i-pagesetup', find: 'resize a4 letter scale' },
+      { id: 'pdf-margin',    label: 'Add margins',     icon: 'i-frame', find: 'binding holes gutter notes border white space' },
+      { id: 'pdf-booklet',   label: 'Booklet',         icon: 'i-book', find: 'fold print brochure imposition signature' },
+      { id: 'pdf-poster',    label: 'Poster',          icon: 'i-board', find: 'large tile enlarge a0 a1 a2 plan drawing' },
       { id: 'pdf-mix',       label: 'Mix two PDFs',    icon: 'i-merge', find: 'alternate interleave fronts backs scan' },
-      { id: 'pdf-order',     label: 'Reverse order',   icon: 'i-sort' },
+      { id: 'pdf-long',      label: 'One long page',   icon: 'i-rows', find: 'join stitch scroll continuous single' },
+      { id: 'pdf-swap',      label: 'Replace pages',   icon: 'i-convert', find: 'swap change new page corrected' },
+      { id: 'pdf-order',     label: 'Change the order', icon: 'i-sort', find: 'reverse last first move duplex fronts backs copies' },
       { id: 'pdf-blank-add', label: 'Add blank pages', icon: 'i-blank', find: 'insert empty' },
-      { id: 'pdf-blank-off', label: 'Remove blank pages', icon: 'i-trash', find: 'delete empty' }
+      { id: 'pdf-blank-off', label: 'Remove blank pages', icon: 'i-trash', find: 'delete empty' },
+      { id: 'pdf-same',      label: 'Remove repeated pages', icon: 'i-copy', find: 'duplicate double twice same' }
     ]
   },
   {

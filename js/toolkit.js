@@ -12,6 +12,7 @@
  *   takes: 'pdf'|'image'|'doc'|'sheet'|'any', many, two, min
  *   fields(job)            [{ id, type, label, … , when(v) }], or a list
  *   sample                 how many pages the picture needs; 0 for no picture
+ *   views(job), named(job) how many pictures there are to turn through (job.at), and what to call this one
  *   run(files, v, ctx)     files [{ name, bytes, blob }] → [{ name, blob, kind }] or { files, note }
  *   own(job)               a screen of the tool's own, in place of fields and picture
  *   pro                    a part of Pro that has to be on; one: an own() screen that works on a single file
@@ -126,7 +127,7 @@ const ToolKit = {
     this.setting = true;
     this.show(`
       ${this.head(def.title, this.about())}
-      ${def.sample ? '<div class="tk-view" id="tk-view" aria-live="polite"><div class="tk-wait"></div></div>' : ''}
+      ${def.sample ? '<div class="tk-view" id="tk-view" aria-live="polite"><div class="tk-wait"></div></div>' : ''}${def.views ? '<div class="ps-bar tk-pager" id="tk-pager" hidden></div>' : ''}
       <div id="tk-fields">${this.form()}</div>
       <div class="tk-foot is-held"><button class="btn btn-primary" data-tk="make">${esc(def.go || 'Make it')}</button></div>`);
     if (def.sample) this.look(0);
@@ -161,11 +162,16 @@ const ToolKit = {
     this.timer = setTimeout(async () => {
       const box = $('#tk-view'); if (!box || job !== this.job) return; box.classList.add('is-busy');
       try {
-        const out = await job.def.show?.(job) || await this.sample(job); if (turn !== job.turn || job !== this.job || !$('#tk-view')) return;
+        this.pager(job); const out = await job.def.show?.(job) || await this.sample(job); if (turn !== job.turn || job !== this.job || !$('#tk-view')) return;
         box.classList.toggle('is-free', Boolean(out.classList?.contains('tk-free')));
         if (out.classList?.contains('tk-free')) { const at = box.firstElementChild?.scrollTop || 0; box.replaceChildren(out); out.scrollTop = at; } else if (typeof out === 'string') { box.innerHTML = `<p class="tk-none">${esc(out)}</p>`; } else { out.className = 'tk-page'; box.replaceChildren(out); job.def.over?.(job, box, out); }
-      } catch (err) { if (turn === job.turn && $('#tk-view')) box.innerHTML = `<p class="tk-none">${esc(err.message || 'This cannot be shown.')}</p>`; } finally { if (turn === job.turn) box.classList.remove('is-busy'); }
+      } catch (err) { if (turn === job.turn && $('#tk-view')) box.innerHTML = `<p class="tk-none">${esc(err.message || 'This cannot be shown.')}</p>`; } finally { if (turn === job.turn) { box.classList.remove('is-busy'); this.pager(job); } }
     }, wait);
+  },
+  pager(job) {
+    const el = $('#tk-pager'); if (!el) return; const n = job.def.views(job), i = job.at = Math.max(0, Math.min(job.at || 0, n - 1)), say = job.def.named?.(job); el.hidden = n < 2 && !say;
+    if (!el.firstChild) el.innerHTML = `<button type="button" data-tk="turn" data-v="-1" aria-label="The one before">${icon('i-chev')}</button><span role="status"></span><button type="button" data-tk="turn" data-v="1" aria-label="The next one">${icon('i-chev')}</button>`;
+    const [a, t, b] = el.children; a.disabled = !i; b.disabled = i >= n - 1; a.hidden = b.hidden = n < 2; t.textContent = say || `Page ${i + 1} of ${n}`;
   },
   async sample(job) {
     const { def } = job, pages = typeof def.sample === 'function' ? def.sample(job.v) : def.sample;
@@ -186,7 +192,7 @@ const ToolKit = {
     try {
       await say('Starting', .02);
       const got = await def.run(job.files, job.v, { say, sample: false }); if (job !== this.job || !here()) return;
-      job.out = Array.isArray(got) ? { files: got } : got; if (def.finish) return def.finish(job); this.done();
+      job.out = Array.isArray(got) ? { files: got } : got; if (def.takes === 'pdf' && job.out.files?.some(f => f.kind === 'pdf') && job.files.some(f => f.bytes && PdfJobs.signed(f.bytes))) job.out.note = `${job.out.note || ''} The PDF you chose is signed digitally. A changed copy does not carry that signature, so keep the first one too.`.trim(); if (def.finish) return def.finish(job); this.done();
     } catch (err) {
       console.warn(err); if (job !== this.job || !here()) return;
       this.show(`${this.head('That did not work', err.message || 'Something went wrong. Your file has not been changed.')}<div class="tk-foot">${def.fields || def.own ? '<button class="btn btn-ghost" data-tk="back">Change the settings</button>' : ''}<button class="btn btn-quiet" data-act="close-sheet">Close</button></div>`);
@@ -266,6 +272,7 @@ const ToolKit = {
       case 'flip': v[k] = !v[k]; def.changed?.(this.job, k); this.redraw(); return this.look(60);
       case 'up': case 'down': { const j = a === 'up' ? i - 1 : i + 1; [files[i], files[j]] = [files[j], files[i]]; this.redraw(); return this.look(60); }
       case 'pic': { const f = await pickFile('image/*'); if (!f) return; v[k] = await this.png(f); this.redraw(); return this.look(0); }
+      case 'turn': this.job.at = (this.job.at || 0) + +b.dataset.v; this.pager(this.job); return this.look(0);
       case 'make': return this.make();
       case 'back': return this.setUp();
       case 'keep': return this.keep();

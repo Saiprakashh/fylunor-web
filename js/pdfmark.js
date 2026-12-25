@@ -394,29 +394,31 @@ const PdfMark = {
    *             is copied, and { blank: true } adds an empty page
    */
   async arrange(bytes, plan) {
-    const L = this.lib, N = s => L.PDFName.of(s), doc = await this.load(bytes), was = doc.getPages();
-    /* Size, turn and resources may be written once on a shared parent. A page
-       that moves would leave them behind, so each is given its own first. */
-    for (const p of was) for (const k of ['MediaBox', 'CropBox', 'Resources', 'Rotate']) {
-      const v = p.node.getInheritableAttribute(N(k));
-      if (v && !p.node.has(N(k))) p.node.set(N(k), v);
-    }
+    const L = this.lib, doc = await this.load(bytes), was = this.own(doc);
     const used = new Set(), want = [];
     for (const step of plan) {
       let page;
-      if (step.blank) { const like = was[step.like ?? 0].getSize(); page = L.PDFPage.create(doc); page.setSize(like.width, like.height); }
-      else if (used.has(step.from)) [page] = await doc.copyPages(doc, [step.from]);
+      if (step.blank) { const like = this.view(was[step.like ?? 0]); page = L.PDFPage.create(doc); page.setSize(like.w, like.h); }
+      else if (used.has(step.from)) page = PdfMove.twin(doc, was[step.from], true);
       else { page = was[step.from]; used.add(step.from); }
       if (step.turn) page.setRotation(L.degrees((((page.getRotation().angle + step.turn) % 360) + 360) % 360));
       want.push(page);
     }
     const gone = was.filter((_, i) => !used.has(i));
-    for (let i = doc.getPageCount() - 1; i >= 0; i--) doc.removePage(i);
-    want.forEach((p, i) => doc.insertPage(i, p));
-    for (const p of gone) this.forget(doc, p);
-    if (gone.length) this.prune(doc);
+    this.order(doc, want);
+    if (gone.length) { this.marksOf(doc); for (const p of gone) this.forget(doc, p); this.prune(doc); }
     return this.bytes(doc);
   },
+  /** Size, turn and resources may be written once on a shared parent. A page
+      that moves would leave them behind, so each is given its own first. */
+  own(doc) {
+    const N = s => this.lib.PDFName.of(s), all = doc.getPages();
+    for (const p of all) for (const k of ['MediaBox', 'CropBox', 'Resources', 'Rotate']) { const v = p.node.getInheritableAttribute(N(k)); if (v && !p.node.has(N(k))) p.node.set(N(k), v); }
+    return all;
+  },
+  order(doc, pages) { for (let i = doc.getPageCount() - 1; i >= 0; i--) doc.removePage(i); pages.forEach((p, i) => doc.insertPage(i, p)); },
+  /** Bookmarks to pages that are no longer there are let go; the others are kept. */
+  marksOf(doc) { if (doc.catalog.get(this.lib.PDFName.of('Outlines'))) PdfDraw.setOutline(doc, PdfDraw.outline(doc)); },
   /** A removed page, and any form boxes that were only on it. */
   forget(doc, page) {
     const L = this.lib, N = s => L.PDFName.of(s), boxes = new Set();
@@ -434,10 +436,14 @@ const PdfMark = {
     doc.context.delete(page.ref);
   },
 
-  /** Chosen pages as a file of their own. */
-  async pick(bytes, list) {
-    const src = await this.load(bytes), out = await this.lib.PDFDocument.create();
+  /** Chosen pages as a file of their own, with the bookmarks that belong to them. A form stays one that can be filled.
+      @param src the same file already open, when many are cut from it */
+  async pick(bytes, list, src = null) {
+    src ||= await this.load(bytes); const N = s => this.lib.PDFName.of(s);
+    if (bytes && src.catalog.lookup(N('AcroForm'))?.lookup?.(N('Fields'))?.size?.()) return this.arrange(bytes, list.map(from => ({ from })));
+    const out = await this.lib.PDFDocument.create(), marks = src.catalog.get(N('Outlines')) ? PdfDraw.outline(src) : [];
     (await out.copyPages(src, list)).forEach(p => out.addPage(p));
+    if (marks.length) PdfDraw.setOutline(out, marks.filter(b => list.includes(b.at)).map(b => ({ ...b, at: list.indexOf(b.at) })));
     return this.bytes(out);
   },
 

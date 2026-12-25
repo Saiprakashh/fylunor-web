@@ -39,7 +39,7 @@ const DocFromPdf = {
   /* ================= what is on one page ================= */
   async page(lib, p) {
     const vp = p.getViewport({ scale: 1 }), H = vp.height, W = vp.width;
-    const [ops, content, tree, notes] = await Promise.all([p.getOperatorList(), p.getTextContent({ includeMarkedContent: true }), p.getStructTree().catch(() => null), p.getAnnotations().catch(() => [])]);
+    const [ops, content, tree, notes] = await Promise.all([p.getOperatorList(), PdfView.wordsOn(p, { includeMarkedContent: true }), p.getStructTree().catch(() => null), p.getAnnotations().catch(() => [])]);
     const links = notes.filter(a => a.subtype === 'Link' && /^(https?:|mailto:|tel:)/i.test(a.url || a.unsafeUrl || '')).map(a => ({ r: a.rect, url: a.url || a.unsafeUrl }));
 
     const faces = new Map(), face = name => {

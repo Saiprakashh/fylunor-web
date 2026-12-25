@@ -1,6 +1,6 @@
-/* Fylunor — the PDF tools: crop, header and footer, filing numbers, watermark,
- * several pages on a sheet, booklet, poster, page size, letterhead, splitting,
- * mixing, blank pages, details, bookmarks, pictures, text, tables and repair.
+/* Fylunor — the PDF tools: header and footer, filing numbers, watermark, letterhead,
+ * details, bookmarks, pictures, text, tables and repair. Tools that move, cut and
+ * lay out pages are in js/pdfpages.js.
  *
  * Every tool draws in the page "as seen": top left is 0,0 however the page is
  * turned inside the file. Words stay words wherever the PDF fonts allow it.
@@ -44,12 +44,19 @@ const PdfDraw = {
     const b = g.measureText(text), l = Math.max(1, b.actualBoundingBoxLeft + 1), w = l + Math.max(b.width, b.actualBoundingBoxRight) + 1, h = Math.max(size * 1.6, 2 * Math.max(b.actualBoundingBoxAscent, b.actualBoundingBoxDescent) + 2); c.width = Math.ceil(w * z); c.height = Math.ceil(h * z); g = c.getContext('2d'); g.scale(z, z); g.font = font; g.fillStyle = colour; g.textBaseline = 'middle'; g.fillText(text, l, h / 2);
     const im = await doc.embedPng(await (await canvasBlob(c, 'image/png')).arrayBuffer()); return { ref: im.ref, w, h };
   },
-  /** A page of one file, to be drawn on a page of another: upright, 0,0 at the bottom left. */
+  /** A page of one file, to be drawn on a page of another: upright, 0,0 at the bottom left.
+      Written by hand, because pdf-lib brings the fonts and pictures over again for every page. */
   async leaf(doc, page) {
-    const b = page.getCropBox(), { turn, w, h } = PdfMark.view(page), { x, y, width: W, height: H } = b;
+    const L = this.L, N = k => L.PDFName.of(k), b = page.getCropBox(), { turn, w, h } = PdfMark.view(page), { x, y, width: W, height: H } = b, src = page.node.context;
     const m = turn === 90 ? [0, -1, 1, 0, -y, W + x] : turn === 180 ? [-1, 0, 0, -1, x + W, y + H] : turn === 270 ? [0, 1, -1, 0, y + H, -x] : [1, 0, 0, 1, -x, -y];
-    if (!page.node.Contents()) return { w, h, ref: null };
-    return { w, h, ref: (await doc.embedPage(page, { left: x, bottom: y, right: x + W, top: y + H }, m)).ref };
+    const all = page.node.Contents(), streams = all instanceof L.PDFArray ? all.asArray().map(r => src.lookup(r)).filter(Boolean) : all ? [all] : []; if (!streams.length) return { w, h, ref: null };
+    doc.fyLeaf ||= new Map(); const had = doc.fyLeaf.get(page.node); if (had) return had;
+    doc.fyFrom ||= new Map(); let copy = doc.fyFrom.get(src); if (!copy) doc.fyFrom.set(src, copy = L.PDFObjectCopier.for(src, doc.context));
+    const res = page.node.Resources(), group = page.node.get(N('Group')), head = { Type: 'XObject', Subtype: 'Form', FormType: 1, BBox: [x, y, x + W, y + H], Matrix: m }; let form;
+    if (streams.length === 1 && streams[0] instanceof L.PDFRawStream) { form = L.PDFRawStream.of(doc.context.obj(head), streams[0].contents); for (const k of ['Filter', 'DecodeParms']) { const v = streams[0].dict.get(N(k)); if (v) form.dict.set(N(k), copy.copy(v)); } }
+    else { const parts = streams.map(s => s instanceof L.PDFRawStream ? L.decodePDFRawStream(s).decode() : s.getUnencodedContents()), one = new Uint8Array(parts.reduce((n, p) => n + p.length + 1, 0)); let at = 0; for (const p of parts) { one.set(p, at); at += p.length; one[at++] = 10; } form = doc.context.flateStream(one, head); }
+    if (res) form.dict.set(N('Resources'), copy.copy(res)); if (group) form.dict.set(N('Group'), copy.copy(group));
+    const leaf = { w, h, ref: doc.context.register(form) }; doc.fyLeaf.set(page.node, leaf); return leaf;
   },
   /** Put a leaf in a box given from the top left of a page that is not turned. */
   lay(page, leaf, { x, y, w, h }, { fill = false, clip = true, under = false, doc } = {}) {
@@ -58,7 +65,7 @@ const PdfDraw = {
   },
   line(page, x, y, w, h, grey = .75) { const L = this.L, H = page.getHeight(); page.pushOperators(L.pushGraphicsState(), L.setLineWidth(.5), L.setStrokingRgbColor(grey, grey, grey), L.rectangle(x, H - y - h, w, h), L.stroke(), L.popGraphicsState()); },
   /** With answers and marks drawn in, because a page laid on another page leaves them behind. */
-  async flat(f) { const src = await PdfMark.load(f.bytes); return src.catalog.get(this.L.PDFName.of('AcroForm')) || src.getPages().some(p => p.node.get(this.L.PDFName.of('Annots'))) ? PdfMark.load((await PdfMark.flatten(f.bytes)).bytes) : src; },
+  async flat(f) { const N = k => this.L.PDFName.of(k), src = await PdfMark.load(f.bytes), drawn = p => p.node.Annots?.()?.asArray?.().some(r => { const a = src.context.lookup(r); return a && a.lookup?.(N('Subtype')) !== N('Link'); }); return src.catalog.get(N('AcroForm')) || src.getPages().some(drawn) ? PdfMark.load((await PdfMark.flatten(f.bytes)).bytes) : src; },
 
   /** "1-3, 5, 9-" → page places from 0 */
   pages(text, n) {
@@ -82,123 +89,6 @@ const PdfDraw = {
     write(root); ctx.assign(root.ref, ctx.obj({ Type: 'Outlines', First: root.kids[0].ref, Last: root.kids[root.kids.length - 1].ref, Count: all(root) })); doc.catalog.set(N('Outlines'), root.ref); doc.catalog.set(N('PageMode'), N('UseOutlines'));
   }
 };
-
-/* =========================================================
-   Pages
-   ========================================================= */
-ToolKit.add({
-  'pdf-crop': {
-    title: 'Crop pages', sub: 'Cut away the edges, on one page or on all.', takes: 'pdf', sample: 1, go: 'Crop',
-    fields: [{ type: 'note', label: 'Drag the corners to what should stay.' }, { id: 'auto', type: 'switch', label: 'Find the white edges for me', hint: 'Every page is cut close to what is on it' }, ...PdfDraw.WHICH],
-    async show(job) { if (job.page) return job.page; const pdf = await PdfView.open(job.files[0].bytes.slice()); try { return job.page = (await PdfView.renderPage(pdf, 1, { targetWidth: 520 })).canvas; } finally { PdfView.close(pdf); } },
-    over(job, box, page) {
-      const v = job.v; v.box ||= [.06, .06, .88, .88]; if (v.auto) return; box.insertAdjacentHTML('beforeend', '<div class="tk-crop no-swipe" id="tk-crop"><b data-h="0"></b><b data-h="1"></b><b data-h="2"></b><b data-h="3"></b></div>');
-      const el = $('#tk-crop'), draw = () => { const [x, y, w, h] = v.box; Object.assign(el.style, { left: `${page.offsetLeft + x * page.offsetWidth}px`, top: `${page.offsetTop + y * page.offsetHeight}px`, width: `${w * page.offsetWidth}px`, height: `${h * page.offsetHeight}px` }); }; draw();
-      el.onpointerdown = e => {
-        e.preventDefault(); el.setPointerCapture(e.pointerId); const h = e.target.dataset.h, [x, y, w, k] = v.box, sx = e.clientX, sy = e.clientY, hold = (n, a, b) => Math.min(b, Math.max(a, n));
-        el.onpointermove = m => { const dx = (m.clientX - sx) / page.offsetWidth, dy = (m.clientY - sy) / page.offsetHeight; if (h === undefined) v.box = [hold(x + dx, 0, 1 - w), hold(y + dy, 0, 1 - k), w, k]; else { const l = h % 2 === 0, t = h < 2, x1 = l ? hold(x + dx, 0, x + w - .05) : x, y1 = t ? hold(y + dy, 0, y + k - .05) : y, x2 = l ? x + w : hold(x + w + dx, x + .05, 1), y2 = t ? y + k : hold(y + k + dy, y + .05, 1); v.box = [x1, y1, x2 - x1, y2 - y1]; } draw(); };
-        el.onpointerup = el.onpointercancel = () => { el.onpointermove = null; };
-      };
-    },
-    async run([f], v, { say }) {
-      const doc = await PdfMark.load(f.bytes), list = PdfDraw.which(v, f.pages), pages = doc.getPages(), pdf = v.auto ? await PdfView.open(f.bytes.slice()) : null; let done = 0;
-      try {
-        for (const i of list) {
-          const p = pages[i], { w, h, m } = PdfMark.view(p); let box = (v.box || [.06, .06, .88, .88]).map((n, k) => n * (k % 2 ? h : w));
-          if (pdf) { await say(`Looking at page ${i + 1}`, i / f.pages); const e = PdfDraw.edges((await PdfView.renderPage(pdf, i + 1, { targetWidth: 300 })).canvas); if (!e) continue; const g = 9; box = [Math.max(0, e[0] * w - g), Math.max(0, e[1] * h - g)]; box.push(Math.min(w, e[2] * w + g) - box[0], Math.min(h, e[3] * h + g) - box[1]); }
-          const [a, b, c, d] = PdfMark.rect(m, box); p.setCropBox(a, b, c - a, d - b); done++;
-        }
-      } finally { PdfView.close(pdf); }
-      return { files: [PdfDraw.pdf(await PdfMark.bytes(doc), PdfDraw.name(f, 'cropped'))], note: `${done} page${done === 1 ? '' : 's'} cropped. What was cut is hidden, not erased. To remove something private, use Black out words.` };
-    }
-  },
-  'pdf-nup': {
-    title: 'Pages per sheet', sub: 'Put several pages on one sheet, to save paper.', takes: 'pdf', sample: v => +v.per || 4,
-    fields: [{ id: 'per', type: 'pick', label: 'Pages on each sheet', options: [[2, '2'], [4, '4'], [6, '6'], [8, '8'], [9, '9'], [16, '16']] }, { id: 'paper', type: 'pick', label: 'Paper', options: [['a4', 'A4'], ['a3', 'A3'], ['letter', 'Letter'], ['legal', 'Legal']] }, { id: 'down', type: 'pick', label: 'Order', options: [['', 'Across, then down'], ['1', 'Down, then across']] }, { id: 'line', type: 'switch', label: 'A line around each page', value: true }, { id: 'gap', type: 'range', label: 'Space between', min: 0, max: 30, value: 8, say: n => `${n} pt` }],
-    async run([f], v, { say }) {
-      const src = await PdfDraw.flat(f), out = await PdfDraw.L.PDFDocument.create(), pages = src.getPages(), n = +v.per, one = PdfMark.view(pages[0]), paper = PdfDraw.PAPER[v.paper], M = 18, gap = +v.gap; let best = null;
-      for (const [W, H] of [paper, [paper[1], paper[0]]]) for (let c = 1; c <= n; c++) if (n % c === 0) { const r = n / c, w = (W - 2 * M - gap * (c - 1)) / c, h = (H - 2 * M - gap * (r - 1)) / r, k = Math.min(w / one.w, h / one.h); if (w > 0 && h > 0 && (!best || k > best.k + 1e-6)) best = { k, W, H, c, r, w, h }; }
-      for (let i = 0; i < pages.length; i += n) { await say(`Sheet ${i / n + 1}`, i / pages.length); const s = out.addPage([best.W, best.H]); for (let j = 0; j < n && i + j < pages.length; j++) { const c = v.down ? Math.floor(j / best.r) : j % best.c, r = v.down ? j % best.r : Math.floor(j / best.c), leaf = await PdfDraw.leaf(out, pages[i + j]), box = { x: M + c * (best.w + gap), y: M + r * (best.h + gap), w: best.w, h: best.h }; PdfDraw.lay(s, leaf, box); if (v.line) { const k = Math.min(box.w / leaf.w, box.h / leaf.h); PdfDraw.line(s, box.x + (box.w - leaf.w * k) / 2, box.y + (box.h - leaf.h * k) / 2, leaf.w * k, leaf.h * k); } } }
-      return [PdfDraw.pdf(await out.save(), PdfDraw.name(f, `${n} on a sheet`))];
-    }
-  },
-  'pdf-booklet': {
-    title: 'Booklet', sub: 'Pages put in order for printing, folding and stapling.', takes: 'pdf', sample: 4,
-    fields: [{ id: 'paper', type: 'pick', label: 'Paper to print on', options: [['a4', 'A4 folded to A5'], ['a3', 'A3 folded to A4'], ['letter', 'Letter folded']] }, { id: 'side', type: 'pick', label: 'Opens from', options: [['', 'The right, like English'], ['1', 'The left, like Urdu']] }, { type: 'note', label: 'Print on both sides and turn on the short edge. Then fold the pile down the middle.' }],
-    async run([f], v, { say }) {
-      const src = await PdfDraw.flat(f), out = await PdfDraw.L.PDFDocument.create(), pages = src.getPages(), n = Math.ceil(pages.length / 4) * 4, [H, W] = PdfDraw.PAPER[v.paper], M = 14;
-      for (let i = 0; i < n / 2; i++) { await say(`Side ${i + 1} of ${n / 2}`, i * 2 / n); const pair = i % 2 ? [i, n - 1 - i] : [n - 1 - i, i]; if (v.side) pair.reverse(); const s = out.addPage([W, H]); for (let k = 0; k < 2; k++) if (pages[pair[k]]) PdfDraw.lay(s, await PdfDraw.leaf(out, pages[pair[k]]), { x: k * W / 2 + M, y: M, w: W / 2 - 2 * M, h: H - 2 * M }); }
-      return { files: [PdfDraw.pdf(await out.save(), PdfDraw.name(f, 'booklet'))], note: `${n / 4} sheet${n === 4 ? '' : 's'} of paper, printed on both sides.${n > pages.length ? ` ${n - pages.length} side${n - pages.length === 1 ? ' is' : 's are'} left empty to fill the last sheet.` : ''}` };
-    }
-  },
-  'pdf-poster': {
-    title: 'Poster', sub: 'One page made large, over several sheets to join.', takes: 'pdf', sample: 1,
-    fields: [{ id: 'size', type: 'pick', label: 'How large', options: [['2,1', '2 sheets'], ['2,2', '4 sheets'], ['3,3', '9 sheets'], ['4,4', '16 sheets']], value: '2,2' }, { id: 'paper', type: 'pick', label: 'Paper', options: [['a4', 'A4'], ['a3', 'A3'], ['letter', 'Letter']] }, { id: 'lap', type: 'range', label: 'Overlap for glue', min: 0, max: 20, value: 8, say: n => `${n} mm` }],
-    async show(job) { const pdf = await PdfView.open(job.files[0].bytes.slice()); let c; try { c = (await PdfView.renderPage(pdf, 1, { targetWidth: 520 })).canvas; } finally { PdfView.close(pdf); } const p = this.plan(job.v, c.width, c.height), g = c.getContext('2d'); g.strokeStyle = '#0F766E'; g.lineWidth = 2; g.setLineDash([8, 6]); for (let i = 1; i < p.c; i++) { g.beginPath(); g.moveTo(c.width * i / p.c, 0); g.lineTo(c.width * i / p.c, c.height); g.stroke(); } for (let i = 1; i < p.r; i++) { g.beginPath(); g.moveTo(0, c.height * i / p.r); g.lineTo(c.width, c.height * i / p.r); g.stroke(); } return c; },
-    plan(v, w, h) { const [a, b] = v.size.split(',').map(Number), P = PdfDraw.PAPER[v.paper], lap = PdfDraw.cm(v.lap / 10), M = 14; let best; for (const [W, H] of [P, [P[1], P[0]]]) for (const [c, r] of [[a, b], [b, a]]) { const X = W - 2 * M, Y = H - 2 * M, k = Math.min((c * X - (c - 1) * lap) / w, (r * Y - (r - 1) * lap) / h); if (!best || k > best.k + 1e-6) best = { k, c, r, W, H, X, Y, M, lap }; } return best; },
-    async run([f], v) {
-      const src = await PdfDraw.flat(f), out = await PdfDraw.L.PDFDocument.create(), L = PdfDraw.L;
-      for (const pg of src.getPages()) { const leaf = await PdfDraw.leaf(out, pg), p = this.T(v, leaf); for (let r = 0; r < p.r; r++) for (let c = 0; c < p.c; c++) { const s = out.addPage([p.W, p.H]), x = c * (p.X - p.lap), y = r * (p.Y - p.lap); if (leaf.ref) s.pushOperators(L.pushGraphicsState(), L.rectangle(p.M, p.M, p.X, p.Y), L.clip(), L.endPath(), L.concatTransformationMatrix(p.k, 0, 0, p.k, p.M - x, p.H - p.M + y - leaf.h * p.k), L.drawObject(s.node.newXObject('FyL', leaf.ref)), L.popGraphicsState()); } }
-      return [PdfDraw.pdf(await out.save(), PdfDraw.name(f, 'poster'))];
-    },
-    T(v, leaf) { return this.plan(v, leaf.w, leaf.h); }
-  },
-  'pdf-size': {
-    title: 'Page size', sub: 'Make every page the same size.', takes: 'pdf', sample: 1,
-    fields: [{ id: 'paper', type: 'pick', label: 'Size', options: [['a4', 'A4'], ['a3', 'A3'], ['a5', 'A5'], ['letter', 'Letter'], ['legal', 'Legal']] }, { id: 'way', type: 'pick', label: 'Which way up', options: [['', 'As each page is'], ['p', 'Upright'], ['l', 'Sideways']] }, { id: 'fit', type: 'pick', label: 'How it fits', options: [['fit', 'Show the whole page'], ['fill', 'Fill the paper']] }, { id: 'edge', type: 'range', label: 'White edge', min: 0, max: 30, value: 0, say: n => `${n} mm`, when: v => v.fit !== 'fill' }],
-    async run([f], v, { say }) {
-      const src = await PdfDraw.flat(f), out = await PdfDraw.L.PDFDocument.create(), P = PdfDraw.PAPER[v.paper], e = v.fit === 'fill' ? 0 : PdfDraw.cm(v.edge / 10); let i = 0;
-      for (const pg of src.getPages()) { await say(`Page ${++i}`, i / f.pages); const leaf = await PdfDraw.leaf(out, pg), side = v.way ? v.way === 'l' : leaf.w > leaf.h, [W, H] = side ? [P[1], P[0]] : P; PdfDraw.lay(out.addPage([W, H]), leaf, { x: e, y: e, w: W - 2 * e, h: H - 2 * e }, { fill: v.fit === 'fill' }); }
-      PdfDraw.setOutline(out, PdfDraw.outline(src)); return [PdfDraw.pdf(await out.save(), PdfDraw.name(f, v.paper.toUpperCase()))];
-    }
-  },
-  'pdf-turn': {
-    title: 'Turn pages', sub: 'Pages that came out sideways or upside down.', takes: 'pdf', sample: 1,
-    fields: [{ id: 'turn', type: 'pick', label: 'Turn', options: [[90, 'Right'], [270, 'Left'], [180, 'Upside down']] }, ...PdfDraw.WHICH],
-    async run([f], v, { sample }) { const list = new Set(sample ? [0] : PdfDraw.which(v, f.pages)); return [PdfDraw.pdf(await PdfMark.arrange(f.bytes, Array.from({ length: f.pages }, (_, i) => ({ from: i, turn: list.has(i) ? +v.turn : 0 }))), PdfDraw.name(f, 'turned'))]; }
-  },
-  'pdf-order': {
-    title: 'Reverse the order', sub: 'The last page comes first.', takes: 'pdf', sample: 0,
-    async run([f]) { return [PdfDraw.pdf(await PdfMark.arrange(f.bytes, Array.from({ length: f.pages }, (_, i) => ({ from: f.pages - 1 - i }))), PdfDraw.name(f, 'reversed'))]; }
-  },
-  'pdf-blank-add': {
-    title: 'Add blank pages', sub: 'For notes, or so a chapter starts on the right.', takes: 'pdf', sample: 0,
-    fields: [{ id: 'where', type: 'pick', label: 'Where', options: [['end', 'At the end'], ['start', 'At the start'], ['each', 'After every page'], ['after', 'After a page']] }, { id: 'pages', type: 'text', label: 'After which pages', placeholder: '3, 8', value: '1', when: v => v.where === 'after' }, { id: 'n', type: 'number', label: 'How many blank pages', min: 1, max: 50, value: 1 }],
-    async run([f], v) { const n = Math.min(50, Math.max(1, Math.round(v.n))), at = v.where === 'after' ? new Set(PdfDraw.pages(v.pages, f.pages)) : null, plan = [], gap = like => { for (let k = 0; k < n; k++) plan.push({ blank: true, like }); }; if (v.where === 'start') gap(0); for (let i = 0; i < f.pages; i++) { plan.push({ from: i }); if (v.where === 'each' || at?.has(i)) gap(i); } if (v.where === 'end') gap(f.pages - 1); return [PdfDraw.pdf(await PdfMark.arrange(f.bytes, plan), PdfDraw.name(f, 'with blanks'))]; }
-  },
-  'pdf-blank-off': {
-    title: 'Remove blank pages', sub: 'Finds the empty pages, as scanners leave them.', takes: 'pdf', sample: 0, go: 'Find and remove',
-    fields: [{ id: 'spots', type: 'pick', label: 'What counts as blank', options: [['.0004', 'Nothing on it at all'], ['.004', 'A few specks are fine']], value: '.004' }],
-    async run([f], v, { say }) {
-      const pdf = await PdfView.open(f.bytes.slice()), gone = [];
-      try { for (let i = 1; i <= f.pages; i++) { await say(`Looking at page ${i} of ${f.pages}`, i / f.pages); if (PdfDraw.ink((await PdfView.renderPage(pdf, i, { targetWidth: 240 })).canvas) <= +v.spots) gone.push(i - 1); } } finally { PdfView.close(pdf); }
-      if (!gone.length) return { files: [], note: 'There are no blank pages in this file.' }; if (gone.length === f.pages) return { files: [], note: 'Every page looks blank, so nothing was removed.' };
-      return { files: [PdfDraw.pdf(await PdfMark.arrange(f.bytes, Array.from({ length: f.pages }, (_, i) => i).filter(i => !gone.includes(i)).map(from => ({ from }))), PdfDraw.name(f, 'no blanks'))], note: `Removed page${gone.length === 1 ? '' : 's'} ${gone.map(i => i + 1).join(', ')}.` };
-    }
-  },
-  'pdf-cut': {
-    title: 'Split into files', sub: 'By number of pages, by size, by bookmark or by your own ranges.', takes: 'pdf', sample: 0, go: 'Split',
-    fields: job => [{ id: 'by', type: 'pick', label: 'Start a new file', options: [['n', 'Every few pages'], ['range', 'At my ranges'], ['size', 'At a size'], ...(PdfDraw.outline(job.files[0].doc).some(b => !b.lvl) ? [['mark', 'At each bookmark']] : [])] }, { id: 'n', type: 'number', label: 'Pages in each file', min: 1, max: 999, value: 1, when: v => v.by === 'n' }, { id: 'range', type: 'text', label: 'Ranges, one file each', placeholder: '1-3, 4-7, 8-', value: `1-${Math.ceil(job.files[0].pages / 2)}, ${Math.min(job.files[0].pages, Math.ceil(job.files[0].pages / 2) + 1)}-`, when: v => v.by === 'range' }, { id: 'mb', type: 'number', label: 'Largest size, in MB', min: .1, max: 500, step: .1, value: 5, when: v => v.by === 'size' }],
-    async run([f], v, { say }) {
-      let parts = []; const all = Array.from({ length: f.pages }, (_, i) => i);
-      if (v.by === 'n') { const n = Math.max(1, Math.round(v.n)); for (let i = 0; i < f.pages; i += n) parts.push({ list: all.slice(i, i + n) }); } else if (v.by === 'range') parts = v.range.split(/[,;]+/).filter(s => s.trim()).map(s => ({ list: PdfDraw.pages(s.trim(), f.pages) }));
-      else if (v.by === 'mark') { const m = PdfDraw.outline(f.doc).filter(b => !b.lvl).sort((a, b) => a.at - b.at).filter((b, i, l) => !i || l[i - 1].at !== b.at); if (m[0].at) m.unshift({ at: 0, t: 'Start' }); parts = m.map((b, i) => ({ list: all.slice(b.at, m[i + 1]?.at ?? f.pages), name: b.t })); }
-      else { const top = v.mb * 1e6; let i = 0; while (i < f.pages) { let lo = 1, hi = f.pages - i, best = null; const size = async n => (await PdfMark.pick(f.bytes, all.slice(i, i + n))).byteLength; while (lo <= hi) { const n = best === null && lo === 1 ? hi : lo + hi >> 1; await say(`Measuring from page ${i + 1}`, i / f.pages); if (await size(n) <= top) { best = n; lo = n + 1; } else hi = n - 1; } if (!best) throw new Error(`Page ${i + 1} alone is larger than ${v.mb} MB. Compress the file first.`); parts.push({ list: all.slice(i, i + best) }); i += best; } }
-      if (parts.length > 500) throw new Error('That would make more than 500 files. Choose more pages in each.'); const files = [], wide = String(parts.length).length;
-      for (const [i, p] of parts.entries()) { await say(`File ${i + 1} of ${parts.length}`, i / parts.length); const a = p.list[0] + 1, b = p.list[p.list.length - 1] + 1; files.push(PdfDraw.pdf(await PdfMark.pick(f.bytes, p.list), p.name ? `${String(i + 1).padStart(wide, '0')} ${p.name.replace(/[\\/:*?"<>|]/g, ' ').trim().slice(0, 70)}.pdf` : PdfDraw.name(f, a === b ? `page ${a}` : `pages ${a}-${b}`))); }
-      return files;
-    }
-  },
-  'pdf-mix': {
-    title: 'Mix two PDFs', sub: 'For a scan of all the fronts and a scan of all the backs.', takes: 'pdf', two: ['First, the file with the front sides.', 'Now the file with the back sides.'], min: 2, sample: 0,
-    fields: [{ id: 'back', type: 'switch', label: 'The second file is in reverse order', hint: 'It is, when the pile was turned over and scanned again', value: true }, { id: 'n', type: 'number', label: 'Pages from each in turn', min: 1, max: 50, value: 1 }],
-    async run([a, b], v) {
-      const out = await PdfDraw.L.PDFDocument.create(), n = Math.max(1, Math.round(v.n)), A = await out.copyPages(await PdfMark.load(a.bytes), Array.from({ length: a.pages }, (_, i) => i)), B = await out.copyPages(await PdfMark.load(b.bytes), Array.from({ length: b.pages }, (_, i) => v.back ? b.pages - 1 - i : i));
-      while (A.length || B.length) { A.splice(0, n).forEach(p => out.addPage(p)); B.splice(0, n).forEach(p => out.addPage(p)); }
-      return { files: [PdfDraw.pdf(await out.save(), PdfDraw.name(a, 'both sides'))], note: a.pages === b.pages ? '' : `The files have ${a.pages} and ${b.pages} pages, so the extra ones are at the end.` };
-    }
-  }
-});
 
 /* =========================================================
    On the page
