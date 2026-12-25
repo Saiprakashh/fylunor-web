@@ -73,14 +73,10 @@ const Billing = {
 
   /* ---------- the store (Razorpay) ----------
    *
-   * ONE STORE, BOTH PLATFORMS. Play Billing was removed deliberately: the CCI's
-   * 2022 order bars Google from requiring Play's billing system, or from
-   * imposing anti-steering terms, on developers serving users in India — which
-   * is this app's market. Razorpay costs about 2% where Play costs 15%, and on
-   * a Rs 149 subscription that difference is most of the margin.
-   *
-   * If Fylunor is ever sold outside India, this decision has to be revisited
-   * rather than inherited: the exemption is jurisdictional, not universal.
+   * 🔴 NOT ALLOWED ON GOOGLE PLAY AS IT IS. Checked on 25 December 2026: in
+   * India, Google lets another payment company stand BESIDE its own billing,
+   * after joining its programme and reporting every payment. It does not let an
+   * app leave Google's billing out. See docs/STORE.md, "Before publishing".
    *
    * The client's part is deliberately small: ask the server to start a
    * subscription, hand the id to Razorpay's widget, then wait for the server to

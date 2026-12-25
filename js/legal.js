@@ -3,7 +3,8 @@
  * Every sentence here is a claim about what the app really does. When a feature
  * changes, the sentence about it changes in the same commit.
  *
- * docs/TERMS.md is a copy for a lawyer to mark up. This file is the original.
+ * This file is the original. privacy.html, terms.html and docs/TERMS.md are
+ * made from it: run `node tool/make-legal.mjs` after any change here.
  *
  * REFUNDS ARE NOT OFFERED, by decision. That is said here, under paying for Pro.
  * There is no refunds page and none should be added.
@@ -110,6 +111,7 @@ const LEGAL = {
         'Scanning, reading text and every PDF tool run on your device, so Fylunor holds no copy of your files.'
       ]],
       ['If you sign in with Google', [
+        'Google gives the app your name, your email address and your picture. They are shown to you in the app and kept on your device.',
         'Fylunor asks its server whether you have Pro. That check sends your Google sign-in token, and the server uses it only to ask Google which account it belongs to. Nothing about you is recorded unless you start to subscribe.'
       ]],
       ['If you make an account with email', [
@@ -130,9 +132,14 @@ const LEGAL = {
       ['The Fylunor folder', [
         'On a phone, Fylunor makes a folder named Fylunor in Documents. Only files you choose to save are put there. Other apps you allow to see your files may open them.'
       ]],
+      ['Children', ['Fylunor is made for general use, and is not directed at children.']],
       ['Seeing or deleting what we keep', [
         `To delete it, open Profile and choose Delete account, or use ${LEGAL_DELETE} without the app. Everything our server keeps about you is deleted at once. The payment company keeps its own payment records for as long as the law asks.`,
         `To see or correct it, write to ${LEGAL_CONTACT} from the email on your account.`
+      ]],
+      ['Questions and complaints', [
+        `Write to the Grievance Officer, Lyvorian Studio, at ${LEGAL_CONTACT}, with the word Grievance in the subject. We answer within 30 days.`,
+        'If that does not settle it, you can go to the Data Protection Board of India.'
       ]]
     ]
   },
