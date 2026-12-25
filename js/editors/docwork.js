@@ -342,7 +342,7 @@ const DocWorkTools = {
     }
     if (!parts.length) return toast('There are no words to read yet');
     this.readStop();
-    const voices = await SpeechFlow.voicesFor(parts.map(p => p.t));
+    const voices = await Listen.voicesFor(parts.map(p => p.t));
     if (!voices || Editor.active !== this) return;
     this.reader = { parts, i: from, rate: 1, voices, run: 0, paused: false };
     $('#editor-body .doc-status').insertAdjacentHTML('beforebegin', `<div class="doc-reader" id="doc-reader" role="toolbar" aria-label="Read aloud">

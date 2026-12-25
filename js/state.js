@@ -68,6 +68,7 @@ const State = {
     try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
     for (const k of ['fylunor.tpl.lang', 'fylunor.session.v1']) try { localStorage.removeItem(k); } catch { /* ignore */ }
     DocFill.forget();                        // names and addresses kept for blanks
+    Listen.forget();                         // where each file was being read
     this.load();
   },
 

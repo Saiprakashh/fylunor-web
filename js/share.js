@@ -21,7 +21,8 @@ const Share = {
     return Boolean(navigator.canShare && file && navigator.canShare({ files: [file] }));
   },
 
-  get supported() { return Boolean(navigator.share && navigator.canShare); },
+  /* Inside the Android app the page itself cannot share, but the app around it can. */
+  get supported() { return Boolean(NativeFiles.sheet || (navigator.share && navigator.canShare)); },
 
   /**
    * What a recipient should actually receive.

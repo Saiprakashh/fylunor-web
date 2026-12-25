@@ -133,7 +133,7 @@ const Shortcuts = {
     if (typeof ExportCentre !== 'undefined' && !ExportCentre.supports(rec.kind)) {
       return toast('This kind of file is not printed from here');
     }
-    PrintFlow.start(rec);
+    ToolKit.on('file-print', rec);
   },
 
   /** The list. Generated from SHORTCUTS, so it cannot fall out of step. */

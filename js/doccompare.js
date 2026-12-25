@@ -9,7 +9,7 @@
  * Colours, sizes and page setup are not; the newer document's are used.
  */
 const DocCompare = {
-  WORD: /[\p{L}\p{N}\p{M}\u200C\u200D]+|\s+|[^]/gu,
+  WORD: /[\p{L}\p{N}\p{M}\u200C\u200D]+(?:(?<=\p{N})[.,:/](?=\p{N})\p{N}+)*|\s+|[^]/gu,
 
   merge(older, newer) {
     const d = document.implementation.createHTMLDocument(''), a = d.createElement('div'), b = d.createElement('div');

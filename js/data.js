@@ -87,13 +87,19 @@ const TOOL_CATEGORIES = [
     id: 'docwork', label: 'Work on documents', icon: 'i-write',
     short: 'Join and change', say: 'Put together, change and compare',
     tools: [
-      { id: 'doc-join',     label: 'Join documents',   icon: 'i-merge', find: 'merge combine word' },
-      { id: 'doc-saveas',   label: 'Change file kind', icon: 'i-convert', find: 'convert word to pdf docx odt opendocument libreoffice epub rtf html markdown txt ebook save as' },
-      { id: 'doc-replace',  label: 'Find and change', icon: 'i-search', find: 'replace words everywhere many batch' },
-      { id: 'doc-letters',  label: 'Letters from a list', icon: 'i-people', find: 'mail merge bulk certificates' },
-      { id: 'file-compare', label: 'Compare two files', icon: 'i-compare', find: 'difference changes diff' },
-      { id: 'file-read',    label: 'Read aloud',       icon: 'i-speaker', find: 'listen voice speak audio' },
-      { id: 'file-print',   label: 'Print',            icon: 'i-print' }
+      { id: 'doc-join',     label: 'Join documents',   icon: 'i-merge', find: 'merge combine word pdf excel slides photos bundle one file' },
+      { id: 'doc-saveas',   label: 'Change file kind', icon: 'i-convert', find: 'convert word to pdf docx xlsx excel pptx powerpoint jpg png picture odt opendocument libreoffice epub rtf html markdown txt csv json ebook save as' },
+      { id: 'doc-replace',  label: 'Find and change', icon: 'i-search', find: 'replace words everywhere many batch phone numbers emails dates highlight' },
+      { id: 'doc-letters',  label: 'Letters from a list', icon: 'i-people', find: 'mail merge bulk certificates one for each person rows' },
+      { id: 'file-compare', label: 'Compare two files', icon: 'i-compare', find: 'difference changes diff versions redline same' },
+      { id: 'file-read',    label: 'Read aloud',       icon: 'i-speaker', find: 'listen voice speak audio mp3 text to speech' },
+      { id: 'file-print',   label: 'Print',            icon: 'i-print', find: 'printer paper booklet both sides pages per sheet preview' },
+      { id: 'doc-split',    label: 'Split a document', icon: 'i-split', find: 'cut divide chapters headings separate files spreadsheet tabs' },
+      { id: 'doc-take',     label: 'Take things out',  icon: 'i-extract', find: 'extract pictures images tables links phone numbers emails dates contacts headings' },
+      { id: 'doc-tidy',     label: 'Tidy up documents', icon: 'i-brush', find: 'clean extra spaces empty lines formatting fix' },
+      { id: 'doc-dress',    label: 'One look for many', icon: 'i-pagesetup', find: 'header footer font margins paper watermark letterhead page numbers batch style' },
+      { id: 'doc-labels',   label: 'Labels and envelopes', icon: 'i-tag', find: 'address stickers name badges tags mailing print' },
+      { id: 'doc-count',    label: 'Count words',      icon: 'i-hash', find: 'word count characters letters pages reading time limit' }
     ]
   },
   {
@@ -688,9 +694,9 @@ const PRO_FEATURES = {
   },
   'print-layout': {
     label: 'Print layout options',
-    detail: 'Printing a file as it stands is free. Pro adds page ranges, several pages per sheet, paper size and orientation.',
+    detail: 'Printing a file as it stands is free, and so is seeing the sheets first. Pro adds which pages, up to 16 on a sheet, booklets, paper, edges and printing on both sides.',
     where: 'A file → Print',
-    free: 'Print as it is', pro: 'Ranges, N-up, paper'
+    free: 'Print as it is', pro: 'Pages, booklets, paper'
   },
   'cleaner': {
     label: 'The storage deep clean',
@@ -809,7 +815,7 @@ const ROW_ART = {
   'sheet-csv': 'home/import', 'sheet-join': 'tools/sheets', 'sheet-saveas': 'home/convert'
 };
 const TOOL_SAY = {
-  'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Several files into one, in your order',
+  'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
   'pdf-markup': 'Type, draw and highlight',
   'pdf-to-doc': 'Words, tables and pictures you can edit', 'scan-table': 'A photo of a table, as cells you can edit',
   'sheet-new': 'Empty, or from a ready template'

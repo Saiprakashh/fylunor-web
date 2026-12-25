@@ -119,7 +119,7 @@ const PptxOut = {
     const h = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
     return h[0] === 0x50 && h[1] === 0x4B ? Pptx.open(blob) : PptxNew.fromDeck(parseDeck(await blob.text()));
   },
-  /** The words of each slide: [{ title, body: [] }]. */
-  async words(blob) { const p = await this.open(blob); try { return p.slides.map(s => p.readSlide(s)); } finally { p.close(); } },
+  /** The words of each slide: [{ title, body: [], notes }]. A slide that is only a picture has its words in the notes. */
+  async words(blob) { const p = await this.open(blob); try { return p.slides.map(s => ({ ...p.readSlide(s), notes: p.notes(s).trim() })); } finally { p.close(); } },
   async toPdf(blob) { const p = await this.open(blob); try { return await this.pdf(p); } finally { p.close(); } }
 };

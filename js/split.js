@@ -146,13 +146,13 @@ const Split = {
     if (kind === 'sheet') return Split.tableFrom(raw);
 
     /* deck, form, invoice, resume — read through the editors' own parsers, and
-       shown as the plain text SpeechFlow already derives for reading aloud, so
+       shown as the plain text Work already derives for reading aloud, so
        there is one definition of "what this file says" rather than two. */
-    if (typeof SpeechFlow !== 'undefined') {
-      const map = { deck: async () => SpeechFlow.fromDeck(await PptxOut.words(blob)),
-                    form: () => SpeechFlow.fromForm(parseForm(raw)),
-                    invoice: () => SpeechFlow.fromInvoice(parseInvoice(raw)),
-                    resume: () => SpeechFlow.fromResume(parseResume(raw)) };
+    {
+      const map = { deck: async () => Work.ofDeck(await PptxOut.words(blob)),
+                    form: () => Work.ofForm(parseForm(raw)),
+                    invoice: () => Work.ofInvoice(parseInvoice(raw)),
+                    resume: () => Cv.plain(parseResume(raw)) };
       if (map[kind]) {
         const text = await map[kind]();
         return `<div class="esplit-doc">${text.split('\n').filter(Boolean)

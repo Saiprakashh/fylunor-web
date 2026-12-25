@@ -81,6 +81,38 @@ const Speech = {
   /** The phone's page for adding voices. */
   settings() { return this.phone ? this.phone.settings().then(() => true, () => false) : Promise.resolve(false); },
 
+  /** The voices here for some languages: [{ id, lang, label }]. None of them needs the internet. */
+  async voices(langs) {
+    const out = [];
+    if (this.phone) {
+      if (!this.knows('voices')) return out; const { voices } = await this.phone.voices({ langs }), n = {};
+      // Some engines say GBR where others say United Kingdom.
+      const LAND = { GBR: 'United Kingdom', USA: 'United States', IND: 'India', AUS: 'Australia', CAN: 'Canada', IRL: 'Ireland', NZL: 'New Zealand', ZAF: 'South Africa', NGA: 'Nigeria', KEN: 'Kenya', PHL: 'Philippines', SGP: 'Singapore' };
+      for (const v of voices) v.land = LAND[v.land] || v.land;
+      // The voices of India first, then the best of each country.
+      const home = v => v.land === 'India' ? 0 : 1; for (const v of voices.sort((a, b) => home(a) - home(b) || String(a.land).localeCompare(b.land) || b.quality - a.quality).slice(0, 60)) { const k = `${v.lang} ${v.land}`; n[k] = (n[k] || 0) + 1; out.push({ id: v.id, lang: v.lang, label: `${v.land || 'Voice'} ${n[k]}` }); }
+      return out;
+    }
+    for (const v of speechSynthesis.getVoices()) { const lang = v.lang.toLowerCase().split(/[-_]/)[0]; if (v.localService && langs.includes(lang)) out.push({ id: v.voiceURI, lang, label: v.name.replace(/^(Microsoft|Google|Apple) /, '').replace(/ - .*$/, '') }); }
+    return out;
+  },
+  /** Whether the app around this page is new enough to do something. */
+  knows(what) { return Boolean(window.Capacitor?.PluginHeaders?.find(h => h.name === 'ReadAloud')?.methods?.some(m => m.name === what)); },
+  /** Only the phone's own voices can speak into a file. */
+  get canSave() { return Boolean(this.phone) && this.knows('record'); },
+  /** The sentences as one sound file, or null when it was stopped. */
+  async record(parts, { rate = 1, pitch = 1, voice = {}, have = null, main = null, alive = () => true, onProgress } = {}) {
+    this.stop(); main ||= this.mainOf(parts); let n = 0, bad = 0;
+    for (const [i, t] of parts.entries()) {
+      if (!alive()) return null; onProgress?.(i, parts.length);
+      for (const p of this.pieces(t, main).filter(p => /[\p{L}\p{N}]/u.test(p.t) && (!have || have.includes(p.lang)))) {
+        const got = await this.phone.record({ text: p.t, lang: p.lang, rate, pitch, voice: voice[p.lang] || '', n }); if (!alive()) return null;
+        if (got.how === 'done') { n++; bad = 0; } else if (++bad > 2) throw new Error(got.why || 'voice');
+      }
+    }
+    if (!n) return null; onProgress?.(parts.length, parts.length); const { path } = await this.phone.join({ count: n }); return new Blob([await fetch(window.Capacitor.convertFileSrc(path)).then(r => r.arrayBuffer())], { type: 'audio/mp4' });
+  },
+
   reading: false,
   _utterance: null,
   _run: 0,
@@ -112,7 +144,8 @@ const Speech = {
       /* Within a block, split on sentence punctuation. One long utterance
          cannot be paused reliably on several platforms, and a person stopping
          it wants it to stop now rather than at the end of the page. */
-      const parts = line.match(/[^.!?\u0964\u0965]+[.!?\u0964\u0965]*/g) || [line];
+      // Only a stop with a space after it ends one: 12.50, a.in and Mr. Rao stay whole.
+      const parts = line.split(/(?<=[.!?…]["'”’)]*)(?<!(?<![\p{L}\p{N}])(?:Mr|Mrs|Ms|Dr|Rs|No|Nos|St|Sri|Smt|Shri|vs|e\.g|i\.e|\p{Lu})\.)\s+|(?<=[\u0964\u0965])\s*/u);
       for (const p of parts) { const t = p.trim(); if (t) out.push(t); }
     }
     return out;
@@ -122,12 +155,14 @@ const Speech = {
    * Read text aloud.
    *
    * @param have       the languages to speak, from ready(); others are passed over
+   * @param voice      { en: 'the id of a voice' }, from voices(); the usual one when there is none
    * @param onProgress ({ index, total, text }) as each sentence starts
+   * @param onWord     ({ index, s, e }) as each word starts, where the voice says so
    * @returns { done } at the end, { stopped } by hand or because another read
    *          began, { paused, index } when the phone needed the sound or the app
    *          went out of sight, { error } when the voice failed
    */
-  async read(text, { rate = 1, have = null, main = null, onProgress } = {}) {
+  async read(text, { rate = 1, pitch = 1, voice = {}, have = null, main = null, onProgress, onWord } = {}) {
     if (!this.canRead) throw new Error('This device cannot read text aloud.');
     const parts = Array.isArray(text) ? text : this.sentences(text);
     if (!parts.length) throw new Error('There is nothing to read.');
@@ -145,8 +180,10 @@ const Speech = {
       if (!say.length) continue;
       onProgress?.({ index: i, total: parts.length, text: parts[i] });
       if (!mine()) return { done: false, stopped: true };
+      let past = 0;
       for (const p of say) {
-        const got = await this._say(p, rate, run);
+        const at = Math.max(past, parts[i].indexOf(p.t, past)); past = at + p.t.length;
+        const got = await this._say(p, { rate, pitch, voice: voice[p.lang] || '', word: (s, e) => { if (mine()) onWord?.({ index: i, s: at + s, e: at + e }); } }, run);
         if (!mine()) return { done: false, stopped: true };
         if (got.how === 'paused') { this.stop(); return { done: false, paused: true, index: i }; }
         if (got.how === 'stopped') { this.stop(); return { done: false, stopped: true }; }
@@ -165,14 +202,15 @@ const Speech = {
    * finished, so each piece gets a deadline of about twice the time it should
    * need, and the read goes on past a silent one.
    */
-  _say(p, rate, run) {
+  _say(p, { rate, pitch, voice, word }, run) {
     const budget = (8000 + p.t.length * 300) / (rate || 1);
     return new Promise(done => {
       const end = r => { clearTimeout(late); done(r); };
       const late = setTimeout(() => { if (this._run === run) { if (this.phone) this.phone.stop().catch(() => {}); else speechSynthesis.cancel(); } end({ how: 'error', why: 'silent' }); }, budget);
-      if (this.phone) return void this.phone.speak({ text: p.t, lang: p.lang, rate }).then(end, e => end({ how: 'error', why: e?.message }));
-      const u = new SpeechSynthesisUtterance(p.t), v = this._voices[p.lang];
-      u.rate = rate; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = p.lang;
+      this._word = word;
+      if (this.phone) { if (!this._heard) { this._heard = true; try { this.phone.addListener('word', w => this._word?.(w.s, w.e)); } catch { /* an app from before words were told */ } } return void this.phone.speak({ text: p.t, lang: p.lang, rate, pitch, voice }).then(end, e => end({ how: 'error', why: e?.message })); }
+      const u = new SpeechSynthesisUtterance(p.t), v = voice && speechSynthesis.getVoices().find(x => x.voiceURI === voice && x.localService) || this._voices[p.lang];
+      u.rate = rate; u.pitch = pitch; u.onboundary = e => { if (e.name && e.name !== 'word') return; const n = e.charLength || /^\S*/.exec(p.t.slice(e.charIndex))[0].length; if (n) word(e.charIndex, e.charIndex + n); }; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = p.lang;
       u.onend = () => end({ how: 'done' });
       u.onerror = e => end(['interrupted', 'canceled', 'cancelled'].includes(e?.error) ? { how: 'stopped' } : { how: 'error', why: e?.error });
       this._utterance = u;                       // kept, or some browsers drop it before it ends

@@ -52,15 +52,21 @@ const FileTools = {
   dom(html) { const d = document.implementation.createHTMLDocument(''); d.body.innerHTML = html; return d; },
   doc(name, content, page) { return { name: ToolKit.base(name), kind: 'doc', content, props: page ? { page } : undefined, blob: new Blob([content], { type: 'text/html' }) }; },
   sheet(name, book) { const content = SheetBook.save(book); return { name: ToolKit.base(name), kind: 'sheet', content, blob: new Blob([content], { type: 'text/csv' }) }; },
-  /** Change words wherever they are, even when part of them is bold. Returns how many. */
-  swap(root, find, to) {
+  /** Change words wherever they are, even when part of them is bold. Returns how many.
+      `to` can be a function of the match: null leaves that one as it is. */
+  swap(root, find, to, mark = false) {
     let n = 0;
     for (const b of root.querySelectorAll('h1,h2,h3,p,li,td,th,blockquote,pre')) {
       const w = root.ownerDocument.createTreeWalker(b, NodeFilter.SHOW_TEXT), bits = []; let all = '';
       for (let t = w.nextNode(); t; t = w.nextNode()) if (t.parentElement.closest('h1,h2,h3,p,li,td,th,blockquote,pre') === b && !t.parentElement.closest('.td,.xr,.eq,.shp')) { bits.push([t, all.length]); all += t.data; }
-      for (const m of [...all.matchAll(find)].reverse()) {
-        if (!m[0]) continue; const a = m.index, z = a + m[0].length; n++; let first = true;
-        for (const [t, at] of bits) { const s = Math.max(a, at), e = Math.min(z, at + t.data.length); if (s >= e) continue; t.data = t.data.slice(0, s - at) + (first ? to : '') + t.data.slice(e - at); first = false; }
+      const hits = [...all.matchAll(find)].filter(m => m[0]).map(m => [m, typeof to === 'function' ? to(m, all) : to]).filter(h => h[1] !== null);
+      for (const [m, put] of hits.reverse()) {
+        const a = m.index, z = a + m[0].length; n++; let first = true;
+        for (const [t, at] of bits) {
+          const s = Math.max(a, at), e = Math.min(z, at + t.data.length); if (s >= e) continue; t.data = t.data.slice(0, s - at) + (first ? put : '') + t.data.slice(e - at);
+          if (first && mark && put) { const mid = t.splitText(s - at); mid.splitText(put.length); const w = root.ownerDocument.createElement('span'); w.style.backgroundColor = '#fff3a3'; mid.replaceWith(w); w.append(mid); }
+          first = false;
+        }
       }
       for (const el of b.querySelectorAll('b,i,u,s,a,span:not([class])')) if (!el.textContent && !el.querySelector('img,br')) el.remove();
     }
@@ -242,10 +248,6 @@ FileTools.mime = n => ({ pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image
    Doors to tools that already have a screen of their own
    ========================================================= */
 ToolKit.add(Object.fromEntries([
-  ['file-compare', 'Compare two files', 'See what changed between two documents, spreadsheets or PDFs.', f => Compare.can(f), rec => CompareFlow.start(rec)],
   ['pdf-redact', 'Black out words', 'Cover names, numbers and pictures so they are gone for good.', f => /^(pdf|scan)$/.test(f.kind), rec => RedactFlow.start(rec), '.pdf,application/pdf'],
-  ['file-read', 'Read aloud', 'Listen to a document, a PDF or slides.', f => f.kind !== 'sheet', rec => SpeechFlow.readAloud(rec)],
-  ['file-print', 'Print', 'Choose the pages, the paper and how many on a sheet.', f => ExportCentre.supports(f.kind), rec => PrintFlow.start(rec)],
-  ['doc-letters', 'Letters from a list', 'One document, filled in for each row of a spreadsheet.', f => f.kind === 'doc', rec => MergeFlow.start(rec), ToolKit.KIND.doc.accept],
   ['pdf-to-doc', 'PDF to Word', 'The words, headings and tables of a PDF, to edit as a document.', f => /^(pdf|scan)$/.test(f.kind), rec => DocEdit.fromStored(rec.id), '.pdf,application/pdf']
 ].map(([id, title, sub, of, then, accept]) => [id, { title, sub, of, then, accept, takes: 'any' }])));

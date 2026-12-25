@@ -6,11 +6,15 @@
  *
  *   Fill in the blanks     asks each one once and puts the answers in
  *   One for each person    takes the answers from a list, a row to a person
+ *                          (the screen for it is js/letters.js)
  *
  * Everything happens on this device. The list is read, never changed.
  */
 const DocFill = {
   RE: /\[(\p{L}[^\[\]\n]{1,58})\]/gu,
+  /* The marks around words only some people get. They are not blanks. */
+  RULES: /\[(if [^\[\]\n]{3,110}|else|otherwise|end ?if)\]/giu,
+  RULE: /^\[(if .+ (is|has|contains|more than|less than)\b.*|else|otherwise|end ?if)\]$/iu,
   LEAF: 'p,h1,h2,h3,blockquote,li,td,th',
   MOST: 500,                                    // people in one go
   KEPT: 'fylunor.fill.v1',
@@ -42,7 +46,7 @@ const DocFill = {
   },
 
   /** Every blank in reading order: [{ label, key, range }]. */
-  spots(root) {
+  spots(root, re = this.RE) {
     const out = [];
     for (const b of root.querySelectorAll(this.LEAF)) {
       if (b.querySelector('p,h1,h2,h3,blockquote,pre') || b.closest('.toc')) continue;
@@ -52,12 +56,14 @@ const DocFill = {
       const text = nodes.map(n => n.nodeValue).join('');
       if (!text.includes('[')) continue;
       const spot = (at, end) => { for (const n of nodes) { if (at < n.length || (end && at === n.length)) return [n, at]; at -= n.length; } };
-      for (const m of text.matchAll(this.RE)) {
+      for (const m of text.matchAll(re)) {
+        if (this.RULE.test(m[0]) === (re === this.RE)) continue;
         const range = root.ownerDocument.createRange();
         range.setStart(...spot(m.index)); range.setEnd(...spot(m.index + m[0].length, true));
         out.push({ label: m[1].trim(), key: this.key(m[1]), range });
       }
     }
+    if (re !== this.RE) return out;
     // The words of a shape are a setting on it, not text on the page.
     for (const el of root.querySelectorAll('.shp[data-t*="["]')) {
       const range = root.ownerDocument.createRange(); range.selectNode(el);
@@ -70,6 +76,8 @@ const DocFill = {
   asks(root, spots = this.spots(root)) {
     const seen = new Map();
     for (const s of spots) if (!seen.has(s.key)) seen.set(s.key, { label: s.label, key: s.key, kind: this.kind(s.label) });
+    // What decides between two wordings has to be known too.
+    for (const s of this.spots(root, this.RULES)) { const r = this.rule(s.label), k = r && this.key(r[0]); if (k && !seen.has(k)) seen.set(k, { label: r[0], key: k, kind: 'text', rule: true }); }
     return [...seen.values()].filter(a => !(/ in words$/.test(a.key) && seen.has(a.key.slice(0, -9))));
   },
 
@@ -206,6 +214,7 @@ const DocFill = {
       const values = new Map(all.map(n => [n.dataset.k, this.dress(kinds.get(n.dataset.k), n.value, n.dataset.k)]).filter(x => x[1]));
       if (!values.size) return toast('Type at least one answer first');
       this.keep(values);
+      if (this.spots(ed.el, this.RULES).every(s => { const r = this.rule(s.label); return !r || values.has(this.key(r[0])); })) this.rules(ed.el, k => values.get(this.key(k)) || '');
       this.fill(ed.el, values, ed);
       const left = this.asks(ed.el).length;
       Sheet.close(); ed.commit();
@@ -306,105 +315,5 @@ const DocFill = {
     if (this.en(key) !== key) return this.column(this.en(key), cols.map(c => this.en(this.key(c))));
     const p = plain(key);
     return p ? cols.findIndex(c => plain(c) === p) : -1;
-  },
-
-  async match(ed, list) {
-    const asks = this.asks(ed.el), html = DocTrack.clear(ed.serialize()), page = { ...ed.page }, title = $('#editor-title').value.trim().replace(/\.(pdf|docx)$/i, '') || 'Document';
-    const known = await this.known(), n = list.rows.length, people = `${n} ${n === 1 ? 'person' : 'people'}`;
-    const plan = new Map(asks.map(a => [a.key, { col: this.column(a.key, list.cols), same: a.kind === 'date' ? (this.en(a.key) === 'date' ? this.today() : '') : known(a.key) }]));
-    // A list with one column fills the one blank it can only be for.
-    if (list.cols.length === 1 && ![...plan.values()].some(p => p.col >= 0)) (plan.get(asks.find(a => (e => /name/.test(e) && !/^(your|company|school|father|mother|bank|name of)/.test(e))(this.en(a.key)))?.key) || {}).col = 0;
-    let at = 0, one = true, busy = false, turn = 0;
-
-    Sheet.open(`
-      <h2 id="sheet-title">One for each person</h2>
-      <p class="sheet-sub">${people} from ${esc(list.name)}. Say where each blank comes from.</p>
-      <div class="ds-form" id="fm-form">${asks.map((a, i) => {
-        const p = plan.get(a.key);
-        return `<div class="fm-row"><label class="dp-label" for="fm-${i}">${esc(a.label)}</label>
-          <select class="ds-input" id="fm-${i}" data-from="${esc(a.key)}"><option value="-1">The same for everyone</option>${list.cols.map((c, k) => `<option value="${k}"${p.col === k ? ' selected' : ''}>From the list: ${esc(c)}</option>`).join('')}</select>
-          <div class="fm-same"${p.col >= 0 ? ' hidden' : ''}>${this.input(a, `fs-${i}`, p.same)}</div></div>`;
-      }).join('')}</div>
-      <div class="ds-pages fm-see" id="fm-see" aria-label="Preview"></div>
-      <div class="fm-turn"><button type="button" class="etool" id="fm-back" aria-label="Previous person">${icon('i-chev')}</button>
-        <output id="fm-who" aria-live="polite"></output>
-        <button type="button" class="etool" id="fm-on" aria-label="Next person">${icon('i-chev')}</button></div>
-      <p class="tiny" id="fm-warn" role="status"></p>
-      <div class="dp-seg" id="fm-how"><button type="button" class="on" aria-pressed="true" data-one="1">One PDF to print</button><button type="button" aria-pressed="false" data-one="">A PDF for each</button></div>
-      ${PdfLock.html('If a password is forgotten, that PDF cannot be opened by anyone, not even Fylunor.', list.cols)}
-      <div class="ds-go">
-        <button type="button" class="btn btn-primary" id="fm-save">${icon('i-import')}<span>Save ${n}</span></button>
-        <button type="button" class="btn btn-ghost" id="fm-share">${icon('i-share')}Share</button>
-      </div>`);
-    const form = $('#fm-form'), alive = () => form.isConnected && Sheet.isOpen, kinds = new Map(asks.map(a => [a.key, a.kind]));
-    const values = i => new Map(asks.map(a => { const p = plan.get(a.key); return [a.key, p.col >= 0 ? list.rows[i][p.col] : this.dress(a.kind, p.same, a.key)]; }));
-    const nameKey = asks.find(a => plan.get(a.key).col >= 0 && /name/.test(this.en(a.key)))?.key;
-    const who = i => { const v = values(i); return (nameKey && v.get(nameKey)) || list.rows[i].find(Boolean) || `Person ${i + 1}`; };
-    const lock = PdfLock.wire(c => { const v = list.rows[at][c]; return v ? `For ${who(at)} it will be: ${v}` : `${who(at)} has nothing under ${list.cols[c]}.`; });
-    const make = i => {
-      const d = document.implementation.createHTMLDocument(''); d.body.innerHTML = html;
-      this.fill(d.body, values(i));
-      const ghost = Object.create(ed, { el: { value: d.body }, inside: { value: () => false } }); ghost.syncTotals();
-      return d.body.innerHTML;
-    };
-
-    const show = async () => {
-      const mine = ++turn;
-      $('#fm-who').textContent = `${at + 1} of ${n}: ${who(at)}`; lock.draw();
-      const empty = asks.filter(a => { const p = plan.get(a.key); return p.col < 0 && !p.same.trim(); }).map(a => a.label);
-      const gaps = asks.filter(a => plan.get(a.key).col >= 0).map(a => [a.label, list.rows.filter(r => !r[plan.get(a.key).col]).length]).filter(x => x[1]);
-      $('#fm-warn').textContent = [empty.length ? `Still empty for everyone: ${empty.join(', ')}.` : '', ...gaps.map(([l, k]) => `${l} is missing for ${k} ${k === 1 ? 'person' : 'people'}.`)].filter(Boolean).join(' ');
-      try {
-        const view = await PdfView.open(await DocPdf.build(make(at), page, title));
-        try { const { canvas } = await PdfView.renderPage(view, 1, { targetWidth: 620, own: true }); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `Page 1 for ${who(at)}`); if (mine === turn && alive()) $('#fm-see').replaceChildren(canvas); }
-        finally { PdfView.close(view); }
-      } catch (err) { console.error('Preview failed', err); }
-    };
-    let wait; const soon = () => { clearTimeout(wait); wait = setTimeout(() => alive() && show(), 350); };
-    form.addEventListener('change', e => {
-      const k = e.target.dataset.from; if (!k) return;
-      plan.get(k).col = +e.target.value; e.target.closest('.fm-row').querySelector('.fm-same').hidden = +e.target.value >= 0; soon();
-    });
-    form.addEventListener('input', e => { if (e.target.dataset.k) { plan.get(e.target.dataset.k).same = e.target.value; soon(); } });
-    const go = by => { if (!busy) { at = (at + by + n) % n; show(); } };
-    $('#fm-back').addEventListener('click', () => go(-1)); $('#fm-on').addEventListener('click', () => go(1));
-    $('#fm-how').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; one = Boolean(b.dataset.one); lock.each(!one); for (const x of $$('#fm-how button')) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); } });
-
-    const run = async (btn, send) => {
-      if (busy) return;
-      // Everyone is checked before the first one is made, so none goes out open.
-      let pass = null;
-      if (lock.on()) {
-        const c = lock.from();
-        if (c >= 0) {
-          const none = list.rows.filter(r => !r[c]).length;
-          if (none) return toast(`${none} ${none === 1 ? 'person has' : 'people have'} nothing under ${list.cols[c]}, so ${none === 1 ? 'theirs' : 'those'} could not be locked`);
-          pass = i => list.rows[i][c];
-        } else { const same = lock.typed(); if (same === null) return; pass = () => same; }
-      }
-      const seal = async (bytes, i) => pass ? PdfSec.protect(bytes, pass(i)) : new Blob([bytes], { type: 'application/pdf' });
-      busy = true; for (const b of $$('.ds-go .btn')) b.disabled = true;
-      const say = $('#fm-save span'), step = async k => { if (!alive()) return false; say.textContent = `${k} of ${n}`; await new Promise(r => setTimeout(r)); return true; };
-      try {
-        this.keep(new Map(asks.filter(a => plan.get(a.key).col < 0).map(a => [a.key, plan.get(a.key).same])));
-        let out = null;
-        if (one) {
-          const bytes = await DocPdf.buildMany(Array.from({ length: n }, (_, i) => make(i)), page, title, step);
-          if (bytes) out = [await seal(bytes, 0), `${title} for ${people}.pdf`];
-        } else {
-          const files = [];
-          for (let i = 0; i < n; i++) {
-            if (await step(i + 1) === false) break;
-            files.push({ name: `${title} - ${who(i).replace(/[\\/:*?"<>|\n]+/g, ' ').trim().slice(0, 60)}.pdf`, blob: await seal(await DocPdf.build(make(i), page, `${title} - ${who(i)}`), i) });
-          }
-          if (files.length === n) out = n === 1 ? [files[0].blob, files[0].name] : [await Zip.write(files), `${title} for ${people}.zip`];
-        }
-        if (out && alive()) await send(...out);
-      } catch (err) { console.error(err); toast('Those could not be made'); }
-      finally { busy = false; if (alive()) { say.textContent = `Save ${n}`; for (const b of $$('.ds-go .btn')) b.disabled = false; } }
-    };
-    $('#fm-save').addEventListener('click', e => run(e.currentTarget, downloadBlob));
-    $('#fm-share').addEventListener('click', e => run(e.currentTarget, (b, f) => Share.send(b, f)));
-    show();
   }
 };

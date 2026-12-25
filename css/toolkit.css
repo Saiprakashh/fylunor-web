@@ -40,6 +40,7 @@
 .tk-text:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .tk-text::placeholder { color: var(--text-3); }
 textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflow: auto; }
+#tk-paste { white-space: pre-wrap; }
 
 #tk .range { width: 100%; height: 40px; accent-color: var(--accent); touch-action: pan-y; }
 
@@ -53,7 +54,7 @@ textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflo
 .tk-place .on { background: var(--accent); }
 .tk-place .on i { background: var(--on-accent); }
 
-.tk-order { display: grid; gap: 6px; }
+.tk-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .tk-item { display: flex; align-items: center; gap: var(--s2); padding: 4px 4px 4px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); }
 .tk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); }
 .tk-item button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--accent); }

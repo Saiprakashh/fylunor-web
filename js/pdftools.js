@@ -40,7 +40,8 @@ const PdfDraw = {
   /** Hindi, Telugu and the like, joined up properly, as a sharp picture. */
   async shaped(doc, text, { size, colour, bold }) {
     const z = Math.min(8, Math.max(3, 1600 / (size * text.length))), font = `${bold ? 700 : 400} ${size}px "Noto Sans Devanagari","Noto Sans Telugu","Nirmala UI",sans-serif`, c = Pic.canvas(4, 4); let g = c.getContext('2d'); try { await document.fonts.load(font, text); } catch { /* the phone's own font will do */ }
-    g.font = font; const w = g.measureText(text).width + 2, h = size * 1.6; c.width = Math.ceil(w * z); c.height = Math.ceil(h * z); g = c.getContext('2d'); g.scale(z, z); g.font = font; g.fillStyle = colour; g.textBaseline = 'middle'; g.fillText(text, 1, h / 2);
+    g.font = font; g.textBaseline = 'middle'; // The last sign of a word can reach past where the word ends, and a low one below its line.
+    const b = g.measureText(text), l = Math.max(1, b.actualBoundingBoxLeft + 1), w = l + Math.max(b.width, b.actualBoundingBoxRight) + 1, h = Math.max(size * 1.6, 2 * Math.max(b.actualBoundingBoxAscent, b.actualBoundingBoxDescent) + 2); c.width = Math.ceil(w * z); c.height = Math.ceil(h * z); g = c.getContext('2d'); g.scale(z, z); g.font = font; g.fillStyle = colour; g.textBaseline = 'middle'; g.fillText(text, l, h / 2);
     const im = await doc.embedPng(await (await canvasBlob(c, 'image/png')).arrayBuffer()); return { ref: im.ref, w, h };
   },
   /** A page of one file, to be drawn on a page of another: upright, 0,0 at the bottom left. */

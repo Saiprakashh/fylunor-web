@@ -782,17 +782,16 @@ const ACTIONS = {
       ...(ExportCentre.supports(f.kind) ? [['Print', 'i-print', 'print']] : []),
       ...(['scan', 'image'].includes(f.kind) ? [['Clean up', 'i-sparkle', 'cleanup']] : []),
       ...(f.hasOcr ? [['Review text', 'i-ocr', 'review']] : []),
-      // Absent, not disabled, on a device with no voice — and absent for
-      // spreadsheets, which have nothing worth reading a row at a time.
-      ...(Speech.canRead && f.kind !== 'sheet' ? [['Read aloud', 'i-speaker', 'read']] : []),
-      ...(Compare.can(f) ? [['Compare with…', 'i-compare', 'compare']] : []),
+      // Absent, not disabled, on a device with no voice.
+      ...(Speech.canRead && Work.can(f) ? [['Read aloud', 'i-speaker', 'read']] : []),
+      ...(Work.can(f) ? [['Compare with…', 'i-compare', 'compare']] : []),
       ...(['pdf', 'scan'].includes(f.kind) ? [['Redact', 'i-erase', 'redact']] : []),
       ...(['pdf', 'scan'].includes(f.kind) ? [['Signing sequence', 'i-write', 'signing']] : []),
       // A Vault file is deliberately absent from projects: a project exists to
       // be bundled, backed up and exported in bulk, which is the opposite of
       // what putting a document in the Vault asked for.
       ...(f.vault ? [] : [['Add to project', 'i-board', 'project']]),
-      ...(f.kind === 'doc' ? [['Make one per row', 'i-organise', 'merge']] : []),
+      ...(f.kind === 'doc' ? [['One for each person', 'i-people', 'merge']] : []),
       ['Check this document', 'i-check', 'health'],
       ['Expiry date', 'i-clock', 'expiry'],
       ...(f.vault ? [] : [['History', 'i-clock', 'history'], ['Activity', 'i-organise', 'activity']]),
@@ -830,20 +829,20 @@ const ACTIONS = {
     switch (el.dataset.do) {
       case 'open': return Editor.open(rec.kind, id);
       case 'ocr': return OcrFlow.runOnFile(id);
-      case 'read': return SpeechFlow.readAloud(rec);
-      case 'compare': return CompareFlow.start(rec);
+      case 'read': return ToolKit.on('file-read', rec);
+      case 'compare': return ToolKit.on('file-compare', rec);
       case 'tools': return ToolKit.offer(rec);
       case 'share': return Share.file(rec);
       case 'history': return VersionsFlow.open(rec);
       case 'activity': return ActivityFlow.open(rec.id);
       case 'project': return ProjectFlow.addTo(rec.id);
-      case 'print': return PrintFlow.start(rec);
+      case 'print': return ToolKit.on('file-print', rec);
       case 'privacy': return PrivacyFlow.start(rec);
       case 'recipes': return RecipeFlow.start(rec);
       case 'expiry': return ExpiryFlow.set(rec);
       case 'health': return HealthFlow.start(rec);
       case 'signing': return SigningFlow.open(rec);
-      case 'merge': return MergeFlow.start(rec);
+      case 'merge': return ToolKit.on('doc-letters', rec);
       case 'redact': return RedactFlow.start(rec);
       case 'cleanup': return CleanupFlow.start(rec);
       case 'review': return ReviewFlow.start(rec);
@@ -943,13 +942,9 @@ const ACTIONS = {
   'split-open'(el) { Sheet.close(); Split.show(el.dataset.id); },
   'split-close'() { Split.close(); },
   'split-swap'() { Split.swap(); },
-  'cmp-with'(el) { CompareFlow.with(el.dataset.id); },
   shortcuts() { Shortcuts.show(); },
 
-  /* read aloud + voice typing (§56) */
-  'sp-play'() { SpeechFlow.play(); },
-  'sp-pause'() { SpeechFlow.pause(); },
-  'sp-stop'() { SpeechFlow.stop(); },
+  /* voice typing (§56) */
   'sp-listen-stop'() { SpeechFlow.stopListening(); },
 
   /* Cleared only once the person has actually opened the list and closed it —
@@ -1159,9 +1154,6 @@ const ACTIONS = {
     if (!Dashboard.selection?.size) return toast('Nothing selected');
     BundleFlow.start([...Dashboard.selection]);
   },
-  'merge-sheet'(el) { MergeFlow.useSheet(el.dataset.id); },
-  'merge-run'() { MergeFlow.run(); },
-  'merge-folder'(el) { MergeFlow.openFolder(el.dataset.id); },
 
   'health'(el) { ACTIONS['file-do']({ dataset: { do: 'health', id: el.dataset.id } }); },
   'health-fix'(el) { HealthFlow.fix(el.dataset.i); },
@@ -1262,13 +1254,6 @@ const ACTIONS = {
   'rd-mode'(el) { RedactFlow.mode = el.dataset.v; RedactFlow.preview(); },
   'rd-apply'() { RedactFlow.apply(); },
   'rd-back'() { RedactFlow.render(); },
-
-  /* Print centre */
-  'pr-per'(el) { PrintFlow.set('perSheet', el.dataset.v); },
-  'pr-paper'(el) { PrintFlow.set('paper', el.dataset.v); },
-  'pr-orient'(el) { PrintFlow.set('orientation', el.dataset.v); },
-  'pr-go'() { PrintFlow.go(); },
-  'pr-save'() { PrintFlow.save(); },
 
   /* Storage cleaner */
   'cl-open'() { CleanerFlow.open(); },

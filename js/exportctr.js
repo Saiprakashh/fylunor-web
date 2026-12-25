@@ -37,10 +37,14 @@ const ExportCentre = {
     if (!rec) return null;
     const raw = rec.vault ? await Vault.bytesOf(rec.id) : await Storage.content(rec.id);
     if (raw === null || raw === undefined) return null;
+    return this.render(rec.kind, raw, { name: rec.name, page: rec.props?.page, formulas: rec.props?.formulas });
+  },
 
-    const asBytes = async v => new Uint8Array(v instanceof Blob ? await v.arrayBuffer() : v);
+  /** The pages of a file of any kind, from what is stored in it. */
+  async render(kind, raw, { name = 'Document', page = null, formulas = null } = {}) {
+    const rec = { kind, name }, asBytes = async v => new Uint8Array(v instanceof Blob ? await v.arrayBuffer() : v);
 
-    if (rec.kind === 'pdf') return asBytes(raw);
+    if (rec.kind === 'pdf' || rec.kind === 'scan') return asBytes(raw);
 
     if (rec.kind === 'image') {
       const blob = raw instanceof Blob ? raw : new Blob([raw]);
@@ -57,12 +61,13 @@ const ExportCentre = {
     }
 
     if (rec.kind === 'text') return TextFile.pdf(TextFile.read(typeof raw === 'string' ? new TextEncoder().encode(raw) : new Uint8Array(await new Blob([raw]).arrayBuffer())).text, rec.name);
-    if (rec.kind === 'doc') return DocPdf.build(raw instanceof Blob ? await raw.text() : raw, rec.props?.page, rec.name);
-    return null;   // sheet has no PDF renderer yet — the caller says so
+    if (rec.kind === 'doc') return DocPdf.build(raw instanceof Blob ? await raw.text() : raw, page, rec.name);
+    if (rec.kind === 'sheet') return asBytes(await SheetOut.pdf(String(name).replace(/\.[a-z0-9]+$/i, ''), raw instanceof Blob ? await raw.text() : raw, formulas));
+    return null;
   },
 
   /** Which kinds the Export Centre can actually act on. */
-  supports(kind) { return ['pdf', 'image', 'doc', 'deck', 'text', 'form', 'invoice', 'resume'].includes(kind); },
+  supports(kind) { return ['pdf', 'scan', 'image', 'doc', 'sheet', 'deck', 'text', 'form', 'invoice', 'resume'].includes(kind); },
 
   /**
    * "1-3, 5, 9-" → zero-based page indices, clamped and de-duplicated.

@@ -603,7 +603,7 @@ ${t.group ? '' : `<p class="dp-label">Exact place and size, in cm</p><div class=
           p.replace(hits, keep); this.changed(true); this.look4(q); return toast(`Changed ${hits.length}`);
         }
         case 'pdf': case 'handout': case 'pictures': case 'words': return await this.out(a);
-        case 'read': this.stopTyping(); this.closePanel(); await Editor.save(); return Editor.rec?.id && SpeechFlow.readAloud(Editor.rec);
+        case 'read': this.stopTyping(); this.closePanel(); await Editor.save(); return Editor.rec?.id && ToolKit.on('file-read', Editor.rec);
         default: return await this.moreAct(a, val);
       }
     } catch (err) { console.error(err); toast(err.message || 'That did not work'); this.show(); }
