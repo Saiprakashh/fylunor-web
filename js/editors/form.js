@@ -74,18 +74,28 @@ EDITORS.form = () => ({
       <div class="fq-go"><button type="button" class="btn btn-primary" data-fm="add">${icon('i-plus')}Add a question</button><button type="button" class="btn btn-ghost" data-fm="text">${icon('i-write')}From a list</button></div>
       <p class="dp-label">Ready-made · ${Object.keys(FORM_STARTS).length}</p>
       <label class="fq-find">${icon('i-search')}<input type="search" id="fq-find" placeholder="Find a form: rent, school, order" aria-label="Find a ready-made form" autocomplete="off"></label>
+      <div class="lb-langs fq-langs" id="fq-langs" role="radiogroup" aria-label="Language of the form">${this.langs(Library.lang(), 'tongue')}</div>
       <div class="dp-row is-scroll fq-shelves" id="fq-shelves">${FORM_GROUPS.map(([l], i) => `<button type="button" class="dp-chip${i === this.shelf ? ' on' : ''}" data-fm="shelf" data-v="${i}">${l}</button>`).join('')}</div>
       <div class="fq-starts" id="fq-starts">${this.starts()}</div></div>`;
   },
   shelf: 0,
   /** The forms on one shelf, or on all of them when a word is being looked for. */
+  langs(on, act) { return Object.entries(DOC_LANGS).map(([k, l]) => `<button type="button" role="radio" data-fm="${act}" data-v="${k}" lang="${k}" aria-checked="${k === on}" class="${k === on ? 'on' : ''}">${l}</button>`).join(''); },
+  /** The words of a language, or false when they cannot be read. */
+  async tongue(lang) { if (lang === 'en') return true; try { await Words.load('forms', lang); return true; } catch (err) { console.warn(err); return false; } },
+  /** Someone typing in Hindi or Telugu has already said which language they want. */
+  inLang(q = '') { const l = /[\u0900-\u097F]/.test(q) ? 'hi' : /[\u0C00-\u0C7F]/.test(q) ? 'te' : Library.lang(); return Words.has('forms', l) ? l : 'en'; },
   starts(q = '') {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean), has = (s, w) => ` ${s.replace(/[^\p{L}\p{N}]+/gu, ' ')}`.includes(` ${w}`), ids = words.length ? Object.keys(FORM_STARTS).map(k => { const [n, , about, text] = FORM_STARTS[k], name = n.toLowerCase(), also = `${FORM_WORDS[k] || ''} ${FORM_GROUPS.find(g => g[1].includes(k))[0]}`.toLowerCase(), all = `${name} ${also} ${about} ${text}`.toLowerCase(); return [k, words.every(w => has(all, w)) ? words.reduce((a, w) => a + (name.startsWith(w) ? 4 : has(name, w) ? 3 : has(also, w) ? 2 : 0), 0) : -1]; }).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).map(x => x[0]) : FORM_GROUPS[this.shelf][1];
-    return ids.map(k => `<button type="button" data-fm="start" data-v="${k}">${icon(FORM_STARTS[k][1])}<span>${FORM_STARTS[k][0]}</span></button>`).join('') || '<p class="fq-none">No form like that. Try another word, or add your own questions.</p>';
+    const lang = this.inLang(q), named = k => FormKit.nameIn(lang, k);
+    const flat = s => Library.words(s).replace(/\u093C/g, ''), words = flat(q).split(' ').filter(Boolean).map(w => w.length > 4 ? w.replace(/(?<=[\u0900-\u0C7F])\p{M}+$/u, '') : w), has = (s, w) => ` ${s}`.includes(` ${w}`), ids = words.length ? Object.keys(FORM_STARTS).map(k => { const [n, , about, text] = FORM_STARTS[k], name = flat(`${n} ${lang === 'en' ? '' : named(k)}`), also = flat(`${FORM_WORDS[k] || ''} ${FORM_GROUPS.find(g => g[1].includes(k))[0]}`), all = `${name} ${also} ${flat(`${about} ${text}`)} ${lang === 'en' ? '' : this.said(k, lang, flat)}`; return [k, words.every(w => has(all, w)) ? words.reduce((a, w) => a + (name.startsWith(w) ? 4 : has(name, w) ? 3 : has(also, w) ? 2 : 0), 0) : -1]; }).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).map(x => x[0]) : FORM_GROUPS[this.shelf][1];
+    return ids.map(k => `<button type="button" data-fm="start" data-v="${k}">${icon(FORM_STARTS[k][1])}<span${lang === 'en' ? '' : ` lang="${lang}"`}>${esc(named(k))}</span></button>`).join('') || '<p class="fq-none">No form like that. Try another word, or add your own questions.</p>';
   },
+  /** Every word of a ready-made form in another language, put together once for the search. */
+  said(k, lang, flat) { const key = `${lang}:${k}`, m = this.heard ||= new Map(); if (!m.has(key)) { const s = FormKit.startIn(k, lang); m.set(key, flat([s.look.about, ...s.fields.flatMap(f => [f.label, ...(f.options || []), ...(f.rows || []), ...(f.cols || []).map(c => c.label)])].join(' '))); } return m.get(key); },
   finding() {
+    const lang = Library.lang(); if (lang !== 'en' && !Words.has('forms', lang)) this.tongue(lang).then(ok => { const el = $('#fq-starts'); if (ok && el) el.innerHTML = this.starts($('#fq-find').value.trim()); });
     const i = $('#fq-find'); if (!i) return;
-    i.oninput = e => { e.stopPropagation(); const q = i.value.trim(); $('#fq-shelves').hidden = Boolean(q); $('#fq-starts').innerHTML = this.starts(q); };
+    i.oninput = e => { e.stopPropagation(); const q = i.value.trim(); $('#fq-shelves').hidden = Boolean(q); $('#fq-starts').innerHTML = this.starts(q); const l = /[\u0900-\u097F]/.test(q) ? 'hi' : /[\u0C00-\u0C7F]/.test(q) ? 'te' : ''; if (l && !Words.has('forms', l)) this.tongue(l).then(ok => { const now = $('#fq-find')?.value.trim(); if (ok && now) $('#fq-starts').innerHTML = this.starts(now); }); };
   },
   row(f, n) {
     const t = FormKit.TYPES[f.type], tags = [f.required && 'Needed', f.when && 'Sometimes', f.right !== undefined && `${f.marks} mark${f.marks === 1 ? '' : 's'}`].filter(Boolean);
@@ -158,6 +168,7 @@ EDITORS.form = () => ({
       case 'shut': this.open = null; return this.draw();
       case 'add': return this.addSheet();
       case 'start': return this.useStart(v);
+      case 'tongue': { try { localStorage.setItem('fylunor.tpl.lang', v); } catch { /* private mode */ } $('#fq-langs').innerHTML = this.langs(v, 'tongue'); $(`#fq-langs [data-v="${v}"]`).focus({ preventScroll: true }); if (!await this.tongue(v)) toast('That language could not be opened'); const el = $('#fq-starts'); if (el) el.innerHTML = this.starts($('#fq-find').value.trim()); return; }
       case 'shelf': { this.shelf = +v; const row = $('#fq-shelves'); $$('button', row).forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#fq-starts').innerHTML = this.starts(); return; }
       case 'text': return this.fromText();
       case 'look': return this.lookSheet();
@@ -208,7 +219,7 @@ EDITORS.form = () => ({
     d.fields[d.fields.indexOf(f)] = next; this.open = next.id; this.commit();
   },
   async useStart(id) {
-    const s = FormKit.start(id); this.d.fields = s.fields; this.d.look = { ...this.d.look, ...s.look, colour: this.d.look.colour, logo: this.d.look.logo };
+    const s = FormKit.startIn(id, this.inLang($('#fq-find')?.value)); this.d.fields = s.fields; this.d.look = { ...this.d.look, lang: undefined, ...s.look, colour: this.d.look.colour, logo: this.d.look.logo };
     const t = $('#editor-title'); if (/^Untitled form/.test(t.value)) t.value = s.name; this.open = null; this.commit(); this.host.scrollTo?.({ top: 0 });
   },
   /** Questions typed or pasted as plain lines, or taken from a file. */
@@ -240,11 +251,13 @@ EDITORS.form = () => ({
       <label class="form-field"><span>A few words at the top</span><textarea class="ds-input" data-w="about" rows="2" placeholder="What this form is for">${esc(l.about)}</textarea></label>
       <label class="form-field"><span>Words when it is finished</span><textarea class="ds-input" data-w="thanks" rows="2" placeholder="Your answers are kept.">${esc(l.thanks)}</textarea></label>
       <div class="fq-sws">${sw('no', 'Number the questions', '1, 2, 3', l.no !== false)}${sw('steps', 'One part at a time', 'With Next and Back between the parts', l.steps === true)}${sw('score', 'Show the marks at the end', 'For questions with a right answer', l.score === true)}</div>
+      <p class="dp-label">Buttons and messages on the form</p><div class="lb-langs" id="fq-tongue" role="radiogroup" aria-label="Language of the buttons and messages">${this.langs(l.lang || 'en', '')}</div><p class="tiny" style="margin-top:var(--s2)">Yes, No, Next, Sign here and the like. Your own questions stay as you wrote them.</p>
       <button type="button" class="btn btn-primary" data-act="close-sheet" style="width:100%;margin-top:var(--s5)">Done</button></div>`);
     const box = $('#fq-look'), logo = () => { $('#fq-logo').innerHTML = `${l.logo ? `<img src="${l.logo}" alt="Logo">` : ''}<button type="button" class="dp-chip" data-logo>${icon('i-image')}${l.logo ? 'Another logo' : 'Add a logo'}</button>${l.logo ? '<button type="button" class="dp-chip" data-nologo>Take it away</button>' : ''}`; }, done = () => { this.commit(this.mode === 'build'); };
     logo(); void was;
     box.onclick = async e => {
-      const c = e.target.closest('[data-c]')?.dataset.c, s = e.target.closest('[data-sw]');
+      const c = e.target.closest('[data-c]')?.dataset.c, s = e.target.closest('[data-sw]'), g = e.target.closest('#fq-tongue [data-v]')?.dataset.v;
+      if (g) { if (g === 'en') delete l.lang; else l.lang = g; $$('#fq-tongue button').forEach(b => { const on = b.dataset.v === g; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); return done(); }
       if (c) { l.colour = c; $$('.dp-dot', box).forEach(x => x.classList.toggle('on', x.dataset.c === c)); return done(); }
       if (s) { const k = s.dataset.sw, on = s.getAttribute('aria-checked') !== 'true'; s.setAttribute('aria-checked', on); if (k === 'no') { if (on) delete l.no; else l.no = false; } else if (on) l[k] = true; else delete l[k]; if (k === 'steps' && on && !this.d.fields.some(f => f.type === 'section')) toast('Add “New part” between your questions'); return done(); }
       if (e.target.closest('[data-nologo]')) { l.logo = ''; logo(); return done(); }
@@ -312,7 +325,7 @@ EDITORS.form = () => ({
   },
   entry(id) {
     const { d } = this, K = FormKit, i = d.entries.findIndex(e => e.id === id), e = d.entries[i]; if (!e) return; const a = e.answers, s = d.look.score && K.scored(d) ? K.score(d, a) : null;
-    const say = f => /^(photo|sign)$/.test(f.type) && K.given(f, a[f.id]) ? [].concat(a[f.id]).map(p => `<img src="${esc(p)}" alt="${esc(K.TYPES[f.type].label)}">`).join('') : f.type === 'table' && K.given(f, a[f.id]) ? `<div class="ff-scroll"><table><tr>${f.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr>${K.rowsOf(f, a[f.id]).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : f.type === 'grid' && K.given(f, a[f.id]) ? f.rows.map((r, j) => `${esc(r)}: <b>${esc(a[f.id][j] || '—')}</b>`).join('<br>') : esc(K.words(d, f, a) || 'Not answered').replace(/\n/g, '<br>') + (f.right !== undefined ? ` <i class="${K.mark(f, a[f.id]) ? 'is-right' : 'is-not'}">${K.mark(f, a[f.id]) ? 'Right' : `Right answer: ${esc([].concat(f.right).join(', '))}`}</i>` : '');
+    const say = f => /^(photo|sign)$/.test(f.type) && K.given(f, a[f.id]) ? [].concat(a[f.id]).map(p => `<img src="${esc(p)}" alt="${esc(K.TYPES[f.type].label)}">`).join('') : f.type === 'table' && K.given(f, a[f.id]) ? `<div class="ff-scroll"><table><tr>${f.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr>${K.rowsOf(f, a[f.id]).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : f.type === 'grid' && K.given(f, a[f.id]) ? f.rows.map((r, j) => `${esc(r)}: <b>${esc(a[f.id][j] || '—')}</b>`).join('<br>') : esc(K.words(d, f, a) || K.tr(d, 'Not answered')).replace(/\n/g, '<br>') + (f.right !== undefined ? ` <i class="${K.mark(f, a[f.id]) ? 'is-right' : 'is-not'}">${K.mark(f, a[f.id]) ? 'Right' : `Right answer: ${esc([].concat(f.right).map(x => f.type === 'yesno' ? K.tr(d, x) : x).join(', '))}`}</i>` : '');
     Sheet.open(`<div id="fq-entry"><h2 id="sheet-title">${esc(K.who(d, e, i + 1))}</h2><p class="sheet-sub">${esc(K.when(e.at))}${e.from === 'pdf' ? ' · from a PDF' : ''}${s ? ` · ${s.got} out of ${s.of} marks` : ''}</p>
       <dl class="fq-dl">${K.live(d, a).filter(f => K.asks(f)).map(f => `<dt>${esc(f.label || 'Question')}</dt><dd>${say(f)}</dd>`).join('')}</dl>
       <div class="ds-go"><button type="button" class="btn btn-primary" data-e="pdf">${icon('i-pdf')}As a PDF</button><button type="button" class="btn btn-ghost" data-e="edit">${icon('i-write')}Change</button></div><button type="button" class="btn btn-quiet" data-e="drop" style="width:100%;margin-top:var(--s2)">${icon('i-trash')}Delete these answers</button></div>`);

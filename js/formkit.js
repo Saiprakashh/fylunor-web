@@ -77,7 +77,7 @@ const FormKit = {
   canScore(type) { return /^(short|number|choice|multi|drop|yesno)$/.test(type); },
   look(h) {
     const o = h && typeof h === 'object' ? h : {}, out = { about: this.say(o.about, 2000), colour: /^#[0-9a-f]{6}$/i.test(o.colour || '') ? o.colour : this.COLOURS[0], thanks: this.say(o.thanks, 600), logo: /^data:image\/(png|jpe?g|webp);base64,/i.test(o.logo || '') ? o.logo : '' };
-    if (o.steps === true) out.steps = true; if (o.score === true) out.score = true; if (o.no === false) out.no = false;
+    if (o.steps === true) out.steps = true; if (o.score === true) out.score = true; if (o.no === false) out.no = false; if (/^(hi|te)$/.test(o.lang)) out.lang = o.lang;
     return out;
   },
 
@@ -161,16 +161,16 @@ const FormKit = {
 
   /** What is wrong with an answer, in words, or nothing. */
   wrong(d, f, answers) {
-    const v = answers[f.id];
+    const v = answers[f.id], T = (s, n) => this.tr(d, s, { n });
     if (!this.asks(f) || f.type === 'total') return '';
-    if (!this.given(f, v)) return f.required ? { checkbox: 'This has to be ticked', sign: 'A signature is needed', photo: 'A photo is needed' }[f.type] || 'This needs an answer' : '';
-    if (f.type === 'grid' && f.required && f.rows.some((_, i) => !v[i])) return 'Every row needs an answer';
-    if (f.type === 'email' && !/^[^\s@,]+@[^\s@,]+\.[^\s@,.]{2,}$/.test(String(v).trim())) return 'That does not look like an email address';
-    if (f.type === 'phone') { const n = String(v).replace(/\D/g, '').length; if (n < 7 || n > 15 || /[^\d\s()+.\-]/.test(v)) return 'That does not look like a phone number'; }
+    if (!this.given(f, v)) return f.required ? T({ checkbox: 'This has to be ticked', sign: 'A signature is needed', photo: 'A photo is needed' }[f.type] || 'This needs an answer') : '';
+    if (f.type === 'grid' && f.required && f.rows.some((_, i) => !v[i])) return T('Every row needs an answer');
+    if (f.type === 'email' && !/^[^\s@,]+@[^\s@,]+\.[^\s@,.]{2,}$/.test(String(v).trim())) return T('That does not look like an email address');
+    if (f.type === 'phone') { const n = String(v).replace(/\D/g, '').length; if (n < 7 || n > 15 || /[^\d\s()+.\-]/.test(v)) return T('That does not look like a phone number'); }
     if (/^(number|money)$/.test(f.type)) {
-      const n = this.amount(v); if (n === null) return 'This has to be a number';
-      if (f.min !== undefined && n < f.min) return `No less than ${f.min}`;
-      if (f.max !== undefined && n > f.max) return `No more than ${f.max}`;
+      const n = this.amount(v); if (n === null) return T('This has to be a number');
+      if (f.min !== undefined && n < f.min) return T('No less than {n}', f.min);
+      if (f.max !== undefined && n > f.max) return T('No more than {n}', f.max);
     }
     return '';
   },
@@ -183,16 +183,16 @@ const FormKit = {
     if (f.type === 'total') { const n = this.total(d, f, answers || {}); return n === null ? '' : this.money(n, f.unit); }
     if (!this.given(f, v)) return '';
     switch (f.type) {
-      case 'checkbox': return 'Yes';
+      case 'checkbox': return this.tr(d, 'Yes'); case 'yesno': return this.tr(d, String(v).trim());
       case 'date': return this.day(v);
       case 'time': return this.clock(v);
       case 'multi': return v.join(', ');
-      case 'stars': return `${v} of ${f.top}`;
-      case 'scale': return `${v} of ${f.max}`;
+      case 'stars': return this.tr(d, '{n} of {m}', { n: v, m: f.top });
+      case 'scale': return this.tr(d, '{n} of {m}', { n: v, m: f.max });
       case 'money': { const n = this.amount(v); return n === null ? String(v) : this.money(n, f.unit); }
       case 'grid': return f.rows.map((r, i) => v[i] ? `${r}: ${v[i]}` : '').filter(Boolean).join('; ');
-      case 'photo': { const n = [].concat(v).filter(Boolean).length; return `${n} photo${n === 1 ? '' : 's'}`; }
-      case 'sign': return 'Signed';
+      case 'photo': { const n = [].concat(v).filter(Boolean).length; return this.tr(d, n === 1 ? '{n} photo' : '{n} photos', { n }); }
+      case 'sign': return this.tr(d, 'Signed');
       case 'table': return this.rowsOf(f, v).map(r => r.filter(Boolean).join(', ')).join('; ');
       default: return String(v).trim();
     }
@@ -223,7 +223,7 @@ const FormKit = {
     const q = d.fields.filter(f => f.type === 'short' && this.given(f, e.answers[f.id])), f = q.find(x => /name|नाम|పేరు/i.test(x.label)) || q[0] || d.fields.find(x => /^(email|phone)$/.test(x.type) && this.given(x, e.answers[x.id]));
     return f ? this.words(d, f, e.answers).slice(0, 60) : `Answer ${n}`;
   },
-  when(at) { return at ? new Date(at).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; },
+  when(at, lang) { return at ? new Date(at).toLocaleString(lang ? `${lang}-IN` : undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; },
 
   /* ================= questions from plain words ================= */
   /**

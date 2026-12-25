@@ -12,7 +12,7 @@
  * That is not hypothetical: an update once put a new sync.js next to a stale
  * app.js, and the feature's own entry point was missing because it lived in the
  * file that did not update. */
-const CACHE = 'fylunor-v121';
+const CACHE = 'fylunor-v122';
 
 /* WHAT GETS PRECACHED IS READ OUT OF index.html, NOT LISTED HERE.
  *
@@ -42,6 +42,8 @@ const EXTRAS = [
   'assets/icon.png',
   'assets/icon-maskable.png',
   'assets/icon-192.png',
+  'assets/lang/forms.hi.txt',
+  'assets/lang/forms.te.txt',
   'assets/lang/library.hi.txt',
   'assets/lang/library.te.txt',
   'assets/lang/resume.hi.txt',

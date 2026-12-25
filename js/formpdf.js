@@ -25,6 +25,7 @@ const FormPdf = {
     return doc.save();
   },
 
+  T(s, more) { return FormKit.tr(this.d, s, more); },
   mix(hex, k) { const n = parseInt(hex.slice(1), 16); return '#' + [16, 8, 0].map(s => Math.round(((n >> s) & 255) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join(''); },
   text(t, w, size = 10.5, more = {}) { return String(t ?? '').split('\n').flatMap(l => DocPdf.wrap(this.job, [{ text: l || ' ', size, font: 'sans', color: this.INK, ...more }], w, more.lh || 1.34)); },
   tall(lines) { return lines.reduce((a, l) => a + l.h, 0); },
@@ -45,14 +46,14 @@ const FormPdf = {
     this.head(set);
     const parts = blank ? this.all() : FormKit.parts(d, a); let n = 0;
     for (const p of parts) {
-      if (p.head) { const l = this.text(p.head.label || 'Next part', this.wide - 20, 12.5, { b: true, color: this.c }), h = p.head.hint ? this.text(p.head.hint, this.wide - 20, 9.5, { color: this.SOFT }) : [], t = this.tall(l) + this.tall(h) + 10; this.put([{ h: t + 8, keep: true, draw: (g, y) => { this.rect(g, this.M, y - 4, this.wide, t, { fill: this.tint, line: null, r: 5 }); this.say(g, h, this.M + 10, this.say(g, l, this.M + 10, y - 9, this.wide - 20), this.wide - 20); } }]); }
+      if (p.head) { const l = this.text(p.head.label || this.T('Next part'), this.wide - 20, 12.5, { b: true, color: this.c }), h = p.head.hint ? this.text(p.head.hint, this.wide - 20, 9.5, { color: this.SOFT }) : [], t = this.tall(l) + this.tall(h) + 10; this.put([{ h: t + 8, keep: true, draw: (g, y) => { this.rect(g, this.M, y - 4, this.wide, t, { fill: this.tint, line: null, r: 5 }); this.say(g, h, this.M + 10, this.say(g, l, this.M + 10, y - 9, this.wide - 20), this.wide - 20); } }]); }
       for (let i = 0; i < p.fields.length; i++) {
         const f = p.fields[i], g = p.fields[i + 1], no = q => FormKit.asks(q) && d.look.no !== false ? ++n : 0;
         if (g && this.half(f) && this.half(g)) { const w = (this.wide - 14) / 2, A = this.field(f, no(f), this.M, w), B = this.field(g, no(g), this.M + w + 14, w), top = Math.max(A.top, B.top), h = top + Math.max(A.h - A.top, B.h - B.top); this.put([{ h: h + this.GAP, draw: (q, y, form) => { A.draw(q, y, form, top - A.top); B.draw(q, y, form, top - B.top); } }]); i++; continue; }
         const x = this.field(f, no(f), this.M, this.wide); this.put(x.rows || [{ h: x.h + this.GAP, draw: (q, y, form) => x.draw(q, y, form, 0) }]);
       }
     }
-    if (!blank && d.look.score && FormKit.scored(d)) { const s = FormKit.score(d, a), l = this.text(`Marks: ${s.got} out of ${s.of}`, this.wide, 13, { b: true, color: this.c }); this.put([{ h: 26, draw: (p, y) => this.say(p, l, this.M, y - 4, this.wide) }]); }
+    if (!blank && d.look.score && FormKit.scored(d)) { const s = FormKit.score(d, a), l = this.text(this.T('Marks: {n} out of {m}', { n: s.got, m: s.of }), this.wide, 13, { b: true, color: this.c }); this.put([{ h: 26, draw: (p, y) => this.say(p, l, this.M, y - 4, this.wide) }]); }
     const mine = this.sheets.slice(first - 1);                         // page 1 of 2, for this person alone
     mine.forEach((s, i) => { const l = this.text(this.name, this.wide - 80, 8, { color: this.SOFT }).slice(0, 1), r = this.text(`${i + 1} / ${mine.length}`, 80, 8, { color: this.SOFT }); s.ops.push({ y: this.H - 34, draw: (p, y) => { this.say(p, l, this.M, y, this.wide - 80); this.say(p, r, this.W - this.M - 80, y, 80, 'right'); } }); });
   },
@@ -60,7 +61,7 @@ const FormPdf = {
   fresh() { this.sheets.push({ ops: [{ y: 0, draw: p => p.drawRectangle({ x: 0, y: this.H - 7, width: this.W, height: 7, color: DocPdf.colour(this.c) }) }] }); this.y = 34; },
   head(set) {
     const { look } = this.d, im = look.logo && this.job.images.get(look.logo), k = im && !im.bad ? Math.min(120 / im.w, 52 / im.h) : 0, lw = k ? im.w * k + 14 : 0, w = this.wide - lw;
-    const t = this.text(this.name, w, 20, { b: true, lh: 1.2 }), more = [...(look.about ? this.text(look.about, w, 10, { color: this.SOFT }) : []), ...(set?.at ? this.text(`Filled in ${FormKit.when(set.at)}`, w, 9, { color: this.SOFT }) : []), ...(this.send ? this.text('Type your answers, save the file, and send it back.', w, 9.5, { b: true, color: this.c }) : [])], h = Math.max(this.tall(t) + this.tall(more) + 3, k ? im.h * k : 0);
+    const t = this.text(this.name, w, 20, { b: true, lh: 1.2 }), more = [...(look.about ? this.text(look.about, w, 10, { color: this.SOFT }) : []), ...(set?.at ? this.text(this.T('Filled in {t}', { t: FormKit.when(set.at, look.lang) }), w, 9, { color: this.SOFT }) : []), ...(this.send ? this.text(this.T('Type your answers, save the file, and send it back.'), w, 9.5, { b: true, color: this.c }) : [])], h = Math.max(this.tall(t) + this.tall(more) + 3, k ? im.h * k : 0);
     this.put([{ h: h + 20, draw: (p, y) => { if (k) p.drawImage(im.pdf, { x: this.M, y: y - im.h * k, width: im.w * k, height: im.h * k }); this.say(p, more, this.M + lw, this.say(p, t, this.M + lw, y, w) - 3, w); p.drawRectangle({ x: this.M, y: y - h - 9, width: this.wide, height: .8, color: DocPdf.colour(this.EDGE) }); } }]);
   },
   /** Rows onto pages. A question stays in one piece unless it is longer than most of a page. */
@@ -78,8 +79,8 @@ const FormPdf = {
   field(f, n, x, w) {
     if (f.type === 'note') { const l = this.text(f.label, w - 20, 10.5, { color: this.INK, lh: 1.45 }), rows = l.map((q, i) => ({ h: q.h + (i === l.length - 1 ? this.GAP + 4 : 0), draw: (p, y) => { p.drawRectangle({ x, y: y - q.h, width: 2.5, height: q.h, color: DocPdf.colour(this.c) }); this.say(p, [q], x + 12, y, w - 20); } })); return { rows }; }
     const { send, blank } = this, nw = n ? DocPdf.latinWidth(this.job, { size: 10.5, b: true, font: 'sans' }, `${n}. `) : 0;
-    const label = this.text((f.label || 'Question') + (f.required && blank ? ' *' : ''), w - nw, 10.5, { b: true }), num = n ? this.text(`${n}.`, 40, 10.5, { b: true, color: this.c }) : [];
-    const wait = blank && f.when ? this.d.fields.find(q => q.id === f.when.id) : null, tip = [f.hint, wait ? `Only if “${wait.label || 'the question'}” ${FormKit.OPS[f.when.op]}${/^(has|none)$/.test(f.when.op) ? '' : ` ${f.when.v}`}` : ''].filter(Boolean).join('  ');
+    const label = this.text((f.label || this.T('Question')) + (f.required && blank ? ' *' : ''), w - nw, 10.5, { b: true }), num = n ? this.text(`${n}.`, 40, 10.5, { b: true, color: this.c }) : [];
+    const wait = blank && f.when ? this.d.fields.find(q => q.id === f.when.id) : null, tip = [f.hint, wait ? this.T(`when ${f.when.op}`, { q: wait.label || this.T('the question'), v: /^(yesno|checkbox)$/.test(wait.type) ? this.T(f.when.v) : f.when.v }) : ''].filter(Boolean).join('  ');
     const hint = blank && tip ? this.text(tip, w - nw, 9, { color: this.SOFT }) : [], top = this.tall(label) + this.tall(hint) + 5;
     const box = this.box(f, x, w), head = (p, y) => { this.say(p, num, x, y, 40); this.say(p, hint, x + nw, this.say(p, label, x + nw, y, w - nw), w - nw); };
     if (box.rows) return { rows: [{ h: top, keep: true, draw: head }, ...box.rows, { h: this.GAP, draw() {} }] };
@@ -90,7 +91,7 @@ const FormPdf = {
     const t = form.createTextField(name); if (many) t.enableMultiline(); t.addToPage(p, { x: x + 1, y: y - h + 1, width: w - 2, height: h - 2, borderWidth: 0, borderColor: undefined, backgroundColor: PDFLib.rgb(1, 1, 1), textColor: DocPdf.colour(this.INK) }); t.setFontSize(size);
   },
   line(f, x, w, h, many) { return { h, draw: (p, y, form) => { this.rect(p, x, y, w, h, { fill: '#ffffff' }); if (this.send) this.typeIn(form, this.key(f), p, x + 3, y - 1, w - 6, h - 2, { many }); } }; },
-  said(t, x, w, more) { const l = this.text(t || 'Not answered', w - 18, 10.5, t ? { ...more } : { color: this.SOFT }), h = Math.max(24, this.tall(l) + 10); return { h, draw: (p, y) => { this.rect(p, x, y, w, h, { fill: this.PALE }); this.say(p, l, x + 9, y - (h - this.tall(l)) / 2, w - 18); } }; },
+  said(t, x, w, more) { const l = this.text(t || this.T('Not answered'), w - 18, 10.5, t ? { ...more } : { color: this.SOFT }), h = Math.max(24, this.tall(l) + 10); return { h, draw: (p, y) => { this.rect(p, x, y, w, h, { fill: this.PALE }); this.say(p, l, x + 9, y - (h - this.tall(l)) / 2, w - 18); } }; },
 
   box(f, x, w) {
     const v = this.a[f.id], { blank, send } = this, K = FormKit, S = 11;
@@ -120,8 +121,8 @@ const FormPdf = {
   /** Choices, as many to a line as fit. */
   marks(f, x, w, S) {
     const v = this.a[f.id], { send, blank } = this, list = f.type === 'yesno' ? ['Yes', 'No'] : f.type === 'checkbox' ? ['Yes'] : f.options, has = f.type === 'checkbox' ? (v === true ? ['Yes'] : []) : Array.isArray(v) ? v : v ? [v] : [], own = has.find(o => !list.includes(o));
-    const round = !/^(multi|checkbox)$/.test(f.type), all = list.map((o, i) => ({ o, i })); if (f.other) all.push({ o: own ? `Other: ${own}` : 'Other', i: 'o', on: own !== undefined, room: blank ? 130 : 0 });
-    const items = all.map(q => { const l = this.text(q.o, w - S - 10, 10.5), one = l.length === 1 ? l[0].w : w - S - 10; return { ...q, l, w: S + 7 + one + (q.room || 0) + 20, h: Math.max(20, this.tall(l) + 6) }; });
+    const round = !/^(multi|checkbox)$/.test(f.type), fixed = /^(yesno|checkbox)$/.test(f.type), all = list.map((o, i) => ({ o, i, say: fixed ? this.T(o) : o })); if (f.other) all.push({ o: 'Other', say: own ? `${this.T('Other')}: ${own}` : this.T('Other'), i: 'o', on: own !== undefined, room: blank ? 130 : 0 });
+    const items = all.map(q => { const l = this.text(q.say, w - S - 10, 10.5), one = l.length === 1 ? l[0].w : w - S - 10; return { ...q, l, w: S + 7 + one + (q.room || 0) + 20, h: Math.max(20, this.tall(l) + 6) }; });
     const even = Math.max(...items.map(i => i.w)), cols = Math.max(1, Math.min(4, Math.floor((w + 20) / even))), cw = w / cols, rows = [];
     for (let i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
     const draw = (r, h) => (p, y, form) => r.forEach((q, i) => { const X = x + i * cw, on = q.on ?? has.includes(q.o); if (!send) this.tick(p, X, y - 4, S, on, round); else if (round) (this.held ||= new Map()).set(f.id, [...(this.held.get(f.id) || []), [String(q.i), p, X, y - 4, S]]); else { const b = form.createCheckBox(this.key(f, q.i)); b.addToPage(p, { x: X, y: y - 4 - S, width: S, height: S, borderWidth: 1, borderColor: DocPdf.colour('#8fa19d') }); }
@@ -139,11 +140,11 @@ const FormPdf = {
     const row = (cells, { b = false, fill = null, min = 21, r = -1 } = {}) => { const l = cells.map((t, i) => this.text(t || ' ', cw[i] - 12, 10, { b, color: b && fill ? this.c : this.INK })), h = Math.max(min, ...l.map(q => this.tall(q) + 8)); return { h, keep: b && r < 0, draw: (p, y, form) => { cells.forEach((_, i) => { p.drawRectangle({ x: at[i], y: y - h, width: cw[i], height: h, borderColor: DocPdf.colour(this.EDGE), borderWidth: .7, color: DocPdf.colour(fill || '#ffffff') }); this.say(p, l[i], at[i] + 6, y - (h - this.tall(l[i])) / 2, cw[i] - 12, num(i) ? 'right' : 'left'); if (this.send && r >= 0 && cols[i].type !== 'amount') this.typeIn(form, this.key(f, r, i), p, at[i] + 1, y - 1, cw[i] - 2, h - 2, { size: 10 }); }); } }; };
     const data = this.blank ? Array.from({ length: Math.max(f.start, 4) }, () => cols.map(() => '')) : K.rowsOf(f, v), sum = !this.blank && f.sum ? K.tableSum(f, v) : null, c = K.sumCol(f);
     if (!data.length) data.push(cols.map(() => ''));
-    return [row(cols.map(q => q.label || 'Column'), { b: true, fill: this.tint }), ...data.map((r, i) => row(r, { r: i, min: this.blank ? 23 : 21 })), ...(sum !== null ? [row(cols.map((q, i) => i === c ? (/^(money|amount)$/.test(q.type) ? K.money(sum, f.unit) : K.money(sum, '')) : i === (c ? 0 : 1) ? 'Total' : ''), { b: true, r: 0, fill: this.PALE })] : [])].map((q, i, l) => i === l.length - 1 ? { ...q, keep: false } : q);
+    return [row(cols.map(q => q.label || this.T('Column')), { b: true, fill: this.tint }), ...data.map((r, i) => row(r, { r: i, min: this.blank ? 23 : 21 })), ...(sum !== null ? [row(cols.map((q, i) => i === c ? (/^(money|amount)$/.test(q.type) ? K.money(sum, f.unit) : K.money(sum, '')) : i === (c ? 0 : 1) ? this.T('Total') : ''), { b: true, r: 0, fill: this.PALE })] : [])].map((q, i, l) => i === l.length - 1 ? { ...q, keep: false } : q);
   },
   pictures(f, x, w, v) {
     const sign = f.type === 'sign', list = [].concat(v || []).map(s => this.job.images.get(s)).filter(i => i && !i.bad);
-    if (!list.length && !this.blank) return this.said('', x, w); if (!sign && this.send) { const t = this.text('Send the photo along with this file.', w, 10, { color: this.SOFT }); return { h: 16, draw: (p, y) => this.say(p, t, x, y, w) }; }
+    if (!list.length && !this.blank) return this.said('', x, w); if (!sign && this.send) { const t = this.text(this.T('Send the photo along with this file.'), w, 10, { color: this.SOFT }); return { h: 16, draw: (p, y) => this.say(p, t, x, y, w) }; }
     if (!list.length) { const h = sign ? 62 : 104, bw = sign ? Math.min(w, 250) : 92; return { h, draw: (p, y) => { this.rect(p, x, y, bw, h, { fill: '#ffffff' }); } }; }
     const per = sign ? 1 : Math.min(3, list.length), cw = (w - (per - 1) * 10) / per, most = sign ? 58 : per === 1 ? 190 : 150, rows = [];
     for (let i = 0; i < list.length; i += per) { const r = list.slice(i, i + per).map(im => { const k = Math.min((sign ? 230 : per === 1 ? w * .6 : cw) / im.w, most / im.h); return { im, w: im.w * k, h: im.h * k }; }), h = Math.max(...r.map(q => q.h)) + 8; rows.push({ h, draw: (p, y) => r.forEach((q, j) => p.drawImage(q.im.pdf, { x: x + j * (cw + 10), y: y - q.h, width: q.w, height: q.h })) }); }

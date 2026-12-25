@@ -18,21 +18,22 @@ const FormFill = {
   },
   get a() { return this.o.answers; },
   f(id) { return this.d.fields.find(q => q.id === id); },
+  T(s, more) { return esc(FormKit.tr(this.d, s, more)); },
 
   html() {
     const { look } = this.d; let n = 0;
     const parts = [{ head: null, fields: [] }]; for (const f of this.d.fields) f.type === 'section' ? parts.push({ head: f, fields: [] }) : parts[parts.length - 1].fields.push(f);
-    return `<div class="ff${this.o.hand ? ' is-hand' : ''}" style="--c:${look.colour}">
-      <header class="ff-head">${look.logo ? `<img src="${look.logo}" alt="">` : ''}<div><h1>${esc(this.o.name || 'Form')}</h1>${look.about ? `<p>${esc(look.about).replace(/\n/g, '<br>')}</p>` : ''}</div></header>
-      ${look.steps ? '<div class="ff-way" role="progressbar" aria-label="How far"><i></i></div>' : ''}
-      ${parts.map((p, i) => `<section class="ff-part" data-part="${i}"${p.head ? ` data-f="${p.head.id}"` : ''}>${p.head ? `<h2>${esc(p.head.label || 'Next part')}</h2>${p.head.hint ? `<p class="ff-hint">${esc(p.head.hint)}</p>` : ''}` : ''}
+    return `<div class="ff${this.o.hand ? ' is-hand' : ''}" style="--c:${look.colour}"${look.lang ? ` lang="${look.lang}"` : ''}>
+      <header class="ff-head">${look.logo ? `<img src="${look.logo}" alt="">` : ''}<div><h1>${esc(this.o.name || FormKit.tr(this.d, 'Form'))}</h1>${look.about ? `<p>${esc(look.about).replace(/\n/g, '<br>')}</p>` : ''}</div></header>
+      ${look.steps ? '<div class="ff-way" role="progressbar" aria-label="' + this.T('How far') + '"><i></i></div>' : ''}
+      ${parts.map((p, i) => `<section class="ff-part" data-part="${i}"${p.head ? ` data-f="${p.head.id}"` : ''}>${p.head ? `<h2>${esc(p.head.label || FormKit.tr(this.d, 'Next part'))}</h2>${p.head.hint ? `<p class="ff-hint">${esc(p.head.hint)}</p>` : ''}` : ''}
         ${p.fields.map(f => this.ask(f, FormKit.asks(f) && look.no !== false ? ++n : 0)).join('')}</section>`).join('')}
       <div class="ff-foot"></div></div>`;
   },
 
   ask(f, n) {
     if (f.type === 'note') return `<div class="ff-q ff-note" data-f="${f.id}">${esc(f.label).split(/\n+/).map(l => `<p>${l}</p>`).join('')}</div>`;
-    const one = /^(short|long|email|phone|number|money|date|time|drop)$/.test(f.type), title = `${n ? `<b>${n}.</b> ` : ''}${esc(f.label || 'Question')}${f.required ? ' <i class="ff-must" aria-label="needed">*</i>' : ''}`;
+    const one = /^(short|long|email|phone|number|money|date|time|drop)$/.test(f.type), title = `${n ? `<b>${n}.</b> ` : ''}${esc(f.label || FormKit.tr(this.d, 'Question'))}${f.required ? ` <i class="ff-must" aria-label="${this.T('needed')}">*</i>` : ''}`;
     return `<div class="ff-q" data-f="${f.id}" data-t="${f.type}">${one ? `<label class="ff-ask" for="ff-${f.id}">${title}</label>` : `<p class="ff-ask" id="ffl-${f.id}">${title}</p>`}
       ${f.hint ? `<p class="ff-hint">${esc(f.hint)}</p>` : ''}${this.box(f)}<p class="ff-wrong" role="alert" hidden></p></div>`;
   },
@@ -40,7 +41,7 @@ const FormFill = {
   box(f) {
     const v = this.a[f.id], id = `ff-${f.id}`, at = `data-id="${f.id}"`, of = `role="group" aria-labelledby="ffl-${f.id}"`, S = x => esc(String(x ?? ''));
     const input = (type, more = '') => `<input class="ff-in" id="${id}" ${at} type="${type}" value="${S(v)}" ${more}>`;
-    const pick = (o, on, kind, more = '') => `<label class="ff-pick"><input type="${kind}" name="${id}" value="${S(o)}" ${at}${on ? ' checked' : ''}${more}><span>${S(o)}</span></label>`;
+    const pick = (o, on, kind, shown = o) => `<label class="ff-pick"><input type="${kind}" name="${id}" value="${S(o)}" ${at}${on ? ' checked' : ''}><span>${S(shown)}</span></label>`;
     switch (f.type) {
       case 'long': return `<textarea class="ff-in" id="${id}" ${at} rows="3">${S(v)}</textarea>`;
       case 'email': return input('email', 'inputmode="email" autocomplete="off" autocapitalize="off"');
@@ -48,14 +49,14 @@ const FormFill = {
       case 'number': return input('text', 'inputmode="decimal" autocomplete="off"');
       case 'money': return `<div class="ff-money"><span>${S(f.unit)}</span>${input('text', 'inputmode="decimal" autocomplete="off"')}</div>`;
       case 'date': return input('date'); case 'time': return input('time');
-      case 'drop': return `<select class="ff-in" id="${id}" ${at}><option value="">Choose…</option>${f.options.map(o => `<option${o === v ? ' selected' : ''}>${S(o)}</option>`).join('')}</select>`;
-      case 'yesno': return `<div class="ff-row" ${of}>${['Yes', 'No'].map(o => pick(o, v === o, 'radio')).join('')}</div>`;
-      case 'checkbox': return `<label class="ff-pick"><input type="checkbox" ${at} data-tick${v === true ? ' checked' : ''}><span>Yes</span></label>`;
+      case 'drop': return `<select class="ff-in" id="${id}" ${at}><option value="">${this.T('Choose…')}</option>${f.options.map(o => `<option${o === v ? ' selected' : ''}>${S(o)}</option>`).join('')}</select>`;
+      case 'yesno': return `<div class="ff-row" ${of}>${['Yes', 'No'].map(o => pick(o, v === o, 'radio', FormKit.tr(this.d, o))).join('')}</div>`;
+      case 'checkbox': return `<label class="ff-pick"><input type="checkbox" ${at} data-tick${v === true ? ' checked' : ''}><span>${this.T('Yes')}</span></label>`;
       case 'choice': case 'multi': {
         const kind = f.type === 'multi' ? 'checkbox' : 'radio', has = f.type === 'multi' ? (Array.isArray(v) ? v : []) : v ? [v] : [], own = has.find(x => !f.options.includes(x));
-        return `<div class="ff-list" ${of}>${f.options.map(o => pick(o, has.includes(o), kind)).join('')}${f.other ? `<label class="ff-pick"><input type="${kind}" name="${id}" value="" ${at} data-other${own !== undefined ? ' checked' : ''}><span>Other</span></label><input class="ff-in" ${at} data-own type="text" value="${S(own)}" aria-label="Other" placeholder="Say what"${own === undefined ? ' hidden' : ''}>` : ''}</div>`;
+        return `<div class="ff-list" ${of}>${f.options.map(o => pick(o, has.includes(o), kind)).join('')}${f.other ? `<label class="ff-pick"><input type="${kind}" name="${id}" value="" ${at} data-other${own !== undefined ? ' checked' : ''}><span>${this.T('Other')}</span></label><input class="ff-in" ${at} data-own type="text" value="${S(own)}" aria-label="${this.T('Other')}" placeholder="${this.T('Say what')}"${own === undefined ? ' hidden' : ''}>` : ''}</div>`;
       }
-      case 'stars': return `<div class="ff-stars" ${of}>${Array.from({ length: f.top }, (_, i) => `<button type="button" data-star="${i + 1}" ${at} aria-label="${i + 1} of ${f.top}">${icon('i-star')}</button>`).join('')}</div>`;
+      case 'stars': return `<div class="ff-stars" ${of}>${Array.from({ length: f.top }, (_, i) => `<button type="button" data-star="${i + 1}" ${at} aria-label="${this.T('{n} of {m}', { n: i + 1, m: f.top })}">${icon('i-star')}</button>`).join('')}</div>`;
       case 'scale': return `<div class="ff-scale" ${of} style="--n:${f.max - f.min + 1}">${Array.from({ length: f.max - f.min + 1 }, (_, i) => `<button type="button" data-scale="${i + f.min}" ${at}>${i + f.min}</button>`).join('')}</div>${f.low || f.high ? `<p class="ff-ends"><span>${S(f.low)}</span><span>${S(f.high)}</span></p>` : ''}`;
       case 'grid': return `<div class="ff-grid">${f.rows.map((r, i) => `<div role="group" aria-label="${S(r)}"><p>${S(r)}</p><div class="ff-seg">${f.options.map(o => `<label><input type="radio" name="${id}-${i}" value="${S(o)}" ${at} data-row="${i}"${v?.[i] === o ? ' checked' : ''}><span>${S(o)}</span></label>`).join('')}</div></div>`).join('')}</div>`;
       case 'table': return `<div class="ff-table" data-table="${f.id}">${this.table(f)}</div>`;
@@ -67,15 +68,15 @@ const FormFill = {
   },
   table(f) {
     const v = Array.isArray(this.a[f.id]) ? this.a[f.id] : [], rows = Math.min(FormKit.ROWS, Math.max(f.start, v.length)), kind = { number: 'type="text" inputmode="decimal"', money: 'type="text" inputmode="decimal"', date: 'type="date"', short: 'type="text"' };
-    return `<div class="ff-scroll"><table><thead><tr>${f.cols.map(c => `<th>${esc(c.label || 'Column')}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: rows }, (_, r) => `<tr>${f.cols.map((c, i) => c.type === 'amount' ? `<td class="ff-sum" data-amount="${r}"></td>` : `<td><input ${kind[c.type]} autocomplete="off" data-id="${f.id}" data-cell="${r},${i}" value="${esc(String(v[r]?.[i] ?? ''))}" aria-label="${esc(c.label || 'Column')}, row ${r + 1}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <div class="ff-under">${rows < FormKit.ROWS ? `<button type="button" class="ff-more" data-addrow="${f.id}">${icon('i-plus')}Add a row</button>` : ''}${f.sum && FormKit.sumCol(f) >= 0 ? `<output data-sum="${f.id}"></output>` : ''}</div>`;
+    return `<div class="ff-scroll"><table><thead><tr>${f.cols.map(c => `<th>${esc(c.label) || this.T('Column')}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: rows }, (_, r) => `<tr>${f.cols.map((c, i) => c.type === 'amount' ? `<td class="ff-sum" data-amount="${r}"></td>` : `<td><input ${kind[c.type]} autocomplete="off" data-id="${f.id}" data-cell="${r},${i}" value="${esc(String(v[r]?.[i] ?? ''))}" aria-label="${this.T('{c}, row {n}', { c: c.label || FormKit.tr(this.d, 'Column'), n: r + 1 })}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="ff-under">${rows < FormKit.ROWS ? `<button type="button" class="ff-more" data-addrow="${f.id}">${icon('i-plus')}${this.T('Add a row')}</button>` : ''}${f.sum && FormKit.sumCol(f) >= 0 ? `<output data-sum="${f.id}"></output>` : ''}</div>`;
   },
   photos(f) {
     const v = [].concat(this.a[f.id] || []).filter(Boolean);
-    return `${v.map((s, i) => `<figure><img src="${esc(s)}" alt="Photo ${i + 1}"><button type="button" data-nophoto="${f.id},${i}" aria-label="Take photo ${i + 1} away">${icon('i-close')}</button></figure>`).join('')}${v.length < f.top ? `<button type="button" class="ff-more" data-snap="${f.id}">${icon('i-camera')}Take a photo</button><button type="button" class="ff-more" data-photo="${f.id}">${icon('i-image')}Choose one</button>` : ''}`;
+    return `${v.map((s, i) => `<figure><img src="${esc(s)}" alt="${this.T('Photo {n}', { n: i + 1 })}"><button type="button" data-nophoto="${f.id},${i}" aria-label="${this.T('Take photo {n} away', { n: i + 1 })}">${icon('i-close')}</button></figure>`).join('')}${v.length < f.top ? `<button type="button" class="ff-more" data-snap="${f.id}">${icon('i-camera')}${this.T('Take a photo')}</button><button type="button" class="ff-more" data-photo="${f.id}">${icon('i-image')}${this.T('Choose one')}</button>` : ''}`;
   },
-  empty(f) { return `<div class="ff-pad" data-pad="${f.id}"><canvas aria-label="Sign here with a finger"></canvas><span>Sign here</span><button type="button" class="ff-more" data-unsign="${f.id}" hidden>Clear</button></div>`; },
-  signed(f) { return `<div class="ff-pad is-done" data-pad="${f.id}"><img src="${esc(this.a[f.id])}" alt="Signature"><button type="button" class="ff-more" data-unsign="${f.id}">Sign again</button></div>`; },
+  empty(f) { return `<div class="ff-pad" data-pad="${f.id}"><canvas aria-label="${this.T('Sign here with a finger')}"></canvas><span>${this.T('Sign here')}</span><button type="button" class="ff-more" data-unsign="${f.id}" hidden>${this.T('Clear')}</button></div>`; },
+  signed(f) { return `<div class="ff-pad is-done" data-pad="${f.id}"><img src="${esc(this.a[f.id])}" alt="${this.T('Signature')}"><button type="button" class="ff-more" data-unsign="${f.id}">${this.T('Sign again')}</button></div>`; },
 
   /* ================= answering ================= */
   set(f, v) { if (v === '' || v === undefined || v === null || (Array.isArray(v) && !v.length)) delete this.a[f.id]; else this.a[f.id] = v; this.warn(f, ''); this.fresh(); this.o.change?.(f); },
@@ -109,7 +110,7 @@ const FormFill = {
     const file = await new Promise(done => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (camera) i.capture = 'environment'; i.onchange = () => done(i.files[0] || null); i.addEventListener('cancel', () => done(null)); i.click(); });
     if (!file) return;
     try { const v = [].concat(this.a[f.id] || []); v.push(await FormFill.shrink(file)); this.set(f, v.slice(0, f.top)); const box = $(`[data-photos="${f.id}"]`, this.host); if (box) box.innerHTML = this.photos(f); }
-    catch (err) { console.warn(err); toast('That picture could not be read'); }
+    catch (err) { console.warn(err); toast(FormKit.tr(this.d, 'That picture could not be read')); }
   },
   async shrink(file, most = 1100) {
     const im = await createImageBitmap(file), k = Math.min(1, most / Math.max(im.width, im.height)), c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(im.width * k)), height: Math.max(1, Math.round(im.height * k)) }), g = c.getContext('2d');
@@ -146,7 +147,7 @@ const FormFill = {
       if (f.type === 'stars') $$('[data-star]', el).forEach(b => { const y = +b.dataset.star <= (v || 0); b.classList.toggle('on', y); $('use', b).setAttribute('href', y ? '#i-star-on' : '#i-star'); b.setAttribute('aria-pressed', +b.dataset.star === v); });
       if (f.type === 'scale') $$('[data-scale]', el).forEach(b => { const y = +b.dataset.scale === v; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
       if (f.type === 'total') { const t = K.total(d, f, a); $('[data-total]', el).textContent = t === null ? '—' : K.money(t, f.unit); }
-      if (f.type === 'table') { $$('[data-amount]', el).forEach(td => { const t = K.rowAmount(f, v?.[+td.dataset.amount]); td.textContent = t === null ? '' : K.money(t, f.unit); }); const s = $('[data-sum]', el), t = s && K.tableSum(f, v); if (s) s.textContent = t === null ? '' : `Total ${/^(money|amount)$/.test(f.cols[K.sumCol(f)].type) ? K.money(t, f.unit) : K.money(t, '')}`; }
+      if (f.type === 'table') { $$('[data-amount]', el).forEach(td => { const t = K.rowAmount(f, v?.[+td.dataset.amount]); td.textContent = t === null ? '' : K.money(t, f.unit); }); const s = $('[data-sum]', el), t = s && K.tableSum(f, v); if (s) s.textContent = t === null ? '' : `${FormKit.tr(d, 'Total')} ${/^(money|amount)$/.test(f.cols[K.sumCol(f)].type) ? K.money(t, f.unit) : K.money(t, '')}`; }
     }
     const secs = $$('.ff-part', host), seen = secs.filter(s => (s.dataset.f && on.has(s.dataset.f)) || (!s.dataset.f && $('.ff-q:not(.is-off)', s)));
     this.pages = seen; this.at = Math.min(this.at, Math.max(0, seen.length - 1));
@@ -178,11 +179,12 @@ const FormFill = {
    ========================================================= */
 const FormHand = {
   el: null,
+  T(s, more) { return esc(FormKit.tr(this.d, s, more)); },
   async open(d, name, keep) {
     const how = await this.ask(); if (!how) return;
     this.d = d; this.name = name; this.keep = keep; this.code = how.code; this.n = 0;
-    const el = this.el = Object.assign(document.createElement('div'), { className: 'fh', id: 'form-hand' }); el.style.setProperty('--c', d.look.colour); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-    el.innerHTML = `<div class="fh-top"><span id="fh-n"></span><button type="button" data-fh="leave">${icon('i-lock')}<span>Close</span></button></div><div class="fh-body" id="fh-body"></div>`;
+    const el = this.el = Object.assign(document.createElement('div'), { className: 'fh', id: 'form-hand' }); el.style.setProperty('--c', d.look.colour); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); if (d.look.lang) el.lang = d.look.lang;
+    el.innerHTML = `<div class="fh-top"><span id="fh-n"></span><button type="button" data-fh="leave">${icon('i-lock')}<span>${this.T('Close')}</span></button></div><div class="fh-body" id="fh-body"></div>`;
     document.body.append(el); document.body.style.overflow = 'hidden'; statusIcons(true); Ads.sync?.();
     el.addEventListener('click', e => { const b = e.target.closest('[data-fh]'); if (b) this.act(b.dataset.fh); });
     this.onKey = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); this.leave(); } }; addEventListener('keydown', this.onKey, true);
@@ -201,10 +203,10 @@ const FormHand = {
   },
   next() {
     const body = $('#fh-body'); this.done = false; body.scrollTop = 0;
-    this.fill = FormFill.into(body, this.d, { answers: {}, name: this.name, hand: true, fresh: f => this.foot(f) }); $('#fh-n').textContent = this.n ? `${this.n} done` : '';
+    this.fill = FormFill.into(body, this.d, { answers: {}, name: this.name, hand: true, fresh: f => this.foot(f) }); $('#fh-n').textContent = this.n ? FormKit.tr(this.d, '{n} done', { n: this.n }) : '';
   },
   foot(f) {
-    const el = $('.ff-foot', f.host); if (!el) return; const html = `${f.steps && f.at ? '<button type="button" class="ff-btn is-quiet" data-fh="back">Back</button>' : ''}<button type="button" class="ff-btn" data-fh="${f.last ? 'send' : 'on'}">${f.last ? 'Finish' : 'Next'}</button>`;
+    const el = $('.ff-foot', f.host); if (!el) return; const html = `${f.steps && f.at ? `<button type="button" class="ff-btn is-quiet" data-fh="back">${this.T('Back')}</button>` : ''}<button type="button" class="ff-btn" data-fh="${f.last ? 'send' : 'on'}">${this.T(f.last ? 'Finish' : 'Next')}</button>`;
     if (el.dataset.was !== html) { el.innerHTML = html; el.dataset.was = html; }
   },
   async act(a) {
@@ -213,9 +215,11 @@ const FormHand = {
     this.done = true; const answers = this.fill.result();
     if (await this.keep(answers) === false) { this.done = false; return; }
     this.n++; const s = this.d.look.score && FormKit.scored(this.d) ? FormKit.score(this.d, answers) : null;
-    $('#fh-body').innerHTML = `<div class="ff is-hand fh-thanks" style="--c:${this.d.look.colour}"><span class="fh-tick">${icon('i-check')}</span><h1>Thank you</h1><p>${esc(this.d.look.thanks || 'Your answers are kept.')}</p>${s ? `<p class="fh-score">${s.got} <small>out of ${s.of}</small></p>` : ''}<button type="button" class="ff-btn" data-fh="next">Next person</button></div>`;
-    $('#fh-n').textContent = `${this.n} done`; $('#fh-body').scrollTop = 0;
+    $('#fh-body').innerHTML = `<div class="ff is-hand fh-thanks" style="--c:${this.d.look.colour}"><span class="fh-tick">${icon('i-check')}</span><h1>${this.T('Thank you')}</h1><p>${esc(this.d.look.thanks) || this.T('Your answers are kept.')}</p>${s ? `<p class="fh-score">${this.marks(s)}</p>` : ''}<button type="button" class="ff-btn" data-fh="next">${this.T('Next person')}</button></div>`;
+    $('#fh-n').textContent = FormKit.tr(this.d, '{n} done', { n: this.n }); $('#fh-body').scrollTop = 0;
   },
+  /** Hindi says the total first: 10 में से 7. */
+  marks(s) { const of = `<small>${this.T('out of {n}', { n: s.of })}</small>`; return this.d.look.lang === 'hi' ? `${of} ${s.got}` : `${s.got} ${of}`; },
   async leave() {
     if (!this.el || this.asking) return; this.asking = true;
     try {

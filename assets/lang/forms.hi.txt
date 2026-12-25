@@ -1,0 +1,1843 @@
+driver:From	कहाँ से
+driver:To	कहाँ तक
+trip:Paid	भुगतान किया
+tournament:Paid	भुगतान किया
+matrimony:Work	काम
+family:Day	महीने की तारीख
+eventfeedback:Place	जगह
+review:Needs work	सुधार चाहिए
+movein:Marks	निशान हैं
+tailor:Where	कहाँ की नाप
+sugar:Pressure	बीपी
+fire:Number	कितने
+site:Missing	नहीं है
+vehiclecheck:Registration	आरसी
+interview:No	न रखें
+clinic:None	बिल्कुल नहीं
+Event registration	कार्यक्रम पंजीकरण
+Tell us who is coming. It takes about a minute.	बताएँ कि कौन आ रहा है। इसमें लगभग एक मिनट लगता है।
+Full name	पूरा नाम
+Email address	ईमेल पता
+Phone number	फ़ोन नंबर
+How many people are coming?	कितने लोग आ रहे हैं?
+Which day will you come?	आप किस दिन आएँगे?
+First day	पहला दिन
+Second day	दूसरा दिन
+Both days	दोनों दिन
+What would you like to join?	आप किसमें भाग लेना चाहेंगे?
+Talks	भाषण
+Workshop	वर्कशॉप
+Lunch	दोपहर का भोजन
+Evening programme	शाम का कार्यक्रम
+Food	भोजन
+Vegetarian	शाकाहारी
+Non-vegetarian	मांसाहारी
+Vegan	वीगन
+Jain	जैन
+Anything we should know?	और कुछ जो हमें पता होना चाहिए?
+Customer feedback	ग्राहक की राय
+Your answers help us do better.	आपके जवाब से हम और अच्छा काम कर पाते हैं।
+How was it, all in all?	कुल मिलाकर कैसा रहा?
+How do you rate these?	इन्हें आप कैसा मानते हैं?
+Poor	खराब
+Fair	ठीक-ठाक
+Good	अच्छा
+Excellent	बहुत बढ़िया
+Service	सेवा
+Quality	गुणवत्ता
+Price	कीमत
+Cleanliness	साफ़-सफ़ाई
+How likely are you to tell a friend about us?	क्या आप किसी दोस्त को हमारे बारे में बताएँगे?
+Not likely	शायद नहीं
+Very likely	ज़रूर
+What did you like most?	आपको सबसे अच्छा क्या लगा?
+What should we do better?	हमें क्या बेहतर करना चाहिए?
+May we contact you about this?	क्या हम इस बारे में आपसे संपर्क कर सकते हैं?
+Order form	ऑर्डर फ़ॉर्म
+We will call to confirm your order.	ऑर्डर पक्का करने के लिए हम फ़ोन करेंगे।
+Your name	आपका नाम
+Your order	आपका ऑर्डर
+Item	सामान
+How many	कितने
+Amount	रकम
+Delivery	डिलीवरी
+Collect it myself	ख़ुद आकर ले जाना
+Deliver to my address	मेरे पते पर पहुँचाएँ
+Delivery address	डिलीवरी का पता
+Date needed	किस तारीख को चाहिए
+How will you pay?	भुगतान कैसे करेंगे?
+Cash	नकद
+UPI	UPI
+Card	कार्ड
+Bank transfer	बैंक ट्रांसफ़र
+Job application	नौकरी का आवेदन
+About you	आपके बारे में
+Address	पता
+Photo	फ़ोटो
+Your work	आपका काम
+Post you are applying for	किस पद के लिए आवेदन है
+Years of experience	कितने साल का अनुभव
+Last place of work	पिछला कार्यस्थल
+Expected salary	अपेक्षित वेतन
+When can you join?	कब से काम शुरू कर सकते हैं?
+Work before this	इससे पहले का काम
+Company	कंपनी
+Post	पद
+From	कब से
+To	कब तक
+Your studies	आपकी पढ़ाई
+Highest qualification	सबसे ऊँची योग्यता
+College or university	कॉलेज या विश्वविद्यालय
+To finish	आख़िर में
+I confirm that everything here is true	यहाँ लिखी हर बात सही है
+Signature	हस्ताक्षर
+Date	तारीख
+School admission	स्कूल में दाख़िला
+Please write names as they are on the birth certificate.	कृपया नाम वैसे ही लिखें जैसे जन्म प्रमाणपत्र में हैं।
+The student	विद्यार्थी
+Name of the student	विद्यार्थी का नाम
+Date of birth	जन्म तिथि
+Class applied for	किस कक्षा में दाख़िला चाहिए
+Gender	लिंग
+Girl	लड़की
+Boy	लड़का
+Other	अन्य
+Blood group	ब्लड ग्रुप
+A+	A+
+A-	A-
+B+	B+
+B-	B-
+AB+	AB+
+AB-	AB-
+O+	O+
+O-	O-
+Not known	पता नहीं
+Photo of the student	विद्यार्थी की फ़ोटो
+Parents	माता-पिता
+Mother's name	माँ का नाम
+Father's name	पिता का नाम
+Previous school	पिछला स्कूल
+Name of the last school	पिछले स्कूल का नाम
+Reason for leaving	स्कूल छोड़ने का कारण
+Any allergy or medicine?	कोई एलर्जी या दवा?
+Signature of parent	माता या पिता के हस्ताक्षर
+Contact details	संपर्क की जानकारी
+Another phone number	दूसरा फ़ोन नंबर
+Best time to call	फ़ोन करने का सही समय
+Morning	सुबह
+Afternoon	दोपहर
+Evening	शाम
+Quiz	क्विज़
+Choose the right answer. Your marks show at the end.	सही जवाब चुनें। आपके अंक आख़िर में दिखेंगे।
+Which planet is closest to the Sun?	सूर्य के सबसे पास कौन-सा ग्रह है?
+Venus	शुक्र
+Mercury	बुध
+Mars	मंगल
+Earth	पृथ्वी
+Water boils at 100 °C at sea level.	समुद्र तल पर पानी 100 °C पर उबलता है।
+What is 12 × 8?	12 × 8 कितना होता है?
+Tick all the even numbers	सभी सम संख्याओं पर टिक करें
+Survey	सर्वे
+There are no wrong answers.	कोई भी जवाब ग़लत नहीं है।
+Your age	आपकी उम्र
+Under 18	18 से कम
+18 to 24	18 से 24
+25 to 34	25 से 34
+35 to 49	35 से 49
+50 or more	50 या ज़्यादा
+How did you hear about us?	आपको हमारे बारे में कैसे पता चला?
+Friend	दोस्त
+Social media	सोशल मीडिया
+Search	इंटरनेट पर खोजकर
+Poster	पोस्टर
+How often do you use it?	आप इसे कितनी बार इस्तेमाल करते हैं?
+Every day	रोज़
+Every week	हर हफ़्ते
+Every month	हर महीने
+Rarely	बहुत कम
+Never	कभी नहीं
+How much do you agree?	आप इनसे कितने सहमत हैं?
+No	नहीं
+Not sure	पक्का नहीं
+Yes	हाँ
+It is easy to use	इसे इस्तेमाल करना आसान है
+It is good value	यह पैसे के लायक है
+I would use it again	इसे फिर इस्तेमाल करना पसंद करूँ
+How happy are you with it?	आप इससे कितने ख़ुश हैं?
+Not happy	ख़ुश नहीं
+Very happy	बहुत ख़ुश
+What is the one thing you would change?	वह एक चीज़ क्या है जिसे आप बदलना चाहेंगे?
+Visitor book	आगंतुक रजिस्टर
+Please sign in.	कृपया अपना नाम दर्ज करें।
+Name	नाम
+Who are you here to see?	आप किससे मिलने आए हैं?
+Reason for the visit	आने का कारण
+Meeting	मीटिंग
+Interview	इंटरव्यू
+Coming from	कहाँ से आए हैं
+Vehicle number	वाहन नंबर
+Time in	अंदर आने का समय
+Inspection checklist	निरीक्षण सूची
+Place	जगह
+Checked by	किसने जाँचा
+What was checked	क्या जाँचा गया
+Needs work	सुधार चाहिए
+Not here	यहाँ नहीं है
+Clean and tidy	साफ़ और व्यवस्थित
+Fire extinguisher	अग्निशामक यंत्र
+Electric wiring	बिजली की वायरिंग
+First-aid box	फ़र्स्ट-एड बॉक्स
+Exits are clear	बाहर जाने के रास्ते खुले हैं
+Lights	लाइटें
+Photos	फ़ोटो
+What has to be put right?	क्या ठीक करना है?
+What	क्या
+Who	कौन
+By when	कब तक
+Is it safe to use?	क्या इसका इस्तेमाल सुरक्षित है?
+Daily work report	रोज़ के काम की रिपोर्ट
+Place of work	काम की जगह
+What was done today	आज क्या काम हुआ
+Work	काम
+Hours	घंटे
+Any problem?	कोई समस्या?
+What was the problem?	समस्या क्या थी?
+What is needed for tomorrow?	कल के लिए क्या चाहिए?
+Consent form	सहमति पत्र
+Read this first. Ask if anything is not clear.	पहले इसे पढ़ें। कुछ साफ़ न हो तो पूछें।
+Write here what the person is agreeing to, in simple words.	यहाँ आसान शब्दों में लिखें कि व्यक्ति किस बात के लिए सहमति दे रहा है।
+I have read and understood this	यह सब पढ़ और समझ लिया है
+I agree to take part	भाग लेने के लिए मेरी सहमति है
+Photos of me may be used	मेरी फ़ोटो इस्तेमाल की जा सकती हैं
+Name of parent, if under 18	18 से कम उम्र हो तो माता या पिता का नाम
+Complaint	शिकायत
+We will look into it and call you back.	हम जाँच करके आपको फ़ोन करेंगे।
+What is it about?	शिकायत किस बारे में है?
+Product	उत्पाद
+Staff	कर्मचारी
+Bill	बिल
+Bill or order number	बिल या ऑर्डर नंबर
+When did it happen?	यह कब हुआ?
+Tell us what happened	बताएँ कि क्या हुआ
+What would put it right?	इसे ठीक करने के लिए क्या किया जाए?
+Repair	मरम्मत
+Replacement	बदलकर दूसरा
+Someone to call me	कोई मुझे फ़ोन करे
+Leave request	छुट्टी का अनुरोध
+Department	विभाग
+Kind of leave	छुट्टी का प्रकार
+Casual	आकस्मिक
+Sick	बीमारी
+Earned	अर्जित
+Without pay	बिना वेतन
+How many days?	कितने दिन?
+Reason	कारण
+Phone number while away	छुट्टी के दौरान फ़ोन नंबर
+Patient details	मरीज़ की जानकारी
+Your answers stay with the clinic.	आपके जवाब क्लिनिक के पास ही रहते हैं।
+Female	महिला
+Male	पुरुष
+Person to call in an emergency	आपात स्थिति में किसे फ़ोन करें
+Their phone number	उनका फ़ोन नंबर
+Your health	आपका स्वास्थ्य
+What brings you here today?	आज आप किस तकलीफ़ के लिए आए हैं?
+Do you have any of these?	क्या आपको इनमें से कुछ है?
+Diabetes	डायबिटीज़
+High blood pressure	हाई ब्लड प्रेशर
+Asthma	दमा
+Heart trouble	दिल की बीमारी
+Thyroid trouble	थायरॉइड की समस्या
+None of these	इनमें से कुछ नहीं
+Allergies to medicine	दवाओं से एलर्जी
+Medicines you take now	अभी जो दवाएँ लेते हैं
+Medicine	दवा
+How much	कितनी मात्रा
+How often	कितनी बार
+Are you pregnant?	क्या आप गर्भवती हैं?
+Does not apply	लागू नहीं
+Expense claim	खर्च का दावा
+Add a photo of every bill.	हर बिल की फ़ोटो जोड़ें।
+For the month of	किस महीने के लिए
+Expenses	खर्च
+What for	किसलिए
+Advance already taken	पहले लिया गया एडवांस
+To be paid	भुगतान बाकी
+Photos of bills	बिलों की फ़ोटो
+Bank or UPI details	बैंक या UPI की जानकारी
+Rent application	किराये का आवेदन
+Where do you live now?	अभी आप कहाँ रहते हैं?
+Where do you work?	आप कहाँ काम करते हैं?
+Monthly income	महीने की आय
+The home	घर
+When do you want to move in?	आप कब से रहना चाहते हैं?
+How many people will live there?	वहाँ कितने लोग रहेंगे?
+Any pets?	कोई पालतू जानवर?
+What pets?	कौन-से पालतू जानवर?
+People who know you	आपको जानने वाले लोग
+How they know you	वे आपको कैसे जानते हैं
+Phone	फ़ोन
+Delivery note	डिलीवरी नोट
+Order number	ऑर्डर नंबर
+Delivered to	किसे पहुँचाया
+Goods	माल
+Condition	हालत
+Was everything received in good order?	क्या सब कुछ सही हालत में मिला?
+What was wrong?	क्या खराबी थी?
+Received by	किसने लिया
+Membership	सदस्यता
+One month	एक महीना
+Three months	तीन महीने
+One year	एक साल
+Fee	फ़ीस
+I agree to the rules	मुझे नियम मंज़ूर हैं
+Invitation reply	निमंत्रण का जवाब
+We hope to see you there.	आपसे मिलने की आशा है।
+Will you come?	क्या आप आएँगे?
+How many of you?	आप कितने लोग होंगे?
+A message for us	हमारे लिए संदेश
+Birthday party	जन्मदिन की पार्टी
+Tell us who is coming so there is cake for everybody.	बताएँ कि कौन आ रहा है, ताकि सबके लिए केक हो।
+Name of the child	बच्चे का नाम
+Age	उम्र
+Name of the parent	माता या पिता का नाम
+Will you stay for the party?	क्या आप पार्टी में रुकेंगे?
+Any food to keep away from?	खाने में किससे बचना है?
+Milk	दूध
+Eggs	अंडे
+Nuts	मेवे
+Gluten	ग्लूटेन
+None	कोई नहीं
+Size for the party T-shirt	पार्टी की टी-शर्ट का साइज़
+2 to 3 years	2 से 3 साल
+4 to 5 years	4 से 5 साल
+6 to 7 years	6 से 7 साल
+8 to 9 years	8 से 9 साल
+10 or more	10 या ज़्यादा
+Who may take the child home?	बच्चे को घर कौन ले जा सकता है?
+Pictures may be taken	फ़ोटो ली जा सकती हैं
+Wedding guest	शादी के मेहमान
+Help us get everything ready for you.	ताकि हम आपके लिए सब तैयार रख सकें।
+Name of the family	परिवार का नाम
+Which days will you join us?	आप किन दिनों में आएँगे?
+Mehendi	मेहंदी
+Sangeet	संगीत
+Wedding	शादी
+Reception	रिसेप्शन
+How many grown-ups?	बड़े कितने?
+How many children?	बच्चे कितने?
+Do you need a room?	क्या आपको कमरा चाहिए?
+How will you travel?	आप कैसे आएँगे?
+Car	कार
+Train	ट्रेन
+Bus	बस
+Flight	फ़्लाइट
+Train or flight number and time	ट्रेन या फ़्लाइट का नंबर और समय
+Should someone come to fetch you?	क्या आपको लेने कोई आए?
+A few words for the couple	वर-वधू के लिए दो शब्द
+Hall booking	हॉल बुकिंग
+The date is yours once the advance is paid.	एडवांस मिलने पर तारीख आपकी हो जाती है।
+Who is booking	बुकिंग कौन कर रहा है
+The event	कार्यक्रम
+Kind of event	कार्यक्रम का प्रकार
+Birthday	जन्मदिन
+Prayer meeting	प्रार्थना सभा
+Exhibition	प्रदर्शनी
+How many guests?	कितने मेहमान?
+What is needed?	क्या-क्या चाहिए?
+Chairs	कुर्सियाँ
+Tables	मेज़ें
+Stage	मंच
+Sound system	साउंड सिस्टम
+Kitchen	रसोई
+Parking	पार्किंग
+Generator	जनरेटर
+Payment	भुगतान
+Rent for the hall	हॉल का किराया
+Cleaning and electricity	सफ़ाई और बिजली
+Advance paid	दिया गया एडवांस
+Altogether	कुल
+Still to pay	देना बाकी
+I agree to the rules of the hall	मुझे हॉल के नियम मंज़ूर हैं
+Volunteer sign-up	स्वयंसेवक पंजीकरण
+Thank you for giving your time.	अपना समय देने के लिए धन्यवाद।
+When can you help?	आप कब मदद कर सकते हैं?
+Weekdays	सोमवार से शुक्रवार
+Saturday	शनिवार
+Sunday	रविवार
+What would you like to do?	आप क्या करना चाहेंगे?
+Welcome people	लोगों का स्वागत
+Registration	पंजीकरण
+First aid	प्राथमिक उपचार
+Cleaning	सफ़ाई
+Taking pictures	फ़ोटो लेना
+Anything	कुछ भी
+Have you done this before?	क्या आपने यह पहले किया है?
+Tell us about it	उसके बारे में बताएँ
+Stall booking	स्टॉल बुकिंग
+Name of the business	व्यवसाय का नाम
+What will you sell or show?	आप क्या बेचेंगे या दिखाएँगे?
+Size of the stall	स्टॉल का आकार
+Small	छोटा
+Medium	मध्यम
+Large	बड़ा
+How many tables?	कितनी मेज़ें?
+Do you need electricity?	क्या आपको बिजली चाहिए?
+Which machines will you use?	कौन-सी मशीनें चलाएँगे?
+Will you cook at the stall?	क्या स्टॉल पर खाना बनाएँगे?
+Price of the stall	स्टॉल की कीमत
+I will keep the place clean and leave on time	जगह साफ़ रखना और समय पर ख़ाली करना मेरी ज़िम्मेदारी है
+Speaker details	वक्ता की जानकारी
+We will use this to introduce you.	इसी से हम आपका परिचय देंगे।
+How should we introduce you?	हम आपका परिचय कैसे दें?
+Name of your talk	आपके भाषण का विषय
+What will people learn from it?	लोग इससे क्या सीखेंगे?
+How long is it?	यह कितना लंबा है?
+15 minutes	15 मिनट
+30 minutes	30 मिनट
+45 minutes	45 मिनट
+One hour	एक घंटा
+What do you need on the stage?	मंच पर आपको क्या चाहिए?
+Projector	प्रोजेक्टर
+Microphone	माइक
+Board	बोर्ड
+Internet	इंटरनेट
+Sound for a video	वीडियो के लिए आवाज़
+Your photo	आपकी फ़ोटो
+May the talk be recorded?	क्या भाषण रिकॉर्ड किया जा सकता है?
+After the event	कार्यक्रम के बाद
+Two minutes, and the next one will be better.	बस दो मिनट, और अगला कार्यक्रम इससे बेहतर होगा।
+How was the event?	कार्यक्रम कैसा रहा?
+Speakers	वक्ता
+Timing	समय का पालन
+Welcome	स्वागत
+What was the best part?	सबसे अच्छा हिस्सा कौन-सा था?
+What should be different next time?	अगली बार क्या अलग होना चाहिए?
+Will you come again?	क्या आप फिर आएँगे?
+Perhaps	शायद
+What should the next one be about?	अगला कार्यक्रम किस बारे में हो?
+Catering order	केटरिंग ऑर्डर
+Date of the event	कार्यक्रम की तारीख
+Time to serve	खाना परोसने का समय
+Address of the place	जगह का पता
+How many people?	कितने लोग?
+Which meals?	कौन-कौन सा भोजन?
+Breakfast	नाश्ता
+Snacks	स्नैक्स
+Dinner	रात का भोजन
+Kind of food	भोजन का प्रकार
+Both	दोनों
+Dishes	व्यंजन
+Dish	व्यंजन का नाम
+How many plates	कितनी प्लेट
+Should we serve it too?	क्या परोसने का काम भी हम करें?
+How many people to serve?	परोसने के लिए कितने लोग?
+Advance	एडवांस
+Anything to keep away from?	किसी चीज़ से बचना है?
+Photo or video booking	फ़ोटो या वीडियो बुकिंग
+What is it for?	यह किसलिए है?
+Baby	शिशु
+Family	परिवार
+Start time	शुरू होने का समय
+How many hours?	कितने घंटे?
+Where?	कहाँ?
+What would you like?	आपको क्या चाहिए?
+Pictures	फ़ोटो
+Video	वीडियो
+Album	एल्बम
+Drone	ड्रोन
+Same-day pictures	उसी दिन फ़ोटो
+Pictures you must have	जो फ़ोटो ज़रूर चाहिए
+Budget	बजट
+Pictures may be shown on our page	फ़ोटो हमारे पेज पर दिखाई जा सकती हैं
+Contest entry	प्रतियोगिता में प्रवेश
+One form for each person.	हर व्यक्ति के लिए एक फ़ॉर्म।
+School or place of work	स्कूल या काम की जगह
+Which contest?	कौन-सी प्रतियोगिता?
+Drawing	चित्रकला
+Singing	गायन
+Dance	नृत्य
+Speech	भाषण
+Essay	निबंध
+Age group	आयु वर्ग
+Under 8	8 से कम
+8 to 12	8 से 12
+13 to 17	13 से 17
+18 or more	18 या ज़्यादा
+Name of your piece	आपकी रचना का नाम
+Photo of your work	आपकी रचना की फ़ोटो
+This is my own work	यह मेरी अपनी रचना है
+Signature of parent, if under 18	18 से कम उम्र हो तो माता या पिता के हस्ताक्षर
+Cake order	केक का ऑर्डर
+Order at least two days before.	कम से कम दो दिन पहले ऑर्डर दें।
+Needed on	कब चाहिए
+At what time?	कितने बजे?
+Flavour	स्वाद
+Vanilla	वनीला
+Chocolate	चॉकलेट
+Butterscotch	बटरस्कॉच
+Pineapple	अनानास
+Red velvet	रेड वेलवेट
+Weight in kilos	वज़न किलो में
+With egg?	अंडे वाला?
+With egg	अंडे वाला
+Without egg	बिना अंडे का
+Shape	आकार
+Round	गोल
+Square	चौकोर
+Heart	दिल
+Words on the cake	केक पर क्या लिखना है
+A picture of what you want	जैसा केक चाहिए उसकी फ़ोटो
+Ask for a price	कीमत पूछें
+We will get back to you with a price.	हम कीमत बताकर आपसे संपर्क करेंगे।
+What do you need?	आपको क्या चाहिए?
+Things you want	जो चीज़ें चाहिए
+Size or kind	साइज़ या प्रकार
+Needed by	कब तक चाहिए
+Picture or drawing	फ़ोटो या चित्र
+How shall we send the price?	कीमत कैसे भेजें?
+WhatsApp	व्हाट्सऐप
+Email	ईमेल
+Phone call	फ़ोन कॉल
+Repair job card	मरम्मत का जॉब कार्ड
+Keep this until you collect it.	सामान लेने तक इसे सँभालकर रखें।
+Job number	जॉब नंबर
+Name of the customer	ग्राहक का नाम
+What is it?	यह क्या है?
+Computer	कंप्यूटर
+TV	टीवी
+Fridge	फ्रिज
+Washing machine	वॉशिंग मशीन
+Make and model	कंपनी और मॉडल
+Serial number	सीरियल नंबर
+What is wrong with it?	इसमें क्या खराबी है?
+What came with it	साथ में क्या आया
+Charger	चार्जर
+Cover	कवर
+Remote	रिमोट
+Bag	बैग
+Nothing	कुछ नहीं
+Photo when it came	आते समय की फ़ोटो
+Parts	पुर्ज़े
+Part	पुर्ज़ा
+To pay	देय राशि
+Ready on	कब तैयार होगा
+Signature of the customer	ग्राहक के हस्ताक्षर
+Exchange request	बदलने का अनुरोध
+Please bring the bill with you.	कृपया बिल साथ लाएँ।
+Bill number	बिल नंबर
+Date on the bill	बिल की तारीख
+What do you want to change?	आप क्या बदलना चाहते हैं?
+Why?	क्यों?
+Wrong size	ग़लत साइज़
+Wrong colour	ग़लत रंग
+Damaged	टूटा या खराब
+Not working	काम नहीं कर रहा
+Not what I ordered	यह वह नहीं है जो ऑर्डर किया था
+What would you like in its place?	इसकी जगह आपको क्या चाहिए?
+Has it been used?	क्या इसे इस्तेमाल किया गया है?
+Warranty record	वारंटी रिकॉर्ड
+What was bought	क्या खरीदा
+Date bought	खरीद की तारीख
+Shop	दुकान
+Warranty until	वारंटी कब तक
+Photo of the bill	बिल की फ़ोटो
+Tailor’s measurements	दर्ज़ी की नाप
+Shirt	शर्ट
+Trousers	पैंट
+Blouse	ब्लाउज़
+Kurta	कुर्ता
+Suit	सूट
+Dress	ड्रेस
+Measured in	नाप किसमें
+Inches	इंच
+Centimetres	सेंटीमीटर
+Measurements	नाप
+Where	कहाँ
+Size	साइज़
+Note	नोट
+Cloth given	दिया गया कपड़ा
+How many metres?	कितने मीटर?
+Style and other wishes	स्टाइल और दूसरी पसंद
+Picture of the style	स्टाइल की फ़ोटो
+Trial on	ट्रायल कब
+Stock count	स्टॉक की गिनती
+Counted by	किसने गिना
+What was counted	क्या गिना गया
+In the book	रजिस्टर में
+Counted	गिनती में
+Anything broken or out of date?	कुछ टूटा या तारीख निकला हुआ है?
+What?	क्या?
+To be ordered	क्या मँगाना है
+Purchase request	खरीद का अनुरोध
+Asked for by	किसने माँगा
+What is needed	क्या चाहिए
+Why is it needed?	इसकी ज़रूरत क्यों है?
+How soon?	कितनी जल्दी?
+It can wait	रुक सकते हैं
+This week	इसी हफ़्ते
+Today	आज
+Where to buy it	कहाँ से खरीदना है
+Approved	मंज़ूर
+Approved by	किसने मंज़ूर किया
+Supplier details	सप्लायर की जानकारी
+Name of the company	कंपनी का नाम
+Person to talk to	किससे बात करें
+GST number	GST नंबर
+What do they supply?	वे क्या सप्लाई करते हैं?
+Prices	कीमतें
+How it is sold	किस हिसाब से मिलता है
+Days to deliver	डिलीवरी में कितने दिन
+When are they paid?	उन्हें भुगतान कब होता है?
+At once	तुरंत
+7 days	7 दिन
+15 days	15 दिन
+30 days	30 दिन
+Bank details	बैंक की जानकारी
+Daily delivery sign-up	रोज़ की डिलीवरी शुरू करें
+Milk, newspaper, water or tiffin at your door.	दूध, अख़बार, पानी या टिफ़िन आपके दरवाज़े पर।
+Newspaper	अख़बार
+Water can	पानी का कैन
+Tiffin	टिफ़िन
+Curd	दही
+How much each day?	रोज़ कितना?
+Start from	कब से शुरू
+Which days?	कौन-कौन से दिन?
+Monday	सोमवार
+Tuesday	मंगलवार
+Wednesday	बुधवार
+Thursday	गुरुवार
+Friday	शुक्रवार
+Best time	सबसे अच्छा समय
+Before 6 am	सुबह 6 बजे से पहले
+6 to 7 am	सुबह 6 से 7
+7 to 8 am	सुबह 7 से 8
+Where should it be left?	कहाँ रखना है?
+New client	नया ग्राहक
+A few questions before we begin.	शुरू करने से पहले कुछ सवाल।
+How did you find us?	आपको हमारा पता कैसे चला?
+A friend	किसी दोस्त से
+Signboard	साइनबोर्ड से
+The work	काम
+What do you need help with?	आपको किस काम में मदद चाहिए?
+What have you tried so far?	अब तक आपने क्या करके देखा है?
+What would a good result look like?	आपके लिए अच्छा नतीजा क्या होगा?
+When should it be finished?	यह कब तक पूरा होना चाहिए?
+Working together	साथ काम करना
+How shall we keep in touch?	हम कैसे संपर्क में रहें?
+Meetings	मीटिंग
+Anything else?	और कुछ?
+Appointment	अपॉइंटमेंट
+We will call to confirm the time.	समय पक्का करने के लिए हम फ़ोन करेंगे।
+Day you would like	आपको कौन-सा दिन चाहिए
+Time you would like	आपको कौन-सा समय चाहिए
+Another day, if that one is full	वह दिन ख़ाली न हो तो दूसरा दिन
+Have you been here before?	क्या आप पहले यहाँ आए हैं?
+Salon client card	सैलून ग्राहक कार्ड
+So that we use only what suits you.	ताकि हम वही इस्तेमाल करें जो आपको सूट करे।
+What would you like today?	आज आप क्या करवाना चाहेंगे?
+Haircut	हेयरकट
+Colour	रंग
+Facial	फ़ेशियल
+Threading	थ्रेडिंग
+Waxing	वैक्सिंग
+Manicure	मैनीक्योर
+Pedicure	पेडीक्योर
+Make-up	मेकअप
+Your skin	आपकी त्वचा
+Normal	सामान्य
+Dry	रूखी
+Oily	तैलीय
+Sensitive	संवेदनशील
+Any allergy?	कोई एलर्जी?
+To what?	किससे?
+Have you coloured your hair in the last six months?	क्या पिछले छह महीनों में आपने बालों को रंगवाया है?
+Colours and products used	इस्तेमाल किए गए रंग और उत्पाद
+Gym joining form	जिम में शामिल होने का फ़ॉर्म
+Height in cm	लंबाई (सेमी)
+Weight in kg	वज़न (किग्रा)
+Back or knee pain	कमर या घुटने का दर्द
+Has a doctor told you not to exercise?	क्या डॉक्टर ने आपको कसरत करने से मना किया है?
+What did the doctor say?	डॉक्टर ने क्या कहा?
+What do you want?	आप क्या चाहते हैं?
+Lose weight	वज़न घटाना
+Get stronger	ताकत बढ़ाना
+Stay fit	फ़िट रहना
+Train for a sport	किसी खेल की तैयारी
+How long?	कितने समय के लिए?
+Six months	छह महीने
+I will stop and tell the trainer if I feel unwell	तबीयत ठीक न लगने पर कसरत रोककर ट्रेनर को बताना है, यह मुझे मंज़ूर है
+Vehicle service	वाहन की सर्विस
+Kilometres run	कितने किलोमीटर चला है
+What should be done?	क्या-क्या करना है?
+Full service	पूरी सर्विस
+Oil change	ऑयल बदलना
+Brakes	ब्रेक
+Tyres	टायर
+Battery	बैटरी
+AC	AC
+Washing	धुलाई
+Anything it does wrong?	चलाने में कोई दिक्कत?
+Marks and dents seen	दिखे हुए निशान और डेंट
+Fuel in the tank	टंकी में ईंधन
+Empty	ख़ाली
+Quarter	चौथाई
+Half	आधा
+Full	पूरा
+Things left inside	अंदर छूटा सामान
+Parts and work	पुर्ज़े और काम
+House cleaning	घर की सफ़ाई
+Kind of home	घर का प्रकार
+One room	एक कमरा
+1 BHK	1 BHK
+2 BHK	2 BHK
+3 BHK	3 BHK
+House	मकान
+What should be cleaned?	क्या साफ़ करना है?
+Rooms	कमरे
+Bathrooms	बाथरूम
+Windows	खिड़कियाँ
+Sofa	सोफ़ा
+Water tank	पानी की टंकी
+How often?	कितनी बार?
+Once	एक बार
+Time	समय
+Any pets at home?	घर में पालतू जानवर हैं?
+Anything to be careful with?	किसी चीज़ का ख़ास ध्यान रखना है?
+Home design wishes	घर की सजावट की पसंद
+Address of the home	घर का पता
+Which rooms?	कौन-कौन से कमरे?
+Living room	बैठक
+Bedroom	बेडरूम
+Children’s room	बच्चों का कमरा
+Bathroom	बाथरूम
+Balcony	बालकनी
+Whole home	पूरा घर
+Size of the rooms	कमरों का आकार
+Room	कमरा
+Length	लंबाई
+Width	चौड़ाई
+How many people live there?	वहाँ कितने लोग रहते हैं?
+Style you like	आपको कौन-सा स्टाइल पसंद है
+Simple	सादा
+Traditional	पारंपरिक
+Modern	आधुनिक
+Colourful	रंगीन
+Colours you like	जो रंग पसंद हैं
+Colours you do not like	जो रंग पसंद नहीं
+What must stay?	क्या वैसा ही रहना चाहिए?
+Start by	कब तक शुरू करना है
+Photos of the rooms now	कमरों की अभी की फ़ोटो
+Tattoo or piercing consent	टैटू या पियर्सिंग की सहमति
+Please read every line before you sign.	हस्ताक्षर करने से पहले हर पंक्ति पढ़ें।
+Where on the body?	शरीर पर कहाँ?
+Picture of the design	डिज़ाइन की फ़ोटो
+Bleeding trouble	खून बहने की समस्या
+Skin trouble	त्वचा की समस्या
+Epilepsy	मिर्गी
+Allergy to metal or ink	धातु या स्याही से एलर्जी
+Are you taking medicine now?	क्या अभी आप कोई दवा ले रहे हैं?
+Which?	कौन-सी?
+Have you had alcohol in the last 24 hours?	क्या पिछले 24 घंटों में आपने शराब पी है?
+I am 18 or older	मेरी उम्र 18 या उससे ज़्यादा है
+I know that a tattoo is permanent	मुझे पता है कि टैटू स्थायी होता है
+I have been told how to look after it	मुझे इसकी देखभाल का तरीका बता दिया गया है
+Pooja booking	पूजा बुकिंग
+Which pooja?	कौन-सी पूजा?
+Satyanarayan	सत्यनारायण
+Griha pravesh	गृह प्रवेश
+Ganesh	गणेश
+Naming	नामकरण
+Marriage	विवाह
+Gotra and star	गोत्र और नक्षत्र
+Names to be said	जिनके नाम बोलने हैं
+Star	नक्षत्र
+Who brings the things for the pooja?	पूजा का सामान कौन लाएगा?
+We will	हम लाएँगे
+Please bring them	कृपया आप लाएँ
+How many people will sit?	पूजा में कितने लोग बैठेंगे?
+Language	भाषा
+Telugu	तेलुगु
+Hindi	हिंदी
+Sanskrit only	केवल संस्कृत
+Dakshina	दक्षिणा
+New employee	नया कर्मचारी
+Welcome. Please fill in every part.	स्वागत है। कृपया हर हिस्सा भरें।
+Address now	अभी का पता
+Home address	घर का पता
+The job	नौकरी
+Joining date	जॉइनिंग की तारीख
+Salary agreed	तय वेतन
+Family and emergency	परिवार और आपात संपर्क
+How related	रिश्ता
+Papers handed in	जमा किए गए कागज़
+Papers	कागज़
+Given	दिया
+To come	आना बाकी
+ID proof	पहचान का प्रमाण
+Address proof	पते का प्रमाण
+Degree	डिग्री
+Last salary slip	पिछली वेतन पर्ची
+Interview notes	इंटरव्यू के नोट
+For the people who interview only.	केवल इंटरव्यू लेने वालों के लिए।
+Name of the person	व्यक्ति का नाम
+Interviewer	इंटरव्यू लेने वाले
+How was it?	कैसा रहा?
+Weak	कमज़ोर
+Very good	बहुत अच्छा
+Knowledge	जानकारी
+Experience	अनुभव
+Speaking	बोलचाल
+Problem solving	समस्या सुलझाना
+Attitude	रवैया
+What stood out?	ख़ास क्या लगा?
+What worries you?	किस बात की चिंता है?
+Can join by	कब तक जॉइन कर सकते हैं
+Salary asked	कितना वेतन माँगा
+Your view	आपकी राय
+Take	रखें
+Meet again	फिर मिलें
+Keep for later	बाद के लिए रखें
+Work review	काम की समीक्षा
+Reviewed by	समीक्षा किसने की
+For the time from	किस तारीख से
+How was the work?	काम कैसा रहा?
+Quality of work	काम की गुणवत्ता
+On time	समय पर
+Team work	टीम के साथ काम
+Learning	सीखना
+Attendance	उपस्थिति
+What went well?	क्या अच्छा रहा?
+What can be better?	क्या बेहतर हो सकता है?
+Goals for next time	अगली बार के लक्ष्य
+Goal	लक्ष्य
+Training that would help	कौन-सी ट्रेनिंग मदद करेगी
+All in all	कुल मिलाकर
+Words from the employee	कर्मचारी की बात
+Signature of the employee	कर्मचारी के हस्ताक्षर
+Signature of the manager	मैनेजर के हस्ताक्षर
+Leaving the job	नौकरी छोड़ना
+Your honest answers help the people who stay.	आपके सच्चे जवाब यहाँ रहने वालों के काम आएँगे।
+Last day	आख़िरी दिन
+Why are you leaving?	आप नौकरी क्यों छोड़ रहे हैं?
+A better offer	बेहतर मौका
+Pay	वेतन
+Studies	पढ़ाई
+Moving away	दूसरी जगह जाना
+Health	स्वास्थ्य
+The manager	मैनेजर
+What did you like here?	यहाँ आपको क्या अच्छा लगा?
+What should change?	क्या बदलना चाहिए?
+Manager	मैनेजर
+Team	टीम
+Training	ट्रेनिंग
+Work hours	काम के घंटे
+Would you come back?	क्या आप वापस आना चाहेंगे?
+Things handed back	लौटाया गया सामान
+ID card	आईडी कार्ड
+Laptop	लैपटॉप
+Keys	चाबियाँ
+Uniform	यूनिफ़ॉर्म
+SIM card	सिम कार्ड
+Timesheet	टाइमशीट
+Week from	किस तारीख से हफ़्ता
+Day	दिन
+Extra hours	अतिरिक्त घंटे
+Rate for an hour	एक घंटे की दर
+Notes	नोट
+Overtime request	ओवरटाइम का अनुरोध
+What work was it?	क्या काम था?
+Paid or time off?	पैसे या छुट्टी?
+Paid	पैसे
+Time off	छुट्टी
+Agreed by	किसने मंज़ूर किया
+Shift handover	शिफ़्ट सौंपना
+Shift	शिफ़्ट
+Night	रात
+Handed over by	किसने सौंपी
+Taken over by	किसने ली
+What was done	क्या काम हुआ
+What is still to do	क्या बाकी है
+Anything broken or not working?	कुछ टूटा या बंद पड़ा है?
+Cash in the box	गल्ले में नकद
+Keys handed over	चाबियाँ सौंप दीं
+Signature of both	दोनों के हस्ताक्षर
+Accident report	दुर्घटना की रिपोर्ट
+Write it the same day, while it is fresh.	उसी दिन लिखें, जब सब याद हो।
+Where did it happen?	यह कहाँ हुआ?
+Who was hurt?	किसे चोट लगी?
+Hurt where	चोट कहाँ लगी
+What happened?	क्या हुआ?
+What was done at once?	तुरंत क्या किया गया?
+Doctor called	डॉक्टर को बुलाया
+Hospital	अस्पताल
+Work stopped	काम रोका
+Place closed	जगह बंद की
+Who saw it?	किसने देखा?
+What will stop it from happening again?	दोबारा ऐसा न हो, इसके लिए क्या करना है?
+Written by	किसने लिखा
+Things given to staff	कर्मचारी को दिया सामान
+Things given	दिया गया सामान
+I will look after these and give them back when I leave	इनकी देखभाल और नौकरी छोड़ते समय इन्हें लौटाना मेरी ज़िम्मेदारी है
+Given back on	कब लौटाया
+Condition when given back	लौटाते समय हालत
+Worn	घिसा हुआ
+Broken	टूटा हुआ
+Missing	नहीं मिला
+Training feedback	ट्रेनिंग पर राय
+Name of the training	ट्रेनिंग का नाम
+Trainer	ट्रेनर
+Before it, how much did you know?	इससे पहले आपको कितना पता था?
+A lot	बहुत कुछ
+And now?	और अब?
+Examples	उदाहरण
+Speed	गति
+Papers given	दिए गए नोट
+What will you use in your work?	अपने काम में आप क्या इस्तेमाल करेंगे?
+What was missing?	क्या कमी रही?
+Which training would you like next?	अगली ट्रेनिंग कौन-सी चाहिए?
+Suggestion box	सुझाव पेटी
+You do not have to give your name.	नाम देना ज़रूरी नहीं है।
+What is your idea?	आपका सुझाव क्या है?
+What would it make better?	इससे क्या बेहतर होगा?
+Safety	सुरक्षा
+Cost	लागत
+Happier people	लोगों की ख़ुशी
+What would it need?	इसके लिए क्या चाहिए होगा?
+A picture or sketch	फ़ोटो या स्केच
+Your name, if you want to give it	आपका नाम, अगर देना चाहें
+May we ask you more about it?	क्या हम इसके बारे में और पूछ सकते हैं?
+Meeting notes	मीटिंग के नोट
+What was the meeting about?	मीटिंग किस बारे में थी?
+Who was there?	कौन-कौन आया?
+Who could not come?	कौन नहीं आ सका?
+What was said	क्या बात हुई
+What was decided	क्या तय हुआ
+What to do next	आगे क्या करना है
+Next meeting	अगली मीटिंग
+Salary advance	वेतन एडवांस
+How much?	कितना?
+Pay back over	कितने समय में लौटाएँगे
+Two months	दो महीने
+Any advance still open?	क्या पहले का कोई एडवांस बाकी है?
+How much is still open?	कितना बाकी है?
+Refer a friend	दोस्त का नाम सुझाएँ
+Your phone number	आपका फ़ोन नंबर
+Name of your friend	आपके दोस्त का नाम
+Phone number of your friend	आपके दोस्त का फ़ोन नंबर
+They know that you are giving us their number	उन्हें पता है कि आप हमें उनका नंबर दे रहे हैं
+For which job or service?	किस नौकरी या सेवा के लिए?
+How do you know them?	आप उन्हें कैसे जानते हैं?
+Worked together	साथ काम किया
+Studied together	साथ पढ़े
+Why are they a good choice?	वे सही क्यों रहेंगे?
+Attendance for a day	एक दिन की उपस्थिति
+Group or class	समूह या कक्षा
+Taken by	हाज़िरी किसने ली
+Who was there	कौन-कौन आया
+In	आने का समय
+Out	जाने का समय
+How many were there?	कितने आए?
+How many were away?	कितने नहीं आए?
+School trip permission	स्कूल ट्रिप की अनुमति
+Please send this back before the trip.	कृपया ट्रिप से पहले इसे वापस भेजें।
+The trip	ट्रिप
+Write here where the class is going, when it leaves, when it is back and what to bring.	यहाँ लिखें कि कक्षा कहाँ जा रही है, कब निकलेगी, कब लौटेगी और क्या लाना है।
+Your child	आपका बच्चा
+Class	कक्षा
+Can your child swim?	क्या आपका बच्चा तैर सकता है?
+A little	थोड़ा-बहुत
+For the parent	माता या पिता के लिए
+Phone number on the day	उस दिन का फ़ोन नंबर
+My child may go on this trip	मेरा बच्चा इस ट्रिप पर जा सकता है
+The teachers may take my child to a doctor if it is needed	ज़रूरत हो तो शिक्षक मेरे बच्चे को डॉक्टर के पास ले जा सकते हैं
+Tuition joining	ट्यूशन में दाख़िला
+School	स्कूल
+Which subjects?	कौन-से विषय?
+Maths	गणित
+Science	विज्ञान
+English	अंग्रेज़ी
+Social studies	सामाजिक विज्ञान
+Computers	कंप्यूटर
+Which part is hard?	कौन-सा हिस्सा मुश्किल है?
+Marks last time	पिछली बार के अंक
+Subject	विषय
+Marks	अंक
+Which time suits you?	कौन-सा समय ठीक रहेगा?
+Before school	स्कूल से पहले
+After school	स्कूल के बाद
+Weekend	शनिवार-रविवार
+Fee for a month	महीने की फ़ीस
+Request for a certificate	प्रमाणपत्र का अनुरोध
+For a transfer, study, conduct or other certificate.	ट्रांसफ़र, अध्ययन, आचरण या दूसरे प्रमाणपत्र के लिए।
+Class and section	कक्षा और सेक्शन
+Admission number	दाख़िला नंबर
+Which certificate?	कौन-सा प्रमाणपत्र?
+Transfer certificate	ट्रांसफ़र सर्टिफ़िकेट
+Study certificate	अध्ययन प्रमाणपत्र
+Conduct certificate	आचरण प्रमाणपत्र
+Marks sheet	अंक पत्र
+Last day at the school	स्कूल में आख़िरी दिन
+Are all fees paid?	क्या सारी फ़ीस जमा है?
+Books returned to the library	लाइब्रेरी की किताबें लौटा दी हैं
+Student leave	विद्यार्थी की छुट्टी
+Roll number	रोल नंबर
+Not well	तबीयत ठीक नहीं
+Family event	पारिवारिक कार्यक्रम
+Travel	यात्रा
+More about it	इसके बारे में और
+Parent and teacher meeting	अभिभावक-शिक्षक बैठक
+Teacher	शिक्षक
+Who came?	कौन आया?
+Mother	माँ
+Father	पिता
+Guardian	अभिभावक
+How is it going?	कैसा चल रहा है?
+Needs help	मदद चाहिए
+Reading	पढ़ना
+Writing	लिखना
+Homework	होमवर्क
+Behaviour	व्यवहार
+What the teacher said	शिक्षक ने क्या कहा
+What the parent said	माता या पिता ने क्या कहा
+What we will do	हम क्या करेंगे
+Signature of teacher	शिक्षक के हस्ताक्षर
+Scholarship request	छात्रवृत्ति का अनुरोध
+School or college	स्कूल या कॉलेज
+Class or course	कक्षा या कोर्स
+Marks last year, in %	पिछले साल के अंक, % में
+The family	परिवार
+Work of the parent	माता या पिता का काम
+Income of the family in a year	परिवार की सालाना आय
+How many brothers and sisters study?	कितने भाई-बहन पढ़ रहे हैं?
+Why	क्यों
+Why should you get it?	यह आपको क्यों मिलनी चाहिए?
+Prizes and other work	इनाम और दूसरे काम
+Year	साल
+Fees for a year	एक साल की फ़ीस
+Photo of the last marks sheet	पिछले अंक पत्र की फ़ोटो
+Everything here is true	यहाँ लिखी सब बातें सच हैं
+Library membership	लाइब्रेरी की सदस्यता
+Child	बच्चा
+Student	विद्यार्थी
+Grown-up	वयस्क
+Senior	वरिष्ठ नागरिक
+What do you like to read?	आपको क्या पढ़ना पसंद है?
+Stories	कहानियाँ
+Children’s books	बच्चों की किताबें
+History	इतिहास
+Religion	धर्म
+Newspapers	अख़बार
+Exam books	परीक्षा की किताबें
+Deposit	जमा राशि
+I will bring the books back on time	किताबें समय पर लौटाना मेरी ज़िम्मेदारी है
+Day care joining	डे-केयर में दाख़िला
+The child	बच्चा
+Name used at home	घर का नाम
+The parents	माता-पिता
+Mother’s name	माँ का नाम
+Father’s name	पिता का नाम
+The day	दिनचर्या
+Sleeps at	सोने का समय
+Milk only	केवल दूध
+Soft food	नरम खाना
+Everything	सब कुछ
+Food to keep away from	कौन-सा खाना नहीं देना है
+What calms the child?	बच्चा किससे शांत होता है?
+Call a doctor if we cannot be reached	हमसे संपर्क न हो पाए तो डॉक्टर को बुलाएँ
+Course sign-up	कोर्स में दाख़िला
+Which course?	कौन-सा कोर्स?
+Spoken English	बोलचाल की अंग्रेज़ी
+Tailoring	सिलाई
+Music	संगीत
+How much do you know already?	आपको पहले से कितना आता है?
+Quite a lot	काफ़ी कुछ
+Batch	बैच
+Why do you want to learn it?	आप इसे क्यों सीखना चाहते हैं?
+Paid now	अभी दिया
+Tell us about the class	कक्षा के बारे में बताएँ
+No names. Be kind and be honest.	नाम न लिखें। सच लिखें, पर प्यार से।
+How is the class?	कक्षा कैसी है?
+Sometimes	कभी-कभी
+I understand the lessons	मुझे पाठ समझ आते हैं
+I can ask questions	सवाल पूछना आसान लगता है
+Homework is fair	होमवर्क ठीक मात्रा में है
+The speed is right	पढ़ाने की गति ठीक है
+What helps you learn?	सीखने में आपको किससे मदद मिलती है?
+What is hard?	क्या मुश्किल लगता है?
+Give the class some stars	कक्षा को कुछ सितारे दें
+Book report	पुस्तक रिपोर्ट
+Name of the book	किताब का नाम
+Who wrote it?	किसने लिखी है?
+Kind of book	किस तरह की किताब
+Story	कहानी
+True story	सच्ची कहानी
+Poems	कविताएँ
+Who is in it?	इसमें कौन-कौन है?
+What they are like	वे कैसे हैं
+What happens?	क्या होता है?
+The part I liked best	मुझे सबसे अच्छा लगा हिस्सा
+A new word I learnt	एक नया शब्द जो मुझे पता चला
+How many stars?	कितने सितारे?
+Would you tell a friend to read it?	क्या आप दोस्त को इसे पढ़ने के लिए कहेंगे?
+Science quiz	विज्ञान क्विज़
+Ten marks. Good luck.	दस अंक। शुभकामनाएँ।
+Which gas do plants take in to make food?	पौधे भोजन बनाने के लिए कौन-सी गैस लेते हैं?
+Oxygen	ऑक्सीजन
+Carbon dioxide	कार्बन डाइऑक्साइड
+Nitrogen	नाइट्रोजन
+Hydrogen	हाइड्रोजन
+How many bones does a grown-up have?	वयस्क के शरीर में कितनी हड्डियाँ होती हैं?
+Sound travels faster in water than in air.	आवाज़ हवा से तेज़ पानी में चलती है।
+Which part of the eye lets light in?	आँख का कौन-सा हिस्सा रोशनी को अंदर आने देता है?
+Pupil	पुतली
+Lens	लेंस
+Retina	रेटिना
+Eyelid	पलक
+What does a thermometer measure?	थर्मामीटर क्या मापता है?
+Weight	वज़न
+Temperature	तापमान
+Pressure	दबाव
+How many planets go round the Sun?	सूर्य के चारों ओर कितने ग्रह घूमते हैं?
+The Moon makes its own light.	चंद्रमा अपना प्रकाश ख़ुद बनाता है।
+Which of these conduct electricity?	इनमें से किनसे बिजली गुज़रती है?
+Copper	ताँबा
+Wood	लकड़ी
+Iron	लोहा
+Plastic	प्लास्टिक
+What is the hardest natural thing?	प्रकृति की सबसे कठोर चीज़ कौन-सी है?
+Gold	सोना
+Diamond	हीरा
+Quartz	क्वार्ट्ज़
+Which blood cells fight germs?	कौन-सी रक्त कोशिकाएँ कीटाणुओं से लड़ती हैं?
+Red	लाल
+White	सफ़ेद
+Platelets	प्लेटलेट
+India quiz	भारत क्विज़
+What is the capital of India?	भारत की राजधानी क्या है?
+Mumbai	मुंबई
+New Delhi	नई दिल्ली
+Kolkata	कोलकाता
+Chennai	चेन्नई
+In which year did India become free?	भारत किस साल आज़ाद हुआ?
+Which is the national animal?	राष्ट्रीय पशु कौन-सा है?
+Lion	शेर
+Elephant	हाथी
+Tiger	बाघ
+Peacock	मोर
+How many colours are in the flag, with the wheel?	चक्र को मिलाकर झंडे में कितने रंग हैं?
+Two	दो
+Three	तीन
+Four	चार
+Five	पाँच
+The Taj Mahal is in Agra.	ताजमहल आगरा में है।
+Who wrote the national anthem?	राष्ट्रगान किसने लिखा?
+Rabindranath Tagore	रवींद्रनाथ टैगोर
+Bankim Chandra Chatterjee	बंकिम चंद्र चटर्जी
+Sarojini Naidu	सरोजिनी नायडू
+Muhammad Iqbal	मुहम्मद इक़बाल
+Which is the national flower?	राष्ट्रीय फूल कौन-सा है?
+Rose	गुलाब
+Lotus	कमल
+Jasmine	चमेली
+Marigold	गेंदा
+Which of these are states?	इनमें से कौन-से राज्य हैं?
+Kerala	केरल
+Colombo	कोलंबो
+Punjab	पंजाब
+Lahore	लाहौर
+How many spokes does the wheel on the flag have?	झंडे के चक्र में कितनी तीलियाँ हैं?
+Republic Day is on 15 August.	गणतंत्र दिवस 15 अगस्त को होता है।
+Clinic visit	क्लिनिक विज़िट
+Seen here before?	क्या पहले यहाँ दिखाया है?
+What is the trouble?	क्या तकलीफ़ है?
+Since when?	कब से?
+A few days	कुछ दिनों से
+Weeks	हफ़्तों से
+Months	महीनों से
+How bad is the pain?	दर्द कितना है?
+Very bad	बहुत ज़्यादा
+Blood pressure	ब्लड प्रेशर
+What the doctor found	डॉक्टर ने क्या पाया
+Medicines	दवाएँ
+When	कब
+Days	दिन
+Come again on	फिर कब आना है
+Signature of the doctor	डॉक्टर के हस्ताक्षर
+Dentist’s first visit	दाँतों के डॉक्टर के पास पहली बार
+What brings you here?	आप किसलिए आए हैं?
+Pain	दर्द
+Check-up	जाँच
+A broken tooth	टूटा दाँत
+Braces	ब्रेसेस
+Something else	कुछ और
+Where does it hurt?	दर्द कहाँ है?
+Upper left	ऊपर बाईं ओर
+Upper right	ऊपर दाईं ओर
+Lower left	नीचे बाईं ओर
+Lower right	नीचे दाईं ओर
+Nowhere	कहीं नहीं
+When did you last see a dentist?	पिछली बार दाँतों के डॉक्टर को कब दिखाया था?
+Less than a year ago	एक साल के अंदर
+One to three years	एक से तीन साल पहले
+Longer	इससे ज़्यादा
+Do your gums bleed?	क्या मसूड़ों से खून आता है?
+Often	अक्सर
+I agree to be examined	जाँच के लिए मेरी सहमति है
+Health history	स्वास्थ्य का इतिहास
+Take it with you to the doctor.	डॉक्टर के पास जाते समय इसे साथ ले जाएँ।
+Illnesses	बीमारियाँ
+Since when	कब से
+Doctor	डॉक्टर
+Operations	ऑपरेशन
+Medicines now	अभी की दवाएँ
+Allergies	एलर्जी
+In the family	परिवार में
+Cancer	कैंसर
+Do you smoke?	क्या आप सिगरेट या बीड़ी पीते हैं?
+I stopped	अब छोड़ दिया है
+Do you drink alcohol?	क्या आप शराब पीते हैं?
+My doctor and phone number	मेरे डॉक्टर का नाम और फ़ोन नंबर
+Consent for treatment	इलाज की सहमति
+Ask the doctor about anything that is not clear.	कुछ साफ़ न हो तो डॉक्टर से पूछें।
+Name of the patient	मरीज़ का नाम
+Write here what will be done, why, what can go wrong and what else could be done instead.	यहाँ लिखें कि क्या किया जाएगा, क्यों, इसमें क्या ख़तरा है और इसकी जगह और क्या हो सकता है।
+I have been told about this in a language I understand	मुझे इसके बारे में मेरी समझ की भाषा में बताया गया है
+My questions were answered	मेरे सवालों के जवाब मिल गए
+I agree to the treatment	इलाज के लिए मेरी सहमति है
+Signature of the patient	मरीज़ के हस्ताक्षर
+Signed by someone else, because	किसी और ने हस्ताक्षर किए हैं, क्योंकि
+Witness	गवाह
+Vaccine record	टीकाकरण रिकॉर्ड
+Vaccines	टीके
+Vaccine	टीका
+Dose	ख़ुराक
+Any trouble after a vaccine?	क्या टीके के बाद कोई तकलीफ़ हुई?
+Next one due	अगला टीका कब
+Sugar and pressure diary	शुगर और ब्लड प्रेशर की डायरी
+Show it to your doctor.	इसे अपने डॉक्टर को दिखाएँ।
+Month	महीना
+Readings	रीडिंग
+Before food	खाने से पहले
+After food	खाने के बाद
+Did you feel dizzy or weak?	क्या चक्कर या कमज़ोरी लगी?
+When?	कब?
+Questions for the doctor	डॉक्टर से पूछने के सवाल
+Blood donor	रक्तदाता
+Thank you. The doctor will still check that it is safe.	धन्यवाद। फिर भी डॉक्टर जाँच करेंगे कि यह सुरक्षित है।
+Last time you gave blood	पिछली बार रक्तदान कब किया
+Are you well today?	क्या आज आपकी तबीयत ठीक है?
+Have you had any of these in the last six months?	क्या पिछले छह महीनों में इनमें से कुछ हुआ है?
+Fever	बुखार
+Operation	ऑपरेशन
+Tattoo	टैटू
+Malaria	मलेरिया
+Jaundice	पीलिया
+May we call you when someone needs blood?	किसी को खून की ज़रूरत हो तो क्या हम आपको फ़ोन करें?
+Yoga class	योग कक्षा
+Have you done yoga before?	क्या आपने पहले योग किया है?
+For years	कई सालों से
+Any pain or trouble?	कोई दर्द या तकलीफ़?
+Back	कमर
+Neck	गर्दन
+Knees	घुटने
+What do you want from it?	आप इससे क्या चाहते हैं?
+Calm	मन की शांति
+Bend better	शरीर में लचीलापन
+Sleep better	अच्छी नींद
+Which class?	कौन-सी कक्षा?
+Online	ऑनलाइन
+I will stop if something hurts	कहीं दर्द होने पर रुकना मुझे मंज़ूर है
+Before we talk	बातचीत से पहले
+Write only what you want to. It stays between us.	उतना ही लिखें जितना आप चाहें। यह हमारे बीच रहेगा।
+How may we reach you?	हम आपसे कैसे संपर्क करें?
+Call	कॉल
+Message	मैसेज
+Do not call home	घर पर फ़ोन न करें
+What would you like help with?	आपको किस बात में मदद चाहिए?
+How long has it been so?	ऐसा कब से है?
+Years	सालों से
+How have the last two weeks been?	पिछले दो हफ़्ते कैसे रहे?
+Hard	मुश्किल
+So-so	ठीक-ठाक
+Fine	ठीक
+Sleep	नींद
+Eating	खाना-पीना
+Mood	मन
+Work or studies	काम या पढ़ाई
+Have you talked to someone before?	क्या आपने पहले किसी से बात की है?
+Who should we call if we are worried about you?	आपकी चिंता होने पर हम किसे फ़ोन करें?
+If you are in danger now, do not wait for this form. Call your local emergency number.	अगर आप अभी ख़तरे में हैं तो इस फ़ॉर्म का इंतज़ार न करें। अपने यहाँ के आपातकालीन नंबर पर फ़ोन करें।
+Symptom diary	लक्षणों की डायरी
+What I felt	मुझे क्या महसूस हुआ
+How bad 1 to 10	कितना ज़्यादा, 1 से 10
+What helped	किससे आराम मिला
+What makes it worse?	यह किससे बढ़ता है?
+What makes it better?	किससे आराम मिलता है?
+Tenant details	किरायेदार की जानकारी
+For the owner’s own records.	मकान मालिक के अपने रिकॉर्ड के लिए।
+The tenant	किरायेदार
+Phone number at work	काम की जगह का फ़ोन नंबर
+Kind of ID shown	कौन-सा पहचान पत्र दिखाया
+Aadhaar	आधार
+Passport	पासपोर्ट
+Voter ID	वोटर आईडी
+Driving licence	ड्राइविंग लाइसेंस
+PAN	PAN
+Last four digits of the ID	पहचान पत्र के आख़िरी चार अंक
+Who will live there	वहाँ कौन रहेगा
+People	लोग
+Rent for a month	महीने का किराया
+Signature of the tenant	किरायेदार के हस्ताक्षर
+Signature of the owner	मकान मालिक के हस्ताक्षर
+Moving in: what is there	घर में आते समय: क्या-क्या है
+Walk through the home together and fill this in.	साथ मिलकर पूरा घर देखें और इसे भरें।
+Tenant	किरायेदार
+Owner	मकान मालिक
+How is it?	हालत कैसी है?
+Walls and paint	दीवारें और पेंट
+Doors and locks	दरवाज़े और ताले
+Lights and fans	लाइटें और पंखे
+Taps and drains	नल और नालियाँ
+Things in the home	घर का सामान
+Electricity meter reading	बिजली मीटर की रीडिंग
+Water meter reading	पानी के मीटर की रीडिंग
+Keys given, how many?	कितनी चाबियाँ दीं?
+Moving out	घर ख़ाली करना
+New address	नया पता
+Is everything as it was?	क्या सब कुछ पहले जैसा है?
+What has changed?	क्या बदला है?
+Deposit paid	जमा की गई राशि
+Taken off for repairs	मरम्मत के लिए काटी गई राशि
+Bills still open	बाकी बिल
+To give back	लौटानी है
+Something needs repair	घर में कुछ ठीक करवाना है
+Flat or house number	फ़्लैट या मकान नंबर
+Water	पानी
+Electricity	बिजली
+Lift	लिफ़्ट
+Door or lock	दरवाज़ा या ताला
+Leak	रिसाव
+Paint	पेंट
+Tell us more	थोड़ा और बताएँ
+Now - it is dangerous	अभी, यह ख़तरनाक है
+When you can	जब हो सके
+When is someone at home?	घर पर कोई कब रहता है?
+Any time	कभी भी
+May we come in if nobody is home?	घर पर कोई न हो तो क्या हम अंदर आ सकते हैं?
+Society complaint	सोसाइटी की शिकायत
+Flat number	फ़्लैट नंबर
+Noise	शोर
+Rubbish	कूड़ा
+Security	सुरक्षा
+Pets	पालतू जानवर
+Where and when?	कहाँ और कब?
+Has it happened before?	क्या ऐसा पहले भी हुआ है?
+What would you like us to do?	आप क्या चाहते हैं कि हम करें?
+Gate pass	गेट पास
+Pass number	पास नंबर
+Flat or office visited	किस फ़्लैट या ऑफ़िस में आए
+Guest	मेहमान
+House help	घरेलू सहायक
+Moving things	सामान ले जाना
+Things carried	साथ का सामान
+Time out	बाहर जाने का समय
+Allowed by	किसने अनुमति दी
+Parking space	पार्किंग की जगह
+Vehicles	वाहन
+Kind	प्रकार
+Owner or tenant?	मकान मालिक या किरायेदार?
+Space wanted	कैसी जगह चाहिए
+Covered	ढकी हुई
+Open	खुली
+Either	कोई भी
+Number of the space	जगह का नंबर
+I will park only in my space	मेरी गाड़ी केवल मेरी जगह पर खड़ी होगी
+House help details	घरेलू सहायक की जानकारी
+Cooking	खाना बनाना
+Child care	बच्चों की देखभाल
+Driving	गाड़ी चलाना
+Gardening	बाग़वानी
+From what time?	कितने बजे से?
+Till what time?	कितने बजे तक?
+Which days off?	छुट्टी के दिन कौन-से?
+Two days a month	महीने में दो दिन
+As agreed	आपसी सहमति से
+Pay for a month	महीने का वेतन
+Starts on	कब से शुरू
+Someone who knows them	उन्हें जानने वाला कोई
+How they know them	वे उन्हें कैसे जानते हैं
+No objection letter	अनापत्ति पत्र
+Filled in and signed by the one who agrees.	जो सहमति दे रहे हैं, वे इसे भरकर हस्ताक्षर करें।
+Name of the one who agrees	सहमति देने वाले का नाम
+I have no objection to	मुझे इस पर कोई आपत्ति नहीं है
+Name of the person it is for	यह किस व्यक्ति के लिए है
+Where it will be shown	यह कहाँ दिखाया जाएगा
+Until	कब तक
+Conditions	शर्तें
+House hunting notes	घर खोजने के नोट
+One form for each home you see.	हर घर के लिए एक फ़ॉर्म।
+Rent or price	किराया या कीमत
+Size and rooms	आकार और कमरे
+Floor	मंज़िल
+Bad	खराब
+Light	रोशनी
+Air	हवा
+Neighbours	पड़ोसी
+Shops near by	पास में दुकानें
+Way to work	काम पर जाने का रास्ता
+What must be repaired?	क्या ठीक करवाना है?
+Phone number of the owner or agent	मकान मालिक या एजेंट का फ़ोन नंबर
+What do we say?	हमारा फ़ैसला?
+Take it	ले लें
+See it again	फिर देखें
+Vehicle check	वाहन की जाँच
+Before the day’s first drive.	दिन की पहली यात्रा से पहले।
+Driver	ड्राइवर
+Kilometres now	अभी के किलोमीटर
+Check	जाँचें
+Horn	हॉर्न
+Mirrors	शीशे
+Oil	ऑयल
+Seat belts	सीट बेल्ट
+Papers in the vehicle	वाहन में रखे कागज़
+Insurance	बीमा
+Pollution certificate	प्रदूषण प्रमाणपत्र
+Permit	परमिट
+Safe to drive?	चलाना सुरक्षित है?
+Kitchen hygiene check	रसोई की सफ़ाई की जाँच
+Clean and safe	साफ़ और सुरक्षित
+Floors	फ़र्श
+Work tops	काम की स्लैब
+Cloths and sponges	कपड़े और स्पंज
+Hands and nails	हाथ और नाखून
+Hair covered	बाल ढके हुए
+Bins closed	कूड़ेदान बंद
+No insects	कीड़े नहीं हैं
+Temperatures	तापमान
+Fridge or freezer	फ्रिज या फ्रीज़र
+Degrees	डिग्री
+Food out of date	तारीख निकला हुआ खाना
+What was thrown away?	क्या फेंका गया?
+To do	करने के काम
+Building site safety	निर्माण स्थल की सुरक्षा
+Site	साइट
+How many workers?	कितने मज़दूर?
+Helmets	हेलमेट
+Shoes	जूते
+Safety belts	सेफ़्टी बेल्ट
+Ladders	सीढ़ियाँ
+Scaffolding	मचान
+Wires covered	तार ढके हुए
+Drinking water	पीने का पानी
+Anything dangerous?	कुछ ख़तरनाक दिखा?
+Work was stopped	काम रोक दिया गया
+Fire safety check	आग से सुरक्षा की जाँच
+Building	इमारत
+Extinguishers	अग्निशामक यंत्र
+Number	नंबर
+Good until	कब तक सही
+Exits open	निकास खुले हैं
+Exit signs lit	निकास के संकेत जल रहे हैं
+Alarm works	अलार्म काम करता है
+Hoses in place	होज़ अपनी जगह पर हैं
+Stairs clear	सीढ़ियाँ ख़ाली हैं
+Last fire drill	पिछली फ़ायर ड्रिल
+How many minutes did it take to get out?	बाहर निकलने में कितने मिनट लगे?
+To put right	क्या ठीक करना है
+Cleaning log	सफ़ाई का रजिस्टर
+What was cleaned	क्या साफ़ किया गया
+At what time	कितने बजे
+By whom	किसने
+Things running out	क्या ख़त्म होने वाला है
+Soap	साबुन
+Paper	टिशू पेपर
+Phenyl	फ़िनाइल
+Bags	थैलियाँ
+Gloves	दस्ताने
+Anything broken?	कुछ टूटा है?
+Machine service record	मशीन की सर्विस का रिकॉर्ड
+Machine	मशीन
+Where does it stand?	यह कहाँ लगी है?
+Done by	किसने किया
+Parts changed	बदले गए पुर्ज़े
+Hours run	कितने घंटे चली
+Works well now?	अब ठीक चल रही है?
+Next service	अगली सर्विस
+Quality check	गुणवत्ता जाँच
+Batch number	बैच नंबर
+How many were checked?	कितने जाँचे गए?
+How many were good?	कितने अच्छे निकले?
+How many were not good?	कितने खराब निकले?
+Scratches	खरोंच
+Label	लेबल
+Packing	पैकिंग
+Send it out?	क्या इसे भेजें?
+After repair	मरम्मत के बाद
+Work handed over	काम सौंपना
+When a job is finished.	जब काम पूरा हो जाए।
+Customer	ग्राहक
+Date finished	काम पूरा होने की तारीख
+Finished	पूरा हुआ
+Are you happy with it?	क्या आप इससे ख़ुश हैं?
+What is still open?	क्या बाकी है?
+Finished by	किसने पूरा किया
+Papers and keys given	दिए गए कागज़ और चाबियाँ
+Warranty card	वारंटी कार्ड
+Manual	मैनुअल
+How did we do?	हमारा काम कैसा रहा?
+Traveller details	यात्री की जानकारी
+Full name as on the ID	पहचान पत्र पर लिखा पूरा नाम
+Seat	सीट
+Window	खिड़की
+Aisle	गलियारा
+Single	सिंगल
+Double	डबल
+Shared	साझा
+Any illness or medicine?	कोई बीमारी या दवा?
+Work travel request	काम से यात्रा का अनुरोध
+Where to?	कहाँ जाना है?
+How?	कैसे?
+What will it cost?	कितना खर्च होगा?
+Advance needed	कितना एडवांस चाहिए
+Agreed	मंज़ूर
+Guest registration	मेहमान पंजीकरण
+For hotels, hostels and home stays.	होटल, हॉस्टल और होम-स्टे के लिए।
+From which country?	किस देश से?
+Going to	आगे कहाँ जाना है
+Arrival	आगमन
+Leaving	प्रस्थान
+Room number	कमरा नंबर
+Taxi or bus booking	टैक्सी या बस बुकिंग
+From where?	कहाँ से?
+To where?	कहाँ तक?
+Pick-up time	पिक-अप का समय
+One way or both?	एक तरफ़ या दोनों तरफ़?
+One way	एक तरफ़
+Both ways	दोनों तरफ़
+Date back	लौटने की तारीख
+Kind of vehicle	वाहन का प्रकार
+Small car	छोटी कार
+Big car	बड़ी कार
+Tempo	टेम्पो
+Stops on the way	रास्ते में कहाँ-कहाँ रुकना है
+Packing list	सामान की सूची
+Where are you going?	आप कहाँ जा रहे हैं?
+Tickets	टिकट
+ID	पहचान पत्र
+Hotel booking	होटल बुकिंग
+Money and cards	पैसे और कार्ड
+Clothes	कपड़े
+Day clothes	दिन के कपड़े
+Night clothes	रात के कपड़े
+Warm clothes	गरम कपड़े
+Rain coat	रेनकोट
+Swimwear	तैरने के कपड़े
+Toothbrush	टूथब्रश
+Towel	तौलिया
+Comb	कंघी
+Sun cream	सनस्क्रीन
+Machines	मशीनें
+Power bank	पावर बैंक
+Camera	कैमरा
+Headphones	हेडफ़ोन
+Before leaving	निकलने से पहले
+Gas off	गैस बंद
+Water off	पानी बंद
+Windows shut	खिड़कियाँ बंद
+Plants watered	पौधों को पानी
+Keys with a neighbour	चाबी पड़ोसी के पास
+Driver’s trip sheet	ड्राइवर की ट्रिप शीट
+Trips	ट्रिप
+Start km	शुरू का किमी
+End km	अंत का किमी
+Diesel or petrol	डीज़ल या पेट्रोल
+Litres	लीटर
+Price for a litre	एक लीटर की कीमत
+Tolls and parking	टोल और पार्किंग
+Any trouble on the way?	रास्ते में कोई परेशानी?
+Loan request	उधार का अनुरोध
+For a group, a society or a friend.	समूह, सोसाइटी या दोस्त के लिए।
+Two years	दो साल
+How much each month?	हर महीने कितना?
+Income for a month	महीने की आय
+Other loans	दूसरे उधार
+From whom	किससे
+Who stands for you?	आपकी ज़मानत कौन देगा?
+Money received	पैसे मिले
+Receipt number	रसीद नंबर
+Received from	किससे मिले
+In words	शब्दों में
+What for?	किसलिए?
+Cheque	चेक
+Cheque or transaction number	चेक या लेनदेन नंबर
+Savings group entry	बचत समूह में प्रवेश
+Name of the group	समूह का नाम
+For how many months?	कितने महीनों के लिए?
+Money comes to	कुल राशि
+Person to get it if something happens	कुछ होने पर राशि किसे मिले
+I will pay on time each month	हर महीने समय पर भुगतान करना मेरी ज़िम्मेदारी है
+Petty cash	छोटे खर्च
+Kept by	किसके पास
+Money at the start	शुरू में पैसे
+Money spent	खर्च हुए पैसे
+Money left	बचे हुए पैसे
+Money for a project	किसी काम के लिए पैसे
+Name of the project	प्रोजेक्ट का नाम
+Who asks?	कौन माँग रहा है?
+What do we have already?	हमारे पास पहले से क्या है?
+What we need	हमें क्या चाहिए
+Start	शुरू
+End	अंत
+What happens if we do not do it?	यह न करें तो क्या होगा?
+Damage claim notes	नुकसान के दावे के नोट
+For your own papers. The company will have its own form.	यह आपके अपने कागज़ों के लिए है। कंपनी का अपना फ़ॉर्म होगा।
+Policy number	पॉलिसी नंबर
+Phone number of the company	कंपनी का फ़ोन नंबर
+What was damaged?	किसे नुकसान हुआ?
+What is it worth?	इसकी कीमत कितनी है?
+Year bought	किस साल खरीदा
+Told the police?	क्या पुलिस को बताया?
+Number of the police report	पुलिस रिपोर्ट का नंबर
+Donation	दान
+Thank you. Every rupee helps.	धन्यवाद। हर रुपया काम आता है।
+Where it is needed most	जहाँ सबसे ज़्यादा ज़रूरत हो
+Every year	हर साल
+How will you give it?	आप कैसे देंगे?
+Address, if you want a receipt	रसीद चाहिए तो पता
+Do not show my name	मेरा नाम न दिखाएँ
+Sports team	खेल टीम
+Name of the player	खिलाड़ी का नाम
+Which sport?	कौन-सा खेल?
+Cricket	क्रिकेट
+Football	फ़ुटबॉल
+Kabaddi	कबड्डी
+Badminton	बैडमिंटन
+Volleyball	वॉलीबॉल
+Kho-kho	खो-खो
+Where do you play?	आप किस स्थान पर खेलते हैं?
+Size of the shirt	शर्ट का साइज़
+S	S
+M	M
+L	L
+XL	XL
+XXL	XXL
+Number you would like	कौन-सा नंबर चाहिए
+Hurt before?	पहले कोई चोट लगी है?
+Name of the parent, if under 18	18 से कम उम्र हो तो माता या पिता का नाम
+I know that sport can hurt, and I play at my own risk	मुझे पता है कि खेल में चोट लग सकती है, और खेलना मेरी अपनी ज़िम्मेदारी है
+Tournament team entry	टूर्नामेंट में टीम का प्रवेश
+Name of the team	टीम का नाम
+Captain	कप्तान
+Players	खिलाड़ी
+Shirt number	शर्ट नंबर
+Coach	कोच
+Colour of the shirt	शर्ट का रंग
+Entry fee	प्रवेश शुल्क
+We will keep to the rules	हम नियमों का पालन करेंगे
+Signature of the captain	कप्तान के हस्ताक्षर
+Seva or annadanam	सेवा या अन्नदान
+Which seva?	कौन-सी सेवा?
+Archana	अर्चना
+Abhishekam	अभिषेकम
+Annadanam	अन्नदान
+Special pooja	विशेष पूजा
+Flowers	फूल
+In whose name?	किसके नाम से?
+Gotra	गोत्र
+For how many people?	कितने लोगों के लिए?
+Will you be there?	क्या आप वहाँ रहेंगे?
+Address for the prasadam	प्रसाद भेजने का पता
+Petition	याचिका
+Read what we ask for, then sign.	हमारी माँग पढ़ें, फिर हस्ताक्षर करें।
+Write here what you ask for, whom you ask, and why.	यहाँ लिखें कि आपकी माँग क्या है, किससे है और क्यों।
+I agree with this	मेरी इससे सहमति है
+Village or area	गाँव या इलाका
+Why does it matter to you?	यह आपके लिए क्यों ज़रूरी है?
+Adopt a pet	पालतू जानवर गोद लें
+Which animal?	कौन-सा जानवर?
+Dog	कुत्ता
+Cat	बिल्ली
+Bird	पक्षी
+Rabbit	ख़रगोश
+Flat	फ़्लैट
+House with a garden	बगीचे वाला मकान
+Is it your own home?	क्या यह आपका अपना घर है?
+Own	अपना है
+Rented and pets are allowed	किराये का है, जानवर रखने की अनुमति है
+Rented and I must ask	किराये का है, पूछना होगा
+Who lives there?	वहाँ कौन-कौन रहता है?
+Any pets now?	अभी कोई पालतू जानवर है?
+How many hours will it be alone?	यह कितने घंटे अकेला रहेगा?
+Who looks after it when you travel?	आपके बाहर जाने पर इसकी देखभाल कौन करेगा?
+Why do you want a pet?	आप पालतू जानवर क्यों चाहते हैं?
+I will care for it all its life	इसकी देखभाल जीवन भर मेरी ज़िम्मेदारी है
+Ask for help	मदद माँगें
+Only the people who help will see this.	इसे केवल मदद करने वाले लोग देखेंगे।
+Where do you live?	आप कहाँ रहते हैं?
+How many people are at home?	घर में कितने लोग हैं?
+Children under 5	5 साल से छोटे बच्चे
+A place to stay	रहने की जगह
+School fees	स्कूल की फ़ीस
+Someone to talk to	बात करने के लिए कोई
+This month	इसी महीने
+Who else is helping?	और कौन मदद कर रहा है?
+You may tell others who can help	आप यह उन लोगों को बता सकते हैं जो मदद कर सकें
+Join our club	हमारे क्लब से जुड़ें
+Which club?	कौन-सा क्लब?
+Walking	पैदल सैर
+Chess	शतरंज
+Photography	फ़ोटोग्राफ़ी
+How good are you at it?	आपको यह कितना आता है?
+New to it	अभी नया है
+Which day suits you?	आपके लिए कौन-सा दिन ठीक है?
+What can you teach others?	आप दूसरों को क्या सिखा सकते हैं?
+You may add me to the group chat	मुझे ग्रुप चैट में जोड़ सकते हैं
+Vote	वोट
+One vote for each person.	हर व्यक्ति का एक वोट।
+Name or flat number	नाम या फ़्लैट नंबर
+Whom do you choose?	आप किसे चुनते हैं?
+First person	पहला व्यक्ति
+Second person	दूसरा व्यक्ति
+Third person	तीसरा व्यक्ति
+None of them	इनमें से कोई नहीं
+Do you agree with the plan?	क्या आप इस योजना से सहमत हैं?
+I do not mind	दोनों ठीक हैं
+Anything to say?	कुछ कहना है?
+Pick a date	तारीख चुनें
+Tick every day that suits you.	जो भी दिन ठीक लगे, उस पर टिक करें।
+Which days suit you?	कौन-कौन से दिन ठीक हैं?
+Friday evening	शुक्रवार शाम
+Saturday morning	शनिवार सुबह
+Saturday evening	शनिवार शाम
+Sunday morning	रविवार सुबह
+Sunday evening	रविवार शाम
+At my place	मेरे घर पर
+Outside	बाहर
+How many will come with you?	आपके साथ कितने लोग आएँगे?
+How is work?	काम कैसा चल रहा है?
+No names. We want to know how it really is.	नाम न लिखें। हम सच जानना चाहते हैं।
+How long have you been here?	आप यहाँ कब से हैं?
+Less than a year	एक साल से कम
+1 to 3 years	1 से 3 साल
+3 to 5 years	3 से 5 साल
+How do you feel about these?	इनके बारे में आपको क्या लगता है?
+Partly	कुछ हद तक
+My work is useful	मेरा काम उपयोगी है
+I know what to do	मुझे पता है कि क्या करना है
+My manager listens	मेरे मैनेजर बात सुनते हैं
+My team helps	मेरी टीम मदद करती है
+I am paid fairly	मुझे सही वेतन मिलता है
+I can go home on time	समय पर घर जाना हो पाता है
+Would you tell a friend to work here?	क्या आप दोस्त को यहाँ काम करने के लिए कहेंगे?
+Surely	ज़रूर
+What is the best thing here?	यहाँ सबसे अच्छी बात क्या है?
+What one thing should change?	कौन-सी एक चीज़ बदलनी चाहिए?
+Would you buy this?	क्या आप यह खरीदेंगे?
+Say here what the product is and show a picture of it.	यहाँ बताएँ कि उत्पाद क्या है और उसकी फ़ोटो दिखाएँ।
+Would you use it?	क्या आप इसे इस्तेमाल करेंगे?
+Now and then	कभी-कभार
+What is a fair price?	सही कीमत क्या होगी?
+Too much money would be	कितनी कीमत बहुत ज़्यादा होगी
+What do you use now?	अभी आप क्या इस्तेमाल करते हैं?
+What do you like about it?	उसमें आपको क्या पसंद है?
+What do you not like?	आपको क्या पसंद नहीं है?
+Restaurant feedback	रेस्टोरेंट पर राय
+Thank you for eating with us.	हमारे यहाँ खाने के लिए धन्यवाद।
+Table or bill number	टेबल या बिल नंबर
+What did you eat?	आपने क्या खाया?
+Taste	स्वाद
+Hot and fresh	गरम और ताज़ा
+Did you wait too long?	क्या आपको ज़्यादा इंतज़ार करना पड़ा?
+What should we add to the menu?	मेनू में क्या जोड़ें?
+Birthday, for a surprise	जन्मदिन, सरप्राइज़ के लिए
+House-to-house survey	घर-घर सर्वे
+House number	मकान नंबर
+Name of the head of the family	परिवार के मुखिया का नाम
+People in the house	घर के लोग
+Studies or work	पढ़ाई या काम
+Kind of house	मकान का प्रकार
+Brick	पक्का
+Part brick	आधा पक्का
+Mud	कच्चा
+Rented	किराये का
+What is there?	क्या-क्या सुविधाएँ हैं?
+Tap water	नल का पानी
+Toilet	शौचालय
+Gas	गैस
+Road	सड़क
+Where does the water come from?	पानी कहाँ से आता है?
+Tap	नल
+Well	कुआँ
+Hand pump	हैंडपंप
+Tanker	टैंकर
+Children not going to school	स्कूल न जाने वाले बच्चे
+What is needed most?	सबसे ज़्यादा ज़रूरत किसकी है?
+Asked by	किसने पूछा
+Website or app feedback	वेबसाइट या ऐप पर राय
+What did you come here to do?	आप यहाँ क्या करने आए थे?
+Did you manage it?	क्या वह काम हो पाया?
+What got in the way?	क्या रुकावट आई?
+How easy was it?	यह कितना आसान था?
+Very hard	बहुत मुश्किल
+Very easy	बहुत आसान
+What did you use?	आपने किस पर खोला था?
+Tablet	टैबलेट
+Picture of the problem	समस्या की फ़ोटो
+Email address, if we may write back	ईमेल पता, अगर हम जवाब दे सकें
+Emergency card	आपातकालीन कार्ड
+Keep one at home and one in your bag.	एक घर पर रखें और एक अपने बैग में।
+People to call	किन्हें फ़ोन करें
+Doctor and phone number	डॉक्टर और फ़ोन नंबर
+Hospital near by	पास का अस्पताल
+Notes for the baby-sitter	बच्चे की देखभाल के नोट
+Names and ages of the children	बच्चों के नाम और उम्र
+Where we are	हम कहाँ हैं
+Back at	कब लौटेंगे
+What they may eat	वे क्या खा सकते हैं
+What they must not eat	उन्हें क्या नहीं खाना है
+Bed time	सोने का समय
+How they like to go to sleep	उन्हें कैसे सुलाएँ
+May they watch TV?	क्या वे टीवी देख सकते हैं?
+House rules	घर के नियम
+Notes for the pet-sitter	पालतू जानवर की देखभाल के नोट
+Name of the pet	पालतू जानवर का नाम
+Kind and age	नस्ल और उम्र
+Walks	घुमाने का समय
+Likes	क्या पसंद है
+Is afraid of	किससे डर लगता है
+Vet and phone number	पशु चिकित्सक और फ़ोन नंबर
+If something happens, you may take it to the vet	कुछ हो जाए तो इसे पशु चिकित्सक के पास ले जा सकते हैं
+Family details	परिवार की जानकारी
+All in one place, for school, office and doctor.	स्कूल, ऑफ़िस और डॉक्टर के लिए सब एक जगह।
+Papers and where they are kept	कागज़ और वे कहाँ रखे हैं
+Things to pay each month	हर महीने के भुगतान
+Marriage details	विवाह के लिए परिचय
+Time of birth	जन्म समय
+Place of birth	जन्म स्थान
+Height	कद
+Religion and community	धर्म और समुदाय
+Star and rasi	नक्षत्र और राशि
+Income in a year	सालाना आय
+Father’s name and work	पिता का नाम और काम
+Mother’s name and work	माँ का नाम और काम
+Brothers and sisters	भाई-बहन
+Married	विवाहित
+About me	मेरे बारे में
+Whom we are looking for	हमें कैसे जीवनसाथी की तलाश है
+Money at home this month	इस महीने घर का पैसा
+Money that came in	जो पैसे आए
+From where	कहाँ से
+Home	घर
+Fun	मनोरंजन
+Left at the end	आख़िर में बचा
+What can we save next month?	अगले महीने हम क्या बचा सकते हैं?
+Notes for a will	वसीयत के लिए नोट
+Only notes to take to a lawyer. This is not a will.	ये केवल वकील के पास ले जाने के नोट हैं। यह वसीयत नहीं है।
+What I own	मेरे पास क्या-क्या है
+About how much	लगभग कितना
+What I owe	मुझ पर कितना उधार है
+To whom	किसे
+Who gets what	किसे क्या मिले
+Who should see to it?	यह काम कौन सँभाले?
+Who looks after the children?	बच्चों की देखभाल कौन करे?
+Questions for the lawyer	वकील से पूछने के सवाल

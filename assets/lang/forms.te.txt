@@ -1,0 +1,1843 @@
+driver:From	ఎక్కడి నుంచి
+driver:To	ఎక్కడి వరకు
+trip:Paid	చెల్లించారు
+tournament:Paid	చెల్లించారు
+matrimony:Work	వృత్తి
+family:Day	నెలలో తేదీ
+eventfeedback:Place	వేదిక
+review:Needs work	కృషి కావాలి
+movein:Marks	గీతలు ఉన్నాయి
+tailor:Where	ఎక్కడి కొలత
+sugar:Pressure	బీపీ
+fire:Number	ఎన్ని
+site:Missing	లేదు
+vehiclecheck:Registration	ఆర్‌సీ
+interview:No	వద్దు
+clinic:None	అసలు లేదు
+Event registration	కార్యక్రమ నమోదు
+Tell us who is coming. It takes about a minute.	ఎవరు వస్తున్నారో చెప్పండి. ఒక నిమిషం పడుతుంది.
+Full name	పూర్తి పేరు
+Email address	ఈమెయిల్ చిరునామా
+Phone number	ఫోన్ నంబర్
+How many people are coming?	ఎంతమంది వస్తున్నారు?
+Which day will you come?	మీరు ఏ రోజు వస్తారు?
+First day	మొదటి రోజు
+Second day	రెండో రోజు
+Both days	రెండు రోజులూ
+What would you like to join?	మీరు వేటిలో పాల్గొంటారు?
+Talks	ప్రసంగాలు
+Workshop	వర్క్‌షాప్
+Lunch	మధ్యాహ్న భోజనం
+Evening programme	సాయంత్రం కార్యక్రమం
+Food	భోజనం
+Vegetarian	శాకాహారం
+Non-vegetarian	మాంసాహారం
+Vegan	వీగన్
+Jain	జైన్
+Anything we should know?	మేము తెలుసుకోవాల్సింది ఇంకేమైనా ఉందా?
+Customer feedback	కస్టమర్ అభిప్రాయం
+Your answers help us do better.	మీ సమాధానాలు మేము ఇంకా బాగా చేయడానికి సాయపడతాయి.
+How was it, all in all?	మొత్తం మీద ఎలా ఉంది?
+How do you rate these?	వీటిని మీరు ఎలా అంచనా వేస్తారు?
+Poor	బాగాలేదు
+Fair	పర్వాలేదు
+Good	బాగుంది
+Excellent	అద్భుతం
+Service	సేవ
+Quality	నాణ్యత
+Price	ధర
+Cleanliness	శుభ్రత
+How likely are you to tell a friend about us?	మా గురించి ఒక స్నేహితుడికి చెప్పే అవకాశం ఎంత?
+Not likely	చెప్పకపోవచ్చు
+Very likely	తప్పకుండా
+What did you like most?	మీకు ఏది బాగా నచ్చింది?
+What should we do better?	మేము ఏది ఇంకా బాగా చేయాలి?
+May we contact you about this?	దీని గురించి మిమ్మల్ని సంప్రదించవచ్చా?
+Order form	ఆర్డర్ ఫారం
+We will call to confirm your order.	ఆర్డర్ ఖరారు చేయడానికి మేము ఫోన్ చేస్తాము.
+Your name	మీ పేరు
+Your order	మీ ఆర్డర్
+Item	వస్తువు
+How many	ఎన్ని
+Amount	మొత్తం
+Delivery	డెలివరీ
+Collect it myself	నేనే వచ్చి తీసుకుంటాను
+Deliver to my address	నా చిరునామాకు పంపండి
+Delivery address	డెలివరీ చిరునామా
+Date needed	ఏ తేదీకి కావాలి
+How will you pay?	ఎలా చెల్లిస్తారు?
+Cash	నగదు
+UPI	UPI
+Card	కార్డ్
+Bank transfer	బ్యాంక్ బదిలీ
+Job application	ఉద్యోగ దరఖాస్తు
+About you	మీ గురించి
+Address	చిరునామా
+Photo	ఫోటో
+Your work	మీ పని
+Post you are applying for	దరఖాస్తు చేస్తున్న పోస్టు
+Years of experience	ఎన్నేళ్ల అనుభవం
+Last place of work	చివరిగా పనిచేసిన చోటు
+Expected salary	ఆశించే జీతం
+When can you join?	ఎప్పుడు చేరగలరు?
+Work before this	ఇంతకు ముందు చేసిన పని
+Company	కంపెనీ
+Post	పోస్టు
+From	ఎప్పటి నుంచి
+To	ఎప్పటి వరకు
+Your studies	మీ చదువు
+Highest qualification	అత్యున్నత విద్యార్హత
+College or university	కాలేజీ లేదా విశ్వవిద్యాలయం
+To finish	చివరిగా
+I confirm that everything here is true	ఇక్కడ రాసినదంతా నిజమని ధృవీకరిస్తున్నాను
+Signature	సంతకం
+Date	తేదీ
+School admission	పాఠశాల ప్రవేశం
+Please write names as they are on the birth certificate.	పేర్లను జనన ధృవీకరణ పత్రంలో ఉన్నట్టే రాయండి.
+The student	విద్యార్థి
+Name of the student	విద్యార్థి పేరు
+Date of birth	పుట్టిన తేదీ
+Class applied for	ఏ తరగతిలో ప్రవేశం కావాలి
+Gender	లింగం
+Girl	అమ్మాయి
+Boy	అబ్బాయి
+Other	ఇతరం
+Blood group	బ్లడ్ గ్రూప్
+A+	A+
+A-	A-
+B+	B+
+B-	B-
+AB+	AB+
+AB-	AB-
+O+	O+
+O-	O-
+Not known	తెలియదు
+Photo of the student	విద్యార్థి ఫోటో
+Parents	తల్లిదండ్రులు
+Mother's name	తల్లి పేరు
+Father's name	తండ్రి పేరు
+Previous school	మునుపటి పాఠశాల
+Name of the last school	చివరి పాఠశాల పేరు
+Reason for leaving	మారడానికి కారణం
+Any allergy or medicine?	ఏదైనా అలర్జీ గానీ మందులు గానీ ఉన్నాయా?
+Signature of parent	తల్లి లేదా తండ్రి సంతకం
+Contact details	సంప్రదింపు వివరాలు
+Another phone number	మరో ఫోన్ నంబర్
+Best time to call	ఫోన్ చేయడానికి మంచి సమయం
+Morning	ఉదయం
+Afternoon	మధ్యాహ్నం
+Evening	సాయంత్రం
+Quiz	క్విజ్
+Choose the right answer. Your marks show at the end.	సరైన సమాధానం ఎంచుకోండి. మీ మార్కులు చివరలో కనిపిస్తాయి.
+Which planet is closest to the Sun?	సూర్యుడికి అతి దగ్గరగా ఉన్న గ్రహం ఏది?
+Venus	శుక్రుడు
+Mercury	బుధుడు
+Mars	అంగారకుడు
+Earth	భూమి
+Water boils at 100 °C at sea level.	సముద్ర మట్టం వద్ద నీరు 100 °C వద్ద మరుగుతుంది.
+What is 12 × 8?	12 × 8 ఎంత?
+Tick all the even numbers	సరి సంఖ్యలన్నింటికీ టిక్ పెట్టండి
+Survey	సర్వే
+There are no wrong answers.	ఇందులో తప్పు సమాధానాలు లేవు.
+Your age	మీ వయసు
+Under 18	18 లోపు
+18 to 24	18 నుంచి 24
+25 to 34	25 నుంచి 34
+35 to 49	35 నుంచి 49
+50 or more	50 లేదా అంతకంటే ఎక్కువ
+How did you hear about us?	మా గురించి మీకు ఎలా తెలిసింది?
+Friend	స్నేహితులు
+Social media	సోషల్ మీడియా
+Search	ఇంటర్నెట్‌లో వెతికి
+Poster	పోస్టర్
+How often do you use it?	మీరు దీన్ని ఎంత తరచుగా వాడతారు?
+Every day	ప్రతిరోజూ
+Every week	ప్రతి వారం
+Every month	ప్రతి నెలా
+Rarely	అరుదుగా
+Never	ఎప్పుడూ లేదు
+How much do you agree?	మీరు ఎంతవరకు అంగీకరిస్తారు?
+No	కాదు
+Not sure	ఖచ్చితంగా తెలియదు
+Yes	అవును
+It is easy to use	దీన్ని వాడటం సులభం
+It is good value	పెట్టిన డబ్బుకు తగ్గట్టు ఉంది
+I would use it again	దీన్ని మళ్లీ వాడతాను
+How happy are you with it?	దీనితో మీరు ఎంత సంతృప్తిగా ఉన్నారు?
+Not happy	సంతృప్తి లేదు
+Very happy	చాలా సంతృప్తి
+What is the one thing you would change?	మీరు మార్చాలనుకునే ఒక్క విషయం ఏమిటి?
+Visitor book	సందర్శకుల పుస్తకం
+Please sign in.	దయచేసి మీ వివరాలు నమోదు చేయండి.
+Name	పేరు
+Who are you here to see?	మీరు ఎవరిని కలవడానికి వచ్చారు?
+Reason for the visit	వచ్చిన కారణం
+Meeting	సమావేశం
+Interview	ఇంటర్వ్యూ
+Coming from	ఎక్కడి నుంచి వచ్చారు
+Vehicle number	వాహనం నంబర్
+Time in	లోపలికి వచ్చిన సమయం
+Inspection checklist	తనిఖీ జాబితా
+Place	స్థలం
+Checked by	తనిఖీ చేసినవారు
+What was checked	ఏమేం తనిఖీ చేశారు
+Needs work	మెరుగుపరచాలి
+Not here	ఇక్కడ లేదు
+Clean and tidy	శుభ్రంగా, పద్ధతిగా ఉంది
+Fire extinguisher	అగ్నిమాపక యంత్రం
+Electric wiring	విద్యుత్ వైరింగ్
+First-aid box	ప్రథమ చికిత్స పెట్టె
+Exits are clear	బయటకు వెళ్లే దారులు ఖాళీగా ఉన్నాయి
+Lights	లైట్లు
+Photos	ఫోటోలు
+What has to be put right?	ఏం సరిచేయాలి?
+What	ఏమిటి
+Who	ఎవరు
+By when	ఎప్పటిలోగా
+Is it safe to use?	ఇది వాడటానికి సురక్షితమేనా?
+Daily work report	రోజువారీ పని నివేదిక
+Place of work	పని ప్రదేశం
+What was done today	ఈ రోజు ఏ పని జరిగింది
+Work	పని
+Hours	గంటలు
+Any problem?	ఏదైనా సమస్య వచ్చిందా?
+What was the problem?	సమస్య ఏమిటి?
+What is needed for tomorrow?	రేపటికి ఏం కావాలి?
+Consent form	సమ్మతి పత్రం
+Read this first. Ask if anything is not clear.	ముందు ఇది చదవండి. ఏదైనా అర్థం కాకపోతే అడగండి.
+Write here what the person is agreeing to, in simple words.	వ్యక్తి దేనికి సమ్మతిస్తున్నారో ఇక్కడ సులభమైన మాటల్లో రాయండి.
+I have read and understood this	దీన్ని చదివి అర్థం చేసుకున్నాను
+I agree to take part	పాల్గొనడానికి నేను అంగీకరిస్తున్నాను
+Photos of me may be used	నా ఫోటోలు వాడుకోవచ్చు
+Name of parent, if under 18	వయసు 18 లోపు అయితే తల్లి లేదా తండ్రి పేరు
+Complaint	ఫిర్యాదు
+We will look into it and call you back.	మేము పరిశీలించి మీకు ఫోన్ చేస్తాము.
+What is it about?	ఇది దేని గురించి?
+Product	ఉత్పత్తి
+Staff	సిబ్బంది
+Bill	బిల్లు
+Bill or order number	బిల్లు లేదా ఆర్డర్ నంబర్
+When did it happen?	ఇది ఎప్పుడు జరిగింది?
+Tell us what happened	ఏం జరిగిందో చెప్పండి
+What would put it right?	ఏం చేస్తే ఇది సరవుతుంది?
+Repair	మరమ్మతు
+Replacement	వేరేది మార్చి ఇవ్వడం
+Someone to call me	ఎవరైనా నాకు ఫోన్ చేయాలి
+Leave request	సెలవు అభ్యర్థన
+Department	విభాగం
+Kind of leave	సెలవు రకం
+Casual	సాధారణ
+Sick	అనారోగ్య
+Earned	ఆర్జిత
+Without pay	జీతం లేకుండా
+How many days?	ఎన్ని రోజులు?
+Reason	కారణం
+Phone number while away	సెలవులో ఉన్నప్పుడు ఫోన్ నంబర్
+Patient details	రోగి వివరాలు
+Your answers stay with the clinic.	మీ సమాధానాలు క్లినిక్ దగ్గరే ఉంటాయి.
+Female	స్త్రీ
+Male	పురుషుడు
+Person to call in an emergency	అత్యవసరంలో ఎవరికి ఫోన్ చేయాలి
+Their phone number	వారి ఫోన్ నంబర్
+Your health	మీ ఆరోగ్యం
+What brings you here today?	ఈ రోజు ఏ సమస్యతో వచ్చారు?
+Do you have any of these?	వీటిలో మీకు ఏవైనా ఉన్నాయా?
+Diabetes	మధుమేహం
+High blood pressure	అధిక రక్తపోటు
+Asthma	ఆస్తమా
+Heart trouble	గుండె సమస్య
+Thyroid trouble	థైరాయిడ్ సమస్య
+None of these	ఇవేవీ లేవు
+Allergies to medicine	మందులతో అలర్జీలు
+Medicines you take now	ఇప్పుడు వాడుతున్న మందులు
+Medicine	మందు
+How much	ఎంత
+How often	ఎన్నిసార్లు
+Are you pregnant?	మీరు గర్భవతిగా ఉన్నారా?
+Does not apply	వర్తించదు
+Expense claim	ఖర్చుల క్లెయిమ్
+Add a photo of every bill.	ప్రతి బిల్లు ఫోటో జోడించండి.
+For the month of	ఏ నెలకు
+Expenses	ఖర్చులు
+What for	దేనికి
+Advance already taken	ఇప్పటికే తీసుకున్న అడ్వాన్స్
+To be paid	చెల్లించాల్సినది
+Photos of bills	బిల్లుల ఫోటోలు
+Bank or UPI details	బ్యాంక్ లేదా UPI వివరాలు
+Rent application	అద్దె దరఖాస్తు
+Where do you live now?	ఇప్పుడు ఎక్కడ ఉంటున్నారు?
+Where do you work?	ఎక్కడ పని చేస్తున్నారు?
+Monthly income	నెల ఆదాయం
+The home	ఇల్లు
+When do you want to move in?	ఎప్పుడు ఇంట్లోకి రావాలనుకుంటున్నారు?
+How many people will live there?	అక్కడ ఎంతమంది ఉంటారు?
+Any pets?	పెంపుడు జంతువులు ఉన్నాయా?
+What pets?	ఏ పెంపుడు జంతువులు?
+People who know you	మీరు తెలిసినవారు
+How they know you	మీరు వారికి ఎలా తెలుసు
+Phone	ఫోన్
+Delivery note	డెలివరీ నోట్
+Order number	ఆర్డర్ నంబర్
+Delivered to	ఎవరికి అందించారు
+Goods	సరుకులు
+Condition	పరిస్థితి
+Was everything received in good order?	అన్నీ మంచి స్థితిలో అందాయా?
+What was wrong?	ఏ లోపం ఉంది?
+Received by	అందుకున్నవారు
+Membership	సభ్యత్వం
+One month	ఒక నెల
+Three months	మూడు నెలలు
+One year	ఒక సంవత్సరం
+Fee	ఫీజు
+I agree to the rules	నియమాలకు అంగీకరిస్తున్నాను
+Invitation reply	ఆహ్వానానికి జవాబు
+We hope to see you there.	మీరు వస్తారని ఆశిస్తున్నాము.
+Will you come?	మీరు వస్తారా?
+How many of you?	మీరు ఎంతమంది వస్తారు?
+A message for us	మాకు ఒక సందేశం
+Birthday party	పుట్టినరోజు పార్టీ
+Tell us who is coming so there is cake for everybody.	ఎవరు వస్తున్నారో చెప్పండి, అందరికీ కేక్ ఉండేలా చూస్తాం.
+Name of the child	బిడ్డ పేరు
+Age	వయసు
+Name of the parent	తల్లి లేదా తండ్రి పేరు
+Will you stay for the party?	మీరు పార్టీకి ఉంటారా?
+Any food to keep away from?	ఏ ఆహారం పెట్టకూడదు?
+Milk	పాలు
+Eggs	గుడ్లు
+Nuts	నట్స్
+Gluten	గ్లూటెన్
+None	ఏదీ లేదు
+Size for the party T-shirt	పార్టీ టీ-షర్ట్ సైజు
+2 to 3 years	2 నుంచి 3 ఏళ్లు
+4 to 5 years	4 నుంచి 5 ఏళ్లు
+6 to 7 years	6 నుంచి 7 ఏళ్లు
+8 to 9 years	8 నుంచి 9 ఏళ్లు
+10 or more	10 లేదా అంతకంటే ఎక్కువ
+Who may take the child home?	బిడ్డను ఇంటికి ఎవరు తీసుకెళ్లవచ్చు?
+Pictures may be taken	ఫోటోలు తీయవచ్చు
+Wedding guest	పెళ్లి అతిథి
+Help us get everything ready for you.	మీ కోసం అన్నీ సిద్ధం చేయడానికి సాయపడండి.
+Name of the family	కుటుంబం పేరు
+Which days will you join us?	ఏయే రోజులు మాతో ఉంటారు?
+Mehendi	మెహందీ
+Sangeet	సంగీత్
+Wedding	పెళ్లి
+Reception	రిసెప్షన్
+How many grown-ups?	పెద్దవారు ఎంతమంది?
+How many children?	పిల్లలు ఎంతమంది?
+Do you need a room?	మీకు గది కావాలా?
+How will you travel?	ఎలా ప్రయాణిస్తారు?
+Car	కారు
+Train	రైలు
+Bus	బస్సు
+Flight	విమానం
+Train or flight number and time	రైలు లేదా విమానం నంబర్, సమయం
+Should someone come to fetch you?	మిమ్మల్ని తీసుకురావడానికి ఎవరైనా రావాలా?
+A few words for the couple	వధూవరుల కోసం కొన్ని మాటలు
+Hall booking	హాల్ బుకింగ్
+The date is yours once the advance is paid.	అడ్వాన్స్ చెల్లించాక ఆ తేదీ మీది.
+Who is booking	బుక్ చేస్తున్నవారు
+The event	కార్యక్రమం
+Kind of event	కార్యక్రమం రకం
+Birthday	పుట్టినరోజు
+Prayer meeting	ప్రార్థనా సమావేశం
+Exhibition	ప్రదర్శన
+How many guests?	ఎంతమంది అతిథులు?
+What is needed?	ఏమేం కావాలి?
+Chairs	కుర్చీలు
+Tables	బల్లలు
+Stage	వేదిక
+Sound system	సౌండ్ సిస్టమ్
+Kitchen	వంటగది
+Parking	పార్కింగ్
+Generator	జనరేటర్
+Payment	చెల్లింపు
+Rent for the hall	హాలు అద్దె
+Cleaning and electricity	శుభ్రత, విద్యుత్
+Advance paid	చెల్లించిన అడ్వాన్స్
+Altogether	అంతా కలిపి
+Still to pay	ఇంకా చెల్లించాల్సినది
+I agree to the rules of the hall	హాలు నియమాలకు అంగీకరిస్తున్నాను
+Volunteer sign-up	వాలంటీర్ నమోదు
+Thank you for giving your time.	మీ సమయం ఇస్తున్నందుకు ధన్యవాదాలు.
+When can you help?	మీరు ఎప్పుడు సాయం చేయగలరు?
+Weekdays	సోమవారం నుంచి శుక్రవారం
+Saturday	శనివారం
+Sunday	ఆదివారం
+What would you like to do?	మీరు ఏం చేయాలనుకుంటున్నారు?
+Welcome people	అతిథుల స్వాగతం
+Registration	నమోదు
+First aid	ప్రథమ చికిత్స
+Cleaning	శుభ్రం చేయడం
+Taking pictures	ఫోటోలు తీయడం
+Anything	ఏదైనా సరే
+Have you done this before?	ఇంతకు ముందు ఇది చేశారా?
+Tell us about it	దాని గురించి చెప్పండి
+Stall booking	స్టాల్ బుకింగ్
+Name of the business	వ్యాపారం పేరు
+What will you sell or show?	ఏం అమ్ముతారు లేదా ప్రదర్శిస్తారు?
+Size of the stall	స్టాల్ సైజు
+Small	చిన్నది
+Medium	మధ్యస్థం
+Large	పెద్దది
+How many tables?	ఎన్ని బల్లలు?
+Do you need electricity?	మీకు విద్యుత్ కావాలా?
+Which machines will you use?	ఏ యంత్రాలు వాడతారు?
+Will you cook at the stall?	స్టాల్ దగ్గర వంట చేస్తారా?
+Price of the stall	స్టాల్ ధర
+I will keep the place clean and leave on time	స్థలాన్ని శుభ్రంగా ఉంచి, సమయానికి ఖాళీ చేస్తాను
+Speaker details	వక్త వివరాలు
+We will use this to introduce you.	మిమ్మల్ని పరిచయం చేయడానికి దీన్ని వాడతాము.
+How should we introduce you?	మిమ్మల్ని ఎలా పరిచయం చేయాలి?
+Name of your talk	మీ ప్రసంగం పేరు
+What will people learn from it?	దీని నుంచి శ్రోతలు ఏం నేర్చుకుంటారు?
+How long is it?	ఎంతసేపు ఉంటుంది?
+15 minutes	15 నిమిషాలు
+30 minutes	30 నిమిషాలు
+45 minutes	45 నిమిషాలు
+One hour	ఒక గంట
+What do you need on the stage?	వేదికపై మీకు ఏం కావాలి?
+Projector	ప్రొజెక్టర్
+Microphone	మైక్
+Board	బోర్డు
+Internet	ఇంటర్నెట్
+Sound for a video	వీడియో కోసం సౌండ్
+Your photo	మీ ఫోటో
+May the talk be recorded?	ప్రసంగాన్ని రికార్డ్ చేయవచ్చా?
+After the event	కార్యక్రమం తర్వాత
+Two minutes, and the next one will be better.	రెండు నిమిషాలు చాలు, తర్వాతి కార్యక్రమం ఇంకా బాగుంటుంది.
+How was the event?	కార్యక్రమం ఎలా ఉంది?
+Speakers	వక్తలు
+Timing	సమయపాలన
+Welcome	స్వాగతం
+What was the best part?	అన్నిటికంటే బాగున్నది ఏది?
+What should be different next time?	తర్వాతిసారి ఏది మారాలి?
+Will you come again?	మీరు మళ్లీ వస్తారా?
+Perhaps	బహుశా
+What should the next one be about?	తర్వాతిది దేని గురించి ఉండాలి?
+Catering order	క్యాటరింగ్ ఆర్డర్
+Date of the event	కార్యక్రమం తేదీ
+Time to serve	వడ్డించే సమయం
+Address of the place	స్థలం చిరునామా
+How many people?	ఎంతమంది?
+Which meals?	ఏయే పూట భోజనాలు?
+Breakfast	అల్పాహారం
+Snacks	చిరుతిళ్లు
+Dinner	రాత్రి భోజనం
+Kind of food	భోజనం రకం
+Both	రెండూ
+Dishes	వంటకాలు
+Dish	వంటకం
+How many plates	ఎన్ని ప్లేట్లు
+Should we serve it too?	వడ్డించడం కూడా మేమే చేయాలా?
+How many people to serve?	వడ్డించడానికి ఎంతమంది?
+Advance	అడ్వాన్స్
+Anything to keep away from?	వేయకూడనివి ఏమైనా ఉన్నాయా?
+Photo or video booking	ఫోటో లేదా వీడియో బుకింగ్
+What is it for?	ఇది దేని కోసం?
+Baby	పసిపాప
+Family	కుటుంబం
+Start time	మొదలయ్యే సమయం
+How many hours?	ఎన్ని గంటలు?
+Where?	ఎక్కడ?
+What would you like?	మీకు ఏం కావాలి?
+Pictures	ఫోటోలు
+Video	వీడియో
+Album	ఆల్బమ్
+Drone	డ్రోన్
+Same-day pictures	అదే రోజు ఫోటోలు
+Pictures you must have	తప్పకుండా ఉండాల్సిన ఫోటోలు
+Budget	బడ్జెట్
+Pictures may be shown on our page	ఫోటోలను మా పేజీలో చూపవచ్చు
+Contest entry	పోటీ ప్రవేశ పత్రం
+One form for each person.	ఒక్కొక్కరికి ఒక ఫారం.
+School or place of work	పాఠశాల లేదా పని ప్రదేశం
+Which contest?	ఏ పోటీ?
+Drawing	చిత్రలేఖనం
+Singing	గానం
+Dance	నృత్యం
+Speech	ఉపన్యాసం
+Essay	వ్యాసం
+Age group	వయసు వర్గం
+Under 8	8 లోపు
+8 to 12	8 నుంచి 12
+13 to 17	13 నుంచి 17
+18 or more	18 లేదా అంతకంటే ఎక్కువ
+Name of your piece	మీ రచన పేరు
+Photo of your work	మీ రచన ఫోటో
+This is my own work	ఇది నా సొంత రచన
+Signature of parent, if under 18	వయసు 18 లోపు అయితే తల్లి లేదా తండ్రి సంతకం
+Cake order	కేక్ ఆర్డర్
+Order at least two days before.	కనీసం రెండు రోజుల ముందు ఆర్డర్ ఇవ్వండి.
+Needed on	ఏ రోజు కావాలి
+At what time?	ఎన్ని గంటలకు?
+Flavour	రుచి
+Vanilla	వెనిల్లా
+Chocolate	చాక్లెట్
+Butterscotch	బటర్‌స్కాచ్
+Pineapple	పైనాపిల్
+Red velvet	రెడ్ వెల్వెట్
+Weight in kilos	బరువు కిలోల్లో
+With egg?	గుడ్డుతోనా?
+With egg	గుడ్డుతో
+Without egg	గుడ్డు లేకుండా
+Shape	ఆకారం
+Round	గుండ్రం
+Square	చతురస్రం
+Heart	గుండె
+Words on the cake	కేక్‌పై రాయాల్సిన మాటలు
+A picture of what you want	మీకు కావాల్సిన దాని చిత్రం
+Ask for a price	ధర అడగండి
+We will get back to you with a price.	మేము ధరతో మిమ్మల్ని సంప్రదిస్తాము.
+What do you need?	మీకు ఏం అవసరం?
+Things you want	కావాల్సిన వస్తువులు
+Size or kind	సైజు లేదా రకం
+Needed by	ఎప్పటిలోగా కావాలి
+Picture or drawing	ఫోటో లేదా చిత్రం
+How shall we send the price?	ధర ఎలా పంపాలి?
+WhatsApp	వాట్సాప్
+Email	ఈమెయిల్
+Phone call	ఫోన్ కాల్
+Repair job card	మరమ్మతు జాబ్ కార్డ్
+Keep this until you collect it.	వస్తువు తీసుకునే వరకు దీన్ని భద్రంగా ఉంచండి.
+Job number	జాబ్ నంబర్
+Name of the customer	కస్టమర్ పేరు
+What is it?	ఇది ఏమిటి?
+Computer	కంప్యూటర్
+TV	టీవీ
+Fridge	ఫ్రిజ్
+Washing machine	వాషింగ్ మెషిన్
+Make and model	కంపెనీ, మోడల్
+Serial number	సీరియల్ నంబర్
+What is wrong with it?	దీనిలో ఏ లోపం ఉంది?
+What came with it	దీనితో పాటు వచ్చినవి
+Charger	ఛార్జర్
+Cover	కవర్
+Remote	రిమోట్
+Bag	బ్యాగ్
+Nothing	ఏమీ లేదు
+Photo when it came	వచ్చినప్పటి ఫోటో
+Parts	విడిభాగాలు
+Part	విడిభాగం
+To pay	చెల్లించాల్సినది
+Ready on	ఎప్పటికి సిద్ధం
+Signature of the customer	కస్టమర్ సంతకం
+Exchange request	మార్పిడి అభ్యర్థన
+Please bring the bill with you.	దయచేసి బిల్లు మీతో తీసుకురండి.
+Bill number	బిల్లు నంబర్
+Date on the bill	బిల్లుపై తేదీ
+What do you want to change?	మీరు ఏది మార్చుకోవాలి?
+Why?	ఎందుకు?
+Wrong size	తప్పు సైజు
+Wrong colour	తప్పు రంగు
+Damaged	పాడైంది
+Not working	పని చేయడం లేదు
+Not what I ordered	ఆర్డర్ చేసినది ఇది కాదు
+What would you like in its place?	దీని బదులు మీకు ఏం కావాలి?
+Has it been used?	దీన్ని వాడారా?
+Warranty record	వారంటీ రికార్డ్
+What was bought	కొన్న వస్తువు
+Date bought	కొన్న తేదీ
+Shop	దుకాణం
+Warranty until	వారంటీ ఎప్పటి వరకు
+Photo of the bill	బిల్లు ఫోటో
+Tailor’s measurements	టైలర్ కొలతలు
+Shirt	చొక్కా
+Trousers	ప్యాంటు
+Blouse	బ్లౌజ్
+Kurta	కుర్తా
+Suit	సూట్
+Dress	డ్రెస్
+Measured in	కొలత ప్రమాణం
+Inches	అంగుళాలు
+Centimetres	సెంటీమీటర్లు
+Measurements	కొలతలు
+Where	ఎక్కడ
+Size	సైజు
+Note	గమనిక
+Cloth given	ఇచ్చిన బట్ట
+How many metres?	ఎన్ని మీటర్లు?
+Style and other wishes	స్టైల్, ఇతర కోరికలు
+Picture of the style	స్టైల్ చిత్రం
+Trial on	ట్రయల్ తేదీ
+Stock count	స్టాక్ లెక్క
+Counted by	లెక్కించినవారు
+What was counted	లెక్కించినవి
+In the book	పుస్తకంలో
+Counted	లెక్కలో
+Anything broken or out of date?	పగిలినవి లేదా గడువు దాటినవి ఉన్నాయా?
+What?	ఏమిటి?
+To be ordered	ఆర్డర్ చేయాల్సినవి
+Purchase request	కొనుగోలు అభ్యర్థన
+Asked for by	అడిగినవారు
+What is needed	ఏం కావాలి
+Why is it needed?	ఇది ఎందుకు అవసరం?
+How soon?	ఎంత త్వరగా?
+It can wait	ఆగవచ్చు
+This week	ఈ వారం
+Today	ఈ రోజు
+Where to buy it	ఎక్కడ కొనాలి
+Approved	ఆమోదం లభించింది
+Approved by	ఆమోదించినవారు
+Supplier details	సరఫరాదారు వివరాలు
+Name of the company	కంపెనీ పేరు
+Person to talk to	మాట్లాడాల్సిన వ్యక్తి
+GST number	GST నంబర్
+What do they supply?	వారు ఏం సరఫరా చేస్తారు?
+Prices	ధరలు
+How it is sold	ఏ లెక్కన అమ్ముతారు
+Days to deliver	డెలివరీకి ఎన్ని రోజులు
+When are they paid?	వారికి ఎప్పుడు చెల్లిస్తారు?
+At once	వెంటనే
+7 days	7 రోజులు
+15 days	15 రోజులు
+30 days	30 రోజులు
+Bank details	బ్యాంక్ వివరాలు
+Daily delivery sign-up	రోజువారీ డెలివరీ నమోదు
+Milk, newspaper, water or tiffin at your door.	పాలు, వార్తాపత్రిక, నీళ్లు లేదా టిఫిన్ మీ ఇంటి దగ్గరికే.
+Newspaper	వార్తాపత్రిక
+Water can	వాటర్ క్యాన్
+Tiffin	టిఫిన్
+Curd	పెరుగు
+How much each day?	రోజుకు ఎంత?
+Start from	ఎప్పటి నుంచి మొదలు
+Which days?	ఏయే రోజులు?
+Monday	సోమవారం
+Tuesday	మంగళవారం
+Wednesday	బుధవారం
+Thursday	గురువారం
+Friday	శుక్రవారం
+Best time	అనువైన సమయం
+Before 6 am	ఉదయం 6 లోపు
+6 to 7 am	ఉదయం 6 నుంచి 7
+7 to 8 am	ఉదయం 7 నుంచి 8
+Where should it be left?	ఎక్కడ పెట్టాలి?
+New client	కొత్త క్లయింట్
+A few questions before we begin.	మొదలుపెట్టే ముందు కొన్ని ప్రశ్నలు.
+How did you find us?	మా గురించి ఎలా తెలిసింది?
+A friend	స్నేహితుల ద్వారా
+Signboard	బోర్డు చూసి
+The work	పని
+What do you need help with?	మీకు దేనిలో సాయం కావాలి?
+What have you tried so far?	ఇప్పటివరకు ఏం ప్రయత్నించారు?
+What would a good result look like?	మీ దృష్టిలో మంచి ఫలితం ఎలా ఉండాలి?
+When should it be finished?	ఇది ఎప్పటికి పూర్తి కావాలి?
+Working together	కలిసి పనిచేయడం
+How shall we keep in touch?	మనం ఎలా మాట్లాడుకుందాం?
+Meetings	సమావేశాలు
+Anything else?	ఇంకేమైనా ఉందా?
+Appointment	అపాయింట్‌మెంట్
+We will call to confirm the time.	సమయం ఖరారు చేయడానికి మేము ఫోన్ చేస్తాము.
+Day you would like	మీకు కావాల్సిన రోజు
+Time you would like	మీకు కావాల్సిన సమయం
+Another day, if that one is full	ఆ రోజు ఖాళీ లేకపోతే మరో రోజు
+Have you been here before?	ఇంతకు ముందు ఇక్కడికి వచ్చారా?
+Salon client card	సెలూన్ కస్టమర్ కార్డ్
+So that we use only what suits you.	మీకు సరిపడేవే వాడటానికి ఇది సాయపడుతుంది.
+What would you like today?	ఈ రోజు మీకు ఏం చేయాలి?
+Haircut	హెయిర్‌కట్
+Colour	రంగు
+Facial	ఫేషియల్
+Threading	థ్రెడింగ్
+Waxing	వ్యాక్సింగ్
+Manicure	మానిక్యూర్
+Pedicure	పెడిక్యూర్
+Make-up	మేకప్
+Your skin	మీ చర్మం
+Normal	సాధారణం
+Dry	పొడి
+Oily	జిడ్డు
+Sensitive	సున్నితం
+Any allergy?	ఏదైనా అలర్జీ ఉందా?
+To what?	దేనితో?
+Have you coloured your hair in the last six months?	గత ఆరు నెలల్లో జుట్టుకు రంగు వేయించుకున్నారా?
+Colours and products used	వాడిన రంగులు, ఉత్పత్తులు
+Gym joining form	జిమ్ చేరిక ఫారం
+Height in cm	ఎత్తు (సెం.మీ.)
+Weight in kg	బరువు (కిలోలు)
+Back or knee pain	నడుము లేదా మోకాలి నొప్పి
+Has a doctor told you not to exercise?	వ్యాయామం చేయవద్దని డాక్టర్ చెప్పారా?
+What did the doctor say?	డాక్టర్ ఏం చెప్పారు?
+What do you want?	మీ లక్ష్యం ఏమిటి?
+Lose weight	బరువు తగ్గడం
+Get stronger	బలం పెంచుకోవడం
+Stay fit	ఫిట్‌గా ఉండటం
+Train for a sport	ఆట కోసం శిక్షణ
+How long?	ఎంత కాలానికి?
+Six months	ఆరు నెలలు
+I will stop and tell the trainer if I feel unwell	ఒంట్లో బాగాలేకపోతే ఆపేసి ట్రైనర్‌కు చెబుతాను
+Vehicle service	వాహనం సర్వీస్
+Kilometres run	తిరిగిన కిలోమీటర్లు
+What should be done?	ఏమేం చేయాలి?
+Full service	పూర్తి సర్వీస్
+Oil change	ఆయిల్ మార్చడం
+Brakes	బ్రేకులు
+Tyres	టైర్లు
+Battery	బ్యాటరీ
+AC	AC
+Washing	కడగడం
+Anything it does wrong?	నడిపేటప్పుడు ఏదైనా సమస్య ఉందా?
+Marks and dents seen	కనిపించిన గీతలు, సొట్టలు
+Fuel in the tank	ట్యాంకులో ఇంధనం
+Empty	ఖాళీ
+Quarter	పావు
+Half	సగం
+Full	నిండుగా
+Things left inside	లోపల వదిలిన వస్తువులు
+Parts and work	విడిభాగాలు, పని
+House cleaning	ఇంటి శుభ్రత
+Kind of home	ఇంటి రకం
+One room	ఒక గది
+1 BHK	1 BHK
+2 BHK	2 BHK
+3 BHK	3 BHK
+House	విడి ఇల్లు
+What should be cleaned?	ఏం శుభ్రం చేయాలి?
+Rooms	గదులు
+Bathrooms	బాత్‌రూమ్‌లు
+Windows	కిటికీలు
+Sofa	సోఫా
+Water tank	నీళ్ల ట్యాంక్
+How often?	ఎంత తరచుగా?
+Once	ఒక్కసారి
+Time	సమయం
+Any pets at home?	ఇంట్లో పెంపుడు జంతువులు ఉన్నాయా?
+Anything to be careful with?	దేనితోనైనా జాగ్రత్తగా ఉండాలా?
+Home design wishes	ఇంటి డిజైన్ కోరికలు
+Address of the home	ఇంటి చిరునామా
+Which rooms?	ఏయే గదులు?
+Living room	హాలు
+Bedroom	పడకగది
+Children’s room	పిల్లల గది
+Bathroom	బాత్‌రూమ్
+Balcony	బాల్కనీ
+Whole home	ఇల్లంతా
+Size of the rooms	గదుల కొలతలు
+Room	గది
+Length	పొడవు
+Width	వెడల్పు
+How many people live there?	అక్కడ ఎంతమంది ఉంటున్నారు?
+Style you like	మీకు నచ్చిన స్టైల్
+Simple	సాదా
+Traditional	సంప్రదాయం
+Modern	ఆధునికం
+Colourful	రంగురంగులు
+Colours you like	మీకు నచ్చిన రంగులు
+Colours you do not like	మీకు నచ్చని రంగులు
+What must stay?	ఏవి అలాగే ఉండాలి?
+Start by	ఎప్పటిలోగా మొదలుపెట్టాలి
+Photos of the rooms now	గదుల ప్రస్తుత ఫోటోలు
+Tattoo or piercing consent	టాటూ లేదా పియర్సింగ్ సమ్మతి
+Please read every line before you sign.	సంతకం చేసే ముందు ప్రతి వాక్యం చదవండి.
+Where on the body?	శరీరంపై ఎక్కడ?
+Picture of the design	డిజైన్ చిత్రం
+Bleeding trouble	రక్తస్రావ సమస్య
+Skin trouble	చర్మ సమస్య
+Epilepsy	మూర్ఛ
+Allergy to metal or ink	లోహం లేదా ఇంకుతో అలర్జీ
+Are you taking medicine now?	ఇప్పుడు మందులు వాడుతున్నారా?
+Which?	ఏవి?
+Have you had alcohol in the last 24 hours?	గత 24 గంటల్లో మద్యం తీసుకున్నారా?
+I am 18 or older	నా వయసు 18 లేదా అంతకంటే ఎక్కువ
+I know that a tattoo is permanent	టాటూ శాశ్వతమని నాకు తెలుసు
+I have been told how to look after it	దీన్ని ఎలా చూసుకోవాలో నాకు చెప్పారు
+Pooja booking	పూజ బుకింగ్
+Which pooja?	ఏ పూజ?
+Satyanarayan	సత్యనారాయణ
+Griha pravesh	గృహప్రవేశం
+Ganesh	గణేశ
+Naming	నామకరణం
+Marriage	వివాహం
+Gotra and star	గోత్రం, నక్షత్రం
+Names to be said	చెప్పాల్సిన పేర్లు
+Star	నక్షత్రం
+Who brings the things for the pooja?	పూజ సామగ్రి ఎవరు తెస్తారు?
+We will	మేము తెస్తాము
+Please bring them	దయచేసి మీరే తీసుకురండి
+How many people will sit?	పూజలో ఎంతమంది కూర్చుంటారు?
+Language	భాష
+Telugu	తెలుగు
+Hindi	హిందీ
+Sanskrit only	సంస్కృతం మాత్రమే
+Dakshina	దక్షిణ
+New employee	కొత్త ఉద్యోగి
+Welcome. Please fill in every part.	స్వాగతం. దయచేసి ప్రతి భాగం నింపండి.
+Address now	ప్రస్తుత చిరునామా
+Home address	ఇంటి చిరునామా
+The job	ఉద్యోగం
+Joining date	చేరే తేదీ
+Salary agreed	అంగీకరించిన జీతం
+Family and emergency	కుటుంబం, అత్యవసర సంప్రదింపు
+How related	బంధుత్వం
+Papers handed in	ఇచ్చిన పత్రాలు
+Papers	పత్రాలు
+Given	ఇచ్చారు
+To come	రావాలి
+ID proof	గుర్తింపు రుజువు
+Address proof	చిరునామా రుజువు
+Degree	డిగ్రీ
+Last salary slip	చివరి జీతం స్లిప్
+Interview notes	ఇంటర్వ్యూ నోట్స్
+For the people who interview only.	ఇంటర్వ్యూ చేసేవారికి మాత్రమే.
+Name of the person	వ్యక్తి పేరు
+Interviewer	ఇంటర్వ్యూ చేసినవారు
+How was it?	ఎలా ఉంది?
+Weak	బలహీనం
+Very good	చాలా బాగుంది
+Knowledge	పరిజ్ఞానం
+Experience	అనుభవం
+Speaking	మాట్లాడే తీరు
+Problem solving	సమస్యల పరిష్కారం
+Attitude	దృక్పథం
+What stood out?	ప్రత్యేకంగా ఏది కనిపించింది?
+What worries you?	మీకు ఆందోళన కలిగించింది ఏమిటి?
+Can join by	ఎప్పటిలోగా చేరగలరు
+Salary asked	అడిగిన జీతం
+Your view	మీ అభిప్రాయం
+Take	తీసుకోవాలి
+Meet again	మళ్లీ కలవాలి
+Keep for later	తర్వాతకు ఉంచాలి
+Work review	పని సమీక్ష
+Reviewed by	సమీక్షించినవారు
+For the time from	ఏ తేదీ నుంచి
+How was the work?	పని ఎలా ఉంది?
+Quality of work	పని నాణ్యత
+On time	సమయానికి పూర్తి
+Team work	జట్టుగా పని
+Learning	నేర్చుకోవడం
+Attendance	హాజరు
+What went well?	ఏది బాగా జరిగింది?
+What can be better?	ఏది ఇంకా బాగుండవచ్చు?
+Goals for next time	తర్వాతి లక్ష్యాలు
+Goal	లక్ష్యం
+Training that would help	ఉపయోగపడే శిక్షణ
+All in all	మొత్తం మీద
+Words from the employee	ఉద్యోగి మాటలు
+Signature of the employee	ఉద్యోగి సంతకం
+Signature of the manager	మేనేజర్ సంతకం
+Leaving the job	ఉద్యోగం వదలడం
+Your honest answers help the people who stay.	మీ నిజాయితీ సమాధానాలు ఇక్కడ ఉండేవారికి సాయపడతాయి.
+Last day	చివరి రోజు
+Why are you leaving?	ఎందుకు వెళ్తున్నారు?
+A better offer	మంచి అవకాశం
+Pay	జీతం
+Studies	చదువు
+Moving away	వేరే ఊరికి మారడం
+Health	ఆరోగ్యం
+The manager	మేనేజర్
+What did you like here?	ఇక్కడ మీకు ఏం నచ్చింది?
+What should change?	ఏం మారాలి?
+Manager	మేనేజర్
+Team	జట్టు
+Training	శిక్షణ
+Work hours	పని గంటలు
+Would you come back?	మళ్లీ ఇక్కడికి వస్తారా?
+Things handed back	తిరిగి ఇచ్చినవి
+ID card	ఐడీ కార్డ్
+Laptop	ల్యాప్‌టాప్
+Keys	తాళాలు
+Uniform	యూనిఫాం
+SIM card	సిమ్ కార్డ్
+Timesheet	టైమ్‌షీట్
+Week from	వారం మొదలైన తేదీ
+Day	రోజు
+Extra hours	అదనపు గంటలు
+Rate for an hour	గంటకు రేటు
+Notes	గమనికలు
+Overtime request	ఓవర్‌టైమ్ అభ్యర్థన
+What work was it?	ఏ పని?
+Paid or time off?	డబ్బా, సెలవా?
+Paid	డబ్బు
+Time off	సెలవు
+Agreed by	అంగీకరించినవారు
+Shift handover	షిఫ్ట్ అప్పగింత
+Shift	షిఫ్ట్
+Night	రాత్రి
+Handed over by	అప్పగించినవారు
+Taken over by	తీసుకున్నవారు
+What was done	చేసిన పని
+What is still to do	ఇంకా చేయాల్సినది
+Anything broken or not working?	పగిలినవి లేదా పనిచేయనివి ఉన్నాయా?
+Cash in the box	పెట్టెలో నగదు
+Keys handed over	తాళాలు అప్పగించారు
+Signature of both	ఇద్దరి సంతకాలు
+Accident report	ప్రమాద నివేదిక
+Write it the same day, while it is fresh.	అంతా గుర్తున్నప్పుడే, అదే రోజు రాయండి.
+Where did it happen?	ఇది ఎక్కడ జరిగింది?
+Who was hurt?	ఎవరికి గాయమైంది?
+Hurt where	ఎక్కడ గాయమైంది
+What happened?	ఏం జరిగింది?
+What was done at once?	వెంటనే ఏం చేశారు?
+Doctor called	డాక్టర్‌ను పిలిచారు
+Hospital	ఆసుపత్రి
+Work stopped	పని ఆపారు
+Place closed	స్థలం మూసేశారు
+Who saw it?	ఎవరు చూశారు?
+What will stop it from happening again?	మళ్లీ జరగకుండా ఏం చేయాలి?
+Written by	రాసినవారు
+Things given to staff	సిబ్బందికి ఇచ్చిన వస్తువులు
+Things given	ఇచ్చిన వస్తువులు
+I will look after these and give them back when I leave	వీటిని జాగ్రత్తగా చూసుకుని, వెళ్లేటప్పుడు తిరిగి ఇస్తాను
+Given back on	తిరిగి ఇచ్చిన తేదీ
+Condition when given back	తిరిగి ఇచ్చినప్పటి పరిస్థితి
+Worn	అరిగిపోయింది
+Broken	విరిగింది
+Missing	కనిపించలేదు
+Training feedback	శిక్షణపై అభిప్రాయం
+Name of the training	శిక్షణ పేరు
+Trainer	శిక్షకులు
+Before it, how much did you know?	దీనికి ముందు మీకు ఎంత తెలుసు?
+A lot	చాలా
+And now?	ఇప్పుడు?
+Examples	ఉదాహరణలు
+Speed	వేగం
+Papers given	ఇచ్చిన పత్రాలు
+What will you use in your work?	మీ పనిలో దేన్ని ఉపయోగిస్తారు?
+What was missing?	ఏది లోపించింది?
+Which training would you like next?	తర్వాత ఏ శిక్షణ కావాలి?
+Suggestion box	సలహాల పెట్టె
+You do not have to give your name.	మీ పేరు ఇవ్వనవసరం లేదు.
+What is your idea?	మీ ఆలోచన ఏమిటి?
+What would it make better?	దీనివల్ల ఏది మెరుగవుతుంది?
+Safety	భద్రత
+Cost	ఖర్చు
+Happier people	అందరి సంతోషం
+What would it need?	దీనికి ఏం కావాలి?
+A picture or sketch	ఫోటో లేదా స్కెచ్
+Your name, if you want to give it	మీ పేరు, ఇవ్వాలనుకుంటే
+May we ask you more about it?	దీని గురించి మిమ్మల్ని ఇంకా అడగవచ్చా?
+Meeting notes	సమావేశ నోట్స్
+What was the meeting about?	సమావేశం దేని గురించి?
+Who was there?	ఎవరెవరు వచ్చారు?
+Who could not come?	ఎవరు రాలేకపోయారు?
+What was said	ఏం మాట్లాడారు
+What was decided	ఏం నిర్ణయించారు
+What to do next	తర్వాత ఏం చేయాలి
+Next meeting	తర్వాతి సమావేశం
+Salary advance	జీతం అడ్వాన్స్
+How much?	ఎంత?
+Pay back over	ఎంత కాలంలో తిరిగి చెల్లిస్తారు
+Two months	రెండు నెలలు
+Any advance still open?	పాత అడ్వాన్స్ ఏదైనా మిగిలి ఉందా?
+How much is still open?	ఇంకా ఎంత మిగిలి ఉంది?
+Refer a friend	స్నేహితుడిని సిఫార్సు చేయండి
+Your phone number	మీ ఫోన్ నంబర్
+Name of your friend	మీ స్నేహితుడి పేరు
+Phone number of your friend	మీ స్నేహితుడి ఫోన్ నంబర్
+They know that you are giving us their number	వారి నంబర్ మాకు ఇస్తున్నట్టు వారికి తెలుసు
+For which job or service?	ఏ ఉద్యోగం లేదా సేవ కోసం?
+How do you know them?	వారు మీకు ఎలా తెలుసు?
+Worked together	కలిసి పనిచేశాము
+Studied together	కలిసి చదువుకున్నాము
+Why are they a good choice?	వారు ఎందుకు సరైనవారు?
+Attendance for a day	ఒక రోజు హాజరు
+Group or class	బృందం లేదా తరగతి
+Taken by	హాజరు తీసుకున్నవారు
+Who was there	ఎవరెవరు వచ్చారు
+In	వచ్చిన సమయం
+Out	వెళ్లిన సమయం
+How many were there?	ఎంతమంది వచ్చారు?
+How many were away?	ఎంతమంది రాలేదు?
+School trip permission	పాఠశాల విహారయాత్ర అనుమతి
+Please send this back before the trip.	దయచేసి యాత్రకు ముందే దీన్ని తిరిగి పంపండి.
+The trip	విహారయాత్ర
+Write here where the class is going, when it leaves, when it is back and what to bring.	తరగతి ఎక్కడికి వెళ్తోంది, ఎప్పుడు బయలుదేరుతుంది, ఎప్పుడు తిరిగి వస్తుంది, ఏం తీసుకురావాలి అనేది ఇక్కడ రాయండి.
+Your child	మీ బిడ్డ
+Class	తరగతి
+Can your child swim?	మీ బిడ్డకు ఈత వచ్చా?
+A little	కొంచెం
+For the parent	తల్లి లేదా తండ్రి కోసం
+Phone number on the day	ఆ రోజు ఫోన్ నంబర్
+My child may go on this trip	నా బిడ్డ ఈ యాత్రకు వెళ్లవచ్చు
+The teachers may take my child to a doctor if it is needed	అవసరమైతే ఉపాధ్యాయులు నా బిడ్డను డాక్టర్ దగ్గరికి తీసుకెళ్లవచ్చు
+Tuition joining	ట్యూషన్ చేరిక
+School	పాఠశాల
+Which subjects?	ఏ సబ్జెక్టులు?
+Maths	గణితం
+Science	సైన్స్
+English	ఇంగ్లీష్
+Social studies	సాంఘిక శాస్త్రం
+Computers	కంప్యూటర్లు
+Which part is hard?	ఏ భాగం కష్టంగా ఉంది?
+Marks last time	గతసారి మార్కులు
+Subject	సబ్జెక్టు
+Marks	మార్కులు
+Which time suits you?	మీకు ఏ సమయం వీలు?
+Before school	పాఠశాలకు ముందు
+After school	పాఠశాల తర్వాత
+Weekend	వారాంతం
+Fee for a month	నెల ఫీజు
+Request for a certificate	ధృవీకరణ పత్రం అభ్యర్థన
+For a transfer, study, conduct or other certificate.	బదిలీ, స్టడీ, ప్రవర్తన లేదా ఇతర ధృవీకరణ పత్రం కోసం.
+Class and section	తరగతి, సెక్షన్
+Admission number	అడ్మిషన్ నంబర్
+Which certificate?	ఏ ధృవీకరణ పత్రం?
+Transfer certificate	బదిలీ పత్రం
+Study certificate	స్టడీ సర్టిఫికెట్
+Conduct certificate	ప్రవర్తన ధృవీకరణ పత్రం
+Marks sheet	మార్కుల జాబితా
+Last day at the school	పాఠశాలలో చివరి రోజు
+Are all fees paid?	ఫీజులన్నీ చెల్లించారా?
+Books returned to the library	లైబ్రరీ పుస్తకాలు తిరిగి ఇచ్చారా
+Student leave	విద్యార్థి సెలవు
+Roll number	రోల్ నంబర్
+Not well	ఆరోగ్యం బాగాలేదు
+Family event	కుటుంబ కార్యక్రమం
+Travel	ప్రయాణం
+More about it	దీని గురించి మరింత
+Parent and teacher meeting	తల్లిదండ్రులు, ఉపాధ్యాయుల సమావేశం
+Teacher	ఉపాధ్యాయులు
+Who came?	ఎవరు వచ్చారు?
+Mother	తల్లి
+Father	తండ్రి
+Guardian	సంరక్షకులు
+How is it going?	ఎలా సాగుతోంది?
+Needs help	సాయం కావాలి
+Reading	చదవడం
+Writing	రాయడం
+Homework	హోంవర్క్
+Behaviour	ప్రవర్తన
+What the teacher said	ఉపాధ్యాయులు చెప్పినది
+What the parent said	తల్లి లేదా తండ్రి చెప్పినది
+What we will do	మనం ఏం చేస్తాం
+Signature of teacher	ఉపాధ్యాయుల సంతకం
+Scholarship request	స్కాలర్‌షిప్ అభ్యర్థన
+School or college	పాఠశాల లేదా కాలేజీ
+Class or course	తరగతి లేదా కోర్సు
+Marks last year, in %	గత ఏడాది మార్కులు, % లో
+The family	కుటుంబం
+Work of the parent	తల్లి లేదా తండ్రి పని
+Income of the family in a year	కుటుంబ వార్షిక ఆదాయం
+How many brothers and sisters study?	ఎంతమంది అన్నదమ్ములు, అక్కచెల్లెళ్లు చదువుతున్నారు?
+Why	ఎందుకు
+Why should you get it?	ఇది మీకు ఎందుకు ఇవ్వాలి?
+Prizes and other work	బహుమతులు, ఇతర కృషి
+Year	సంవత్సరం
+Fees for a year	ఒక ఏడాది ఫీజు
+Photo of the last marks sheet	చివరి మార్కుల జాబితా ఫోటో
+Everything here is true	ఇక్కడ రాసినదంతా నిజం
+Library membership	లైబ్రరీ సభ్యత్వం
+Child	పిల్లలు
+Student	విద్యార్థి
+Grown-up	పెద్దవారు
+Senior	వృద్ధులు
+What do you like to read?	మీకు ఏం చదవడం ఇష్టం?
+Stories	కథలు
+Children’s books	పిల్లల పుస్తకాలు
+History	చరిత్ర
+Religion	ఆధ్యాత్మికం
+Newspapers	వార్తాపత్రికలు
+Exam books	పరీక్షల పుస్తకాలు
+Deposit	డిపాజిట్
+I will bring the books back on time	పుస్తకాలను సమయానికి తిరిగి ఇస్తాను
+Day care joining	డే కేర్ చేరిక
+The child	బిడ్డ
+Name used at home	ఇంట్లో పిలిచే పేరు
+The parents	తల్లిదండ్రులు
+Mother’s name	తల్లి పేరు
+Father’s name	తండ్రి పేరు
+The day	రోజువారీ అలవాట్లు
+Sleeps at	నిద్రపోయే సమయం
+Milk only	పాలు మాత్రమే
+Soft food	మెత్తటి ఆహారం
+Everything	అన్నీ
+Food to keep away from	పెట్టకూడని ఆహారం
+What calms the child?	బిడ్డను ఏది శాంతపరుస్తుంది?
+Call a doctor if we cannot be reached	మేము అందుబాటులో లేకపోతే డాక్టర్‌ను పిలవండి
+Course sign-up	కోర్సు నమోదు
+Which course?	ఏ కోర్సు?
+Spoken English	స్పోకెన్ ఇంగ్లీష్
+Tailoring	టైలరింగ్
+Music	సంగీతం
+How much do you know already?	మీకు ఇప్పటికే ఎంత వచ్చు?
+Quite a lot	బాగానే వచ్చు
+Batch	బ్యాచ్
+Why do you want to learn it?	ఎందుకు నేర్చుకోవాలనుకుంటున్నారు?
+Paid now	ఇప్పుడు చెల్లించినది
+Tell us about the class	తరగతి గురించి చెప్పండి
+No names. Be kind and be honest.	పేర్లు వద్దు. దయగా, నిజాయితీగా రాయండి.
+How is the class?	తరగతి ఎలా ఉంది?
+Sometimes	అప్పుడప్పుడు
+I understand the lessons	పాఠాలు నాకు అర్థమవుతాయి
+I can ask questions	నేను ప్రశ్నలు అడగగలను
+Homework is fair	హోంవర్క్ తగినంతే ఉంది
+The speed is right	బోధన వేగం సరిగ్గా ఉంది
+What helps you learn?	నేర్చుకోవడానికి మీకు ఏది సాయపడుతుంది?
+What is hard?	ఏది కష్టంగా ఉంది?
+Give the class some stars	తరగతికి కొన్ని నక్షత్రాలు ఇవ్వండి
+Book report	పుస్తక నివేదిక
+Name of the book	పుస్తకం పేరు
+Who wrote it?	ఎవరు రాశారు?
+Kind of book	పుస్తకం రకం
+Story	కథ
+True story	నిజమైన కథ
+Poems	కవితలు
+Who is in it?	ఇందులో ఎవరెవరు ఉన్నారు?
+What they are like	వారు ఎలాంటివారు
+What happens?	ఏం జరుగుతుంది?
+The part I liked best	నాకు బాగా నచ్చిన భాగం
+A new word I learnt	నేను నేర్చుకున్న కొత్త పదం
+How many stars?	ఎన్ని నక్షత్రాలు?
+Would you tell a friend to read it?	దీన్ని చదవమని స్నేహితుడికి చెబుతారా?
+Science quiz	సైన్స్ క్విజ్
+Ten marks. Good luck.	పది మార్కులు. శుభాకాంక్షలు.
+Which gas do plants take in to make food?	ఆహారం తయారీకి మొక్కలు ఏ వాయువును తీసుకుంటాయి?
+Oxygen	ఆక్సిజన్
+Carbon dioxide	కార్బన్ డయాక్సైడ్
+Nitrogen	నైట్రోజన్
+Hydrogen	హైడ్రోజన్
+How many bones does a grown-up have?	పెద్దవారి శరీరంలో ఎన్ని ఎముకలు ఉంటాయి?
+Sound travels faster in water than in air.	శబ్దం గాలిలో కంటే నీటిలో వేగంగా ప్రయాణిస్తుంది.
+Which part of the eye lets light in?	కంటిలో ఏ భాగం కాంతిని లోపలికి రానిస్తుంది?
+Pupil	కంటిపాప
+Lens	కటకం
+Retina	రెటీనా
+Eyelid	కనురెప్ప
+What does a thermometer measure?	థర్మామీటర్ దేన్ని కొలుస్తుంది?
+Weight	బరువు
+Temperature	ఉష్ణోగ్రత
+Pressure	పీడనం
+How many planets go round the Sun?	సూర్యుడి చుట్టూ ఎన్ని గ్రహాలు తిరుగుతాయి?
+The Moon makes its own light.	చంద్రుడు సొంతంగా కాంతిని ఇస్తాడు.
+Which of these conduct electricity?	వీటిలో ఏవి విద్యుత్తును ప్రవహింపజేస్తాయి?
+Copper	రాగి
+Wood	చెక్క
+Iron	ఇనుము
+Plastic	ప్లాస్టిక్
+What is the hardest natural thing?	ప్రకృతిలో అత్యంత గట్టి పదార్థం ఏది?
+Gold	బంగారం
+Diamond	వజ్రం
+Quartz	క్వార్ట్జ్
+Which blood cells fight germs?	ఏ రక్తకణాలు క్రిములతో పోరాడతాయి?
+Red	ఎర్ర
+White	తెల్ల
+Platelets	ప్లేట్‌లెట్లు
+India quiz	భారతదేశ క్విజ్
+What is the capital of India?	భారతదేశ రాజధాని ఏది?
+Mumbai	ముంబై
+New Delhi	న్యూఢిల్లీ
+Kolkata	కోల్‌కతా
+Chennai	చెన్నై
+In which year did India become free?	భారతదేశానికి ఏ సంవత్సరంలో స్వాతంత్ర్యం వచ్చింది?
+Which is the national animal?	జాతీయ జంతువు ఏది?
+Lion	సింహం
+Elephant	ఏనుగు
+Tiger	పులి
+Peacock	నెమలి
+How many colours are in the flag, with the wheel?	చక్రంతో కలిపి జెండాలో ఎన్ని రంగులు ఉన్నాయి?
+Two	రెండు
+Three	మూడు
+Four	నాలుగు
+Five	ఐదు
+The Taj Mahal is in Agra.	తాజ్‌మహల్ ఆగ్రాలో ఉంది.
+Who wrote the national anthem?	జాతీయ గీతాన్ని ఎవరు రాశారు?
+Rabindranath Tagore	రవీంద్రనాథ్ ఠాగూర్
+Bankim Chandra Chatterjee	బంకిమ్ చంద్ర ఛటర్జీ
+Sarojini Naidu	సరోజినీ నాయుడు
+Muhammad Iqbal	మహమ్మద్ ఇక్బాల్
+Which is the national flower?	జాతీయ పుష్పం ఏది?
+Rose	గులాబీ
+Lotus	తామర
+Jasmine	మల్లె
+Marigold	బంతి
+Which of these are states?	వీటిలో రాష్ట్రాలు ఏవి?
+Kerala	కేరళ
+Colombo	కొలంబో
+Punjab	పంజాబ్
+Lahore	లాహోర్
+How many spokes does the wheel on the flag have?	జెండాలోని చక్రానికి ఎన్ని ఆకులు ఉన్నాయి?
+Republic Day is on 15 August.	గణతంత్ర దినోత్సవం ఆగస్టు 15న వస్తుంది.
+Clinic visit	క్లినిక్ సందర్శన
+Seen here before?	ఇంతకు ముందు ఇక్కడ చూపించుకున్నారా?
+What is the trouble?	సమస్య ఏమిటి?
+Since when?	ఎప్పటి నుంచి?
+A few days	కొన్ని రోజులుగా
+Weeks	వారాలుగా
+Months	నెలలుగా
+How bad is the pain?	నొప్పి ఎంత ఉంది?
+Very bad	చాలా ఎక్కువ
+Blood pressure	రక్తపోటు
+What the doctor found	డాక్టర్ గమనించినది
+Medicines	మందులు
+When	ఎప్పుడు
+Days	రోజులు
+Come again on	మళ్లీ రావాల్సిన తేదీ
+Signature of the doctor	డాక్టర్ సంతకం
+Dentist’s first visit	దంత వైద్యుల దగ్గర మొదటి సందర్శన
+What brings you here?	ఏ సమస్యతో వచ్చారు?
+Pain	నొప్పి
+Check-up	చెకప్
+A broken tooth	విరిగిన పన్ను
+Braces	బ్రేసెస్
+Something else	ఇంకేదైనా
+Where does it hurt?	నొప్పి ఎక్కడ?
+Upper left	పైన ఎడమవైపు
+Upper right	పైన కుడివైపు
+Lower left	కింద ఎడమవైపు
+Lower right	కింద కుడివైపు
+Nowhere	ఎక్కడా లేదు
+When did you last see a dentist?	చివరిసారి దంత వైద్యులను ఎప్పుడు కలిశారు?
+Less than a year ago	ఏడాది లోపు
+One to three years	ఒకటి నుంచి మూడేళ్ల క్రితం
+Longer	అంతకంటే ఎక్కువ
+Do your gums bleed?	చిగుళ్ల నుంచి రక్తం వస్తుందా?
+Often	తరచుగా
+I agree to be examined	పరీక్షించడానికి అంగీకరిస్తున్నాను
+Health history	ఆరోగ్య చరిత్ర
+Take it with you to the doctor.	డాక్టర్ దగ్గరికి వెళ్లేటప్పుడు దీన్ని తీసుకెళ్లండి.
+Illnesses	జబ్బులు
+Since when	ఎప్పటి నుంచి
+Doctor	డాక్టర్
+Operations	ఆపరేషన్లు
+Medicines now	ప్రస్తుత మందులు
+Allergies	అలర్జీలు
+In the family	కుటుంబంలో
+Cancer	క్యాన్సర్
+Do you smoke?	మీరు పొగ తాగుతారా?
+I stopped	మానేశాను
+Do you drink alcohol?	మీరు మద్యం తాగుతారా?
+My doctor and phone number	నా డాక్టర్, ఫోన్ నంబర్
+Consent for treatment	చికిత్సకు సమ్మతి
+Ask the doctor about anything that is not clear.	ఏదైనా అర్థం కాకపోతే డాక్టర్‌ను అడగండి.
+Name of the patient	రోగి పేరు
+Write here what will be done, why, what can go wrong and what else could be done instead.	ఏం చేస్తారు, ఎందుకు, ఏ ప్రమాదాలు ఉండవచ్చు, దీని బదులు ఇంకేం చేయవచ్చు అనేది ఇక్కడ రాయండి.
+I have been told about this in a language I understand	దీని గురించి నాకు అర్థమయ్యే భాషలో చెప్పారు
+My questions were answered	నా ప్రశ్నలకు సమాధానాలు ఇచ్చారు
+I agree to the treatment	చికిత్సకు అంగీకరిస్తున్నాను
+Signature of the patient	రోగి సంతకం
+Signed by someone else, because	వేరేవారు సంతకం చేయడానికి కారణం
+Witness	సాక్షి
+Vaccine record	టీకాల రికార్డ్
+Vaccines	టీకాలు
+Vaccine	టీకా
+Dose	డోసు
+Any trouble after a vaccine?	టీకా తర్వాత ఏదైనా ఇబ్బంది వచ్చిందా?
+Next one due	తర్వాతి టీకా తేదీ
+Sugar and pressure diary	షుగర్, బీపీ డైరీ
+Show it to your doctor.	దీన్ని మీ డాక్టర్‌కు చూపించండి.
+Month	నెల
+Readings	రీడింగ్‌లు
+Before food	భోజనానికి ముందు
+After food	భోజనం తర్వాత
+Did you feel dizzy or weak?	కళ్లు తిరగడం లేదా నీరసం అనిపించిందా?
+When?	ఎప్పుడు?
+Questions for the doctor	డాక్టర్‌ను అడగాల్సిన ప్రశ్నలు
+Blood donor	రక్తదాత
+Thank you. The doctor will still check that it is safe.	ధన్యవాదాలు. ఇది సురక్షితమో కాదో డాక్టర్ మళ్లీ పరీక్షిస్తారు.
+Last time you gave blood	చివరిసారి రక్తం ఇచ్చిన తేదీ
+Are you well today?	ఈ రోజు మీ ఆరోగ్యం బాగుందా?
+Have you had any of these in the last six months?	గత ఆరు నెలల్లో వీటిలో ఏదైనా జరిగిందా?
+Fever	జ్వరం
+Operation	ఆపరేషన్
+Tattoo	టాటూ
+Malaria	మలేరియా
+Jaundice	కామెర్లు
+May we call you when someone needs blood?	ఎవరికైనా రక్తం అవసరమైతే మీకు ఫోన్ చేయవచ్చా?
+Yoga class	యోగా తరగతి
+Have you done yoga before?	ఇంతకు ముందు యోగా చేశారా?
+For years	చాలా ఏళ్లుగా
+Any pain or trouble?	ఏదైనా నొప్పి లేదా సమస్య ఉందా?
+Back	నడుము
+Neck	మెడ
+Knees	మోకాళ్లు
+What do you want from it?	దీని నుంచి మీకు ఏం కావాలి?
+Calm	మనశ్శాంతి
+Bend better	శరీరం సులువుగా వంగడం
+Sleep better	మంచి నిద్ర
+Which class?	ఏ తరగతి?
+Online	ఆన్‌లైన్
+I will stop if something hurts	ఏదైనా నొప్పిగా ఉంటే ఆపేస్తాను
+Before we talk	మనం మాట్లాడే ముందు
+Write only what you want to. It stays between us.	మీరు చెప్పాలనుకున్నదే రాయండి. ఇది మన మధ్యే ఉంటుంది.
+How may we reach you?	మిమ్మల్ని ఎలా సంప్రదించాలి?
+Call	కాల్
+Message	మెసేజ్
+Do not call home	ఇంటికి ఫోన్ చేయవద్దు
+What would you like help with?	మీకు ఏ విషయంలో సాయం కావాలి?
+How long has it been so?	ఎంత కాలంగా ఇలా ఉంది?
+Years	సంవత్సరాలుగా
+How have the last two weeks been?	గత రెండు వారాలు ఎలా గడిచాయి?
+Hard	కష్టంగా
+So-so	పర్వాలేదు
+Fine	బాగానే
+Sleep	నిద్ర
+Eating	తినడం
+Mood	మానసిక స్థితి
+Work or studies	పని లేదా చదువు
+Have you talked to someone before?	ఇంతకు ముందు ఎవరితోనైనా మాట్లాడారా?
+Who should we call if we are worried about you?	మీ గురించి ఆందోళన కలిగితే ఎవరికి ఫోన్ చేయాలి?
+If you are in danger now, do not wait for this form. Call your local emergency number.	మీరు ఇప్పుడు ప్రమాదంలో ఉంటే ఈ ఫారం కోసం ఆగవద్దు. మీ ప్రాంతంలోని అత్యవసర నంబర్‌కు ఫోన్ చేయండి.
+Symptom diary	లక్షణాల డైరీ
+What I felt	నాకు ఏమనిపించింది
+How bad 1 to 10	తీవ్రత, 1 నుంచి 10
+What helped	దేనితో ఉపశమనం
+What makes it worse?	ఇది దేనివల్ల పెరుగుతుంది?
+What makes it better?	దేనివల్ల తగ్గుతుంది?
+Tenant details	అద్దెదారు వివరాలు
+For the owner’s own records.	ఇంటి యజమాని సొంత రికార్డు కోసం.
+The tenant	అద్దెదారు
+Phone number at work	పని ప్రదేశం ఫోన్ నంబర్
+Kind of ID shown	చూపిన గుర్తింపు కార్డు
+Aadhaar	ఆధార్
+Passport	పాస్‌పోర్ట్
+Voter ID	ఓటర్ ఐడీ
+Driving licence	డ్రైవింగ్ లైసెన్స్
+PAN	PAN
+Last four digits of the ID	గుర్తింపు కార్డు చివరి నాలుగు అంకెలు
+Who will live there	అక్కడ ఎవరు ఉంటారు
+People	వ్యక్తులు
+Rent for a month	నెల అద్దె
+Signature of the tenant	అద్దెదారు సంతకం
+Signature of the owner	ఇంటి యజమాని సంతకం
+Moving in: what is there	ఇంట్లోకి వచ్చేటప్పుడు: ఏమేం ఉన్నాయి
+Walk through the home together and fill this in.	ఇద్దరూ కలిసి ఇల్లంతా చూసి దీన్ని నింపండి.
+Tenant	అద్దెదారు
+Owner	యజమాని
+How is it?	పరిస్థితి ఎలా ఉంది?
+Walls and paint	గోడలు, పెయింట్
+Doors and locks	తలుపులు, తాళాలు
+Lights and fans	లైట్లు, ఫ్యాన్లు
+Taps and drains	కుళాయిలు, డ్రైనేజీ
+Things in the home	ఇంట్లోని వస్తువులు
+Electricity meter reading	విద్యుత్ మీటర్ రీడింగ్
+Water meter reading	నీటి మీటర్ రీడింగ్
+Keys given, how many?	ఎన్ని తాళాలు ఇచ్చారు?
+Moving out	ఇల్లు ఖాళీ చేయడం
+New address	కొత్త చిరునామా
+Is everything as it was?	అన్నీ ముందులాగే ఉన్నాయా?
+What has changed?	ఏం మారింది?
+Deposit paid	ఇచ్చిన డిపాజిట్
+Taken off for repairs	మరమ్మతులకు తగ్గించినది
+Bills still open	ఇంకా కట్టాల్సిన బిల్లులు
+To give back	తిరిగి ఇవ్వాల్సినది
+Something needs repair	మరమ్మతు కావాలి
+Flat or house number	ఫ్లాట్ లేదా ఇంటి నంబర్
+Water	నీరు
+Electricity	విద్యుత్
+Lift	లిఫ్ట్
+Door or lock	తలుపు లేదా తాళం
+Leak	లీకేజీ
+Paint	పెయింట్
+Tell us more	ఇంకా వివరంగా చెప్పండి
+Now - it is dangerous	ఇప్పుడే, ఇది ప్రమాదకరం
+When you can	వీలైనప్పుడు
+When is someone at home?	ఇంట్లో ఎవరైనా ఎప్పుడు ఉంటారు?
+Any time	ఎప్పుడైనా
+May we come in if nobody is home?	ఇంట్లో ఎవరూ లేకపోతే మేము లోపలికి రావచ్చా?
+Society complaint	సొసైటీ ఫిర్యాదు
+Flat number	ఫ్లాట్ నంబర్
+Noise	శబ్దం
+Rubbish	చెత్త
+Security	భద్రత
+Pets	పెంపుడు జంతువులు
+Where and when?	ఎక్కడ, ఎప్పుడు?
+Has it happened before?	ఇది ఇంతకు ముందు జరిగిందా?
+What would you like us to do?	మేము ఏం చేయాలని మీరు కోరుకుంటున్నారు?
+Gate pass	గేట్ పాస్
+Pass number	పాస్ నంబర్
+Flat or office visited	వెళ్లిన ఫ్లాట్ లేదా ఆఫీస్
+Guest	అతిథి
+House help	ఇంటి పనివారు
+Moving things	సామాను తరలింపు
+Things carried	తీసుకెళ్తున్న వస్తువులు
+Time out	బయటకు వెళ్లిన సమయం
+Allowed by	అనుమతించినవారు
+Parking space	పార్కింగ్ స్థలం
+Vehicles	వాహనాలు
+Kind	రకం
+Owner or tenant?	యజమానా, అద్దెదారా?
+Space wanted	కావాల్సిన స్థలం
+Covered	పైకప్పు ఉన్నది
+Open	బహిరంగం
+Either	ఏదైనా
+Number of the space	స్థలం నంబర్
+I will park only in my space	నా స్థలంలో మాత్రమే పార్క్ చేస్తాను
+House help details	ఇంటి పనివారి వివరాలు
+Cooking	వంట
+Child care	పిల్లల సంరక్షణ
+Driving	డ్రైవింగ్
+Gardening	తోటపని
+From what time?	ఎన్ని గంటల నుంచి?
+Till what time?	ఎన్ని గంటల వరకు?
+Which days off?	సెలవు రోజులు ఏవి?
+Two days a month	నెలకు రెండు రోజులు
+As agreed	మాట్లాడుకున్నట్టు
+Pay for a month	నెల జీతం
+Starts on	మొదలయ్యే తేదీ
+Someone who knows them	వారిని తెలిసినవారు
+How they know them	వారికి ఎలా తెలుసు
+No objection letter	నిరభ్యంతర పత్రం
+Filled in and signed by the one who agrees.	అంగీకరించేవారే దీన్ని నింపి సంతకం చేయాలి.
+Name of the one who agrees	అంగీకరించేవారి పేరు
+I have no objection to	దీనికి నాకు అభ్యంతరం లేదు
+Name of the person it is for	ఇది ఎవరి కోసమో వారి పేరు
+Where it will be shown	దీన్ని ఎక్కడ చూపుతారు
+Until	ఎప్పటి వరకు
+Conditions	షరతులు
+House hunting notes	ఇల్లు వెతుకులాట నోట్స్
+One form for each home you see.	చూసిన ప్రతి ఇంటికి ఒక ఫారం.
+Rent or price	అద్దె లేదా ధర
+Size and rooms	విస్తీర్ణం, గదులు
+Floor	అంతస్తు
+Bad	బాగాలేదు
+Light	వెలుతురు
+Air	గాలి
+Neighbours	ఇరుగుపొరుగు
+Shops near by	దగ్గర్లో దుకాణాలు
+Way to work	పనికి వెళ్లే దారి
+What must be repaired?	ఏం మరమ్మతు చేయాలి?
+Phone number of the owner or agent	యజమాని లేదా ఏజెంట్ ఫోన్ నంబర్
+What do we say?	మన నిర్ణయం?
+Take it	తీసుకుందాం
+See it again	మళ్లీ చూద్దాం
+Vehicle check	వాహనం తనిఖీ
+Before the day’s first drive.	రోజులో మొదటి ప్రయాణానికి ముందు.
+Driver	డ్రైవర్
+Kilometres now	ప్రస్తుత కిలోమీటర్లు
+Check	తనిఖీ చేయండి
+Horn	హారన్
+Mirrors	అద్దాలు
+Oil	ఆయిల్
+Seat belts	సీట్ బెల్టులు
+Papers in the vehicle	వాహనంలోని పత్రాలు
+Insurance	బీమా
+Pollution certificate	కాలుష్య ధృవపత్రం
+Permit	పర్మిట్
+Safe to drive?	నడపడానికి సురక్షితమేనా?
+Kitchen hygiene check	వంటగది పరిశుభ్రత తనిఖీ
+Clean and safe	శుభ్రం, సురక్షితం
+Floors	నేల
+Work tops	వంట గట్టు
+Cloths and sponges	తుడిచే బట్టలు, స్పాంజ్‌లు
+Hands and nails	చేతులు, గోళ్లు
+Hair covered	జుట్టు కప్పి ఉంది
+Bins closed	చెత్తబుట్టలు మూసి ఉన్నాయి
+No insects	పురుగులు లేవు
+Temperatures	ఉష్ణోగ్రతలు
+Fridge or freezer	ఫ్రిజ్ లేదా ఫ్రీజర్
+Degrees	డిగ్రీలు
+Food out of date	గడువు దాటిన ఆహారం
+What was thrown away?	ఏం పారేశారు?
+To do	చేయాల్సినవి
+Building site safety	నిర్మాణ స్థలం భద్రత
+Site	సైట్
+How many workers?	ఎంతమంది కార్మికులు?
+Helmets	హెల్మెట్లు
+Shoes	బూట్లు
+Safety belts	సేఫ్టీ బెల్టులు
+Ladders	నిచ్చెనలు
+Scaffolding	పరంజా
+Wires covered	వైర్లు కప్పి ఉన్నాయి
+Drinking water	తాగునీరు
+Anything dangerous?	ఏదైనా ప్రమాదకరంగా ఉందా?
+Work was stopped	పని ఆపేశారు
+Fire safety check	అగ్ని భద్రత తనిఖీ
+Building	భవనం
+Extinguishers	అగ్నిమాపక యంత్రాలు
+Number	నంబర్
+Good until	ఎప్పటి వరకు పనిచేస్తుంది
+Exits open	బయటకు వెళ్లే దారులు తెరిచి ఉన్నాయి
+Exit signs lit	ఎగ్జిట్ బోర్డులు వెలుగుతున్నాయి
+Alarm works	అలారం పనిచేస్తోంది
+Hoses in place	హోస్ పైపులు వాటి చోట ఉన్నాయి
+Stairs clear	మెట్లు ఖాళీగా ఉన్నాయి
+Last fire drill	చివరి ఫైర్ డ్రిల్
+How many minutes did it take to get out?	బయటకు రావడానికి ఎన్ని నిమిషాలు పట్టింది?
+To put right	సరిచేయాల్సినవి
+Cleaning log	శుభ్రత రిజిస్టర్
+What was cleaned	ఏమేం శుభ్రం చేశారు
+At what time	ఎన్ని గంటలకు
+By whom	ఎవరు చేశారు
+Things running out	అయిపోతున్న వస్తువులు
+Soap	సబ్బు
+Paper	టిష్యూ పేపర్
+Phenyl	ఫినాయిల్
+Bags	సంచులు
+Gloves	గ్లవ్స్
+Anything broken?	ఏదైనా పగిలిందా?
+Machine service record	యంత్రం సర్వీస్ రికార్డ్
+Machine	యంత్రం
+Where does it stand?	ఇది ఎక్కడ ఉంది?
+Done by	చేసినవారు
+Parts changed	మార్చిన భాగాలు
+Hours run	నడిచిన గంటలు
+Works well now?	ఇప్పుడు బాగా పనిచేస్తోందా?
+Next service	తర్వాతి సర్వీస్
+Quality check	నాణ్యత తనిఖీ
+Batch number	బ్యాచ్ నంబర్
+How many were checked?	ఎన్ని తనిఖీ చేశారు?
+How many were good?	ఎన్ని బాగున్నాయి?
+How many were not good?	ఎన్ని బాగాలేవు?
+Scratches	గీతలు
+Label	లేబుల్
+Packing	ప్యాకింగ్
+Send it out?	దీన్ని పంపాలా?
+After repair	మరమ్మతు తర్వాత
+Work handed over	పని అప్పగింత
+When a job is finished.	పని పూర్తయినప్పుడు.
+Customer	కస్టమర్
+Date finished	పూర్తయిన తేదీ
+Finished	పూర్తయింది
+Are you happy with it?	మీకు ఇది సంతృప్తిగా ఉందా?
+What is still open?	ఇంకా ఏం మిగిలి ఉంది?
+Finished by	పూర్తి చేసినవారు
+Papers and keys given	ఇచ్చిన పత్రాలు, తాళాలు
+Warranty card	వారంటీ కార్డ్
+Manual	మాన్యువల్
+How did we do?	మా పని ఎలా ఉంది?
+Traveller details	ప్రయాణికుల వివరాలు
+Full name as on the ID	గుర్తింపు కార్డులో ఉన్న పూర్తి పేరు
+Seat	సీటు
+Window	కిటికీ
+Aisle	నడవ
+Single	సింగిల్
+Double	డబుల్
+Shared	షేరింగ్
+Any illness or medicine?	ఏదైనా జబ్బు లేదా మందులు ఉన్నాయా?
+Work travel request	పని ప్రయాణ అభ్యర్థన
+Where to?	ఎక్కడికి?
+How?	ఎలా?
+What will it cost?	ఎంత ఖర్చవుతుంది?
+Advance needed	కావాల్సిన అడ్వాన్స్
+Agreed	అంగీకరించారు
+Guest registration	అతిథి నమోదు
+For hotels, hostels and home stays.	హోటళ్లు, హాస్టళ్లు, హోమ్ స్టేల కోసం.
+From which country?	ఏ దేశం నుంచి?
+Going to	ఎక్కడికి వెళ్తున్నారు
+Arrival	రాక
+Leaving	బయలుదేరేది
+Room number	గది నంబర్
+Taxi or bus booking	టాక్సీ లేదా బస్సు బుకింగ్
+From where?	ఎక్కడి నుంచి?
+To where?	ఎక్కడి వరకు?
+Pick-up time	పికప్ సమయం
+One way or both?	వెళ్లడానికేనా, రానుపోనూనా?
+One way	వెళ్లడానికే
+Both ways	రానుపోనూ
+Date back	తిరిగి వచ్చే తేదీ
+Kind of vehicle	వాహనం రకం
+Small car	చిన్న కారు
+Big car	పెద్ద కారు
+Tempo	టెంపో
+Stops on the way	దారిలో ఆగాల్సిన చోట్లు
+Packing list	ప్యాకింగ్ జాబితా
+Where are you going?	మీరు ఎక్కడికి వెళ్తున్నారు?
+Tickets	టికెట్లు
+ID	గుర్తింపు కార్డు
+Hotel booking	హోటల్ బుకింగ్
+Money and cards	డబ్బు, కార్డులు
+Clothes	బట్టలు
+Day clothes	పగటి దుస్తులు
+Night clothes	రాత్రి దుస్తులు
+Warm clothes	వెచ్చని బట్టలు
+Rain coat	రెయిన్‌కోట్
+Swimwear	ఈత దుస్తులు
+Toothbrush	టూత్‌బ్రష్
+Towel	తువ్వాలు
+Comb	దువ్వెన
+Sun cream	సన్‌స్క్రీన్
+Machines	పరికరాలు
+Power bank	పవర్ బ్యాంక్
+Camera	కెమెరా
+Headphones	హెడ్‌ఫోన్స్
+Before leaving	బయలుదేరే ముందు
+Gas off	గ్యాస్ ఆపాలి
+Water off	నీళ్లు ఆపాలి
+Windows shut	కిటికీలు మూయాలి
+Plants watered	మొక్కలకు నీళ్లు పోయాలి
+Keys with a neighbour	తాళాలు పక్కింటివారికి ఇవ్వాలి
+Driver’s trip sheet	డ్రైవర్ ట్రిప్ షీట్
+Trips	ట్రిప్పులు
+Start km	మొదటి కి.మీ.
+End km	చివరి కి.మీ.
+Diesel or petrol	డీజిల్ లేదా పెట్రోల్
+Litres	లీటర్లు
+Price for a litre	లీటర్ ధర
+Tolls and parking	టోల్, పార్కింగ్
+Any trouble on the way?	దారిలో ఏదైనా ఇబ్బంది వచ్చిందా?
+Loan request	అప్పు అభ్యర్థన
+For a group, a society or a friend.	బృందం, సొసైటీ లేదా స్నేహితుల కోసం.
+Two years	రెండు సంవత్సరాలు
+How much each month?	నెలకు ఎంత?
+Income for a month	నెల ఆదాయం
+Other loans	ఇతర అప్పులు
+From whom	ఎవరి దగ్గర
+Who stands for you?	మీకు హామీ ఎవరు ఇస్తారు?
+Money received	డబ్బు అందింది
+Receipt number	రసీదు నంబర్
+Received from	ఎవరి నుంచి అందింది
+In words	అక్షరాల్లో
+What for?	దేనికి?
+Cheque	చెక్కు
+Cheque or transaction number	చెక్కు లేదా లావాదేవీ నంబర్
+Savings group entry	పొదుపు బృందం చేరిక
+Name of the group	బృందం పేరు
+For how many months?	ఎన్ని నెలలకు?
+Money comes to	మొత్తం డబ్బు
+Person to get it if something happens	ఏదైనా జరిగితే డబ్బు అందుకోవాల్సినవారు
+I will pay on time each month	ప్రతి నెలా సమయానికి చెల్లిస్తాను
+Petty cash	చిల్లర ఖర్చులు
+Kept by	ఎవరి దగ్గర
+Money at the start	మొదట ఉన్న డబ్బు
+Money spent	ఖర్చు చేసిన డబ్బు
+Money left	మిగిలిన డబ్బు
+Money for a project	ప్రాజెక్ట్ కోసం డబ్బు
+Name of the project	ప్రాజెక్ట్ పేరు
+Who asks?	ఎవరు అడుగుతున్నారు?
+What do we have already?	మన దగ్గర ఇప్పటికే ఏం ఉంది?
+What we need	మనకు కావాల్సినవి
+Start	మొదలు
+End	ముగింపు
+What happens if we do not do it?	ఇది చేయకపోతే ఏమవుతుంది?
+Damage claim notes	నష్టం క్లెయిమ్ నోట్స్
+For your own papers. The company will have its own form.	ఇది మీ సొంత రికార్డు కోసం. కంపెనీకి దాని సొంత ఫారం ఉంటుంది.
+Policy number	పాలసీ నంబర్
+Phone number of the company	కంపెనీ ఫోన్ నంబర్
+What was damaged?	ఏవి పాడయ్యాయి?
+What is it worth?	దాని విలువ ఎంత?
+Year bought	కొన్న సంవత్సరం
+Told the police?	పోలీసులకు చెప్పారా?
+Number of the police report	పోలీసు రిపోర్ట్ నంబర్
+Donation	విరాళం
+Thank you. Every rupee helps.	ధన్యవాదాలు. ప్రతి రూపాయి ఉపయోగపడుతుంది.
+Where it is needed most	ఎక్కువ అవసరం ఉన్న చోట
+Every year	ప్రతి సంవత్సరం
+How will you give it?	ఎలా ఇస్తారు?
+Address, if you want a receipt	రసీదు కావాలంటే చిరునామా
+Do not show my name	నా పేరు చూపవద్దు
+Sports team	క్రీడా జట్టు
+Name of the player	క్రీడాకారుల పేరు
+Which sport?	ఏ ఆట?
+Cricket	క్రికెట్
+Football	ఫుట్‌బాల్
+Kabaddi	కబడ్డీ
+Badminton	బ్యాడ్మింటన్
+Volleyball	వాలీబాల్
+Kho-kho	ఖో-ఖో
+Where do you play?	ఏ స్థానంలో ఆడతారు?
+Size of the shirt	షర్ట్ సైజు
+S	S
+M	M
+L	L
+XL	XL
+XXL	XXL
+Number you would like	మీకు కావాల్సిన నంబర్
+Hurt before?	ఇంతకు ముందు గాయాలయ్యాయా?
+Name of the parent, if under 18	వయసు 18 లోపు అయితే తల్లి లేదా తండ్రి పేరు
+I know that sport can hurt, and I play at my own risk	ఆటలో గాయాలు కావచ్చని నాకు తెలుసు, నా సొంత బాధ్యతతో ఆడుతున్నాను
+Tournament team entry	టోర్నమెంట్ జట్టు ప్రవేశం
+Name of the team	జట్టు పేరు
+Captain	కెప్టెన్
+Players	ఆటగాళ్లు
+Shirt number	షర్ట్ నంబర్
+Coach	కోచ్
+Colour of the shirt	షర్ట్ రంగు
+Entry fee	ప్రవేశ రుసుము
+We will keep to the rules	మేము నియమాలు పాటిస్తాము
+Signature of the captain	కెప్టెన్ సంతకం
+Seva or annadanam	సేవ లేదా అన్నదానం
+Which seva?	ఏ సేవ?
+Archana	అర్చన
+Abhishekam	అభిషేకం
+Annadanam	అన్నదానం
+Special pooja	ప్రత్యేక పూజ
+Flowers	పూలు
+In whose name?	ఎవరి పేరు మీద?
+Gotra	గోత్రం
+For how many people?	ఎంతమందికి?
+Will you be there?	మీరు అక్కడికి వస్తారా?
+Address for the prasadam	ప్రసాదం పంపాల్సిన చిరునామా
+Petition	వినతి పత్రం
+Read what we ask for, then sign.	మా కోరిక చదివి, తర్వాత సంతకం చేయండి.
+Write here what you ask for, whom you ask, and why.	ఏం కోరుతున్నారు, ఎవరిని కోరుతున్నారు, ఎందుకు అనేది ఇక్కడ రాయండి.
+I agree with this	దీనితో ఏకీభవిస్తున్నాను
+Village or area	ఊరు లేదా ప్రాంతం
+Why does it matter to you?	ఇది మీకు ఎందుకు ముఖ్యం?
+Adopt a pet	పెంపుడు జంతువు దత్తత
+Which animal?	ఏ జంతువు?
+Dog	కుక్క
+Cat	పిల్లి
+Bird	పక్షి
+Rabbit	కుందేలు
+Flat	ఫ్లాట్
+House with a garden	తోట ఉన్న ఇల్లు
+Is it your own home?	ఇది మీ సొంత ఇల్లేనా?
+Own	సొంతం
+Rented and pets are allowed	అద్దెది, జంతువులకు అనుమతి ఉంది
+Rented and I must ask	అద్దెది, అడగాలి
+Who lives there?	అక్కడ ఎవరెవరు ఉంటారు?
+Any pets now?	ఇప్పుడు పెంపుడు జంతువులు ఉన్నాయా?
+How many hours will it be alone?	అది ఎన్ని గంటలు ఒంటరిగా ఉంటుంది?
+Who looks after it when you travel?	మీరు ఊరికి వెళ్తే దాన్ని ఎవరు చూసుకుంటారు?
+Why do you want a pet?	మీకు పెంపుడు జంతువు ఎందుకు కావాలి?
+I will care for it all its life	దాన్ని జీవితాంతం జాగ్రత్తగా చూసుకుంటాను
+Ask for help	సాయం అడగండి
+Only the people who help will see this.	సాయం చేసేవారు మాత్రమే దీన్ని చూస్తారు.
+Where do you live?	మీరు ఎక్కడ ఉంటారు?
+How many people are at home?	ఇంట్లో ఎంతమంది ఉన్నారు?
+Children under 5	5 ఏళ్లలోపు పిల్లలు
+A place to stay	ఉండటానికి చోటు
+School fees	పాఠశాల ఫీజు
+Someone to talk to	మాట్లాడటానికి ఒకరు
+This month	ఈ నెల
+Who else is helping?	ఇంకా ఎవరు సాయం చేస్తున్నారు?
+You may tell others who can help	సాయం చేయగల ఇతరులకు చెప్పవచ్చు
+Join our club	మా క్లబ్‌లో చేరండి
+Which club?	ఏ క్లబ్?
+Walking	నడక
+Chess	చదరంగం
+Photography	ఫోటోగ్రఫీ
+How good are you at it?	దీనిలో మీకు ఎంత వచ్చు?
+New to it	ఇప్పుడే మొదలు
+Which day suits you?	మీకు ఏ రోజు వీలు?
+What can you teach others?	ఇతరులకు మీరు ఏం నేర్పగలరు?
+You may add me to the group chat	నన్ను గ్రూప్ చాట్‌లో చేర్చవచ్చు
+Vote	ఓటు
+One vote for each person.	ఒక్కొక్కరికి ఒక ఓటు.
+Name or flat number	పేరు లేదా ఫ్లాట్ నంబర్
+Whom do you choose?	మీరు ఎవరిని ఎంచుకుంటారు?
+First person	మొదటి వ్యక్తి
+Second person	రెండో వ్యక్తి
+Third person	మూడో వ్యక్తి
+None of them	వీరిలో ఎవరూ కాదు
+Do you agree with the plan?	ఈ ప్రణాళికకు మీరు అంగీకరిస్తారా?
+I do not mind	ఏదైనా పర్వాలేదు
+Anything to say?	ఏమైనా చెప్పాలా?
+Pick a date	తేదీ ఎంచుకోండి
+Tick every day that suits you.	మీకు వీలైన ప్రతి రోజుకు టిక్ పెట్టండి.
+Which days suit you?	మీకు ఏయే రోజులు వీలు?
+Friday evening	శుక్రవారం సాయంత్రం
+Saturday morning	శనివారం ఉదయం
+Saturday evening	శనివారం సాయంత్రం
+Sunday morning	ఆదివారం ఉదయం
+Sunday evening	ఆదివారం సాయంత్రం
+At my place	మా ఇంట్లో
+Outside	బయట
+How many will come with you?	మీతో పాటు ఎంతమంది వస్తారు?
+How is work?	పని ఎలా ఉంది?
+No names. We want to know how it really is.	పేర్లు వద్దు. నిజంగా ఎలా ఉందో తెలుసుకోవాలనుకుంటున్నాము.
+How long have you been here?	ఇక్కడ ఎంత కాలంగా ఉన్నారు?
+Less than a year	ఏడాది కంటే తక్కువ
+1 to 3 years	1 నుంచి 3 ఏళ్లు
+3 to 5 years	3 నుంచి 5 ఏళ్లు
+How do you feel about these?	వీటి గురించి మీకు ఏమనిపిస్తుంది?
+Partly	కొంతవరకు
+My work is useful	నా పని ఉపయోగకరమైనది
+I know what to do	ఏం చేయాలో నాకు తెలుసు
+My manager listens	నా మేనేజర్ నా మాట వింటారు
+My team helps	నా జట్టు సాయపడుతుంది
+I am paid fairly	నాకు న్యాయమైన జీతం అందుతుంది
+I can go home on time	సమయానికి ఇంటికి వెళ్లగలను
+Would you tell a friend to work here?	ఇక్కడ పనిచేయమని స్నేహితుడికి చెబుతారా?
+Surely	తప్పకుండా
+What is the best thing here?	ఇక్కడ అన్నిటికంటే మంచి విషయం ఏమిటి?
+What one thing should change?	ఏ ఒక్కటి మారాలి?
+Would you buy this?	మీరు దీన్ని కొంటారా?
+Say here what the product is and show a picture of it.	ఉత్పత్తి ఏమిటో ఇక్కడ చెప్పి, దాని ఫోటో చూపండి.
+Would you use it?	మీరు దీన్ని వాడతారా?
+Now and then	అప్పుడప్పుడు
+What is a fair price?	న్యాయమైన ధర ఎంత?
+Too much money would be	ఎంతైతే చాలా ఎక్కువ
+What do you use now?	ఇప్పుడు ఏం వాడుతున్నారు?
+What do you like about it?	దానిలో మీకు ఏం నచ్చింది?
+What do you not like?	మీకు ఏం నచ్చలేదు?
+Restaurant feedback	రెస్టారెంట్ అభిప్రాయం
+Thank you for eating with us.	మా దగ్గర భోజనం చేసినందుకు ధన్యవాదాలు.
+Table or bill number	టేబుల్ లేదా బిల్లు నంబర్
+What did you eat?	మీరు ఏం తిన్నారు?
+Taste	రుచి
+Hot and fresh	వేడిగా, తాజాగా
+Did you wait too long?	ఎక్కువసేపు ఎదురుచూశారా?
+What should we add to the menu?	మెనూలో ఏం చేర్చాలి?
+Birthday, for a surprise	పుట్టినరోజు, సర్‌ప్రైజ్ కోసం
+House-to-house survey	ఇంటింటి సర్వే
+House number	ఇంటి నంబర్
+Name of the head of the family	కుటుంబ పెద్ద పేరు
+People in the house	ఇంట్లోని వ్యక్తులు
+Studies or work	చదువు లేదా పని
+Kind of house	ఇంటి రకం
+Brick	పక్కా
+Part brick	సగం పక్కా
+Mud	మట్టి ఇల్లు
+Rented	అద్దె
+What is there?	ఏ సౌకర్యాలు ఉన్నాయి?
+Tap water	కుళాయి నీరు
+Toilet	మరుగుదొడ్డి
+Gas	గ్యాస్
+Road	రోడ్డు
+Where does the water come from?	నీరు ఎక్కడి నుంచి వస్తుంది?
+Tap	కుళాయి
+Well	బావి
+Hand pump	చేతి పంపు
+Tanker	ట్యాంకర్
+Children not going to school	బడికి వెళ్లని పిల్లలు
+What is needed most?	ఎక్కువగా ఏం అవసరం?
+Asked by	అడిగినవారు
+Website or app feedback	వెబ్‌సైట్ లేదా యాప్ అభిప్రాయం
+What did you come here to do?	ఇక్కడికి ఏం చేయడానికి వచ్చారు?
+Did you manage it?	ఆ పని చేయగలిగారా?
+What got in the way?	ఏది అడ్డు వచ్చింది?
+How easy was it?	ఎంత సులభంగా ఉంది?
+Very hard	చాలా కష్టం
+Very easy	చాలా సులభం
+What did you use?	దేనిలో తెరిచారు?
+Tablet	టాబ్లెట్
+Picture of the problem	సమస్య చిత్రం
+Email address, if we may write back	ఈమెయిల్ చిరునామా, మేము జవాబు రాయవచ్చంటే
+Emergency card	అత్యవసర కార్డ్
+Keep one at home and one in your bag.	ఒకటి ఇంట్లో, ఒకటి మీ బ్యాగ్‌లో ఉంచండి.
+People to call	ఫోన్ చేయాల్సినవారు
+Doctor and phone number	డాక్టర్, ఫోన్ నంబర్
+Hospital near by	దగ్గర్లోని ఆసుపత్రి
+Notes for the baby-sitter	పిల్లలను చూసుకునేవారికి నోట్స్
+Names and ages of the children	పిల్లల పేర్లు, వయసులు
+Where we are	మేము ఎక్కడ ఉంటాము
+Back at	ఎప్పుడు తిరిగి వస్తాము
+What they may eat	వారు ఏం తినవచ్చు
+What they must not eat	వారు ఏం తినకూడదు
+Bed time	నిద్రపోయే సమయం
+How they like to go to sleep	వారిని ఎలా నిద్రపుచ్చాలి
+May they watch TV?	వారు టీవీ చూడవచ్చా?
+House rules	ఇంటి నియమాలు
+Notes for the pet-sitter	పెంపుడు జంతువును చూసుకునేవారికి నోట్స్
+Name of the pet	పెంపుడు జంతువు పేరు
+Kind and age	జాతి, వయసు
+Walks	నడకకు తీసుకెళ్లడం
+Likes	ఇష్టమైనవి
+Is afraid of	భయపడేవి
+Vet and phone number	పశువైద్యులు, ఫోన్ నంబర్
+If something happens, you may take it to the vet	ఏదైనా జరిగితే పశువైద్యుల దగ్గరికి తీసుకెళ్లవచ్చు
+Family details	కుటుంబ వివరాలు
+All in one place, for school, office and doctor.	పాఠశాల, ఆఫీస్, డాక్టర్ కోసం అన్నీ ఒకే చోట.
+Papers and where they are kept	పత్రాలు, అవి ఉన్న చోటు
+Things to pay each month	ప్రతి నెలా చెల్లించాల్సినవి
+Marriage details	వివాహ వివరాలు
+Time of birth	పుట్టిన సమయం
+Place of birth	పుట్టిన స్థలం
+Height	ఎత్తు
+Religion and community	మతం, సామాజిక వర్గం
+Star and rasi	నక్షత్రం, రాశి
+Income in a year	వార్షిక ఆదాయం
+Father’s name and work	తండ్రి పేరు, వృత్తి
+Mother’s name and work	తల్లి పేరు, వృత్తి
+Brothers and sisters	అన్నదమ్ములు, అక్కచెల్లెళ్లు
+Married	వివాహితులు
+About me	నా గురించి
+Whom we are looking for	మేము ఎలాంటివారి కోసం చూస్తున్నాము
+Money at home this month	ఈ నెల ఇంటి డబ్బు
+Money that came in	వచ్చిన డబ్బు
+From where	ఎక్కడి నుంచి
+Home	ఇల్లు
+Fun	వినోదం
+Left at the end	చివరికి మిగిలినది
+What can we save next month?	వచ్చే నెల ఏం పొదుపు చేయగలం?
+Notes for a will	వీలునామా కోసం నోట్స్
+Only notes to take to a lawyer. This is not a will.	ఇవి న్యాయవాది దగ్గరికి తీసుకెళ్లే నోట్స్ మాత్రమే. ఇది వీలునామా కాదు.
+What I own	నాకు ఉన్న ఆస్తులు
+About how much	సుమారు ఎంత
+What I owe	నేను ఇవ్వాల్సిన అప్పులు
+To whom	ఎవరికి
+Who gets what	ఎవరికి ఏది
+Who should see to it?	దీన్ని ఎవరు చూసుకోవాలి?
+Who looks after the children?	పిల్లలను ఎవరు చూసుకోవాలి?
+Questions for the lawyer	న్యాయవాదిని అడగాల్సిన ప్రశ్నలు

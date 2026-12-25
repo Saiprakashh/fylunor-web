@@ -77,6 +77,8 @@
 .fq-starts svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
 .fq-acts { width: 100%; }
 
+.fq-starts :lang(hi), .fq-starts :lang(te) { line-height: 1.4; }
+
 /* how it looks */
 .fq-sws { display: grid; margin-top: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); }
 .fq-sw { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 11px var(--s4); text-align: left; font-size: var(--fs-sm); font-weight: 620; }
