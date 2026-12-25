@@ -56,7 +56,12 @@ ToolKit.add({
   },
 
   'pdf-bookmarks': {
-    title: 'Bookmarks', sub: 'The list beside a PDF that jumps to its parts.', takes: 'pdf', sample: 1, go: 'Save the bookmarks',
+    title: 'Bookmarks', sub: 'The list beside a PDF that jumps to its parts.', takes: 'pdf', sample: 1, go: 'Save the bookmarks', each: true, autoGo: 'Make the bookmarks',
+    autoFields: () => [{ id: 'keep', type: 'switch', label: 'Leave files that have bookmarks', hint: 'Only those without any are looked through', value: true }, { id: 'front', type: 'switch', label: 'Also make a page of contents at the front', hint: 'With page numbers. A tap on a line goes to its page' }, { type: 'note', label: 'The headings are found by how they look: larger or bolder than the rest, on a line of their own.' }],
+    async auto(f, v, ctx) {
+      const job = ToolKit.job, had = PdfDraw.outline(f.doc); job.had = had.length; if (had.length && v.keep && !v.front) return { files: [], note: 'It has bookmarks already.' };
+      job.list = had.length && v.keep ? had : await PdfHeads.find(f, t => ctx.say(t, .4)); return job.list.length ? this.run([f], v, ctx) : { files: [], note: 'No headings could be told apart from the rest of the words.' };
+    },
     prepare(job) { job.list ||= PdfDraw.outline(job.files[0].doc); job.had ??= job.list.length; },
     fields: [{ type: 'html', html: job => ToolKit.T['pdf-bookmarks'].rows(job) }, { id: 'front', type: 'switch', label: 'Also make a page of contents at the front', hint: 'With page numbers. A tap on a line goes to its page' }],
     rows(job) {

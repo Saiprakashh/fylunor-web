@@ -343,7 +343,7 @@ ToolKit.add({
   },
 
   'pdf-pictures': {
-    title: 'Take out pictures', sub: 'The photos and logos in a PDF, each as its own file.', takes: 'pdf', sample: 1, go: 'Take them out', slow: 'Looking for pictures',
+    title: 'Take out pictures', sub: 'The photos and logos in a PDF, each as its own file.', takes: 'pdf', sample: 1, go: 'Take them out', slow: 'Looking for pictures', each: true,
     async prepare(job) { const f = job.files[0]; f.pics = await PdfPics.list(f); job.off = new Set(); if (!job.v.min && !f.pics.some(q => Math.max(q.w, q.h) >= 100)) job.v.min = '0'; },
     fields: job => [
       ...(job.files[0].pics.some(q => Math.max(q.w, q.h) < 100) && job.files[0].pics.some(q => Math.max(q.w, q.h) >= 100) ? [{ id: 'min', type: 'pick', label: 'Small ones', options: [[100, 'Leave out under 100 dots'], [0, 'Show all']] }] : []),

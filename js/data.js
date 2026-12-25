@@ -124,6 +124,7 @@ const TOOL_CATEGORIES = [
       { id: 'pdf-clean',    label: 'Clean a scan', icon: 'i-sparkle', find: 'straighten deskew white background punch holes' },
       { id: 'pdf-find',     label: 'Find in many PDFs', icon: 'i-search', find: 'search all files words collect pages' },
       { id: 'pdf-many',     label: 'Fill for many', icon: 'i-rows', find: 'bulk form spreadsheet excel list everyone' },
+      { id: 'pdf-steps',    label: 'Several jobs at once', icon: 'i-todo', find: 'batch automate action chain list many files workflow steps together bulk' },
       { id: 'pdf-form',     label: 'Make a form', icon: 'i-select', find: 'fillable fields boxes create' }
     ]
   },
@@ -845,7 +846,7 @@ const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
   'pdf-markup': 'Type, draw, highlight and add photos',
   'pdf-to-doc': 'Words, tables and pictures you can edit', 'pdf-to-sheet': 'Tables with real numbers and dates',
-  'pdf-notes': 'Everything marked or written on it', 'scan-table': 'A photo of a table, as cells you can edit',
+  'pdf-notes': 'Everything marked or written on it', 'pdf-steps': 'One list of jobs, done to every PDF you choose', 'scan-table': 'A photo of a table, as cells you can edit',
   'sheet-new': 'Empty, or from a ready template'
 };
 

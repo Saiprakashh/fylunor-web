@@ -168,7 +168,13 @@ const PageKit = {
    */
   finder(title, sub, { options, ask, look, find, word }) {
     return {
-      title, sub, takes: 'pdf', sample: 0, one: true,
+      title, sub, takes: 'pdf', sample: 0, one: true, each: true, autoGo: 'Find and remove them',
+      autoFields: () => [{ id: 'how', type: 'pick', label: ask, options }],
+      async auto(f, v, { say }) {
+        const seen = [], pdf = await PdfView.open(f.bytes.slice()); try { for (let i = 0; i < f.pages; i++) { if (i % 3 === 0) await say(`Page ${i + 1} of ${f.pages}`, i / f.pages); seen.push(await look(pdf, i)); } } finally { PdfView.close(pdf); }
+        const gone = new Set(find(seen, v.how).map(x => x.i)); if (!gone.size) return { files: [], note: `No ${word} pages were found.` }; if (gone.size === f.pages) return { files: [], note: `Every page looks ${word}, so nothing was taken out.` };
+        return { files: [PdfDraw.pdf(await PdfMark.arrange(f.bytes, seen.flatMap((_, i) => gone.has(i) ? [] : [{ from: i }])), PdfDraw.name(f, `without ${word} pages`))], note: `${PdfJobs.s(gone.size, `${word} page`)} taken out: ${PdfJobs.span([...gone].map(i => i + 1))}.` };
+      },
       own(job) {
         const b = PdfBoard.start(job), v = job.v; v.how ||= options[0][0]; b.chose = () => this.bar(job);
         ToolKit.show(`${ToolKit.head(title, `${job.files[0].name} · ${PdfJobs.s(job.files[0].pages, 'page')}`)}
@@ -196,7 +202,7 @@ const PageKit = {
    ========================================================= */
 ToolKit.add({
   'pdf-crop': {
-    title: 'Crop pages', sub: 'Cut away the edges, on one page or on all.', takes: 'pdf', sample: 1, go: 'Crop',
+    title: 'Crop pages', sub: 'Cut away the edges, on one page or on all.', takes: 'pdf', each: true, sample: 1, go: 'Crop',
     fields: job => [
       { id: 'how', type: 'pick', label: 'How', options: [['drag', 'By hand'], ['auto', 'White edges'], ['mm', 'In millimetres'], ...(ToolKit.T['pdf-crop'].cut(job) ? [['back', 'Undo a crop']] : [])], hint: v => ({ drag: 'Drag the corners to what should stay.', auto: 'The empty edges are found and cut.', mm: 'How much to cut from each side.', back: 'Brings back what an earlier crop hid.' }[v.how]) },
       { id: 'same', type: 'switch', label: 'The same cut on every page', hint: 'So the pages do not jump about while reading', value: true, when: v => v.how === 'auto' }, PageKit.range('gap', 'Space to leave around', 4, 30, { when: v => v.how === 'auto' }),
@@ -242,7 +248,13 @@ ToolKit.add({
   },
 
   'pdf-turn': {
-    title: 'Turn pages', sub: 'Pages that came out sideways or upside down.', takes: 'pdf', sample: 0, one: true,
+    title: 'Turn pages', sub: 'Pages that came out sideways or upside down.', takes: 'pdf', sample: 0, one: true, each: true, autoGo: 'Turn them',
+    autoFields: job => [{ id: 'how', type: 'pick', label: 'Turn', options: [['find', 'The wrong ones, so all can be read'], ['90', 'Right'], ['270', 'Left'], ['180', 'Half turn']], hint: v => v.how === 'find' || !v.how ? 'Each page is read to see which way up it is. A page that cannot be told is left as it is.' : '' }, ...PdfDraw.WHICH.map(x => ({ ...x, when: v => v.how !== 'find' && (!x.when || x.when(v)) }))],
+    async auto(f, v, { say }) {
+      const turn = new Map(), unsure = []; if (v.how === 'find') { const pdf = await PdfView.open(f.bytes.slice()); try { for (let i = 0; i < f.pages; i++) { await say(`Reading page ${i + 1} of ${f.pages}`, i / f.pages); const t = await PageKit.upright(pdf, i); if (t === null) unsure.push(i + 1); else if (t) turn.set(i, t); } } finally { PdfView.close(pdf); } } else for (const i of PdfDraw.which(v, f.pages)) turn.set(i, +v.how);
+      const more = unsure.length ? ` Not sure about ${PdfJobs.span(unsure)}: check by eye.` : ''; if (!turn.size) return { files: [], note: `Every page that could be read is the right way up.${more}` };
+      return { files: [PdfDraw.pdf(await PdfMark.arrange(f.bytes, Array.from({ length: f.pages }, (_, i) => ({ from: i, turn: turn.get(i) || 0 }))), PdfDraw.name(f, 'turned'))], note: `Turned ${PdfJobs.span([...turn.keys()].map(i => i + 1))}.${more}` };
+    },
     own(job) {
       const b = PdfBoard.start(job); b.chose = () => this.bar(job); const [f] = job.files; job.shape ||= f.doc.getPages().map(p => { const { w, h } = PdfMark.view(p); return w > h; }); const both = job.shape.some(x => x !== job.shape[0]);
       ToolKit.show(`${ToolKit.head(this.title, `${f.name} · ${PdfJobs.s(f.pages, 'page')}`)}
@@ -268,7 +280,7 @@ ToolKit.add({
   },
 
   'pdf-straight': {
-    title: 'Straighten pages', sub: 'For scans that came out a little crooked.', takes: 'pdf', sample: 1, go: 'Straighten',
+    title: 'Straighten pages', sub: 'For scans that came out a little crooked.', takes: 'pdf', each: true, sample: 1, go: 'Straighten',
     fields: [{ id: 'how', type: 'pick', label: 'How', options: [['auto', 'Find the tilt for me'], ['hand', 'By hand']], hint: v => v.how === 'auto' ? 'Each page is looked at by itself, and turned only as much as it needs.' : 'Turn it until the words follow the lines.' }, { id: 'deg', type: 'range', label: 'Turn by', min: -15, max: 15, step: .1, value: 0, say: n => `${n > 0 ? '+' : ''}${(+n).toFixed(1)}°`, when: v => v.how === 'hand' }, ...PdfDraw.WHICH],
     views: job => job.files[0].pages, named: job => PageKit.named(job, job.v.how === 'auto' && job.lean !== undefined ? job.lean ? `turned ${Math.abs(job.lean).toFixed(1)}°` : 'already straight' : ''),
     async lean(job, i) { job.leans ||= []; return job.leans[i] ??= PageKit.tilt(await PageKit.page(job, i, 620)); },
@@ -284,7 +296,7 @@ ToolKit.add({
   },
 
   'pdf-size': {
-    title: 'Page size', sub: 'Make every page the same size.', takes: 'pdf', sample: 1,
+    title: 'Page size', sub: 'Make every page the same size.', takes: 'pdf', each: true, sample: 1,
     fields: job => [{ type: 'html', html: job => PageKit.tell(esc(ToolKit.T['pdf-size'].now(job))) }, { id: 'paper', type: 'pick', label: 'Size', options: [...PageKit.PAPER, ...(ToolKit.T['pdf-size'].kinds(job.files[0]).length > 1 ? [['big', 'The largest page'], ['first', 'Like page 1']] : []), ['own', 'My size']] }, PageKit.mm('own_w', 'Width, mm', 210, { min: 20, max: 5000, when: v => v.paper === 'own' }), PageKit.mm('own_h', 'Height, mm', 297, { min: 20, max: 5000, when: v => v.paper === 'own' }),
       { id: 'way', type: 'pick', label: 'Which way up', options: [['', 'As each page is'], ['p', 'Upright'], ['l', 'Sideways']], when: v => v.paper !== 'own' }, { id: 'fit', type: 'pick', label: 'How it fits', options: [['fit', 'Show the whole page'], ['fill', 'Fill the paper'], ['real', 'Same size, new paper']], hint: v => v.fit === 'fill' ? 'A little of two edges may be cut.' : v.fit === 'real' ? 'What is on the page is not made larger or smaller.' : '' }, { id: 'at', type: 'pick', label: 'Where on the paper', options: [['', 'In the middle'], ['top', 'At the top']], when: v => v.fit !== 'fill' }, PageKit.range('edge', 'White edge', 0, 30, { when: v => v.fit === 'fit' }), ...PdfDraw.WHICH],
     kinds(f) { if (f.kinds) return f.kinds; const m = new Map(); for (const p of f.doc.getPages()) { const { w, h } = PdfMark.view(p), k = `${Math.round(w)}x${Math.round(h)}`, o = m.get(k) || { w, h, n: 0 }; o.n++; m.set(k, o); } return f.kinds = [...m.values()].sort((a, b) => b.n - a.n); },
@@ -307,7 +319,7 @@ ToolKit.add({
   },
 
   'pdf-margin': {
-    title: 'Add margins', sub: 'Room for binding, punched holes or your own notes.', takes: 'pdf', sample: 1, go: 'Add the margin',
+    title: 'Add margins', sub: 'Room for binding, punched holes or your own notes.', takes: 'pdf', each: true, sample: 1, go: 'Add the margin',
     fields: [{ id: 'what', type: 'pick', label: 'What for', options: [['bind', 'Binding or holes'], ['notes', 'Writing notes'], ['all', 'All round'], ['own', 'Each side']] },
       { id: 'side', type: 'pick', label: 'Which side', options: [['l', 'Left'], ['r', 'Right'], ['t', 'Top']], when: v => v.what === 'bind' }, PageKit.range('bind', 'How wide', 15, 50, { when: v => v.what === 'bind' }), { id: 'flip', type: 'switch', label: 'Change sides on even pages', hint: 'For printing on both sides of the paper', value: true, when: v => v.what === 'bind' && v.side !== 't' },
       { id: 'where', type: 'pick', label: 'Where', options: [['r', 'Right'], ['l', 'Left'], ['b', 'Below'], ['t', 'Above']], when: v => v.what === 'notes' }, PageKit.range('note', 'How wide', 70, 150, { min: 20, when: v => v.what === 'notes' }), { id: 'look', type: 'pick', label: 'To write on', options: [['', 'Empty'], ['lines', 'Lines'], ['squares', 'Squares'], ['dots', 'Dots']], value: 'lines', when: v => v.what === 'notes' }, PageKit.range('all', 'How wide', 15, 60, { when: v => v.what === 'all' }),
@@ -324,7 +336,7 @@ ToolKit.add({
   },
 
   'pdf-halve': {
-    title: 'Split double pages', sub: 'For a book scanned two pages at a time.', takes: 'pdf', sample: 1, go: 'Split the pages',
+    title: 'Split double pages', sub: 'For a book scanned two pages at a time.', takes: 'pdf', each: true, sample: 1, go: 'Split the pages',
     fields: job => { const mixed = new Set(job.files[0].doc.getPages().map(p => { const { w, h } = PdfMark.view(p); return w > h; })).size > 1; return [
       { id: 'into', type: 'pick', label: 'Cut each page into', options: [['2', 'Left and right'], ['1', 'Top and bottom'], ['4', 'Four'], ['own', 'My grid']] }, PageKit.mm('cols', 'Across', 2, { min: 1, max: 8, when: v => v.into === 'own' }), PageKit.mm('rows', 'Down', 3, { min: 1, max: 12, when: v => v.into === 'own' }),
       { id: 'find', type: 'switch', label: 'Find the fold for me', hint: 'On every page by itself', value: true, when: v => v.into === '1' || v.into === '2' }, { id: 'pos', type: 'range', label: 'Where to cut', min: 20, max: 80, step: .5, value: 50, say: n => `${n}%`, when: v => !v.find && (v.into === '1' || v.into === '2') }, PageKit.range('gut', 'Cut away at the fold', 0, 25),
@@ -364,7 +376,7 @@ ToolKit.add({
    ========================================================= */
 ToolKit.add({
   'pdf-nup': {
-    title: 'Pages per sheet', sub: 'Put several pages on one sheet, to save paper.', takes: 'pdf', sample: 1,
+    title: 'Pages per sheet', sub: 'Put several pages on one sheet, to save paper.', takes: 'pdf', each: true, sample: 1,
     fields: [{ id: 'mode', type: 'pick', label: 'What goes on a sheet', options: [['', 'Pages in order'], ['same', 'One page many times'], ['notes', 'Pages with lines for notes']], hint: v => v.mode === 'same' ? 'For tickets, cards, labels and slips.' : '' },
       { id: 'per', type: 'pick', label: 'Pages on each sheet', options: [['2', '2'], ['4', '4'], ['6', '6'], ['8', '8'], ['9', '9'], ['12', '12'], ['16', '16'], ['real', 'At real size'], ['own', 'My grid']], hint: v => v.per === 'real' ? 'As many as the paper holds, not made smaller.' : '', when: v => v.mode !== 'notes' }, { id: 'few', type: 'pick', label: 'Pages on each sheet', options: [['3', '3'], ['2', '2'], ['4', '4']], when: v => v.mode === 'notes' },
       PageKit.mm('cols', 'Across', 3, { min: 1, max: 12, when: v => v.per === 'own' && v.mode !== 'notes' }), PageKit.mm('rows', 'Down', 3, { min: 1, max: 20, when: v => v.per === 'own' && v.mode !== 'notes' }),
@@ -399,7 +411,7 @@ ToolKit.add({
   },
 
   'pdf-booklet': {
-    title: 'Booklet', sub: 'Pages put in order for printing, folding and stapling.', takes: 'pdf', sample: 1,
+    title: 'Booklet', sub: 'Pages put in order for printing, folding and stapling.', takes: 'pdf', each: true, sample: 1,
     fields: job => [{ id: 'paper', type: 'pick', label: 'Paper to print on', options: [['a4', 'A4 folded to A5'], ['a3', 'A3 folded to A4'], ['letter', 'Letter folded'], ['legal', 'Legal folded']] },
       { id: 'print', type: 'pick', label: 'Your printer', options: [['', 'Prints both sides'], ['long', 'Turns on the long edge'], ['hand', 'Prints one side']], hint: v => ({ '': 'Choose “turn on the short edge” when you print.', long: 'For a printer that can only turn on the long edge.', hand: 'Two files: print the fronts, put the pile back in turned over, then print the backs.' }[v.print || '']) },
       ...(job.files[0].pages > 24 ? [{ id: 'kind', type: 'pick', label: 'How it is made', options: [['', 'One fold, stapled'], ['sew', 'Small booklets, sewn or glued']] }, { id: 'n', type: 'number', label: 'Sheets in each small booklet', min: 1, max: 12, value: 4, when: v => v.kind === 'sew' }] : []),
@@ -428,7 +440,7 @@ ToolKit.add({
   },
 
   'pdf-poster': {
-    title: 'Poster', sub: 'One page made large, over several sheets to join.', takes: 'pdf', sample: 1,
+    title: 'Poster', sub: 'One page made large, over several sheets to join.', takes: 'pdf', each: true, sample: 1,
     END: { a3: [841.89, 1190.55], a2: [1190.55, 1683.78], a1: [1683.78, 2383.94], a0: [2383.94, 3370.39] },
     fields: job => [{ id: 'by', type: 'pick', label: 'How large', options: [['n', 'Number of sheets'], ['end', 'Finished size'], ['real', 'As large as it is']], hint: v => v.by === 'real' ? 'For a plan or drawing larger than your printer’s paper.' : '' }, { id: 'size', type: 'pick', label: 'Sheets', options: [['2,1', '2'], ['2,2', '4'], ['2,3', '6'], ['3,3', '9'], ['3,4', '12'], ['4,4', '16'], ['5,5', '25']], value: '2,2', when: v => v.by === 'n' }, { id: 'end', type: 'pick', label: 'Finished size', options: [['a3', 'A3'], ['a2', 'A2'], ['a1', 'A1'], ['a0', 'A0']], value: 'a2', when: v => v.by === 'end' }, { id: 'paper', type: 'pick', label: 'Paper in your printer', options: [['a4', 'A4'], ['a3', 'A3'], ['letter', 'Letter'], ['legal', 'Legal']] },
       PageKit.range('lap', 'Overlap for glue', 8, 20), { id: 'marks', type: 'switch', label: 'Cutting marks and sheet numbers', value: true }, ...(job.files[0].pages > 1 ? PdfDraw.WHICH : [])],
@@ -454,7 +466,7 @@ ToolKit.add({
   },
 
   'pdf-long': {
-    title: 'One long page', sub: 'Pages joined into one, to scroll without a break.', takes: 'pdf', sample: 1, go: 'Join the pages',
+    title: 'One long page', sub: 'Pages joined into one, to scroll without a break.', takes: 'pdf', each: true, sample: 1, go: 'Join the pages',
     fields: job => [{ id: 'side', type: 'pick', label: 'Join them', options: [['', 'One under the other'], ['1', 'Side by side']] }, ...(job.files[0].pages > 2 ? [{ id: 'by', type: 'pick', label: 'Pages in each long page', options: [['', 'All of them'], ['n', 'A few']] }, { id: 'n', type: 'number', label: 'How many', min: 2, max: 100, value: 2, when: v => v.by === 'n' }] : []), { id: 'even', type: 'switch', label: 'Make them equally wide', hint: 'When the pages are of different sizes', value: true }, PageKit.range('gap', 'Space between', 0, 30), { id: 'line', type: 'switch', label: 'A line between pages' }, ...PdfDraw.WHICH],
     MOST: 14300,                                       // a PDF page cannot be longer than this
     plan(f, v) {
@@ -505,7 +517,7 @@ ToolKit.add({
   },
 
   'pdf-order': {
-    title: 'Change the order', sub: 'Last page first, fronts and backs, or move pages.', takes: 'pdf', sample: 0, go: 'Save the new order',
+    title: 'Change the order', sub: 'Last page first, fronts and backs, or move pages.', takes: 'pdf', each: true, sample: 0, go: 'Save the new order',
     fields: job => [{ id: 'how', type: 'pick', label: 'New order', options: [['rev', 'Last page first'], ['fb', 'Fronts, then backs'], ['mix', 'Fronts and backs together'], ['move', 'Move pages'], ['rep', 'Several copies']], hint: v => ({ rev: 'For a pile that was scanned from the bottom.', fb: 'To print both sides on a printer that prints one.', mix: 'For one scan with all the fronts first and then all the backs.', move: 'For moving pages by hand, use Organise.', rep: 'The same pages again and again in one file.' }[v.how]) },
       { id: 'back', type: 'switch', label: 'The backs are last one first', hint: 'As they are when the pile is turned over', value: true, when: v => v.how === 'fb' || v.how === 'mix' }, { id: 'pages', type: 'text', label: 'Pages to move', placeholder: '5-7', value: String(job.files[0].pages), when: v => v.how === 'move' }, { id: 'to', type: 'number', label: 'Put them after page', hint: '0 puts them first', min: 0, max: job.files[0].pages, value: 0, when: v => v.how === 'move' },
       { id: 'n', type: 'number', label: 'How many copies', min: 2, max: 100, value: 2, when: v => v.how === 'rep' }, { id: 'each', type: 'pick', label: 'In this order', options: [['', '1 2 3, 1 2 3'], ['1', '1 1, 2 2, 3 3']], when: v => v.how === 'rep' }, { type: 'html', html: job => `<p class="tk-hint tk-note" role="status" id="pg-order">${esc(ToolKit.T['pdf-order'].say(job))}</p>` }],
@@ -519,7 +531,7 @@ ToolKit.add({
   },
 
   'pdf-blank-add': {
-    title: 'Add blank pages', sub: 'For notes, or so a chapter starts on the right.', takes: 'pdf', sample: 0, go: 'Add them',
+    title: 'Add blank pages', sub: 'For notes, or so a chapter starts on the right.', takes: 'pdf', each: true, sample: 0, go: 'Add them',
     fields: job => [{ id: 'where', type: 'pick', label: 'Where', options: [['end', 'At the end'], ['start', 'At the start'], ['each', 'After every page'], ['after', 'After some pages'], ...(ToolKit.T['pdf-blank-add'].left(job.files[0]).length ? [['right', 'So chapters start on the right']] : []), ...(job.files[0].pages % 2 ? [['odd', 'To make the count even']] : [])], hint: v => v.where === 'right' ? 'A chapter is a main bookmark of this PDF.' : v.where === 'odd' ? 'So the next thing printed starts on a new sheet.' : '' }, { id: 'pages', type: 'text', label: 'After which pages', placeholder: '3, 8', value: '1', when: v => v.where === 'after' }, { id: 'n', type: 'number', label: 'How many blank pages', min: 1, max: 50, value: 1, when: v => !/^(right|odd)$/.test(v.where) }, { id: 'look', type: 'pick', label: 'What is on them', options: [['', 'Nothing'], ['lines', 'Lines'], ['squares', 'Squares'], ['dots', 'Dots']] }],
     /** Chapters that start on a left-hand page, counting the blanks put in before them. */
     left(f) { const out = []; let more = 0; for (const at of [...new Set(PdfDraw.outline(f.doc).filter(b => !b.lvl).map(b => b.at))].sort((a, b) => a - b)) if ((at + more) % 2) { out.push(at); more++; } return out; },

@@ -97,4 +97,33 @@ textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflo
 .tk-pager span { min-width: 0; flex: 1; text-align: center; font-size: var(--fs-sm); color: var(--text-2); font-variant-numeric: tabular-nums; min-height: 44px; display: grid; place-items: center; }
 .tk-crop.is-still { cursor: default; pointer-events: none; touch-action: auto; }
 .pg-find { width: 100%; margin-top: var(--s3); }
+
+/* Going on with what was made, and looking through it (js/toolkit.js). */
+.tk-up { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: calc(-1 * var(--s2)); padding: 0 6px 0 0; font-size: var(--fs-sm); font-weight: var(--w-value); color: var(--accent); }
+.tk-up svg { width: 18px; height: 18px; transform: rotate(180deg); }
+.tk-last { margin-top: var(--s4); }
+.tk-last svg { width: 16px; height: 16px; }
+.tk-made { cursor: zoom-in; }
+.tk-made .tk-page { max-height: min(30dvh, 280px); }
+.tk-made.is-big { cursor: zoom-out; }
+.tk-made.is-big .tk-page { width: 100%; max-height: none; }
+
+/* A list of jobs (js/pdfsteps.js). */
+.st-open { flex: 1; min-width: 0; text-align: left; }
+#tk .tk-item .st-open { width: auto; height: auto; min-height: 48px; display: grid; align-content: center; justify-items: start; gap: 1px; padding: 6px 0; color: var(--text); }
+.st-open .tk-name { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; font-weight: var(--w-value); }
+.st-open small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); color: var(--text-2); }
+#tk .st-row { padding-left: 12px; }
+#tk .st-mine { padding-left: 14px; }
+.st-row.is-short { border-color: var(--accent); }
+.st-row.is-short small { color: var(--accent); }
+#tk .st-row button:not(.st-open) { width: 38px; }
+/* One tool to a row where two would break its name in the middle of a word. */
+#tk .create-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); }
+@media (max-width: 360px) {
+  #tk .st-row { flex-wrap: wrap; row-gap: 0; padding-top: 6px; }
+  #tk .st-row .st-open { flex: 1 0 calc(100% - 46px); min-height: 40px; }
+  #tk .st-row .st-open + button { margin-left: auto; }
+  #tk .st-row button:not(.st-open) { width: 46px; }
+}
 .pp-tools.pg-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }

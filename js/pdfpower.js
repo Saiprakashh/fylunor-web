@@ -163,7 +163,14 @@ ToolKit.add({
   },
 
   'pdf-split': {
-    title: 'Split', sub: 'Take pages out, or cut one PDF into many.', takes: 'pdf', sample: 0,
+    title: 'Split', sub: 'Take pages out, or cut one PDF into many.', takes: 'pdf', sample: 0, each: true, autoGo: 'Split them all',
+    autoFields: () => [{ id: 'by', type: 'pick', label: 'How', options: [['n', 'Every few pages'], ['take', 'Take pages out'], ['range', 'My ranges'], ['odd', 'Odd and even'], ['word', 'Where a word is'], ['mark', 'At bookmarks'], ['blank', 'At blank pages'], ['size', 'By size']], hint: v => ({ word: 'A new file starts on every page that has these words.', blank: 'Every blank page ends one file and starts the next.', mark: 'Every main bookmark starts a new file.', range: 'Each part between commas becomes a file.', odd: 'Two files: pages 1, 3, 5 and pages 2, 4, 6.' })[v.by] || '' },
+      { id: 'n', type: 'number', label: 'Pages in each file', min: 1, max: 999, value: 1, when: v => v.by === 'n' }, { id: 'pages', type: 'text', label: 'Pages', value: '1', placeholder: '1-3, 5', when: v => v.by === 'take' }, { id: 'range', type: 'text', label: 'Ranges', value: '1-2, 3-', placeholder: '1-3, 4-8, 9-', when: v => v.by === 'range' }, { id: 'word', type: 'text', label: 'Words that start a new file', placeholder: 'Invoice no', when: v => v.by === 'word' }, { id: 'mb', type: 'number', label: 'Largest file, in MB', min: 1, max: 500, value: 5, when: v => v.by === 'size' }],
+    async auto(f, v, ctx) {
+      const job = ToolKit.job, base = ToolKit.base(f.name); if (v.by === 'take') { const list = PdfDraw.pages(v.pages, f.pages); return [PdfDraw.pdf(await PdfMark.pick(f.bytes, list, f.doc), `${base} page${list.length > 1 ? 's' : ''} ${PdfJobs.span(list.map(i => i + 1)).replace(/–/g, '-').slice(0, 60)}.pdf`)]; }
+      job.outline = PdfDraw.outline(f.doc).filter(x => !x.lvl); job.cuts = new Set(); const p = this.parts(job); if (p && p.length < (v.by === 'range' ? 1 : 2)) return { files: [], note: v.by === 'mark' ? 'It has no bookmarks to split at.' : 'It is too short to split like this.' };
+      const got = await this.run([f], v, ctx); return Array.isArray(got) ? got.map(x => x.name.startsWith(base) ? x : { ...x, name: `${base} ${x.name}` }) : got;
+    },
     WAYS: [['take', 'Take pages out'], ['cut', 'Cut where I tap'], ['n', 'Every few pages'], ['range', 'My ranges'], ['mark', 'At bookmarks'], ['word', 'Where a word is'], ['blank', 'At blank pages'], ['odd', 'Odd and even'], ['size', 'By size']],
     own(job) {
       const b = PdfBoard.start(job), v = job.v; v.by ||= 'take'; v.n ||= 2; v.range ||= '1-2, 3-'; v.mb ||= 5; job.cuts ||= new Set(); job.outline ??= PdfDraw.outline(job.files[0].doc).filter(x => !x.lvl); const [f] = job.files, w = v.by;
@@ -277,7 +284,7 @@ ToolKit.add({
       for (const [i, f] of files.entries()) {
         await say(files.length > 1 ? f.name : 'Locking it', (i + .4) / files.length); const args = ['--encrypt', limit ? '' : pw, limit ? pw : randomPassword(), '256', `--print=${v.print}`, `--modify=${v.modify}`, ...(v.copy ? [] : ['--extract=n']), '--', '/in.pdf', '/out.pdf'], mod = await PdfSec.run(args, { '/in.pdf': f.bytes }), bytes = mod.FS.readFile('/out.pdf');
         // It is opened again with the password before it is handed over: a file nobody can open is worse than none.
-        const back = new Uint8Array(await (await PdfSec.unlock(bytes, pw)).arrayBuffer()); if (await PdfView.pageCount(back) !== f.pages) throw new Error(`${f.name} could not be locked safely, so nothing was made.`); out.push(PdfDraw.pdf(bytes, PdfDraw.name(f, limit ? 'locked' : 'protected')));
+        const back = new Uint8Array(await (await PdfSec.unlock(bytes, pw)).arrayBuffer()); if (await PdfView.pageCount(back) !== f.pages) throw new Error(`${f.name} could not be locked safely, so nothing was made.`); out.push(PdfDraw.pdf(bytes, PdfDraw.name(f, limit ? 'locked' : 'protected'))); if (!limit) out.at(-1).locked = true;
       }
       return { files: out, note: limit ? 'It opens without a password, with your limits on.' : 'Checked: the password opens it. Send the password in a different way from the file.' };
     }
