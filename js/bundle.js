@@ -190,10 +190,12 @@ const Bundle = {
     for (const r of resolved) {
       if (r.type === 'section') { section = Zip.clean(String(r.title || 'Section')); continue; }
       if (!r.rec) continue;
-      const blob = await Storage.blob(r.rec.id);
+      let blob = await Storage.blob(r.rec.id);
       if (!blob) continue;
       const num = String(n++).padStart(2, '0');
-      const name = `${num} ${r.name}`;
+      let name = `${num} ${r.name}`;
+      // Others cannot open a sheet the way it is kept here, so it goes as Excel.
+      if (r.rec.kind === 'sheet' && !r.rec.props?.preservedOriginal && !r.rec.kept) ({ blob, name } = await SheetOut.make('xlsx', name, await blob.text(), r.rec.props?.formulas));
       entries.push({ name: section ? `${section}/${name}` : name, blob });
     }
     if (!entries.length) throw new Error('None of those files could be read');

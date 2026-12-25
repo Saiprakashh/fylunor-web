@@ -1,0 +1,124 @@
+/* =========================================================
+   BOTTOM NAVIGATION
+   A floating bar with a dip for the one action that makes something new. The
+   round button and its gold rim come from the artwork on Home and Files.
+
+   --navbar-h is the room the page keeps clear, gap included; --bar-h is the bar.
+   ========================================================= */
+:root { --bar-h: 60px; --bar-gap: 10px; --bar-bg: #0D4741; --bar-line: rgba(128, 242, 214, .24); --gold: linear-gradient(145deg, #F7DE9C, #C98F2B 45%, #F3D68A 70%, #B77D1E); }
+:root[data-theme="light"] { --bar-bg: #FFFFFF; --bar-line: rgba(11, 97, 87, .18); }
+:root[data-density="compact"] { --bar-h: 56px; }
+
+.navbar {
+  position: fixed; left: 12px; right: 12px; z-index: 30;
+  bottom: calc(var(--ad-h, 0px) + env(safe-area-inset-bottom) + var(--bar-gap));
+  height: var(--bar-h); max-width: 560px; margin-inline: auto;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  transition: transform var(--t-med) var(--ease-out);
+  animation: bar-in 620ms var(--ease-out) both;
+}
+@keyframes bar-in { from { transform: translateY(150%); } }
+/* The page fades out behind the bar rather than showing in slices around it. */
+.navbar::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -30px -100vw calc(-1 * (var(--bar-gap) + env(safe-area-inset-bottom)));
+  background: linear-gradient(to bottom, transparent, var(--bg) 78%);
+}
+
+/* The bar itself, in three opaque pieces: two ends that stretch and a middle of
+   fixed width that carries the dip, so the curve is never squashed. */
+.nav-bar { position: absolute; inset: 0; display: flex; filter: drop-shadow(0 8px 16px rgba(1, 20, 18, .34)); }
+:root[data-theme="light"] .nav-bar { filter: drop-shadow(0 6px 14px rgba(9, 47, 45, .16)); }
+.nav-bar i { flex: 1; background: var(--bar-bg); border: 1px solid var(--bar-line); }
+.nav-bar i:first-child { border-radius: 26px 0 0 26px; border-right: 0; margin-right: -.5px; }
+.nav-bar i:last-child { border-radius: 0 26px 26px 0; border-left: 0; margin-left: -.5px; }
+.nav-bar b { position: relative; flex: none; width: 124px; background: linear-gradient(var(--bar-bg), var(--bar-bg)) 0 43px / 100% 100% no-repeat; border-bottom: 1px solid var(--bar-line); }
+.nav-bar svg { position: absolute; inset: 0 0 auto; width: 124px; height: 44px; display: block; overflow: visible; }
+.nav-bar .fill { fill: var(--bar-bg); }
+.nav-bar .edge { fill: none; stroke: var(--bar-line); stroke-width: 1; }
+
+/* ---------- The sliding highlight ----------
+   Outer: where it is. Inner: how it stretches on the way. Split so a tap in the
+   middle of a move simply redirects it. */
+.nav-pill { position: absolute; left: 0; top: 0; width: 56px; height: 32px; margin: -16px 0 0 -28px; pointer-events: none; transition: transform 460ms cubic-bezier(.3, 1.35, .5, 1); }
+.nav-pill.is-still { transition: none; }
+.nav-pill i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent-soft); border: 1px solid var(--accent-line); }
+
+/* ---------- Tabs ---------- */
+.nav-item {
+  position: relative; min-width: 0; padding: 0; color: var(--text-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: .6875rem; font-weight: 580; -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-med);
+}
+.nav-item .ic { display: grid; place-items: center; width: 56px; height: 32px; transition: transform var(--t-fast) var(--ease-out); }
+.nav-item:active .ic { transform: scale(.86); }
+.nav-item svg { width: 23px; height: 23px; overflow: visible; }
+.nav-item svg * { transform-box: fill-box; transform-origin: center; }
+.nav-item .f { fill: currentColor; fill-opacity: 0; transition: fill-opacity var(--t-med); }
+/* Chosen is said four ways: the highlight, a filled icon, a heavier label and
+   aria-current. Colour alone would not survive a greyscale screen. */
+.nav-item.on { color: var(--accent); font-weight: 750; }
+.nav-item.on .f { fill-opacity: .26; }
+
+/* Each icon has one move of its own, played as its tab is chosen. */
+.on .m-roof   { animation: m-roof 520ms var(--ease-out); }
+.on .m-door   { transform-origin: 50% 100%; animation: m-door 560ms 90ms var(--ease-out) backwards; }
+.on .m-folder { transform-origin: 20% 100%; animation: m-folder 620ms var(--ease-out); }
+.on .m-tile   { animation: m-tile 440ms cubic-bezier(.3, 1.6, .5, 1) backwards; }
+.on .m-tile:nth-child(2) { animation-delay: 60ms; }
+.on .m-tile:nth-child(3) { animation-delay: 180ms; }
+.on .m-tile:nth-child(4) { animation-delay: 120ms; }
+.on .m-head   { animation: m-head 620ms var(--ease-out); }
+.on .m-body   { transform-origin: 50% 100%; animation: m-body 520ms var(--ease-out); }
+@keyframes m-roof   { 0% { transform: none; } 40% { transform: translateY(-3px) scaleY(1.05); } 100% { transform: none; } }
+@keyframes m-door   { from { transform: scaleY(0); } }
+@keyframes m-folder { 0% { transform: none; } 30% { transform: rotate(-13deg); } 65% { transform: rotate(6deg); } 100% { transform: none; } }
+@keyframes m-tile   { from { transform: scale(.1); opacity: 0; } }
+@keyframes m-head   { 0% { transform: none; } 30% { transform: translateY(-3px); } 60% { transform: translateY(1.5px); } 100% { transform: none; } }
+@keyframes m-body   { from { transform: scaleY(.55); } }
+
+/* ---------- Create ---------- */
+.nav-create { justify-content: flex-end; padding-bottom: 8px; color: var(--text); font-weight: 650; }
+.nav-create .fab {
+  position: absolute; left: 50%; top: -26px; width: 56px; height: 56px; margin-left: -28px;
+  display: grid; place-items: center; border-radius: 50%; color: var(--on-accent);
+  border: 2.5px solid transparent;
+  background: var(--brand-grad) padding-box, var(--gold) border-box;
+  box-shadow: 0 8px 18px rgba(1, 20, 18, .38);
+  transition: transform 340ms cubic-bezier(.3, 1.7, .5, 1);
+}
+.nav-create .fab svg { width: 26px; height: 26px; transition: transform 460ms cubic-bezier(.3, 1.5, .5, 1); }
+.nav-create:active .fab { transform: scale(.88); transition-duration: 90ms; }
+/* While its sheet is up the plus is a cross; it turns back as the sheet closes. */
+.nav-create.is-open .fab svg { transform: rotate(135deg); }
+.nav-create .fab::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+.nav-create.is-open .fab::after { animation: fab-ring 560ms var(--ease-out); }
+@keyframes fab-ring { from { opacity: .8; } to { opacity: 0; transform: scale(1.7); } }
+
+/* ---------- Screens arrive from the side they are on ---------- */
+#screen-app { overflow-x: clip; }        /* or the slide widens the page and zooms it out */
+.tab-panel.is-active[data-from="right"] { animation-name: tab-from-right; }
+.tab-panel.is-active[data-from="left"]  { animation-name: tab-from-left; }
+@keyframes tab-from-right { from { opacity: 0; transform: translateX(32px); } }
+@keyframes tab-from-left  { from { opacity: 0; transform: translateX(-32px); } }
+
+/* Selecting files: its own bar takes this one's place instead of stacking on it. */
+:root.sel-mode .navbar { transform: translateY(190%); visibility: hidden; transition: transform var(--t-med) var(--ease-out), visibility 0s var(--t-med); }
+
+/* While the keyboard is up the bar would sit on it, over the last things found. */
+@media (max-width: 899px) { :root.kb-up .navbar { transform: translateY(190%); visibility: hidden; transition: transform var(--t-fast) var(--ease-out), visibility 0s var(--t-fast); } }
+
+/* ---------- Landscape tablets and desktops: a rail down the side ---------- */
+@media (min-width: 900px) {
+  .navbar {
+    left: 0; right: auto; top: 0; bottom: 0; width: 92px; height: auto; max-width: none; margin: 0;
+    grid-template-columns: 1fr; grid-auto-rows: 68px; align-content: center; gap: var(--s2);
+    background: var(--bar-bg); border-right: 1px solid var(--bar-line); animation: none;
+  }
+  :root.has-ad .navbar { bottom: var(--ad-h); }
+  .navbar::before, .nav-bar { display: none; }
+  .nav-create { padding: 0; justify-content: center; }
+  .nav-create .fab { position: relative; left: auto; top: auto; margin: 0; width: 46px; height: 46px; }
+  :root.sel-mode .navbar { transform: none; visibility: visible; }
+}

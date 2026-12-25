@@ -22,7 +22,8 @@ const PAPER_SIZES = {
   a4:     { label: 'A4',     w: 595.28, h: 841.89 },
   letter: { label: 'Letter', w: 612,    h: 792    },
   legal:  { label: 'Legal',  w: 612,    h: 1008   },
-  a5:     { label: 'A5',     w: 419.53, h: 595.28 }
+  a5:     { label: 'A5',     w: 419.53, h: 595.28 },
+  dl:     { label: 'Envelope', w: 311.81, h: 623.62, own: true }      // 11 x 22 cm; for a document of its own, not to print others onto
 };
 
 const PER_SHEET = [
@@ -55,7 +56,9 @@ const Printing = {
     pages = 'all', perSheet = 1, paper = 'a4', orientation = 'portrait', margin = 18
   } = {}) {
     const { PDFDocument } = PdfOps.lib;
-    const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    /* Embedding a page leaves its annotations behind, which is where marks and
+       form answers are kept: they are drawn into the page first. */
+    const src = await PDFDocument.load((await PdfMark.flatten(bytes)).bytes);
 
     const idx = ExportCentre.parseRange(pages, src.getPageCount());
     const wanted = idx || src.getPageIndices();
@@ -67,7 +70,15 @@ const Printing = {
     const sheetH = landscape ? size.w : size.h;
 
     const out = await PDFDocument.create();
-    const embedded = await out.embedPages(wanted.map(i => src.getPage(i)));
+    /* Embedding ignores a page's own turn, so a page scanned sideways came out
+       sideways: each is stood up the way it is seen. */
+    const from = wanted.map(i => src.getPage(i));
+    const seen = from.map(p => {
+      const { x, y, width: w, height: h } = p.getCropBox(), { turn, w: vw, h: vh } = PdfMark.view(p);
+      const m = turn === 90 ? [0, -1, 1, 0, -y, x + w] : turn === 180 ? [-1, 0, 0, -1, x + w, y + h] : turn === 270 ? [0, 1, -1, 0, y + h, -x] : [1, 0, 0, 1, -x, -y];
+      return { width: vw, height: vh, m, box: { left: x, bottom: y, right: x + w, top: y + h } };
+    });
+    const embedded = await out.embedPages(from, seen.map(s => s.box), seen.map(s => s.m));
 
     const [rows, cols] = this.grid(Number(perSheet) || 1, landscape);
     const perPage = rows * cols;
@@ -77,7 +88,7 @@ const Printing = {
     for (let i = 0; i < embedded.length; i += perPage) {
       const sheet = out.addPage([sheetW, sheetH]);
       for (let j = 0; j < perPage && i + j < embedded.length; j++) {
-        const page = embedded[i + j];
+        const page = seen[i + j];
         const r = Math.floor(j / cols);
         const c = j % cols;
 
@@ -89,7 +100,7 @@ const Printing = {
         // PDF's origin is bottom-left, so the first row is the TOP row.
         const y = sheetH - margin - (r + 1) * cellH + (cellH - h) / 2;
 
-        sheet.drawPage(page, { x, y, xScale: scale, yScale: scale });
+        sheet.drawPage(embedded[i + j], { x, y, xScale: scale, yScale: scale });
       }
     }
 
@@ -111,7 +122,8 @@ const Printing = {
    * works and lets them press print there. Either way the OS dialog is what
    * actually prints; nothing here can bypass or preset it.
    */
-  async send(blob) {
+  async send(blob, name = 'Fylunor') {
+    if (await printNative(blob, name)) return { method: 'phone' };
     const url = URL.createObjectURL(blob);
 
     const cleanup = frame => {

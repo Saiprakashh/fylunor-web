@@ -5,6 +5,20 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
+/**
+ * A picture file from a canvas. Use this, never canvas.toBlob or convertToBlob:
+ * Android's WebView leaves those until the page is idle, and with anything
+ * moving on screen it never is, so each call sits for four seconds first.
+ * @returns a Blob, or null when the canvas is too large for this device
+ */
+async function canvasBlob(canvas, type = 'image/png', quality) {
+  const url = canvas.toDataURL(type, quality), at = url.indexOf(',') + 1;
+  if (url.length <= at) return new Promise(done => canvas.toBlob(done, type, quality));
+  const text = atob(url.slice(at)), bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+  return new Blob([bytes], { type: url.slice(5, url.indexOf(';')) });
+}
+
 const esc = s => String(s).replace(/[&<>"']/g, c => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
 ));
@@ -58,11 +72,16 @@ function relativeDay(ts) {
    Backup status — understandable without opening Settings
    ========================================================= */
 const BACKUP_STATUS = {
-  synced:   { tone: 'ok',     label: 'Backed up' },
-  syncing:  { tone: 'info',   label: 'Syncing…', pulse: true },
-  waiting:  { tone: 'warn',   label: 'Waiting for Wi-Fi' },
-  failed:   { tone: 'danger', label: 'Backup failed' },
-  disabled: { tone: '',       label: 'Backup off' }
+  synced:   { tone: 'ok',     label: 'Backed up',
+              means: 'Every file has reached your Drive.' },
+  syncing:  { tone: 'info',   label: 'Syncing…', pulse: true,
+              means: 'Files are going up now.' },
+  waiting:  { tone: 'warn',   label: 'Waiting for Wi-Fi',
+              means: 'Backup is on and will run on the next Wi-Fi connection.' },
+  failed:   { tone: 'danger', label: 'Backup failed',
+              means: 'The last attempt did not finish. Back up now to try again.' },
+  disabled: { tone: '',       label: 'Backup off',
+              means: 'Nothing is copied off this device. Sign in with Google to turn it on.' }
 };
 
 function backupChip(status) {
@@ -76,7 +95,11 @@ function backupChip(status) {
    Overlays: bottom sheet + toast
    ========================================================= */
 const Sheet = {
-  open(html) {
+  /** @param wear what this one pop-up wears, when that is not what was tapped: { is, tone } */
+  open(html, wear = null) {
+    Face.once = wear;
+    // Opened while someone is writing, the keyboard would cover its buttons.
+    if (document.activeElement?.isContentEditable) document.activeElement.blur();
     $('#sheet-content').innerHTML = html;
     $('#sheet').classList.add('on');
     $('#scrim').classList.add('on');
@@ -85,6 +108,7 @@ const Sheet = {
     Ads.sync();
   },
   close() {
+    if ($('#sp-now')) Speech.stop();         // however it was closed, the voice goes with it
     $('#sheet').classList.remove('on');
     $('#scrim').classList.remove('on');
     document.body.style.overflow = '';
@@ -100,6 +124,12 @@ const Sheet = {
 
 /* Native prompt()/confirm() are unavailable in embedded WebViews and blocked in
    some browser contexts, so Fylunor asks with its own sheet instead. */
+/* Input types this dialog will pass through to the element. Anything else falls
+   back to text. `date` earns its place because the alternative is asking people
+   to type "2026-12-29" by hand, and a mistyped expiry date is worse than no
+   date at all — it would be trusted. */
+const DIALOG_INPUT_TYPES = ['text', 'password', 'date', 'number', 'email', 'tel'];
+
 const Dialog = {
   ask({ title, message = '', value = '', placeholder = '', ok = 'Save', cancel = 'Cancel', type = 'text' }) {
     return new Promise(resolve => {
@@ -107,7 +137,7 @@ const Dialog = {
         <h2 id="sheet-title">${esc(title)}</h2>
         ${message ? `<p class="sheet-sub">${esc(message)}</p>` : ''}
         <div class="search" style="margin-top:var(--s5)">
-          <input id="dlg-input" type="${type === 'password' ? 'password' : 'text'}"
+          <input id="dlg-input" type="${DIALOG_INPUT_TYPES.includes(type) ? type : 'text'}"
                  ${type === 'password' ? 'autocomplete="new-password"' : ''}
                  value="${esc(value)}" placeholder="${esc(placeholder)}" aria-label="${esc(title)}">
         </div>
@@ -119,7 +149,10 @@ const Dialog = {
       const input = $('#dlg-input');
       const done = v => { Sheet.close(); resolve(v); };
       input.focus();
-      input.select();
+      /* select() is only defined for text-like inputs and throws an
+         InvalidStateError on date and number — which would take the whole
+         dialog down before its buttons were wired. */
+      try { input.select(); } catch { /* nothing to select on this type */ }
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter') done(input.value.trim() || null);
         if (e.key === 'Escape') done(null);
@@ -143,7 +176,7 @@ const Dialog = {
         <div class="section" style="margin-top:var(--s4)">
           ${options.map((o, i) => `
             <button class="rec" data-choice="${i}">
-              <span class="glyph">${icon(o.icon || glyph)}</span>
+              <span class="glyph${o.kind ? ' is-file' : ''}">${o.kind ? kindArt(o.kind) : icon(o.icon || glyph)}</span>
               <span class="rec-body"><span class="t">${esc(o.label)}</span>
                 ${o.detail ? `<span class="d">${esc(o.detail)}</span>` : ''}</span>
               <span class="go">${icon('i-chev')}</span>
@@ -166,7 +199,7 @@ const Dialog = {
         <div style="display:grid;gap:var(--s2);margin-top:var(--s6)">
           <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="dlg-ok">${esc(ok)}</button>
           <button class="btn btn-quiet" id="dlg-cancel">${esc(cancel)}</button>
-        </div>`);
+        </div>`, danger ? { is: /delete|erase|remove|empty/i.test(ok + title) ? 'i-trash' : 'i-warn', tone: 'danger' } : null);
       const done = v => { Sheet.close(); resolve(v); };
       $('#dlg-ok').addEventListener('click', () => done(true));
       $('#dlg-cancel').addEventListener('click', () => done(false));
@@ -182,6 +215,67 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
 }
+
+/* =========================================================
+   When something fails, say so
+
+   An `await` that rejects inside a click handler skips every line after it.
+   The toast that would have said "Saved" never runs, nothing on screen moves,
+   and the person is left tapping a button that appears to do nothing. That is
+   the worst way for software to fail, because it is indistinguishable from the
+   button being broken and there is nothing to report or act on.
+
+   THIS SPEAKS ONCE, FROM ONE PLACE. Two rules keep it that way:
+
+     1. A handler that already caught its own error has told the person in its
+        own words — this must not speak over it. It never sees those, because a
+        caught rejection is never delivered here.
+     2. Anything that reports and then re-throws marks the error with `__told`,
+        and both routes below skip it. Nothing in the app does that yet; the
+        flag exists so the first thing that does cannot cause a double toast.
+
+   `AbortError` is not a failure. It is what the share sheet and the folder
+   picker throw when the person closes them, and saying "that did not finish"
+   about a deliberate cancellation would be noise.
+   ========================================================= */
+const Failures = {
+  quiet(err) {
+    return err?.name === 'AbortError' || err?.__told === true;
+  },
+
+  /**
+   * What to say. Specific where the cause is knowable and has a remedy;
+   * vague — deliberately — where it is not.
+   */
+  wordFor(err) {
+    const name = err?.name || '';
+    const msg = String(err?.message || '');
+
+    /* The realistic one for a document app holding PDFs and scans: the browser
+       has run out of room. It has a real remedy, so it gets its own words. */
+    if (name === 'QuotaExceededError' || /quota|storage full|no space/i.test(msg)) {
+      return 'There is no room left on this device, so that could not be saved. Free some space and try again.';
+    }
+    if (name === 'NotAllowedError') return 'That needs a permission this device has not given.';
+    if (name === 'SecurityError') return 'The browser blocked that.';
+    if (name === 'NotFoundError') return 'What that needed could not be found.';
+    if (/network|failed to fetch/i.test(msg)) return 'That needed the network and could not reach it.';
+
+    /* Note what this does NOT say. It does not claim nothing was changed: a
+       handler can fail half way through, and promising otherwise would be a
+       comfortable lie of exactly the kind this app avoids elsewhere. */
+    return 'That did not finish. Nothing else has been touched.';
+  },
+
+  say(err, where) {
+    if (this.quiet(err)) return;
+    if (err && typeof err === 'object') err.__told = true;
+    // The person gets plain words; the console keeps the real error for anyone
+    // who comes looking, so this never swallows what a developer needs.
+    console.error(`[fylunor] ${where || 'action'} failed`, err);
+    toast(this.wordFor(err));
+  }
+};
 
 /* =========================================================
    Ambient background — faint document shapes

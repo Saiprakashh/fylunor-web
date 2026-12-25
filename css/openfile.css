@@ -1,0 +1,26 @@
+/* Fylunor — opening any file. */
+.of-list { display: grid; gap: 7px; }
+#of-in .of-list { margin-top: var(--s4); }
+.of-list .rec { width: 100%; min-height: 54px; text-align: left; }
+.of-list .rec .t { overflow-wrap: anywhere; }
+.of-kinds { display: grid; gap: 9px; }
+.of-kinds div { display: flex; align-items: flex-start; gap: 11px; font-size: var(--fs-xs); line-height: 1.45; color: var(--text-2); }
+.of-kinds svg { flex: none; width: 19px; height: 19px; margin-top: 1px; color: var(--accent); }
+.of-kinds b { display: block; font-size: var(--fs-sm); font-weight: 640; color: var(--text); }
+#of-play video, #of-play audio { display: block; width: 100%; margin-top: var(--s4); border-radius: var(--r-md); }
+#of-play video { max-height: 58dvh; background: #000; }
+@media (min-width: 700px) { .of-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.of-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.of-ways button, .of-play button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: var(--fs-xs); font-weight: 600; line-height: 1.2; }
+.of-ways svg, .of-play svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
+.of-play { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.of-do { margin-top: 10px; }
+.of-list .rec.is-picked { border-color: var(--accent); background: var(--accent-soft); }
+.of-list .glyph { overflow: hidden; }
+.of-list .glyph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.of-face { margin-top: var(--s4); padding: 14px 16px; border-radius: var(--r-md); background: #fff; color: #111827; overflow-wrap: anywhere; }
+.of-face p { margin: 0 0 8px; line-height: 1.35; }
+.of-face .of-big { font-size: 2.6rem; line-height: 1.15; }
+.of-tick { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--line-strong); border-radius: 50%; }
+.is-picked .of-tick { border-color: var(--accent); background: var(--accent); color: var(--on-accent, #04231f); }
+.of-tick svg { width: 14px; height: 14px; }

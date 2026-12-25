@@ -26,9 +26,9 @@ const Share = {
   /**
    * What a recipient should actually receive.
    *
-   * Decks, forms, invoices and resumes are stored as Fylunor's own JSON, which
-   * is meaningless to anyone else — so they are rendered to PDF on the spot.
-   * Everything else shares the bytes it already has.
+   * Forms, invoices and resumes are stored as Fylunor's own JSON, and a document as HTML,
+   * neither of which is any use to anyone else — so they are rendered to PDF on the spot.
+   * A spreadsheet goes as an Excel file. Everything else shares the bytes it has.
    */
   async payload(rec) {
     const bytes = await this.contentOf(rec);
@@ -41,12 +41,14 @@ const Share = {
       converted: true
     });
 
-    try {
+    if (!rec.props?.preservedOriginal) try {
+      if (rec.kind === 'deck') return asPdf(await PptxOut.toPdf(typeof bytes === 'string' ? bytes : new Blob([bytes])));
       const text = typeof bytes === 'string' ? bytes : await new Blob([bytes]).text();
-      if (rec.kind === 'deck') return asPdf(await deckToPdf(parseDeck(text)));
+      if (rec.kind === 'sheet') { const out = await SheetOut.make('xlsx', base, text, rec.props?.formulas); return { blob: out.blob, filename: out.name, converted: true }; }
+      if (rec.kind === 'doc') return asPdf(await DocPdf.build(text, rec.props?.page, base));
       if (rec.kind === 'form') {
         const d = parseForm(text);
-        return asPdf(await formToPdf(base, d.fields, d.answers));
+        return asPdf(await formToPdf(base, d));
       }
       if (rec.kind === 'invoice') return asPdf(await invoiceToPdf(parseInvoice(text)));
       if (rec.kind === 'resume') return asPdf(await resumeToPdf(parseResume(text)));
@@ -87,24 +89,33 @@ const Share = {
     const payload = await this.payload(rec);
     if (!payload) return toast('Nothing to share');
 
-    const file = new File([payload.blob], payload.filename, { type: payload.blob.type });
+    return this.send(payload.blob, payload.filename);
+  },
+
+  /** Hand finished bytes to the share sheet, whichever one this device has. */
+  async send(blob, filename) {
+    if (NativeFiles.sheet) {
+      try { return await NativeFiles.share(blob, filename); }
+      catch (err) { console.warn('Share failed', err); return downloadBlob(blob, filename); }
+    }
+    const file = new File([blob], filename, { type: blob.type });
 
     if (!this.canShare(file)) {
       // No share sheet here — downloading is the honest fallback, and the
       // message says why rather than leaving a button that did nothing.
-      downloadBlob(payload.blob, payload.filename);
+      downloadBlob(blob, filename);
       return toast('Sharing is not available in this browser — downloaded instead');
     }
 
     try {
-      await navigator.share({ files: [file], title: payload.filename });
+      await navigator.share({ files: [file], title: filename });
       // No success toast: the OS sheet is its own confirmation, and Fylunor
       // cannot tell whether the user actually sent it or backed out.
     } catch (err) {
       // AbortError just means the user closed the sheet. Not a failure.
       if (err?.name === 'AbortError') return;
       console.warn('Share failed', err);
-      downloadBlob(payload.blob, payload.filename);
+      downloadBlob(blob, filename);
       toast('Could not open the share sheet — downloaded instead');
     }
   }

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Deleting a Fylunor account without the app. Google Play asks for this page,
+     and somebody who has removed the app needs it.
+     It uses the same server and the same steps as js/leaving.js. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#052F2E">
+<meta name="description" content="Delete your Fylunor account and what our server keeps about you. Fylunor is made by Lyvorian Studio.">
+<title>Delete your Fylunor account</title>
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--teal-900); color: #EFFFFA; font: 400 16px/1.6 var(--font), system-ui, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 32px 20px 56px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  header img { width: 44px; height: 44px; border-radius: 12px; }
+  header b { display: block; font: 600 18px/1.2 var(--font-brand); }
+  header span, .soft { color: #B9D6CF; font-size: 14px; }
+  h1 { font: 600 clamp(26px, 6vw, 34px)/1.2 var(--font-brand); margin: 0 0 10px; letter-spacing: -.02em; }
+  h2 { font: 600 19px/1.3 var(--font-brand); margin: 36px 0 8px; }
+  .card { background: var(--teal-800); border: 1px solid rgba(128, 242, 214, .2); border-radius: 18px; padding: 20px; margin-top: 16px; }
+  .card h2 { margin-top: 0; }
+  ul { margin: 0; padding-left: 20px; } li { margin: 6px 0; }
+  label { display: block; font-size: 14px; color: #B9D6CF; margin-bottom: 6px; }
+  input { width: 100%; min-height: 50px; padding: 0 14px; font: inherit; color: inherit; background: var(--teal-900); border: 1px solid #5E9C91; border-radius: 12px; }
+  #code { font: 500 20px var(--font-mono), monospace; letter-spacing: .3em; }
+  button { width: 100%; min-height: 50px; margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 12px; font: 600 16px/1.3 var(--font), sans-serif; cursor: pointer; background: var(--mint); color: #052F2E; }
+  button.stop { background: #FF8A7A; } button.quiet { background: none; color: #EFFFFA; border: 1px solid #5E9C91; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid var(--mint-bright); outline-offset: 2px; }
+  a { color: var(--mint-bright); }
+  .say { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 138, 122, .14); border: 1px solid rgba(255, 138, 122, .5); }
+  .say.ok { background: rgba(85, 226, 193, .14); border-color: rgba(85, 226, 193, .5); }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="assets/icon-192.png" alt=""><div><b>Fylunor</b><span>by Lyvorian Studio</span></div></header>
+
+  <h1>Delete your account</h1>
+  <p class="soft">You do not need the app for this. It happens at once and cannot be undone. In the app, it is under Profile, Delete account.</p>
+
+  <div id="done" class="say ok" role="status" hidden></div>
+
+  <div id="ways">
+    <section class="card" aria-labelledby="by-email">
+      <h2 id="by-email">You sign in with email</h2>
+      <form id="ask">
+        <label for="email">Email address of your account</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <button type="submit">Email me a code</button>
+      </form>
+      <form id="confirm" hidden>
+        <p id="sent" class="soft" style="margin-top:0"></p>
+        <label for="code">6-digit code</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <button type="submit" class="stop">Delete account</button>
+        <button type="button" class="quiet" id="back">Use another email, or a new code</button>
+      </form>
+      <p id="email-say" class="say" role="alert" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="by-google">
+      <h2 id="by-google">You sign in with Google</h2>
+      <p class="soft" style="margin-top:0">Choose the Google account you use in Fylunor. You are asked once more before anything is deleted.</p>
+      <button type="button" id="g-pick">Choose Google account</button>
+      <div id="g-confirm" hidden>
+        <p id="g-who"></p>
+        <button type="button" class="stop" id="g-go">Delete account</button>
+        <button type="button" class="quiet" id="g-no">Keep my account</button>
+      </div>
+      <p id="google-say" class="say" role="alert" hidden></p>
+    </section>
+  </div>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Your account: name, email address, password and the places you are signed in.</li>
+    <li>Your Fylunor Pro. A subscription is stopped, so nothing more is charged. Pro ends today, and no money is returned for the days left. To keep those days, cancel Pro in the app and delete your account later.</li>
+    <li>For Google, the permission you gave Fylunor.</li>
+  </ul>
+
+  <h2>What stays</h2>
+  <ul>
+    <li>Your files. They are on your device, and we never had a copy. Removing the app removes them.</li>
+    <li>A backup in your own Google Drive. Delete the folder named Fylunor there if you do not want it.</li>
+    <li>Payment records at the payment company, for as long as the law asks.</li>
+  </ul>
+
+  <h2>If you subscribed through Google Play</h2>
+  <p>Cancel in the Play Store first, under Payments and subscriptions. Then come back here.</p>
+
+  <h2>Need help?</h2>
+  <p>Write to <a href="mailto:support@lyvorianstudio.co.in">support@lyvorianstudio.co.in</a> from the email on your account.</p>
+</main>
+
+<script src="js/config.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const BASE = FYLUNOR_CONFIG.billing.entitlementUrl.replace(/\/$/, '');
+
+async function post(path, body, token) {
+  let r, data;
+  try {
+    r = await fetch(BASE + path, { method: 'POST', body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
+  } catch { throw new Error('Could not reach Fylunor. Check your connection and try again.'); }
+  try { data = await r.json(); } catch { data = null; }
+  // An answer that cannot be read is never taken for a yes.
+  if (!r.ok || !data) throw new Error(data?.error || 'Something went wrong. Please try again.');
+  return data;
+}
+
+async function run(btn, label, where, work) {
+  const was = btn.textContent, say = $(where);
+  say.hidden = true; btn.disabled = true; btn.textContent = label;
+  try { await work(); } catch (err) { say.textContent = err.message; say.hidden = false; }
+  finally { btn.disabled = false; btn.textContent = was; }
+}
+
+function finished(who) {
+  $('ways').hidden = true;
+  $('done').textContent = `The Fylunor account ${who} is deleted. Files on your device were not touched.`;
+  $('done').hidden = false;
+  $('done').scrollIntoView({ block: 'center' });
+}
+
+/* ---- email ---- */
+let email = '';
+$('ask').addEventListener('submit', e => {
+  e.preventDefault();
+  run(e.submitter || $('ask').querySelector('button'), 'Sending…', 'email-say', async () => {
+    email = $('email').value.trim();
+    await post('/v1/account/delete-code', { email });
+    $('sent').textContent = `If ${email} has an account, a code is on its way. It is good for 10 minutes.`;
+    $('ask').hidden = true; $('confirm').hidden = false; $('code').value = ''; $('code').focus();
+  });
+});
+$('code').addEventListener('input', () => { $('code').value = $('code').value.replace(/\D/g, '').slice(0, 6); });
+$('confirm').addEventListener('submit', e => {
+  e.preventDefault();
+  run($('confirm').querySelector('.stop'), 'Deleting…', 'email-say', async () => {
+    await post('/v1/account/delete', { email, code: $('code').value });
+    finished(email);
+  });
+});
+$('back').addEventListener('click', () => { $('confirm').hidden = true; $('ask').hidden = false; $('email-say').hidden = true; $('email').focus(); });
+
+/* ---- Google ---- */
+let token = '', who = '';
+// Loaded with the page: fetched on the click, a browser may block the window it opens.
+const google_ready = new Promise((ok, no) => {
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = ok;
+  s.onerror = () => no(new Error('Could not reach Google. Check your connection and open this page again.'));
+  document.head.append(s);
+});
+google_ready.catch(() => {});
+$('g-pick').addEventListener('click', () => run($('g-pick'), 'Waiting for Google…', 'google-say', async () => {
+  await google_ready;
+  token = await new Promise((ok, no) => google.accounts.oauth2.initTokenClient({
+    client_id: FYLUNOR_CONFIG.googleClientId, scope: FYLUNOR_CONFIG.profileScope, prompt: 'select_account',
+    callback: r => r.error ? no(new Error('Google did not confirm it is you. Nothing was deleted.')) : ok(r.access_token),
+    error_callback: () => no(new Error('The Google window was closed. Nothing was deleted.'))
+  }).requestAccessToken());
+  const me = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${token}` } });
+  if (!me.ok) throw new Error('Google did not say which account this is. Nothing was deleted.');
+  who = (await me.json()).email;
+  $('g-who').textContent = `Delete the Fylunor account ${who}?`;
+  $('g-pick').hidden = true; $('g-confirm').hidden = false; $('g-go').focus();
+}));
+$('g-no').addEventListener('click', () => { token = ''; $('g-confirm').hidden = true; $('g-pick').hidden = false; });
+$('g-go').addEventListener('click', () => run($('g-go'), 'Deleting…', 'google-say', async () => {
+  await post('/v1/account/delete', {}, token);
+  google.accounts.oauth2.revoke(token);
+  finished(who);
+}));
+</script>
+</body>
+</html>

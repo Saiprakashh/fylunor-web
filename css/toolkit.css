@@ -1,0 +1,73 @@
+/* Fylunor — the sheet every quick tool uses (js/toolkit.js), and finding a tool. */
+
+.tk-step { margin-top: var(--s4); font-weight: var(--w-section); color: var(--accent); }
+.tk-phone { width: 100%; margin-top: var(--s4); }
+.tk-or { margin: var(--s5) 0 var(--s2); font-size: var(--fs-sm); color: var(--text-2); }
+.tk-files .rec.is-busy { opacity: .55; }
+.tk-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line-strong); font-size: var(--fs-xs); font-weight: 680; }
+.rec.on .tk-n, .tk-item .tk-n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* The button that does the work stays in reach however long the list is. The
+   band behind it is as wide as the sheet, so nothing shows past its ends. */
+#tk { --tk-under: #06322F; }
+:root[data-theme="light"] #tk { --tk-under: #E9EFEE; }
+.tk-foot { display: grid; gap: var(--s2); margin-top: var(--s5); }
+.tk-foot .btn { width: 100%; }
+.tk-foot.is-held { position: sticky; bottom: calc(-1 * max(var(--s6), env(safe-area-inset-bottom))); z-index: 2; margin-inline: calc(-1 * var(--s5)); padding: var(--s5) var(--s5) max(var(--s5), env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--tk-under) 74%, transparent); }
+
+/* What will be made. It never grows past a third of the screen, so the choices stay in view. */
+.tk-view { position: relative; display: grid; place-items: center; min-height: 132px; margin-top: var(--s4); padding: var(--s3); border-radius: var(--r-md); background: color-mix(in srgb, var(--bg) 70%, #000 12%); border: 1px solid var(--line); }
+:root[data-theme="light"] .tk-view { background: #DDEBE8; }
+.tk-view .tk-page { display: block; width: auto; height: auto; max-width: 100%; max-height: min(36dvh, 340px); border-radius: 3px; background: #fff; box-shadow: 0 4px 18px rgba(1, 20, 18, .35); transition: opacity var(--t-fast) var(--ease); }
+.tk-view.is-busy .tk-page { opacity: .6; }
+.tk-none { max-width: 30ch; padding: var(--s4); text-align: center; font-size: var(--fs-sm); color: var(--text-2); }
+.tk-wait { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--accent); animation: tk-turn .8s linear infinite; }
+@keyframes tk-turn { to { transform: rotate(1turn); } }
+
+.tk-row { margin-top: var(--s4); }
+.tk-label { display: block; margin-bottom: 6px; font-size: var(--fs-sm); font-weight: var(--w-value); color: var(--text); }
+.tk-hint { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.45; color: var(--text-2); }
+.tk-note { margin-top: var(--s4); overflow-wrap: anywhere; }
+.tk-said { margin-top: var(--s3); overflow-wrap: anywhere; }
+.tk-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
+.tk-line output { font-size: var(--fs-sm); font-weight: var(--w-value); color: var(--accent); font-variant-numeric: tabular-nums; }
+.tk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-chips .chip { min-height: 40px; }
+#tk .opt-row { margin-top: var(--s2); }
+#tk .num-input { width: 104px; }
+
+.tk-text { width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; outline: none; }
+.tk-text:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.tk-text::placeholder { color: var(--text-3); }
+textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflow: auto; }
+
+#tk .range { width: 100%; height: 40px; accent-color: var(--accent); touch-action: pan-y; }
+
+.tk-ink { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--line-strong); }
+.tk-ink.on { box-shadow: 0 0 0 3px var(--tk-under), 0 0 0 5.5px var(--accent); }
+
+/* A small page to touch where something should go. */
+.tk-place { display: grid; grid-template-columns: repeat(3, 52px); width: max-content; gap: 2px; padding: 5px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); }
+.tk-place button { height: 44px; display: grid; place-items: center; border-radius: 8px; }
+.tk-place i { width: 16px; height: 5px; border-radius: 3px; background: var(--text-3); }
+.tk-place .on { background: var(--accent); }
+.tk-place .on i { background: var(--on-accent); }
+
+.tk-order { display: grid; gap: 6px; }
+.tk-item { display: flex; align-items: center; gap: var(--s2); padding: 4px 4px 4px 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); }
+.tk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); }
+.tk-item button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--accent); }
+.tk-item button:disabled { opacity: .28; }
+.tk-item svg { width: 18px; height: 18px; }
+
+/* Cropping: what goes is dimmed, and each corner is a handle a thumb can hold. */
+.tk-crop { position: absolute; border: 2px solid #14B892; box-shadow: 0 0 0 1px #fff, 0 0 0 999px rgba(2, 18, 17, .5); touch-action: none; cursor: move; }
+.tk-view:has(.tk-crop) { overflow: hidden; }
+.tk-crop b { position: absolute; width: 44px; height: 44px; margin: -22px; touch-action: none; }
+.tk-crop b::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; background: #fff; border: 2.5px solid #0C9A7A; }
+.tk-crop b[data-h="0"] { left: 0; top: 0; cursor: nwse-resize; }
+.tk-crop b[data-h="1"] { left: 100%; top: 0; cursor: nesw-resize; }
+.tk-crop b[data-h="2"] { left: 0; top: 100%; cursor: nesw-resize; }
+.tk-crop b[data-h="3"] { left: 100%; top: 100%; cursor: nwse-resize; }
+
+@media (prefers-reduced-motion: reduce) { .tk-wait { animation-duration: 3s; } .tk-view .tk-page { transition: none; } }

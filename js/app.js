@@ -10,8 +10,12 @@ const App = {
     $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === `screen-${id}`));
     $('#navbar').hidden = id !== 'app';
     this.screen = id;
+    if (id === 'login') LoginUI.open();
     window.scrollTo(0, 0);
     Ads.sync();
+    /* Leaving an editor is the moment a held-back update can be applied without
+       interrupting anyone. See the service worker block at the end of this file. */
+    this.applyUpdate?.();
   },
 
   showTab(tab) {
@@ -21,9 +25,13 @@ const App = {
       Dashboard.selection = null;
       Dashboard.renderSelectionBar();
     }
+    const step = Swipes.TABS.indexOf(tab) - Swipes.TABS.indexOf(this.tab);
     this.tab = tab;
-    $$('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === `tab-${tab}`));
-    $$('.nav-item[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    $$('.tab-panel').forEach(p => {
+      p.dataset.from = step > 0 ? 'right' : step < 0 ? 'left' : '';
+      p.classList.toggle('is-active', p.id === `tab-${tab}`);
+    });
+    NavBar.mark(tab);
     window.scrollTo(0, 0);
     Ads.sync();
   },
@@ -31,7 +39,9 @@ const App = {
   /* ---------- boot ---------- */
   async start() {
     State.load();
+    Billing.launch();
     applyPrefs(State.data.prefs);
+    NativeFiles.makeFolder();
     seedAmbient();
     Onboarding.render();
     $('#demo-note').hidden = Auth.isLive;
@@ -39,17 +49,35 @@ const App = {
 
     // The static screens carry a placeholder rather than a literal, so the
     // version only ever exists in config.js.
-    $$('[data-ver]').forEach(el => { el.textContent = FYLUNOR_CONFIG.version; });
 
     Vault.watchVisibility();
     // Starts the interval only if automatic backup is actually on, and waits a
     // few seconds before its first check so it never competes with first paint.
     Backup.start();
 
+    /* Asked before the workspace loads, and deliberately NOT part of the
+       `storage` chain below: whether the device will keep our files has no
+       bearing on whether we can read them now, and a browser that answers
+       slowly must not hold up first paint. */
+    Storage.requestPersistence().then(r => {
+      if (r !== State.data.storagePersist) { State.set({ storagePersist: r }); this.refresh(); }
+      else State.data.storagePersist = r;
+    });
+
     const storage = Storage.open()
+      // On a phone: if the files were cleared to free space, they come back here.
+      .then(() => Keeper.start())
+      .then(n => { if (n) setTimeout(() => toast(`Your phone had cleared the app’s files. ${n} ${n === 1 ? 'is' : 'are'} back from the safe copy`), 3200); })
       // Files that have sat in the trash past the retention window go now, while
       // the splash is still up — the workspace is then loaded without them.
-      .then(() => Storage.purgeExpiredTrash().catch(() => 0))
+      //
+      // What went is KEPT rather than discarded. This is the only erasure the
+      // app performs on its own, and it happens behind a splash screen where
+      // nobody can see it; the home screen says so afterwards. Stored rather
+      // than shown here because "here" is a splash nobody is reading yet.
+      .then(() => Storage.purgeExpiredTrash()
+        .then(r => { if (r.count) State.notePurge(r); })
+        .catch(() => {}))
       // The Vault's salt, so the app knows whether one exists. The key is not
       // derived here: a reload always starts locked.
       .then(() => Vault.load().catch(() => null))
@@ -69,8 +97,14 @@ const App = {
       if (outcome === 'ok') return;
       // What is on disk is unknown, so the cached list is not shown as fact.
       State.data.files = []; State.data.trash = []; State.data.folders = [];
+      /* An empty list and a not-yet-loaded list look identical to the renderer,
+         and the difference matters enormously: without this flag the dashboard
+         tells someone with two hundred files "Let's create your first file".
+         Not persisted — a reload always starts by loading again. */
+      State.loading = true;
       toast('Files are still loading — Fylunor may be open in another tab');
-      storage.then(() => this.refresh()).catch(() => {});
+      storage.then(() => { State.loading = false; this.refresh(); })
+             .catch(() => { State.loading = false; });
     }).catch(err => {
       console.error('Storage unavailable', err);
       State.data.files = []; State.data.trash = []; State.data.folders = [];
@@ -87,22 +121,47 @@ const App = {
   route() {
     if (!State.data.onboarded) return this.show('onboarding');
     if (!State.user) return this.show('login');
-    if (State.isSignedIn) return this.showReturning();
+    if (State.hasAccount) return this.showReturning();
     return this.enterApp();
   },
 
   showReturning() {
-    const name = State.firstName || 'there';
-    $('#ret-avatar').textContent = name.charAt(0).toUpperCase();
-    $('#ret-greet').textContent = `Welcome back, ${name}`;
-    $('#ret-backup').textContent = State.data.lastBackupAt
-      ? `Last backup completed ${relativeDay(State.data.lastBackupAt)} at ${formatTime(State.data.lastBackupAt)}.`
-      : 'No backup yet — turn it on to protect your files.';
+    const session = State.data.session || {};
+    const name = State.firstName;
+
+    $('#ret-initial').textContent = (name || session.email || 'F').charAt(0).toUpperCase();
+    /* The name is the headline. An account without one gets the greeting at that
+       size instead, rather than a very large "there". */
+    $('#ret-hello').hidden = !name;
+    $('#ret-name').textContent = name || 'Welcome back';
+
+    /* Rebuilt rather than reused: the photo belongs to whoever is signed in now,
+       and this screen is shown again after switching accounts. */
+    const avatar = $('#ret-avatar');
+    avatar.querySelector('.avatar-photo')?.remove();
+    if (session.picture) {
+      const img = document.createElement('img');
+      img.className = 'avatar-photo';
+      img.alt = '';
+      /* Google's avatar host 403s a request carrying this app's referrer, and a
+         broken photo over the initial is worse than no photo at all. */
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => img.remove());
+      img.src = session.picture;
+      avatar.appendChild(img);
+    }
+
+    const email = $('#ret-email');
+    email.textContent = session.email || '';
+    email.hidden = !session.email;
+
     this.show('returning');
   },
 
   finishOnboarding() {
     State.set({ onboarded: true });
+    /* Replayed from Profile by someone who is already in: back to where they were. */
+    if (State.user) { this.show('app'); return this.showTab('profile'); }
     this.show('login');
   },
 
@@ -111,6 +170,10 @@ const App = {
     this.show('app');
     this.showTab('home');
     this.scheduleGreetingRefresh();
+    /* First time in, and once only. The app is rendered and the Home tab shown
+       first because the walkthrough points AT that app — it dims and highlights
+       real elements, so they have to exist and be laid out before it starts. */
+    if (!State.data.tourSeen) Tour.start(); else OpenFile.came();
   },
 
   /* Greeting must update on its own when the time period changes */
@@ -362,7 +425,7 @@ const ACTIONS = {
     if (!rec) return toast('File not found');
     const yes = await Dialog.confirm({
       title: `Move "${rec.name}" to the Vault?`,
-      message: 'It gets encrypted on this device, drops out of search and backup, and needs the passphrase to open.',
+      message: 'It gets encrypted on this device, drops out of search and backup, and needs the passphrase to open.' + (rec.driveId ? ' The copy already in your Google Drive stays there. Delete it in Drive if you do not want it.' : ''),
       ok: 'Move to Vault'
     });
     if (!yes) return;
@@ -392,6 +455,7 @@ const ACTIONS = {
 
   /* ---------- workflows ---------- */
   workflows() { WorkflowFlow.list(); },
+  'recipe-run'(el) { RecipeFlow.run(el.dataset.id); },
   'wf-list'() { WorkflowFlow.list(); },
   'wf-new'() { WorkflowFlow.blank(); },
   'wf-templates'() { WorkflowFlow.templates(); },
@@ -410,7 +474,7 @@ const ACTIONS = {
   'wf-do'(el) { WorkflowFlow.act(el.dataset.id, el.dataset.do); },
 
   /* ---------- templates ---------- */
-  templates() { Sheets.templates(); },
+  templates(el) { Library.open(el?.dataset?.kind || 'paper'); },
 
   async 'template-use'(el) {
     const id = el.dataset.id;
@@ -418,11 +482,11 @@ const ACTIONS = {
     if (id.startsWith('own:')) {
       const t = (await Storage.listTemplates()).find(x => x.id === id.slice(4));
       if (!t) return toast('That template is gone');
-      return Editor.open(t.kind, null, { name: t.name, content: t.content });
+      return openTemplate(t);
     }
     const t = TEMPLATE_LIBRARY.find(x => x.id === id);
     if (!t) return toast('That template is gone');
-    Editor.open(t.kind, null, { name: t.name, content: t.content });
+    openTemplate(t);
   },
 
   async 'template-save'(el) {
@@ -439,12 +503,20 @@ const ACTIONS = {
     });
     if (!name) return;
     const content = await Storage.text(rec.id);
-    await Storage.saveTemplate({ name, kind: rec.kind, content });
+    await Storage.saveTemplate({ name, kind: rec.kind, content, page: rec.kind === 'doc' ? rec.props?.page : null });
     toast(`"${name}" saved to your templates`);
   },
 
 
   /* ---------- duplicates ---------- */
+  /** A file kept before this app could read its kind. */
+  async 'kept-more'(el) { const rec = await Storage.get(el.dataset.id); Sheet.close(); if (rec) OpenFile.again(rec).catch(err => { console.warn(err); toast(err.message || 'That could not be opened'); }); },
+  async 'kept-open'(el) {
+    const rec = await Storage.get(el.dataset.id), raw = rec && await Storage.content(rec.id);
+    Sheet.close();
+    if (!raw || !await Formats.adopt(rec, raw instanceof Blob ? raw : new Blob([raw]))) toast('That file could not be read');
+  },
+
   'find-dupes'() { DuplicateFlow.run(); },
   'dupe-trash'(el) { DuplicateFlow.trashGroup(Number(el.dataset.id)); },
   'dupe-trash-all'() { DuplicateFlow.trashAll(); },
@@ -641,8 +713,23 @@ const ACTIONS = {
     App.showTab('tools');
     setTimeout(() => $(`#cat-${el.dataset.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   },
+  'tools-jump'(el) { Dashboard.jumpTool(el.dataset.id); },
   tool(el) { runTool(el.dataset.id); },
-  file(el) { Editor.open(State.files.find(f => f.id === el.dataset.id)?.kind || 'doc', el.dataset.id); },
+
+  /* ---- Get started ---- */
+  'guide-open'() { Guide.open(); },
+  'guide-close'() { Guide.close(); },
+  'guide-do'(el) { Guide.run(el.dataset.id); },
+  /* Its own entry rather than reusing `tab`: the guide has already left the
+     screen by the time this runs, so there is no tab bar to keep in step. */
+  'guide-tab'(el) { App.showTab(el.dataset.id); },
+
+  /* ---- first-run walkthrough ---- */
+  'tour-next'() { Tour.next(); },
+  'tour-skip'() { Tour.finish(); },
+  'tour-action'() { Tour.act(); },
+  'tour-replay'() { Tour.start('replay'); },
+  file(el) { if (Sheet.isOpen) Sheet.close(); Editor.open(State.files.find(f => f.id === el.dataset.id)?.kind || 'doc', el.dataset.id); },
   'file-menu'(el) {
     const f = State.files.find(x => x.id === el.dataset.id);
     if (!f) return;
@@ -653,6 +740,13 @@ const ACTIONS = {
       ['Tags', 'i-tag', 'tags'],
       ['Share', 'i-share', 'share'],
       ['Download', 'i-import', 'download'],
+      /* Offered beside Download rather than replacing it. Download hands back
+         exactly what is stored — the HTML or the CSV — and someone who wants
+         that should keep being able to get it. A Vault file is excluded: its
+         stored bytes are ciphertext, and converting those would write a Word
+         file full of noise under the document's real name. */
+      ...(!f.vault && f.kind === 'doc' ? [['Save as Word', 'i-doc', 'word']] : []),
+      ...(!f.vault && f.kind === 'sheet' ? [['Save as Excel', 'i-sheet', 'excel']] : []),
       ['Back up now', 'i-cloud', 'backup'],
       ['Rename', 'i-write', 'rename'],
       ['Move', 'i-files', 'move'],
@@ -660,28 +754,55 @@ const ACTIONS = {
       // Only text-backed kinds can seed an editor, so the option is absent
       // rather than present-and-refusing for PDFs, scans and images.
       ...(Storage.TEMPLATABLE.includes(f.kind) ? [['Save as template', 'i-template', 'template']] : []),
+      // Placed above Privacy Share because it is the one-tap version of the
+      // same intent; the full control is right underneath it for anyone who
+      // wants to name a recipient.
+      ...(Recipes.for(f).length ? [['Quick recipes', 'i-sparkle', 'recipes']] : []),
+      ...(!f.vault && ToolKit.forFile(f).length ? [['More tools', 'i-settings', 'tools']] : []),
       ...(ExportCentre.supports(f.kind) ? [['Privacy Share', 'i-shield', 'privacy']] : []),
       ...(['invoice', 'resume'].includes(f.kind) ? [['Apply brand', 'i-user', 'brand']] : []),
-      ...(ExportCentre.supports(f.kind) ? [['Print', 'i-organise', 'print']] : []),
+      ...(ExportCentre.supports(f.kind) ? [['Print', 'i-print', 'print']] : []),
       ...(['scan', 'image'].includes(f.kind) ? [['Clean up', 'i-sparkle', 'cleanup']] : []),
       ...(f.hasOcr ? [['Review text', 'i-ocr', 'review']] : []),
+      // Absent, not disabled, on a device with no voice — and absent for
+      // spreadsheets, which have nothing worth reading a row at a time.
+      ...(Speech.canRead && f.kind !== 'sheet' ? [['Read aloud', 'i-speaker', 'read']] : []),
+      ...(Compare.can(f) ? [['Compare with…', 'i-compare', 'compare']] : []),
       ...(['pdf', 'scan'].includes(f.kind) ? [['Redact', 'i-erase', 'redact']] : []),
+      ...(['pdf', 'scan'].includes(f.kind) ? [['Signing sequence', 'i-write', 'signing']] : []),
       // A Vault file is deliberately absent from projects: a project exists to
       // be bundled, backed up and exported in bulk, which is the opposite of
       // what putting a document in the Vault asked for.
       ...(f.vault ? [] : [['Add to project', 'i-board', 'project']]),
+      ...(f.kind === 'doc' ? [['Make one per row', 'i-organise', 'merge']] : []),
+      ['Check this document', 'i-check', 'health'],
+      ['Expiry date', 'i-clock', 'expiry'],
       ...(f.vault ? [] : [['History', 'i-clock', 'history'], ['Activity', 'i-organise', 'activity']]),
       [f.vault ? 'Take out of Vault' : 'Move to Vault', 'i-lock', 'vault'],
       ...(['scan', 'image', 'pdf'].includes(f.kind) ? [['Extract', 'i-ocr', 'ocr']] : []),
       ['Delete', 'i-erase', 'delete']
     ];
+    /* An original kept as it arrived is not a document to the tools below. */
+    if (f.kept) opts.splice(0, opts.length, ...opts.filter(o => ['open', 'favourite', 'tags', 'share', 'download', 'backup', 'rename', 'move', 'duplicate', 'project', 'expiry', 'activity', 'delete'].includes(o[2])));
+    /* The four people come for, then the rest by what it is for. Anything not named
+       here still shows, under More, so a new option cannot go missing. */
+    const btn = ([l, i, a], cls) => `<button class="${cls}" data-act="file-do" data-do="${a}" data-id="${f.id}"><span class="glyph">${icon(i)}</span><span>${l}</span></button>`;
+    const left = new Map(opts.map(o => [o[2], o])), take = ids => ids.map(i => { const o = left.get(i); left.delete(i); return o; }).filter(Boolean);
+    const first = take(['open', 'share', 'download', 'favourite']), last = take(['delete']);
+    const groups = [
+      ['Organise', take(['rename', 'move', 'tags', 'duplicate', 'project', 'expiry'])],
+      ['Change', take(['tools', 'recipes', 'word', 'excel', 'template', 'merge', 'brand', 'cleanup', 'ocr', 'review', 'redact', 'signing'])],
+      ['Read and check', take(['read', 'print', 'compare', 'health', 'history', 'activity'])],
+      ['Keep safe', take(['backup', 'privacy', 'vault'])]
+    ];
+    groups.push(['More', [...left.values()]]);
+    Face.now = Face.ofFile(f);
     Sheet.open(`
       <h2 id="sheet-title">${esc(f.name)}</h2>
       <p class="sheet-sub">${esc(f.type)} · ${humanSize(f.size)} · ${esc(f.edited)}${folder ? ` · in ${esc(folder.name)}` : ''}</p>
-      <div class="create-grid">
-        ${opts.map(([l, i, a]) => `<button class="create-item" data-act="file-do" data-do="${a}" data-id="${f.id}">
-          <span class="glyph">${icon(i)}</span><span>${l}</span></button>`).join('')}
-      </div>`);
+      <div class="fm-first">${first.map(o => btn(o, 'fm-quick')).join('')}</div>
+      ${groups.filter(g => g[1].length).map(([t, list]) => `<h3 class="st-h">${t}</h3><div class="create-grid">${list.map(o => btn(o, 'create-item')).join('')}</div>`).join('')}
+      ${last.map(([l, i, a]) => `<button class="btn fm-delete" data-act="file-do" data-do="${a}" data-id="${f.id}">${icon('i-trash')} ${l}</button>`).join('')}`);
   },
   async 'file-do'(el) {
     const id = el.dataset.id;
@@ -691,19 +812,57 @@ const ACTIONS = {
     switch (el.dataset.do) {
       case 'open': return Editor.open(rec.kind, id);
       case 'ocr': return OcrFlow.runOnFile(id);
+      case 'read': return SpeechFlow.readAloud(rec);
+      case 'compare': return CompareFlow.start(rec);
+      case 'tools': return ToolKit.offer(rec);
       case 'share': return Share.file(rec);
       case 'history': return VersionsFlow.open(rec);
       case 'activity': return ActivityFlow.open(rec.id);
       case 'project': return ProjectFlow.addTo(rec.id);
       case 'print': return PrintFlow.start(rec);
       case 'privacy': return PrivacyFlow.start(rec);
+      case 'recipes': return RecipeFlow.start(rec);
+      case 'expiry': return ExpiryFlow.set(rec);
+      case 'health': return HealthFlow.start(rec);
+      case 'signing': return SigningFlow.open(rec);
+      case 'merge': return MergeFlow.start(rec);
       case 'redact': return RedactFlow.start(rec);
       case 'cleanup': return CleanupFlow.start(rec);
       case 'review': return ReviewFlow.start(rec);
       case 'brand': return BrandFlow.applyTo(rec);
       case 'download': {
-        const blob = await Storage.blob(id, MIME[rec.kind]);
+        if (rec.kind === 'doc' && !rec.props?.preservedOriginal) {
+          const raw = await Share.contentOf(rec);
+          if (!raw) return toast('Nothing to download');
+          return DocSheets.save({ name: rec.name, page: rec.props?.page, html: DocHtml.clean(raw instanceof Blob ? await raw.text() : raw) });
+        }
+        if (rec.kind === 'sheet' && !rec.props?.preservedOriginal) {
+          const raw = await Share.contentOf(rec);
+          return raw ? SheetOut.ask(rec.name, raw instanceof Blob ? await raw.text() : raw, rec.props?.formulas) : toast('Nothing to download');
+        }
+        let blob = await Storage.blob(id, MIME[rec.kind]);
+        // One made before slides were PowerPoint files leaves as one.
+        if (blob && rec.kind === 'deck' && !rec.props?.preservedOriginal && !rec.vault) { const p = await PptxOut.open(blob); blob = await p.save(); p.close(); }
         return blob ? downloadBlob(blob, fileNameFor(rec)) : toast('Nothing to download');
+      }
+      case 'word': {
+        const html = await Storage.text(id);
+        if (!html) return toast('There is nothing in this document to save');
+        const said = [/class="cm"/.test(html) && 'without your comments', DocTrack.IN.test(html) && 'with every change accepted'].filter(Boolean).join(' and ');
+        const blob = await Office.docx(html, { title: rec.name, page: rec.props?.page, comments: false });
+        downloadBlob(blob, `${rec.name.replace(/\.[a-z0-9]{2,5}$/i, '')}.docx`);
+        return toast(said ? `Saved as a Word file, ${said}` : 'Saved as a Word file');
+      }
+      case 'excel': {
+        const csv = await Storage.text(id);
+        if (!csv) return toast('There is nothing in this spreadsheet to save');
+        const out = await Office.xlsx(csv, {
+          formulas: rec.props?.formulas, sheetName: rec.name
+        });
+        downloadBlob(out.blob, `${rec.name.replace(/\.[a-z0-9]{2,5}$/i, '')}.xlsx`);
+        return toast(out.formulasKept
+          ? `Saved as Excel with ${out.formulasKept} formula${out.formulasKept === 1 ? '' : 's'}`
+          : 'Saved as an Excel file');
       }
       case 'backup': return ACTIONS['backup-now']();
       case 'rename': {
@@ -753,19 +912,41 @@ const ACTIONS = {
     (map[el.dataset.id] || (() => toast('Opening suggestion…')))();
   },
   search(el) { $('#search-input').value = el.dataset.q; runSearch(el.dataset.q); },
-  'clear-search'() { Dashboard.searchResults = null; Dashboard.renderFilesTab(); },
-  voice() { Sheets.permission('microphone'); },
-  'backup-info'() { Sheets.backupInfo(); },
-  'set-backup'(el) {
-    State.set({ backup: el.dataset.id, lastBackupAt: el.dataset.id === 'synced' ? Date.now() : State.data.lastBackupAt });
-    Sheet.close(); App.refresh(); toast(`Backup status: ${BACKUP_STATUS[el.dataset.id].label}`);
+  'clear-search'() { FileSearch.clear(); },
+  /* The permission sheet explains what the microphone is for, once. After the
+     person has read it, going through it again on every dictation is a wall
+     between them and the feature, so it is shown only until it is accepted. */
+  voice() {
+    if (State.data.prefs.dictationAccepted) return SpeechFlow.voiceSearch();
+    Sheets.permission('microphone');
   },
 
+  /* split view, compare, shortcuts (§55) */
+  'split-open'(el) { Sheet.close(); Split.show(el.dataset.id); },
+  'split-close'() { Split.close(); },
+  'split-swap'() { Split.swap(); },
+  'cmp-with'(el) { CompareFlow.with(el.dataset.id); },
+  shortcuts() { Shortcuts.show(); },
+
+  /* read aloud + voice typing (§56) */
+  'sp-play'() { SpeechFlow.play(); },
+  'sp-pause'() { SpeechFlow.pause(); },
+  'sp-stop'() { SpeechFlow.stop(); },
+  'sp-listen-stop'() { SpeechFlow.stopListening(); },
+
+  /* Cleared only once the person has actually opened the list and closed it —
+     not on render, or the notice would vanish for anyone who saw the card
+     without reading what was on it. */
+  'purged-open'() { Sheets.purged(); },
+  'purged-ok'() { State.clearPurge(); Sheet.close(); App.refresh(); },
+
+  'backup-info'() { Sheets.backupInfo(); },
   /* create + import */
   'create-item'(el) {
     const id = el.dataset.id;
     // "From template" is a doorway to the library, not a blank document.
-    if (id === 'template') return Sheets.templates();
+    if (id === 'template') return Library.open('paper');
+    if (Gallery.SETS[id]) return Gallery.open(id);         // resumes and invoices start from a design
     Sheet.close();
     const map = {
       document: 'doc', spreadsheet: 'sheet', pdf: 'pdf', scan: 'scan', image: 'image',
@@ -793,6 +974,7 @@ const ACTIONS = {
     if (k === 'drive') return ACTIONS['backup-now']();
     if (k === 'camera') return Editor.open('scan');
     if (k === 'storage') return importFiles();
+    if (k === 'microphone') { State.setPref('dictationAccepted', true); return SpeechFlow.voiceSearch(); }
     if (k === 'notifications') {
       try {
         const res = await Notification.requestPermission();
@@ -831,9 +1013,13 @@ const ACTIONS = {
     }
     toast('Backing up to your Drive…');
     try {
-      const { uploaded, failed } = await Drive.backupAll(null, ids);
+      const { uploaded, failed, both, saved, savedError } = await Drive.backupAll(null, ids);
       await Workspace.reload(); App.refresh();
-      toast(failed ? `${uploaded} backed up, ${failed} failed` : `${uploaded} file${uploaded === 1 ? '' : 's'} backed up`);
+      const files = `${uploaded} file${uploaded === 1 ? '' : 's'}`;
+      toast(savedError ? `${files} backed up, but not your templates and quick text: ${savedError}`
+        : failed ? `${uploaded} backed up, ${failed} failed`
+        : both ? `${both === 1 ? 'One file was' : `${both} files were`} changed on another device too. Both copies are kept`
+        : saved ? (uploaded ? `${files} backed up, with your templates and quick text` : 'Templates and quick text backed up') : uploaded ? `${files} backed up` : 'Everything is already backed up');
     } catch (err) {
       State.set({ backup: 'failed' });
       App.refresh();
@@ -844,9 +1030,10 @@ const ACTIONS = {
     if (!Auth.isLive) return toast('Add a Google client ID to restore from Drive');
     toast('Checking your Drive…');
     try {
-      const n = await Drive.restore();
+      const { files: n, saved } = await Drive.restore();
       await Workspace.reload(); App.refresh();
-      toast(n ? `Restored ${n} file${n === 1 ? '' : 's'}` : 'Nothing new in Drive');
+      const got = [n && `${n} file${n === 1 ? '' : 's'}`, Saved.says(saved)].filter(Boolean).join(', ');
+      toast(got ? `Restored ${got}` : 'Nothing new in Drive');
     } catch (err) { toast('Restore failed: ' + err.message); }
   },
 
@@ -863,6 +1050,12 @@ const ACTIONS = {
 
   async 'pdf-pick'(el) {
     Sheet.close();
+    if (el.dataset.do in PDF_OPEN) {
+      await Editor.open('pdf', el.dataset.id || null);
+      if (!el.dataset.id) await Editor.active.openFile();
+      const [act, val] = PDF_OPEN[el.dataset.do].split(':');
+      return act && Editor.active?.bytes ? Editor.active.act(act, val) : undefined;
+    }
     const rec = await Storage.get(el.dataset.id);
     const bytes = await Storage.bytes(el.dataset.id);
     if (!bytes) return toast('Could not read that file');
@@ -881,6 +1074,7 @@ const ACTIONS = {
   'tpl-menu'(el) { TemplateStudio.menu(el.dataset.id); },
   'tpl-do'(el) { TemplateStudio.act(el.dataset.id, el.dataset.do); },
   'tpl-import'() { TemplateStudio.import(); },
+  'tpl-export-all'() { Saved.toFile(); },
 
   'buy'(el) { ProFlow.buy(el.dataset.plan); },
   'pro-recheck'() { ProFlow.recheck(); },
@@ -944,6 +1138,50 @@ const ACTIONS = {
     if (!Dashboard.selection?.size) return toast('Nothing selected');
     BundleFlow.start([...Dashboard.selection]);
   },
+  'merge-sheet'(el) { MergeFlow.useSheet(el.dataset.id); },
+  'merge-run'() { MergeFlow.run(); },
+  'merge-folder'(el) { MergeFlow.openFolder(el.dataset.id); },
+
+  'health'(el) { ACTIONS['file-do']({ dataset: { do: 'health', id: el.dataset.id } }); },
+  'health-fix'(el) { HealthFlow.fix(el.dataset.i); },
+
+  'sg-add'() { SigningFlow.add(); },
+  'sg-drop'(el) { SigningFlow.drop(+el.dataset.i); },
+  'sg-order'(el) { SigningFlow.setOrder(el.dataset.v); },
+  'sg-create'() { SigningFlow.create(); },
+  'sg-sign'(el) { SigningFlow.sign(el.dataset.seq, el.dataset.signer); },
+  'sg-audit'(el) { SigningFlow.audit(el.dataset.seq); },
+  'sg-back'(el) { SigningFlow.status(el.dataset.seq); },
+  'sg-cert'(el) { SigningFlow.certificate(el.dataset.seq); },
+  'sg-stop'(el) { SigningFlow.stop(el.dataset.seq); },
+
+  'vf-open'() { VerifyFlow.open(); },
+  'vf-run'(el) { VerifyFlow.run(el.dataset.deep === '1'); },
+  'vf-test'() { VerifyFlow.test(); },
+  'vf-restore'() { VerifyFlow.restore(); },
+
+  'sync-open'() { SyncFlow.open(); },
+  'sync-run'() { SyncFlow.run(); },
+  /* The trash is a filter on the files tab, not a screen of its own. */
+  'show-trash'() {
+    Sheet.close();
+    Dashboard.openFolder = null;
+    Dashboard.filesFilter = 'trash';
+    App.showTab('files');
+    Dashboard.renderFilesTab();
+  },
+
+  'expiry-open'() { ExpiryFlow.open(); },
+  'expiry-menu'(el) { ExpiryFlow.menu(el.dataset.id); },
+  'expiry-do'(el) { ExpiryFlow.act(el.dataset.id, el.dataset.do); },
+
+  'sel-archive'() {
+    if (!Dashboard.selection?.size) return toast('Nothing selected');
+    ArchiveFlow.start([...Dashboard.selection]);
+  },
+  'ar-build'() { ArchiveFlow.build(); },
+  'ar-download'() { ArchiveFlow.download(); },
+
   'bd-toggle'(el) { BundleFlow.toggle(el.dataset.k); },
   'bd-output'(el) { BundleFlow.setOutput(el.dataset.v); },
   'bd-up'(el) { BundleFlow.move(+el.dataset.i, -1); },
@@ -1028,6 +1266,7 @@ const ACTIONS = {
   'bk-back'() { BackupFlow.settings(); },
   'bk-restore'() { BackupFlow.restore(); },
   'bk-pull'() { BackupFlow.pull(); },
+  'bk-saved'() { BackupFlow.bringSaved(); },
   'bk-keep'(el) { BackupFlow.resolve(+el.dataset.i, 'keep'); },
   'bk-take'(el) { BackupFlow.resolve(+el.dataset.i, 'take'); },
 
@@ -1065,11 +1304,24 @@ const ACTIONS = {
   'pw-toggle-extract'(el) { el.classList.toggle('on'); ProtectFlow.perms.extract = el.classList.contains('on'); },
 
   /* OCR */
-  ocr(el) { OcrFlow.runOnFile(el.dataset.id); },
+  ocr(el) { OcrFlow.runOnFile(el.dataset.id, { straightTo: el.dataset.to || null }); },
   'ocr-cancel'() { OcrFlow.cancelled = true; Sheet.close(); toast('OCR cancelled'); },
   'ocr-save-doc'() { OcrFlow.saveAsDocument(); },
   'ocr-searchable'() { OcrFlow.saveSearchablePdf(); },
   'ocr-copy'() { OcrFlow.copyText(); },
+  'wf-open'(el) { el?.dataset?.id ? WatchedFlow.detail(el.dataset.id) : WatchedFlow.open(); },
+  'wf-add'() { WatchedFlow.add(); },
+  'wf-import'(el) { WatchedFlow.importNow(el.dataset.id); },
+  'wf-skip'(el) { WatchedFlow.startFromToday(el.dataset.id); },
+  'wf-forget'(el) { WatchedFlow.forget(el.dataset.id); },
+
+  'cu-split'() { CleanupFlow.split(); },
+  'ocr-table'() { OcrFlow.saveTable(); },
+  'ocr-fields'() { OcrFlow.fieldsFound(); },
+  'ocr-copy-field'(el) {
+    navigator.clipboard?.writeText(el.dataset.v).then(
+      () => toast('Copied'), () => toast('Could not copy'));
+  },
 
   /* prefs + profile */
   pref(el) { State.setPref(el.dataset.k, el.dataset.v); App.refresh(); },
@@ -1087,41 +1339,29 @@ const ACTIONS = {
   },
 
   async 'storage-info'() {
-    const own = [...State.files, ...State.trash].reduce((n, f) => n + (f.size || 0), 0);
-    const trashed = State.trash.reduce((n, f) => n + (f.size || 0), 0);
+    const live = State.files, size = f => f.size || 0, all = live.reduce((n, f) => n + size(f), 0), trashed = State.trash.reduce((n, f) => n + size(f), 0);
     let est = null;
     try { est = await navigator.storage?.estimate?.(); } catch { /* unsupported */ }
+    const copy = Keeper.on ? await Keeper.size() : 0, kept = Keeper.on ? Keeper.says() : null;
+    const show = n => n ? humanSize(n) : '0 B', files = n => `${n} file${n === 1 ? '' : 's'}`;
+    const row = (is, t, d, end = '') => `<div class="st-row"><span class="b-icon">${icon(is)}</span><div class="st-words"><div class="t">${t}</div><div class="d">${d}</div></div>${end}</div>`;
+    const browser = { granted: 'This device has agreed to keep them', refused: 'If this device runs very short of space, the browser may clear them. Turn on backup to be safe' };
 
+    Face.now = 'home/storage';
     Sheet.open(`
       <h2 id="sheet-title">Storage</h2>
       <p class="sheet-sub">Everything Fylunor holds is on this device.</p>
-      <div class="card" style="padding:var(--s4) var(--s5);margin-top:var(--s4)">
-        <div class="opt-row">
-          <div style="flex:1"><div class="t">Your files</div><div class="d">${State.files.length} file${State.files.length === 1 ? '' : 's'}</div></div>
-          <span class="chip">${humanSize(own - trashed) === '—' ? '0 B' : humanSize(own - trashed)}</span>
-        </div>
-        ${State.trash.length ? `
-        <div class="opt-row">
-          <div style="flex:1"><div class="t">In the trash</div><div class="d">Erased ${TRASH_DAYS} days after deletion</div></div>
-          <span class="chip">${humanSize(trashed)}</span>
-        </div>` : ''}
-        ${est?.usage != null ? `
-        <div class="opt-row">
-          <div style="flex:1"><div class="t">Total on device</div><div class="d">Includes the offline app and its engines</div></div>
-          <span class="chip">${humanSize(est.usage)}</span>
-        </div>` : ''}
-        <div class="opt-row">
-          <div style="flex:1"><div class="t">Deep clean</div><div class="d">Find what is reclaimable, including history and stranded data</div></div>
-          <button class="btn btn-ghost btn-sm" data-act="cl-open">Open</button>
-        </div>
-        ${est?.quota ? `
-        <div class="opt-row">
-          <div style="flex:1"><div class="t">Browser allowance</div><div class="d">Set by your browser, not by Fylunor</div></div>
-          <span class="chip">${humanSize(est.quota)}</span>
-        </div>` : ''}
-      </div>
-      ${est ? '' : `<p class="tiny" style="margin-top:var(--s4)">This browser does not report a storage allowance.</p>`}
-      <button class="btn btn-quiet" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+      <div class="st-top"><div><b>${show(all)}</b><span>${files(live.length)}</span></div>
+        ${est?.usage != null || copy ? `<div><b>${show((est?.usage || 0) + copy)}</b><span>with the app’s own files${copy ? ' and safe copy' : ''}</span></div>` : ''}</div>
+      ${live.length ? `<h3 class="st-h">What takes the space</h3>${Sheets.kindBars(live)}` : ''}
+      <h3 class="st-h">Kept safe</h3>
+      <div class="st-list">
+        ${kept ? row('i-shield', 'Safe copy', kept.d, `<span class="chip"${kept.ok ? ' data-tone="ok"' : ''}>${kept.ok ? 'On' : Keeper.halted || Keeper.failed ? 'Not made' : 'Working'}</span>`)
+          : browser[State.data.storagePersist] ? row('i-shield', 'In this browser', browser[State.data.storagePersist]) : ''}
+        ${NativeFiles.fs ? row('i-files', 'Files you save to the phone', 'In your file manager: Documents, then Fylunor') : ''}
+        ${trashed || State.trash.length ? row('i-trash', 'In the trash', `${files(State.trash.length)}, ${show(trashed)}. Erased ${TRASH_DAYS} days after deletion`) : ''}
+        ${row('i-brush', 'Clean up', 'Old versions, copies and leftovers', '<button class="btn btn-ghost btn-sm" data-act="cl-open">Open</button>')}
+      </div>`);
   },
   customise() { Sheets.customise(); },
   pin(el) {
@@ -1139,6 +1379,11 @@ const ACTIONS = {
   'toggle-plan'() { ProFlow.toggle(); },
   'pro-settings'() { ProFlow.settings(); },
   'pro-expiry'() { ProFlow.expiry(); },
+  'pro-cancel'() { Leaving.cancelPro(); },
+  'pro-cancel-go'(el) { return Leaving.cancelGo(el); },
+  'account-delete'() { Leaving.deleteAccount(); },
+  'account-code'(el) { return Leaving.sendCode(el); },
+  'account-delete-go'(el) { return Leaving.deleteGo(el); },
   upgrade(el) { Sheets.upgrade(el?.dataset?.id || null); },
   'replay-onboarding'() { Onboarding.go(0); App.show('onboarding'); },
   async signout() { await Auth.signOut(); toast('Signed out'); App.show('login'); },
@@ -1147,6 +1392,7 @@ const ACTIONS = {
   /* misc */
   'setup-google'() { Sheets.setupGoogle(); },
   'close-sheet'() { Sheet.close(); },
+  'ad-privacy'() { Ads.changePrivacy(); },
   legal(el) { Sheets.legal(el.dataset.legal); }
 };
 
@@ -1160,29 +1406,50 @@ const TOOL_ROUTES = {
   invoice: ['invoice-new'],
   resume: ['resume'],
   sheet: ['sheet-new', 'sheet-csv', 'sheet-expense', 'sheet-budget', 'sheet-charts'],
-  pdf: ['pdf-merge', 'pdf-split', 'pdf-compress', 'pdf-convert', 'pdf-export', 'portal', 'privacy', 'pdf-sign', 'pdf-protect', 'pdf-organise', 'img-pdf'],
+  pdf: ['pdf-markup', 'pdf-fill', 'pdf-merge', 'pdf-split', 'pdf-compress', 'pdf-convert', 'pdf-export', 'portal', 'privacy', 'pdf-sign', 'pdf-protect', 'pdf-organise', 'img-pdf'],
   image: ['img-resize', 'img-compress', 'img-convert', 'img-bg', 'img-passport'],
-  scan: ['scan-doc', 'scan-receipt', 'scan-id', 'scan-book', 'scan-board', 'scan-ocr']
+  scan: ['scan-doc', 'scan-receipt', 'scan-id', 'scan-book', 'scan-board', 'scan-ocr', 'scan-table']
 };
 
+/** A template in its editor, asking for whatever it has left blank. */
+async function openTemplate(t) {
+  await Editor.open(t.kind, null, { name: t.name, content: t.content, page: t.page });
+  if (t.kind === 'doc' && Editor.active?.showBlanks) DocFill.ask(Editor.active, { fresh: true });
+}
+
 function runTool(id) {
+  if (ToolKit.has(id)) { State.noteToolUsed(id); return ToolKit.start(id).catch(err => { console.warn(err); toast(err.message || 'That did not work'); }); }
   const kind = Object.keys(TOOL_ROUTES).find(k => TOOL_ROUTES[k].includes(id));
   if (!kind) return toast('That tool is not available yet');
+  State.noteToolUsed(id);
 
   // A few tools are the same editor opened with a starting point. The resume
   // and invoice tools now route to their own editors, so neither seeds a
   // document template any more.
   const seeds = {
-    letter: TEMPLATES.letter, report: TEMPLATES.report,
     'sheet-expense': TEMPLATES.expense, 'sheet-budget': TEMPLATES.budget
   };
   // OCR runs over an existing scan or image rather than opening the scanner
   if (id === 'scan-ocr') return pickForOcr();
+  // The same reading, taken straight through to the spreadsheet
+  if (id === 'scan-table') return pickForOcr('table');
   // Templates open the library rather than one fixed starting point
-  if (id === 'templates') return Sheets.templates();
+  if (id === 'templates') return Library.open('paper');
+  if (id === 'letter' || id === 'report') return Library.open(id);
+  if (Gallery.SETS[kind]) return Gallery.open(kind);
   // Conversion tools share the one Convert panel
-  if (id === 'pdf-convert' || id === 'img-convert' || id === 'img-pdf' || id === 'sheet-csv') return ConvertFlow.open();
+  if (id === 'pdf-convert' || id === 'img-convert' || id === 'img-pdf') return ConvertFlow.open();
+  if (id === 'sheet-csv') return openSheetFile();
+  if (id === 'sheet-charts') return openChart();
+  if (id === 'img-passport') return PhotoMaker.start();
+  if (IMAGE_PANELS[id]) return openImageAt(IMAGE_PANELS[id]);
   // Sign, protect and compress act on an existing PDF
+  if (id === 'doc-edit') return DocEdit.start();
+  if (id === 'pdf-markup') return pickPdf('markup');
+  if (id === 'pdf-fill') return pickPdf('fill');
+  if (id === 'pdf-merge') return pickPdf('merge');
+  if (id === 'pdf-split') return pickPdf('split');
+  if (id === 'pdf-organise') return pickPdf('pages');
   if (id === 'pdf-sign') return pickPdf('sign');
   if (id === 'pdf-protect') return pickPdf('protect');
   if (id === 'pdf-compress') return pickPdf('compress');
@@ -1192,6 +1459,18 @@ function runTool(id) {
 
   Editor.open(kind, null, seeds[id] || null);
 }
+
+/** The image editor, with a picture in it and the right tools showing. */
+const IMAGE_PANELS = { 'img-resize': 'size', 'img-compress': 'save', 'img-bg': 'back' };
+async function openImageAt(panel) {
+  const got = await Pic.choose(panel === 'back' ? 'Remove the background of which picture?' : 'Which picture?');
+  if (!got) return;
+  await Editor.open('image', got.rec?.id || null, got.rec ? null : { name: got.name, content: got.blob });
+  Editor.active?.start?.(panel);
+}
+
+/** These open the PDF editor, straight at the part that was asked for. */
+const PDF_OPEN = { open: '', markup: 'tool:mark', fill: '', merge: 'merge', split: 'pages', pages: 'pages' };
 
 /** Choose which stored PDF to sign or protect. */
 function pickPdf(what) {
@@ -1205,6 +1484,12 @@ function pickPdf(what) {
     return Editor.open('pdf');
   }
   const copy = {
+    open: ['Open which PDF?', 'From the files kept here.'],
+    markup: ['Write on which PDF?', 'Highlight, draw, type and tick.'],
+    fill: ['Fill in which form?', 'Tap a box to fill it. On a form without boxes, type anywhere with Text.'],
+    merge: ['Which PDF comes first?', 'Then choose the PDFs to add after it.'],
+    split: ['Take pages from which PDF?', 'Choose pages and keep them as a new file.'],
+    pages: ['Sort the pages of which PDF?', 'Move, turn, copy or delete pages.'],
     sign: ['Sign which PDF?', 'A visible signature drawn onto the page.'],
     protect: ['Protect which PDF?', 'AES-256 password protection, applied on this device.'],
     compress: ['Compress which PDF?', 'Make the file smaller without uploading it anywhere.'],
@@ -1222,22 +1507,30 @@ function pickPdf(what) {
           <span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${esc(f.edited)} · ${humanSize(f.size)}</span></span>
           <span class="go">${icon('i-chev')}</span>
         </button>`).join('')}
-    </div>`);
+    </div>
+    ${PDF_OPEN[what] !== undefined ? `<button class="btn btn-ghost" style="width:100%;margin-top:var(--s4)" data-act="pdf-pick" data-do="${what}">Choose another file</button>` : ''}`);
 }
 
 /** Choose which stored file to run OCR on. */
-function pickForOcr() {
+/**
+ * @param straightTo 'table' for the photo-to-spreadsheet tool, which reads the
+ *                   picture and opens the spreadsheet without the stop in
+ *                   between. Null for plain Extract.
+ */
+function pickForOcr(straightTo = null) {
   const candidates = State.files.filter(f => f.kind === 'scan' || f.kind === 'image');
   if (!candidates.length) {
     toast('Scan a document or import an image first');
     return Editor.open('scan');
   }
   Sheet.open(`
-    <h2 id="sheet-title">Extract text</h2>
-    <p class="sheet-sub">OCR works on Fylunor scans and images.</p>
+    <h2 id="sheet-title">${straightTo === 'table' ? 'Photo to spreadsheet' : 'Extract text'}</h2>
+    <p class="sheet-sub">${straightTo === 'table'
+      ? 'Pick the picture with the table in it. A table running over several pages comes across as one sheet.'
+      : 'OCR works on Fylunor scans and images.'}</p>
     <div class="section" style="margin-top:var(--s4)">
       ${candidates.map(f => `
-        <button class="rec" data-act="ocr" data-id="${f.id}">
+        <button class="rec" data-act="ocr" data-id="${f.id}"${straightTo ? ` data-to="${straightTo}"` : ''}>
           <span class="glyph">${icon(f.kind === 'scan' ? 'i-scan' : 'i-image')}</span>
           <span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${esc(f.edited)}</span></span>
           <span class="go">${icon('i-chev')}</span>
@@ -1270,27 +1563,20 @@ function moveToFolder(rec) {
     <button class="btn btn-quiet" style="margin-top:var(--s4)" data-act="close-sheet">Cancel</button>`);
 }
 
-/** The words a deck or form actually contains, with the JSON scaffolding left
+/** The words a form or an invoice actually contains, with the JSON scaffolding left
     out. Used by search; a parse failure just yields nothing to match. */
 function plainTextOf(kind, raw) {
   try {
     const d = JSON.parse(raw);
-    if (kind === 'deck') {
-      return (d.slides || []).map(s => `${s.title || ''}\n${s.body || ''}`).join('\n');
-    }
     if (kind === 'invoice') {
-      return [d.number, d.from?.name, d.to?.name, d.notes, d.payment,
-              ...(d.items || []).map(i => i.description)].filter(Boolean).join('\n');
+      return Bill.plain(Bill.read(d));
     }
     if (kind === 'resume') {
-      const entries = [...(d.experience || []), ...(d.education || [])]
-        .map(e => [e.role, e.qualification, e.org, e.period, e.detail].filter(Boolean).join(' '));
-      return [d.name, d.headline, d.summary, d.skills,
-              ...entries, ...(d.links || []).map(l => `${l.label} ${l.url}`)].filter(Boolean).join('\n');
+      return Cv.plain(Cv.read(d));
     }
-    const labels = (d.fields || []).map(f => `${f.label || ''} ${(f.options || []).join(' ')}`);
-    const answers = Object.values(d.answers || {}).filter(v => typeof v === 'string');
-    return [...labels, ...answers].join('\n');
+    const form = FormKit.read(raw), sets = [form.answers, ...form.entries.map(e => e.answers)];
+    return [form.look.about, ...form.fields.map(f => [f.label, f.hint, ...(f.options || []), ...(f.rows || [])].filter(Boolean).join(' ')),
+            ...sets.flatMap(a => form.fields.map(f => FormKit.words(form, f, a)))].filter(Boolean).join('\n');
   } catch {
     return '';
   }
@@ -1299,59 +1585,199 @@ function plainTextOf(kind, raw) {
 /* =========================================================
    Search — names plus the text inside documents and sheets
    ========================================================= */
-async function runSearch(query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return;
+const FileSearch = {
+  run: 0, kept: new Map(),                       // what each file says, until it is changed
+  pdfs: new Map(),                               // the same for PDFs, page by page
+  MOST: 80, HEAVY: 40 * 1048576,                 // pages read, and the largest PDF opened for it
 
-  const recents = State.data.recentSearches.filter(r => r !== q);
-  recents.unshift(q);
-  State.set({ recentSearches: recents.slice(0, 6) });
+  /** The words on each page of a PDF. One that is locked or broken has none, and is not tried again. */
+  async pages(f) {
+    const had = this.pdfs.get(f.id); if (had?.at === f.updatedAt) return had.pages;
+    let pages = [];
+    if (!((f.size || 0) > this.HEAVY)) try { pages = (await PdfView.textPages(new Uint8Array(await Storage.bytes(f.id)), undefined, this.MOST)).map(p => p.replace(/\s+/g, ' ').toLowerCase()); } catch { /* locked, or not really a PDF */ }
+    this.pdfs.set(f.id, { at: f.updatedAt, pages }); return pages;
+  },
 
-  const hits = [];
-  for (const f of State.files) {
-    let where = null;
-    if (f.name.toLowerCase().includes(q)) where = 'name';
-    else if ((f.tags || []).some(t => t.toLowerCase().includes(q))) where = 'a tag';
-    else if (f.kind === 'doc' || f.kind === 'sheet') {
-      const text = (await Storage.text(f.id)).toLowerCase();
-      if (text.includes(q)) where = f.kind === 'doc' ? 'text inside the document' : 'a cell';
-    } else if (['deck', 'form', 'invoice', 'resume'].includes(f.kind)) {
-      // Search the words, not the JSON: matching on "options" or "layout"
-      // because they are keys would be noise, not a result.
-      const text = plainTextOf(f.kind, await Storage.text(f.id)).toLowerCase();
-      if (text.includes(q)) where = { deck: 'a slide', form: 'a question',
-                                      invoice: 'the invoice', resume: 'the resume' }[f.kind];
-    } else {
-      // Scans and images are searchable once OCR has read them
-      const rec = await Storage.get(f.id);
-      const ocrText = (rec?.props?.ocrText || '').toLowerCase();
-      if (ocrText.includes(q)) where = 'scanned text';
+  /** The words inside one file, and what to call the place. Null where there are none to read. */
+  async inside(f) {
+    const had = this.kept.get(f.id); if (had && had.at === f.updatedAt && f.kind !== 'pdf' && f.kind !== 'image' && f.kind !== 'scan') return had;
+    let where = null, text = '';
+    if (f.kept && f.kind !== 'pdf') { /* kept as it came: nothing here can read it */ }
+    else if (f.kind === 'doc') { where = 'the text'; text = DocHtml.text(await Storage.text(f.id)); }
+    else if (f.kind === 'sheet') { where = 'a cell'; text = SheetBook.words(await Storage.text(f.id)); }
+    else if (f.kind === 'deck') { where = 'a slide'; text = (await PptxOut.words(await Storage.blob(f.id)).catch(() => [])).flatMap(s => [s.title, ...s.body]).join('\n'); }
+    else if (f.kind === 'text') { where = 'the text'; const b = await Storage.bytes(f.id); text = b ? TextFile.read(new Uint8Array(b)).text : ''; }
+    // The words, not the JSON: a match on "options" or "layout" because they are keys would be noise.
+    else if (['form', 'invoice', 'resume'].includes(f.kind)) { where = { form: 'the form', invoice: 'the invoice', resume: 'the resume' }[f.kind]; text = plainTextOf(f.kind, await Storage.text(f.id)); }
+    else { where = 'scanned text'; text = (await Storage.get(f.id))?.props?.ocrText || ''; }       // once OCR has read it
+    const out = { at: f.updatedAt, where, text: String(text || '').toLowerCase() }; this.kept.set(f.id, out); return out;
+  },
+
+  /** Names, tags and folders at once; what is inside the files follows. A newer search ends an older one. */
+  async look(query) {
+    const me = ++this.run, q = query.trim(), want = q.toLowerCase().split(/\s+/).filter(Boolean);
+    Dashboard.selection = null;
+    if (!want.length) { Dashboard.searchResults = null; Dashboard.renderFilesTab(); return null; }
+    const has = t => want.every(w => t.includes(w)), found = new Map(), rest = [], files = [...State.files], ids = new Set(files.map(f => f.id));
+    for (const m of [this.kept, this.pdfs]) for (const id of m.keys()) if (!ids.has(id)) m.delete(id);        // deleted, or moved to the Vault: not held on to
+    for (const f of files) {
+      const name = f.name.toLowerCase(), tags = (f.tags || []).join(' ').toLowerCase(), folder = (f.folderId && State.folderById(f.folderId)?.name || '').toLowerCase();
+      if (has(name)) found.set(f.id, ''); else if (has(`${name} ${tags}`)) found.set(f.id, 'a tag'); else if (has(`${name} ${tags} ${folder}`)) found.set(f.id, 'the folder'); else rest.push(f);
     }
-    if (where) hits.push({ ...f, where });
-  }
+    const show = busy => {
+      const by = [...found].map(([id, where]) => ({ id, where }));
+      Dashboard.searchResults = { query: q, busy, hits: [...by.filter(h => !h.where), ...by.filter(h => h.where)] }; Dashboard.renderFilesTab();
+    };
+    show(rest.length > 0); let last = performance.now(), n = found.size;
+    for (const f of rest.sort((a, b) => (a.kind === 'pdf') - (b.kind === 'pdf'))) {              // PDFs take longest, so they come last
+      const t = await this.inside(f).catch(() => null); if (me !== this.run) return null;
+      if (t && has(`${f.name.toLowerCase()} ${t.text}`)) found.set(f.id, t.where);
+      else if (f.kind === 'pdf' && q.length > 1) {
+        const pages = await this.pages(f); if (me !== this.run) return null;
+        const at = pages.findIndex(has); if (at >= 0) found.set(f.id, `page ${at + 1}`); else if (has(`${f.name.toLowerCase()} ${pages.join(' ')}`)) found.set(f.id, 'the PDF');
+      }
+      if (found.size > n && performance.now() - last > 350) { n = found.size; show(true); last = performance.now(); }
+    }
+    if (rest.length) show(false);
+    return found.size;
+  },
 
-  Dashboard.searchResults = { query: query.trim(), hits };
-  Dashboard.renderRecents();
+  remember(q) {
+    q = q.trim().toLowerCase(); if (!q) return;
+    State.set({ recentSearches: [q, ...State.data.recentSearches.filter(r => r !== q)].slice(0, 6) }); Dashboard.renderRecents();
+  },
+  clear() { this.run++; $('#tab-files .search input').value = ''; Dashboard.selection = null; Dashboard.searchResults = null; Dashboard.renderFilesTab(); }
+};
+
+/** A search asked for elsewhere: Home, a recent one, the voice. */
+async function runSearch(query) {
+  if (!query.trim()) return;
+  FileSearch.remember(query); $('#tab-files .search input').value = query.trim();
   App.showTab('files');
-  Dashboard.renderFilesTab();
-  toast(hits.length ? `${hits.length} result${hits.length === 1 ? '' : 's'}` : 'Nothing matched');
+  const n = await FileSearch.look(query);
+  if (n !== null) toast(n ? `${n} result${n === 1 ? '' : 's'}` : 'Nothing matched');
 }
 
 /* =========================================================
    Import
    ========================================================= */
-async function importFiles() {
-  const files = await pickFile('*/*', true);
+/**
+ * Import files into the workspace.
+ *
+ * @param dropped files already in hand — from a drag from the desktop (§55).
+ *                Omitted, it asks for them. Everything after this point is the
+ *                same either way, so a dropped file gets the same conversion,
+ *                original-preservation and reporting as a picked one.
+ */
+async function importFiles(dropped = null) {
+  const files = dropped?.length ? dropped : await pickFile('*/*', true);
   if (!files?.length) return;
   let n = 0;
+  const said = [];
   for (const f of files) {
-    const kind = kindFromName(f.name);
-    await Storage.save({ name: f.name, kind, bucket: 'recent' }, f);
-    n++;
+    const got = await bringIn(f);
+    n += got.n;
+    if (got.note) said.push({ name: f.name, note: got.note, id: got.rec && got.n > 1 ? got.rec.id : undefined });
   }
   await Workspace.reload();
   App.refresh();
+  if (said.length) return Sheets.imported(said, n);
   toast(`Imported ${n} file${n === 1 ? '' : 's'}`);
+}
+
+/**
+ * One file, into the workspace.
+ *
+ * Kinds that are edited as they are (PowerPoint, PDF, pictures, plain text) go in
+ * whole. The rest are read into something editable, and the ORIGINAL is kept beside
+ * it. §4: preserve the original, say why it cannot be edited, and offer conversion.
+ * Losing the .odt someone imported would be the single worst outcome here.
+ * @returns {{rec, note, n}} `rec` is the one to open, none when there is nothing to edit
+ */
+async function bringIn(f, old = null, reader = null) {
+  f = await OpenFile.right(f);
+  /* Read by way of another file: a locked one opened, a scan as pages, a photo the
+     browser cannot show. What came is kept beside what was made from it. */
+  const via = async (g, note, more = {}) => {
+    const got = await bringIn(g), props = { ...(old?.props || {}), preservedOriginal: true, convertedTo: got.rec?.id, format: Formats.ext(f.name), ...more };
+    await Storage.save(old ? { ...old, props } : { name: f.name, kind: kindFromName(f.name), bucket: 'recent', props }, f); return { rec: got.rec, note: note || got.note, n: got.n + (old ? 0 : 1) };
+  };
+  const save = (more, body) => Storage.save({ name: f.name, kind: kindFromName(f.name), bucket: 'recent', ...more }, body);
+  const keep = async why => ({ kept: await save({ props: { preservedOriginal: true, format: Formats.ext(f.name), why } }, f), note: why, n: 1 });
+  try {
+    if (OpenFile.HEIC.test(f.name)) { const g = await OpenFile.heic(f); return g ? via(g, 'Opened as a JPG copy. The original is kept too.') : keep('This is an iPhone photo (HEIC). It opens in the Fylunor app on an Android phone, but not in this browser.'); }
+    if (OpenFile.TIFF.test(f.name)) { const g = await TiffRead.pdf(f); return via(new File([g.blob], f.name.replace(/\.tiff?$/i, '.pdf')), `Opened as a PDF with ${g.pages} page${g.pages === 1 ? '' : 's'}. The original is kept too.`); }
+    if (/\.svg$/i.test(f.name)) { const g = await OpenFile.svg(f); if (g) return via(g, 'Opened as a PNG copy. The original is kept too.'); }
+    if (/\.psd$/i.test(f.name)) return await via(await OpenMore.photoshop(f), 'Opened as a PNG copy, flat, without its layers. The original is kept too.');
+    if (OpenMore.RAW.test(f.name)) { const g = await OpenMore.camera(f); return await via(g.file, `Opened as a JPG, ${g.w} × ${g.h}. The original is kept too.`); }
+    if (OpenFile.APPLE.test(f.name)) { const g = await OpenFile.apple(f); if (g) return via(g.file, g.note); }
+    const lock = /\.(doc|dot|xls|xlt|ppt|pps|pot)[xm]?$/i.test(f.name) && await OfficeLock.of(f);
+    if (lock) { const g = await OpenFile.unlock(f, lock); if (g) return via(g, 'Opened as a copy without its password. The locked original is kept too.', { locked: true }); if (old) return { note: 'It is still locked.', n: 0 }; const why = 'This file has a password. Open it again and type the password to use it.'; await save({ props: { preservedOriginal: true, format: Formats.ext(f.name), locked: true, why } }, f); return { note: why, n: 1 }; }
+  } catch (err) { console.warn(err); return old ? { note: err.message, n: 0 } : keep(err.message || 'It could not be read, so it was kept as it is.'); }
+  if (reader || Formats.canRead(f.name)) {
+    let out;
+    try { out = await (reader ? reader(f) : Formats.read(f)); }
+    catch (err) { console.warn(err); return keep(err.message || 'It could not be read, so it was kept as it is.'); }
+    // The editable copy first, so the original can point at it.
+    const rec = await save({ name: f.name.replace(/\.[^.]+$/, ''), kind: out.kind, props: out.page ? { page: out.page } : {} }, out.content);
+    await save({ props: { preservedOriginal: true, convertedTo: rec.id, format: Formats.ext(f.name) } }, f);
+    return { rec, note: out.note, n: 2 };
+  }
+  if (Formats.NATIVE.test(f.name)) {
+    let plain = null, macros = false;
+    try { const p = await Pptx.open(f); if (!/\.pptx$/i.test(f.name)) { macros = p.ordinary(); plain = await p.save(); } p.close(); }
+    catch (err) { console.warn(err); return keep(new Uint8Array(await f.slice(0, 1).arrayBuffer())[0] === 0xD0 ? 'This presentation is locked with a password. Take the password off in PowerPoint, then bring it in again.' : err.message); }
+    if (!plain) return { rec: await save({}, f), n: 1 };
+    const rec = await save({ name: f.name.replace(/\.[^.]+$/, '.pptx'), kind: 'deck' }, plain);
+    if (!macros) return { rec, n: 1 };
+    await save({ props: { preservedOriginal: true, convertedTo: rec.id, format: 'pptm' } }, f);
+    return { rec, note: 'Opened as a copy without its macros. The original is kept too.', n: 2 };
+  }
+  const kind = kindFromName(f.name), sure = kind !== 'doc' || /^image\/|\/pdf$/.test(f.type);
+  if (sure) return { rec: await save(kind === 'doc' ? { kind: /pdf$/.test(f.type) ? 'pdf' : 'image' } : {}, f), n: 1 };
+  // A name that says nothing. If what is inside is letters, it can be edited as letters.
+  if (!Formats.KEPT[Formats.ext(f.name)] && await TextFile.is(f)) return { rec: await save({ kind: 'text' }, f), n: 1 };
+  return keep(Formats.why(f.name));
+}
+
+/** Any file at all, opened in the editor that suits it. */
+async function openAny(accept = '*/*', given = null, old = null) {
+  let f = given || await pickFile(accept);
+  if (!f) return;
+  if (!f.size) return toast('That file is empty');
+  f = await OpenFile.right(f);
+  if (Packs.is(f.name)) return OpenFile.inside(f);
+  if (OpenFile.MEDIA.test(f.name)) return OpenFile.play(f, !old);
+  if (OpenMore.FONT.test(f.name)) return OpenMore.font(f).catch(err => toast(err.message));
+  const how = old ? undefined : await OpenMore.ask(f);
+  if (how === null) return;
+  DocEdit.busy('Opening', f.name);
+  let got;
+  try { got = await bringIn(f, old, how); } finally { if (Sheet.isOpen) Sheet.close(); }
+  await Workspace.reload(); App.refresh();
+  if (!got.rec && old) return toast(got.note);
+  if (!got.rec) return got.kept ? Sheets.preservedOriginal(got.kept) : Sheets.imported([{ name: f.name, note: got.note }], 1);
+  await Editor.open(got.rec.kind, got.rec.id);
+  if (got.note) toast(got.note.split('. ')[0].replace(/\.$/, ''));
+}
+
+/** The same for a spreadsheet, whichever program made it. */
+async function openSheetFile() {
+  const f = await pickFile('.xlsx,.xlsm,.xls,.csv,.tsv,.ods,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.oasis.opendocument.spreadsheet');
+  if (!f) return;
+  const ext = Formats.ext(f.name);
+  if (Formats.READABLE[ext] !== 'sheet' && ext !== 'csv' && ext !== 'tsv') return toast('Choose an Excel, OpenDocument or CSV file');
+  return importFiles([f]);
+}
+
+/** Charts are drawn from a sheet, so ask which one. */
+async function openChart() {
+  const EXAMPLE = { name: 'Chart', content: 'Month,Amount\r\nMonth 1,40\r\nMonth 2,65\r\nMonth 3,52\r\nMonth 4,80' };
+  const list = State.files.filter(f => f.kind === 'sheet' && !f.vault && !f.kept && !f.deletedAt).slice(0, 30);
+  const id = !list.length ? 'new' : await Dialog.choose({ title: 'Which spreadsheet?', options: [...list.map(f => ({ value: f.id, label: f.name, icon: 'i-sheet' })), { value: 'new', label: 'A new one', detail: 'With example numbers to change', icon: 'i-plus' }] });
+  if (!id) return;
+  await Editor.open('sheet', id === 'new' ? null : id, id === 'new' ? EXAMPLE : null);
+  if (Editor.active?.block) SheetChart.open(Editor.active);
 }
 
 async function importClipboard() {
@@ -1366,8 +1792,8 @@ async function importClipboard() {
 
 function fileNameFor(rec) {
   const ext = { doc: 'html', sheet: 'csv', pdf: 'pdf', image: 'png', scan: 'pdf',
-                deck: 'json', form: 'json', invoice: 'json', resume: 'json' }[rec.kind] || 'bin';
-  return /\.[a-z0-9]{2,5}$/i.test(rec.name) ? rec.name : `${rec.name}.${ext}`;
+                deck: 'pptx', text: 'txt', form: 'json', invoice: 'json', resume: 'json' }[rec.kind] || 'bin';
+  return /\.[a-z0-9]{1,12}$/i.test(rec.name) ? rec.name : `${rec.name}.${ext}`;
 }
 
 document.addEventListener('click', e => {
@@ -1377,33 +1803,79 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const fn = ACTIONS[el.dataset.act];
-  if (fn) { e.preventDefault(); fn(el); }
+  if (!fn) return;
+  e.preventDefault();
+  /* Most of these are async. Called bare, a rejection skipped the rest of the
+     handler and nothing said so — the toast that would have confirmed the work
+     simply never ran, leaving a button that looked broken. Promise.resolve
+     wraps the synchronous ones too, so every action has the same safety net. */
+  try {
+    Promise.resolve(fn(el)).catch(err => Failures.say(err, el.dataset.act));
+  } catch (err) {
+    // A handler that throws before returning a promise never reaches .catch.
+    Failures.say(err, el.dataset.act);
+  }
+});
+
+/* The backstop, for everything that does not come through the dispatcher:
+   static button listeners, the autosave timer, and any call started inside a
+   handler without being awaited. Without this, a failing autosave is completely
+   silent — the state line goes on saying "Unsaved changes" and the person has
+   no way to learn why it never becomes "Saved". */
+window.addEventListener('unhandledrejection', e => {
+  if (Failures.quiet(e.reason)) { e.preventDefault(); return; }
+  Failures.say(e.reason, 'background task');
+  e.preventDefault();
 });
 
 /* Static buttons */
 document.addEventListener('DOMContentLoaded', () => {
+  Face.watch();
+  const fade = $('#status-fade');
+  addEventListener('scroll', () => fade.classList.toggle('on', scrollY > 6), { passive: true });
+
   $('#ob-next').addEventListener('click', () => Onboarding.next());
   $('#ob-back').addEventListener('click', () => Onboarding.back());
   $('#ob-skip').addEventListener('click', () => App.finishOnboarding());
 
   $('#btn-google').addEventListener('click', () => ACTIONS.google($('#btn-google')));
   $('#btn-guest').addEventListener('click', () => ACTIONS.guest());
+  /* The email form on the same screen — steps, validation and submit all live
+     in js/loginui.js so this file stays the app's wiring and not a second
+     place sign-in is implemented. */
+  LoginUI.init();
+  Ads.watch();
 
   $('#ret-continue').addEventListener('click', () => App.enterApp());
-  $('#ret-switch').addEventListener('click', async () => { await Auth.signOut(); App.show('login'); });
+  $('#ret-switch').addEventListener('click', async () => {
+    await Auth.signOut();
+    App.show('login');
+  });
   $('#ret-offline').addEventListener('click', () => { State.set({ backup: 'waiting' }); App.enterApp(); });
 
-  $('#nav-create').addEventListener('click', () => Sheets.create());
-  $$('.nav-item[data-tab]').forEach(b => b.addEventListener('click', () => App.showTab(b.dataset.tab)));
+  NavBar.init();
   $('#btn-profile').addEventListener('click', () => App.showTab('profile'));
   $('#btn-notify').addEventListener('click', () => Sheets.permission('notifications'));
-  $('#btn-voice').addEventListener('click', () => Sheets.permission('microphone'));
-  $('#btn-search-filter').addEventListener('click', () => { Dashboard.searchResults = null; App.showTab('files'); Dashboard.renderFilesTab(); });
+  /* §56. The microphone is removed outright where the browser has no speech
+     recognition — Firefox and Safari — rather than left there to be tapped and
+     apologise. `remove()` and not `hidden`, so no author style can bring it
+     back and no screen reader announces a control that cannot work. */
+  if (Speech.canDictate) $('#btn-voice').addEventListener('click', () => ACTIONS.voice());
+  else $('#btn-voice').remove();
+  $('#btn-search-filter').addEventListener('click', () => { App.showTab('files'); FileSearch.clear(); });
   $('#search-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') runSearch(e.target.value);
     if (e.key === 'Escape') { e.target.value = ''; ACTIONS['clear-search'](); }
   });
-  $('#tab-files .search input').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(e.target.value); });
+  // The keyboard needs the room the bar takes.
+  Ads.keyboardUp();                              // learns the full height before any keyboard comes
+  window.visualViewport?.addEventListener('resize', () => document.documentElement.classList.toggle('kb-up', Ads.keyboardUp() && Boolean(document.activeElement?.matches('input, textarea, [contenteditable]'))));
+  const find = $('#tab-files .search input'); let findSoon = 0;
+  find.addEventListener('input', () => { clearTimeout(findSoon); findSoon = setTimeout(() => FileSearch.look(find.value), find.value.trim() ? 140 : 0); });
+  find.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { FileSearch.remember(find.value); find.blur(); }
+    if (e.key === 'Escape') { clearTimeout(findSoon); FileSearch.clear(); }
+  });
 
   /* editor top bar */
   $('#editor-back').addEventListener('click', () => Editor.close());
@@ -1411,12 +1883,29 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#editor-download').addEventListener('click', () => Editor.download());
   // Save first: sharing the last-saved bytes when the screen shows newer ones
   // would send the wrong document.
-  $('#editor-share').addEventListener('click', async () => {
+  const send = async () => {
     await Editor.save();
     const rec = Editor.rec?.id ? await Storage.get(Editor.rec.id) : null;
     rec ? Share.file(rec) : toast('Nothing to share yet');
+  };
+  const backUp = async () => { await Editor.save(); ACTIONS['backup-now'](); };
+  /* A phone's top bar has room for the name or for four buttons, not both. There
+     the three ways a file leaves are behind one. */
+  $('#editor-share').addEventListener('click', async () => {
+    if (Editor.active?.outs) return Editor.active.out();        // resumes and bills ask how to send, and about blanks
+    if (!matchMedia('(max-width: 520px)').matches) return send();
+    Face.now = 'i-share';
+    const pick = await Dialog.choose({ title: 'Share or save', message: $('#editor-title').value, options: [
+      { value: send, label: 'Send it', detail: 'To another app or person', icon: 'i-share' },
+      { value: () => Editor.download(), label: 'Save to this device', detail: NativeFiles.fs ? 'In Documents, then Fylunor' : 'As a file you can keep', icon: 'i-import' },
+      { value: backUp, label: 'Back up now', detail: 'To your own Google Drive', icon: 'i-cloud' }] });
+    pick?.();
   });
-  $('#editor-backup').addEventListener('click', async () => { await Editor.save(); ACTIONS['backup-now'](); });
+  $('#editor-backup').addEventListener('click', backUp);
+  $('#editor-side-toggle')?.addEventListener('click', () => Editor.toggleSide());
+  /* Opens the picker, or closes the pane if one is already open — one button
+     for one idea, rather than a second that does nothing most of the time. */
+  $('#editor-split-open')?.addEventListener('click', () => Split.open ? Split.close() : SplitFlow.pick());
   $('#editor-title').addEventListener('input', () => Editor.markDirty());
 
   /* signature placement screen */
@@ -1432,24 +1921,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Sheet.isOpen) return Sheet.close();
     if (Dashboard.selecting) return ACTIONS['sel-cancel']();
     if (App.screen === 'sign') return SignFlow.exit();
-    if (App.screen === 'editor') Editor.close();
+    /* §55. Escape peels one layer at a time: the second pane before the editor
+       itself, so closing a companion never also throws away the document. */
+    if (App.screen === 'editor' && Split.open) return Split.close();
+    if (App.screen === 'editor') Editor.active?.back?.() || Editor.close();
   });
+
+  /* §55. Everything else on the keyboard. Registered after the Escape handler
+     above, which owns Escape on its own, and it declines to act while the
+     person is typing. */
+  document.addEventListener('keydown', e => Shortcuts.handle(e));
+  Desktop.init();
 
   /* A tab close mid-edit should not lose the last keystrokes */
   window.addEventListener('beforeunload', e => {
     if (App.screen === 'editor' && Editor.dirty) { Editor.save(); e.preventDefault(); e.returnValue = ''; }
   });
 
-  /* onboarding swipe */
-  let x0 = null;
-  $('#ob-rail').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  $('#ob-rail').addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 55) dx < 0 ? Onboarding.next() : Onboarding.back();
-    x0 = null;
-  });
+  Onboarding.listen();
 
+  Swipes.init();
+  OpenFile.listen();
   App.start();
 });
 
@@ -1468,12 +1960,22 @@ document.addEventListener('visibilitychange', () => {
    worker already registered there. The worker serves assets cache-first, which
    during development means an edit silently has no effect — and then hours go
    into debugging code the browser never loaded. */
-const SW_DEV_PORT = '8141';
+/* Any localhost origin WITH a port is a dev server. Keying this to one
+   hardcoded port meant a second dev server on any other port silently served
+   stale JS from the worker cache — the exact failure this guard exists to
+   prevent, reintroduced by the guard's own narrowness.
+const isDevServer = () =>
+  ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && location.port !== '';
+
+/* 🔴 No worker in the phone app. Every file is already inside it, so it opens
+   offline without one, and the worker answered the first launch after an update
+   with the PREVIOUS version's files: an update looked as if it had done nothing. */
+const inPhoneApp = () => Boolean(window.Capacitor?.isNativePlatform?.());
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
-      if (location.port === SW_DEV_PORT) {
+      if (isDevServer() || inPhoneApp()) {
         for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
         for (const key of await caches.keys()) await caches.delete(key);
         return;
@@ -1481,5 +1983,44 @@ if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
       reg.update();
     } catch { /* offline, or SW unsupported — the app works either way */ }
+  });
+
+  /* ---------- applying an update on THIS launch, not the next one ----------
+   *
+   * A new worker installs while the page that triggered it is still running the
+   * OLD code, so the new version used to appear only on the launch AFTER the
+   * one that downloaded it. On a phone that reads as "the update did nothing":
+   * verified on the S10+, where a build carrying 54 templates showed the old 15
+   * until the app was force-stopped and reopened.
+   *
+   * `controllerchange` fires when the new worker takes over. Reloading then puts
+   * the person on the new version immediately.
+   *
+   * BUT NOT MID-SENTENCE. Yanking the page out from under someone who is typing
+   * is a worse bug than the one being fixed — the editor would save on
+   * beforeunload, so nothing is lost, but their place and their scroll position
+   * are. So a reload waits while an editor, a sheet or unsaved work is open, and
+   * `App.show` applies it the moment they step back to the workspace.
+   */
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let updateWaiting = false;
+
+  App.applyUpdate = () => {
+    if (!updateWaiting) return;
+    // Anything in progress: leave them alone and try again on the way out.
+    if (App.screen === 'editor' || App.screen === 'sign') return;
+    if (typeof Editor !== 'undefined' && Editor.dirty) return;
+    if (typeof Sheet !== 'undefined' && Sheet.isOpen) return;
+    updateWaiting = false;
+    location.reload();
+  };
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    /* No previous controller means this is the FIRST install, not an update —
+       nothing was replaced, and reloading would be a pointless flash on a first
+       run. Without this guard it also loops, because the reload re-registers. */
+    if (!hadController) return;
+    updateWaiting = true;
+    App.applyUpdate();
   });
 }

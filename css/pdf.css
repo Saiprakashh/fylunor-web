@@ -1,0 +1,72 @@
+/* Fylunor — the PDF editor: pages to read, and the marks made on them.
+   The bar, the panel and the pill at the bottom are the document editor's
+   (css/doc.css); only what a PDF adds is here. */
+
+.pe-stage { position: absolute; inset: 0; overflow: auto; background: color-mix(in srgb, var(--bg) 82%, #000); overscroll-behavior: contain; }
+:root[data-theme="light"] .pe-stage { background: #DDEBE8; }
+.pe-stage[hidden] { display: none; }
+.pe-pages { display: grid; justify-items: center; gap: calc(10px * var(--z, 1)); padding: 8px 0 72px; box-sizing: border-box; min-height: 100%; align-content: start; }
+.pe-page { position: relative; background: #fff; box-shadow: 0 3px 14px rgba(1, 20, 18, .32); overflow: hidden; }
+.pe-paper, .pe-page > svg, .pe-form { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pe-paper canvas { width: 100%; height: 100%; display: block; }
+.pe-page > svg { pointer-events: none; overflow: visible; }
+.pe-under { mix-blend-mode: multiply; }
+.pe-ring { fill: none; stroke: #14B892; stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
+.pe-stage:not([data-tool="read"]) { touch-action: none; cursor: crosshair; }
+.pe-stage:not([data-tool="read"]) .pe-form { pointer-events: none; }
+.pe-stage { -webkit-user-select: none; user-select: none; }
+
+.pe-form > * {
+  position: absolute; margin: 0; padding: 0 .25em; border: 0; border-radius: 2px; box-sizing: border-box;
+  background: rgba(20, 184, 146, .13); color: #111; font-family: Helvetica, Arial, sans-serif; line-height: 1.25; outline: none;
+  -webkit-user-select: text; user-select: text;
+}
+.pe-form textarea { resize: none; padding-block: .2em; }
+.pe-form select { appearance: none; -webkit-appearance: none; }
+.pe-form :is(input, textarea, select):focus { background: #fff; box-shadow: 0 0 0 2px #14B892; }
+.pe-form :disabled { background: transparent; opacity: 1; -webkit-text-fill-color: #111; }
+.pe-form :is([type="checkbox"], [type="radio"]) { appearance: none; -webkit-appearance: none; display: grid; place-items: center; }
+.pe-form [type="radio"] { border-radius: 50%; }
+.pe-form [type="checkbox"]:checked::after { content: ''; width: 32%; height: 62%; border: solid #111; border-width: 0 .16em .16em 0; transform: translateY(-10%) rotate(42deg); }
+.pe-form [type="radio"]:checked::after { content: ''; width: 52%; height: 52%; border-radius: 50%; background: #111; }
+
+.pe-type {
+  position: absolute; z-index: 2; margin: 0; padding: 0; border: 0; outline: 1.5px dashed #14B892; outline-offset: 3px; border-radius: 1px;
+  background: rgba(255, 255, 255, .55); line-height: 1.25; white-space: pre; overflow: hidden; resize: none; -webkit-user-select: text; user-select: text;
+}
+
+.pdf-empty .t { font-size: var(--fs-h3); font-weight: 680; }
+.pdf-empty .tiny { max-width: 30ch; }
+.pe-open { display: grid; gap: var(--s2); margin-top: var(--s3); min-width: min(250px, 76vw); }
+.pdf-empty[hidden] { display: none; }
+
+/* The bar names its tools: a marker and a pencil look alike at this size. */
+#editor-tools .pe-tool { display: inline-grid; justify-items: center; align-content: center; gap: 3px; height: 50px; min-width: 54px; padding: 0 6px; }
+.pe-tool span { font-size: var(--fs-2xs, .68rem); font-weight: 600; line-height: 1; white-space: nowrap; }
+.pe-tool svg { width: 19px; height: 19px; }
+#editor-tools .pe-tool.on { background: var(--accent-soft); color: var(--accent); }
+#pe-ctx .dp-dot { flex: none; }
+#pe-ctx .dp-chip { min-width: 42px; padding: 0 11px; }
+#pe-ctx .pe-done { position: sticky; right: 0; border-color: var(--accent); color: var(--accent); background: var(--bg-2); box-shadow: 0 0 0 10px var(--bg-2); }
+#pe-ctx mark { background: #FFE14D; color: #222; padding: 0 5px; border-radius: 3px; }
+.pe-dash { display: block; width: 22px; border-radius: 4px; background: currentColor; }
+.pe-size { min-width: 1.6em; text-align: center; font-weight: 660; font-variant-numeric: tabular-nums; }
+.pe-find { grid-template-columns: minmax(0, 1fr) auto auto auto !important; }
+
+.pe-status { position: absolute; right: var(--s3); bottom: var(--s3); margin: 0; }
+.pe-status[hidden] { display: none; }
+@media (max-width: 699px) { .pe-zoom { display: none !important; } #editor-tools .pe-bar { padding-block: 3px; } #editor-tools .doc-bar .pe-tool { min-width: 50px; padding: 0 4px; } }
+
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-top: var(--s4); max-height: 46dvh; overflow-y: auto; padding: 3px; }
+.pp-grid button { display: grid; gap: 5px; justify-items: center; padding: 8px 6px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text-2); }
+.pp-grid button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pp-pic { width: 100%; height: 104px; display: grid; place-items: center; }
+.pp-pic :is(img, i) { display: block; max-width: 76px; max-height: 100px; background: #fff; box-shadow: 0 1px 5px rgba(1, 20, 18, .35); }
+.pp-pic i { height: 100px; }
+.pp-grid b { font-size: var(--fs-xs); font-weight: 660; }
+.pp-tools { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: var(--s3); }
+.pp-tools button { min-height: 54px; display: grid; justify-items: center; align-content: center; gap: 4px; border-radius: 12px; color: var(--text); background: var(--surface); }
+.pp-tools button:disabled { opacity: .38; }
+.pp-tools span { font-size: .66rem; font-weight: 600; }
+.pp-tools svg { width: 18px; height: 18px; }
+.pp-tools [data-pp="left"] svg { transform: rotate(180deg); }

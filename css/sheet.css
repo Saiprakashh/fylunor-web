@@ -1,0 +1,76 @@
+/* =========================================================
+   THE SPREADSHEET
+   White in both themes, like the document page: a cell colour chosen on a dark
+   grid would not be the colour that prints or that Excel shows.
+   Only the cells on screen exist, so nothing here may depend on row order.
+   ========================================================= */
+#screen-editor[data-kind="sheet"] .ebody { overflow: hidden; background: #fff; }
+
+.sheet-wrap { position: absolute; inset: 0; overflow: auto; background: #fff; color-scheme: light; outline: none; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.sh-room { position: relative; min-width: 100%; }
+table.sheetgrid { table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: var(--fs-sm); color: #14211F; -webkit-user-select: none; user-select: none; }
+table.sheetgrid :is(th, td) { height: var(--row); box-sizing: border-box; padding: 0 7px; border: solid #DCE6E4; border-width: 0 1px 1px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
+table.sheetgrid td { background: #fff; cursor: cell; }
+table.sheetgrid td.sh-gap, table.sheetgrid th.sh-gap { padding: 0; }
+table.sheetgrid th { background: #EEF5F3; color: #4A5E5B; font-size: var(--fs-xs); font-weight: 620; text-align: center; font-variant-numeric: tabular-nums; border-color: #D0DDDA; cursor: pointer; }
+table.sheetgrid thead th { position: sticky; top: 0; z-index: 4; }
+table.sheetgrid thead th svg { width: 11px; height: 11px; margin-left: 4px; vertical-align: -1px; color: #0B6157; }
+table.sheetgrid th.rowhead { position: sticky; left: 0; z-index: 3; padding: 0; }
+table.sheetgrid th.corner { left: 0; z-index: 7; }
+table.sheetgrid td.hold { position: sticky; z-index: 2; box-shadow: 1px 0 0 #B4C6C2; }
+table.sheetgrid .stay { position: sticky; z-index: 3; }
+table.sheetgrid td.stay { box-shadow: 0 1px 0 #B4C6C2; }
+table.sheetgrid td.hold.stay { z-index: 5; }
+table.sheetgrid th.rowhead.stay { z-index: 6; }
+table.sheetgrid thead th.hold { z-index: 6; }
+table.sheetgrid th.lit { background: #CFEFE6; color: #0B4A42; }
+table.sheetgrid td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.sheetgrid td.err { color: #B42318; }
+table.sheetgrid td.fill { background: var(--fill); }
+table.sheetgrid td.in { background: linear-gradient(rgba(20, 184, 146, .17), rgba(20, 184, 146, .17)), var(--fill, #fff); }
+table.sheetgrid td.on { outline: 2px solid #0B7A6B; outline-offset: -2px; box-shadow: inset 0 0 0 3px #fff; }
+.sh-grip { position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; touch-action: none; }
+.sh-grip::before { content: ''; position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; }
+.sh-grip::after { content: ''; position: absolute; left: -8px; top: -8px; width: 15px; height: 15px; border-radius: 50%; background: #0B7A6B; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(1, 20, 18, .4); }
+.sh-grip[hidden] { display: none; }
+
+.sh-status { position: absolute; right: var(--s3); bottom: var(--s2); margin: 0; z-index: 8; }
+.sh-status [hidden] { display: none; }
+.sh-status:has(#sh-said[hidden]) .doc-history { border-right: 0; }
+#sh-said { font-weight: 660; color: var(--text); }
+@media (min-width: 700px) { .sh-status:has(#sh-said[hidden]) { display: none; } }
+
+/* ---------- what is in the cell ---------- */
+.sh-line { display: flex; align-items: center; gap: 8px; padding: 7px var(--s3) 3px; }
+.sheet-ref { flex: none; min-width: 52px; max-width: 104px; padding: 0 9px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: var(--surface-2); color: var(--text); font-size: var(--fs-xs); font-weight: 680; font-variant-numeric: tabular-nums; overflow: hidden; }
+.sheet-input { flex: 1; min-width: 0; height: 42px; padding: 0 13px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--text); outline: none; font-size: max(16px, var(--fs-sm)); }
+.sheet-input:focus { border-color: var(--accent); }
+#editor-tools .sh-ok { background: var(--accent); color: var(--on-accent, #04211c); border-radius: 12px; height: 42px; min-width: 46px; }
+#editor-tools .sh-ok[hidden] { display: none; }
+#editor-tools .sh-num { font-weight: 700; font-size: var(--fs-sm); }
+
+.sh-tabs { display: flex; gap: 4px; padding: 2px var(--s3) 7px; overflow-x: auto; scrollbar-width: none; }
+.sh-tabs::-webkit-scrollbar { display: none; }
+.sh-tabs[hidden] { display: none; }
+.sh-tabs button { flex: none; min-width: 42px; max-width: 170px; height: 38px; padding: 0 14px; border-radius: 11px; color: var(--text-2); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-tabs button.on { background: var(--accent-soft); color: var(--accent); }
+.sh-tabs svg { width: 17px; height: 17px; }
+
+.sh-fns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.6rem), 1fr)); gap: 8px; }
+.sh-fns button { min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); text-align: left; display: grid; align-content: center; gap: 2px; }
+.sh-fns b { font-size: var(--fs-sm); font-weight: 680; }
+.sh-fns span { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.3; }
+
+.sf-list { max-height: 46dvh; overflow-y: auto; margin-top: var(--s4); border: 1px solid var(--line-strong); border-radius: 14px; }
+.sf-list label { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px; font-size: var(--fs-sm); cursor: pointer; }
+.sf-list label + label { border-top: 1px solid var(--line); }
+.sf-list input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+.sf-list span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sf-list em { color: var(--text-2); }
+.sf-list small { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.sc-pic { display: block; width: 100%; height: auto; margin-top: var(--s3); border-radius: 14px; border: 1px solid var(--line-strong); background: #fff; }
+
+@media (min-width: 700px) {
+  .sh-line { order: -2; width: 100%; align-self: center; padding-top: 9px; }
+  .sh-tabs { order: 3; }
+}

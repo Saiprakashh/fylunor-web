@@ -76,15 +76,22 @@ EDITORS.scan = () => ({
   async startCamera() {
     this.stopCamera();
     const fb = $('#scan-fallback'), video = $('#scan-video');
+    /* The answer can come after the person has left. Then there is no screen to
+       show it on, and a camera nobody asked for must not stay on. */
+    const gone = () => !video.isConnected;
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
         audio: false
       });
-      video.srcObject = this.stream;
+      if (gone()) return stream.getTracks().forEach(t => t.stop());
+      this.stopCamera();
+      this.stream = stream;
+      video.srcObject = stream;
       fb.hidden = true;
       video.hidden = false;
     } catch (err) {
+      if (gone()) return;
       video.hidden = true;
       fb.hidden = false;
       $('#scan-msg').textContent = err.name === 'NotAllowedError'
@@ -122,7 +129,7 @@ EDITORS.scan = () => ({
 
   async addPage(canvas) {
     this.enhance(canvas);
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .88));
+    const blob = await canvasBlob(canvas, 'image/jpeg', .88);
     this.pages.push({ blob, url: URL.createObjectURL(blob) });
     this.renderPages();
     Editor.markDirty();

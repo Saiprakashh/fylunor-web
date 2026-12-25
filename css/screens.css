@@ -21,49 +21,55 @@
 }
 .studio-credit--flow { position: static; margin-top: var(--s2); }
 
-/* The rules stop short of the word on both sides; the inner span carries the
-   tracking so the trailing letter-space does not push the word off centre. */
+/* v2 of the signature: no hairline rules either side of FROM — v1 had them and
+   they were dropped on review. The inner span still carries the tracking so the
+   trailing letter-space does not push the word off centre.
+   9px is close to the floor: an Android WebView refuses to render text below
+   8px (WebSettings.setMinimumFontSize), and CSS can neither see nor override
+   that, so anything smaller silently renders at 8px. */
 .studio-credit-from {
-  display: flex; align-items: center; gap: 9px;
+  display: flex; align-items: center;
   font-size: 9px; line-height: 1; text-transform: uppercase;
   color: var(--text-3);
 }
-.studio-credit-from::before,
-.studio-credit-from::after {
-  content: ""; width: 22px; height: 1px;
-  background: currentColor; opacity: .45;
-}
 .studio-credit-from > span { letter-spacing: .34em; padding-left: .34em; }
 
-.studio-credit-lockup { display: inline-flex; align-items: center; gap: 8px; }
-.studio-credit-mark { width: 20px; height: 20px; display: block; opacity: .95; }
+/* The mark is seated by js/studio-credit.js, which measures the rendered name
+   and writes --mark-h and --mark-seat. These are the pre-script values so the
+   lockup is never visibly wrong on the first frame. */
+.studio-credit-lockup {
+  display: inline-flex; align-items: baseline;
+  gap: var(--mark-gap, 5.6px);
+}
+/* 0.8125 is the cropped artwork's own aspect (78x96), not a square. The old
+   asset was a 96x96 canvas with 9px of transparent column each side: that
+   padding is invisible to CSS, so it both squashed the glyph into a 20x20 box
+   and silently widened the gap next to it. */
+.studio-credit-mark {
+  display: block; opacity: .95;
+  height: var(--mark-h, 15px); width: calc(var(--mark-h, 15px) * 0.8125);
+  transform: translateY(var(--mark-seat, 3.1px));
+}
 .studio-credit-name {
   font-size: 12.5px; font-weight: 600; letter-spacing: .012em;
   color: var(--text-2);
 }
 
 .splash-stack { display: grid; justify-items: center; gap: var(--s6); }
-.splash-mark { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+/* Sized to the tile-free mark's own aspect (1203x1105 = 1.0887) rather than a
+   square, so the artwork fills the box instead of letterboxing inside it. */
+.splash-mark { position: relative; width: 168px; height: 154px; display: grid; place-items: center; }
 .splash-mark::after {
   content: ""; position: absolute; inset: -34%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(232, 213, 176, .26), transparent 62%);
+  background: radial-gradient(circle, rgba(85, 226, 193, .26), transparent 62%);
   filter: blur(18px); animation: splash-glow 2.6s var(--ease) infinite alternate;
 }
-.splash-mark .mark { position: relative; width: 132px; height: 132px; animation: mark-settle 1000ms var(--ease-out) both; }
+.splash-mark .mark { position: relative; width: 168px; height: 154px; animation: mark-settle 1000ms var(--ease-out) both; }
 @keyframes splash-glow { from { opacity: .35; transform: scale(.9); } to { opacity: .85; transform: scale(1.05); } }
 @keyframes mark-settle { 0% { opacity: 0; transform: scale(.86) translateY(10px); } 60% { transform: scale(1.02); } 100% { opacity: 1; transform: none; } }
 
-/* Sheets rising out of the tray. The outer sheets carry a rotation as an SVG
-   presentation attribute, which maps to the same CSS `transform` this animates;
-   the keyframe has no `to`, so each one settles onto its own rotation and the
-   fan opens as they rise. The front sheet is unrotated and simply rises. */
-.splash-mark .mark .sheet-rise { animation: sheet-rise 1100ms var(--ease-out) both; transform-origin: 50% 100%; }
-.splash-mark .mark .sheet-rise-1 { animation-delay: 120ms; }
-.splash-mark .mark .sheet-rise-5 { animation-delay: 180ms; }
-.splash-mark .mark .sheet-rise-2 { animation-delay: 250ms; }
-.splash-mark .mark .sheet-rise-4 { animation-delay: 310ms; }
-.splash-mark .mark .sheet-rise-3 { animation-delay: 380ms; }
-@keyframes sheet-rise { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+/* The mark is a single rendered raster now, so there are no individual
+   sheets to stagger; .splash-mark .mark keeps the settle animation. */
 
 /* processing line */
 .splash-line {
@@ -84,73 +90,272 @@
 /* =========================================================
    2. ONBOARDING
    ========================================================= */
-#screen-onboarding.is-active { display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh; }
+/* One world, seen five times. A light sits behind a horizon, the picture stands
+   on it, and swiping turns the whole wheel: pictures ride over the edge and down
+   the other side while a gold bead runs along the line.
+
+   Everything is worked out from one number, --at, which says where the reader is
+   (0 to 4, and anything between while a finger is down). It is registered, so
+   changing it once glides every part together. */
+@property --at { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+/* Shared with the welcome-back screen. */
+#screen-onboarding, #screen-returning {
+  --hill: clamp(34px, 9vw, 74px);
+  /* The document fonts of docfonts.js, so a name in Hindi or Telugu has its own letters. */
+  --font-show: 'Fy playfair', 'Fy playfair hi', 'Fy playfair te', Georgia, serif;
+  --ground: #042826; --gold-text: #F3D68A; --gold-line: #E3B657;
+  --glow: radial-gradient(92% 96% at 50% 100%, rgba(72, 214, 182, .85) 0%, rgba(28, 150, 131, .70) 28%, rgba(14, 100, 91, .46) 56%, transparent 88%);
+}
+:root[data-theme="light"] :is(#screen-onboarding, #screen-returning) {
+  --ground: #FFFFFF; --gold-text: #8A5A0C; --gold-line: #C08A2A;
+  --glow: radial-gradient(75% 88% at 50% 100%, rgba(116, 224, 195, .95) 0%, rgba(152, 233, 210, .70) 36%, rgba(196, 244, 230, .45) 62%, transparent 84%);
+}
+.hz-sky { position: relative; min-width: 0; }
+.hz-glow { position: absolute; inset: calc(-1 * var(--s8)) 0 0; background: var(--glow); }
+/* The top of the hill, drawn as one curve: 1000 wide, falling 100 at each end. */
+.hz-line { position: absolute; left: 0; right: 0; bottom: 0; height: var(--hill); }
+.hz-line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hz-line .hz-fill { fill: var(--ground); }
+.hz-line .hz-edge { fill: none; stroke: var(--gold-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .38; }
+.hz-ground { position: relative; background: var(--ground); }
+
+#screen-onboarding { --at: 0; transition: --at 720ms cubic-bezier(.3, .9, .3, 1); }
+#screen-onboarding.is-held { transition: none; }
+#screen-onboarding.is-active { display: grid; grid-template-rows: minmax(236px, 1fr) auto; min-height: 100dvh; overflow: hidden; position: relative; touch-action: pan-y; }
 
 .ob-top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: max(var(--s5), env(safe-area-inset-top)) var(--s5) 0;
-  width: min(100%, var(--page-max)); margin-inline: auto;
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; min-height: 60px;
+  padding: max(var(--s3), env(safe-area-inset-top)) var(--s5) 0;
+  width: min(100%, 1080px); margin-inline: auto;
 }
 .ob-brand { display: flex; align-items: center; gap: 9px; }
-.ob-brand .mark { width: 26px; height: 26px; }
-.ob-brand span { font-weight: 650; letter-spacing: -.01em; font-size: var(--fs-h3); }
+.ob-brand .mark { width: 28px; height: 26px; }
+.ob-brand span { font-family: var(--font-brand); font-weight: var(--w-section); font-size: var(--fs-h3); }
+.ob-top .btn { width: auto; min-width: var(--tap-min); margin-right: calc(var(--s3) * -1); }
 
-.ob-track { overflow: hidden; }
-.ob-rail {
-  display: flex; height: 100%;
-  transition: transform var(--t-slow) var(--ease-out);
+/* The bead and its five stops. x runs 0 to 1 across the screen, and the height
+   follows the same curve as the line. */
+.ob-line { --from: .1; --step: .2; z-index: 3; }
+.ob-line .hz-done { position: absolute; inset: 0; clip-path: inset(-12px calc(100% - (var(--from) + var(--at) * var(--step)) * 100%) -12px 0); }
+.ob-line .hz-done .hz-edge { opacity: 1; stroke-width: 2.5; }
+.ob-stop, .ob-bead {
+  --x: calc(var(--from) + var(--n) * var(--step));
+  position: absolute; left: calc(var(--x) * 100%); top: calc(var(--hill) * (2 * var(--x) - 1) * (2 * var(--x) - 1));
+  transform: translate(-50%, -50%);
 }
-.ob-slide { flex: 0 0 100%; display: grid; align-content: center; gap: var(--s6); padding: var(--s6) var(--s5); }
-.ob-art {
-  width: min(100%, 300px); aspect-ratio: 4 / 3; margin-inline: auto;
-  display: grid; place-items: center;
-}
-.ob-art svg { width: 100%; height: 100%; overflow: visible; }
-.ob-slide h1 { font-size: var(--fs-h1); font-weight: 680; letter-spacing: -.025em; line-height: 1.2; }
-.ob-slide > p { margin-top: 8px; color: var(--text-2); line-height: 1.6; }
-.ob-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s3); margin-top: var(--s5); }
-.ob-list li { display: flex; align-items: center; gap: 9px; font-size: var(--fs-sm); color: var(--text-2); }
-.ob-list li::before {
-  content: ""; width: 15px; height: 15px; flex: none; border-radius: 50%;
-  background: var(--brand-grad); opacity: .85;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M9.6 16.2 5.4 12l-1.4 1.4 5.6 5.6L20.4 8.2 19 6.8z'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M9.6 16.2 5.4 12l-1.4 1.4 5.6 5.6L20.4 8.2 19 6.8z'/%3E%3C/svg%3E") center/contain no-repeat;
+.ob-stop { width: 44px; height: 44px; display: grid; place-items: center; z-index: 2; }
+.ob-stop::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--ground); border: 2px solid var(--gold-line); }
+.ob-bead {
+  --n: var(--at); z-index: 2; width: 20px; height: 20px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 28%, #FFF6DA, #F3D68A 34%, #C98F2B 72%, #94651A);
+  box-shadow: 0 0 0 5px rgba(243, 214, 138, .22), 0 4px 14px rgba(201, 143, 43, .55);
 }
 
-.ob-bottom {
-  width: min(100%, var(--page-max)); margin-inline: auto;
-  padding: var(--s5) var(--s5) max(var(--s6), env(safe-area-inset-bottom));
-  display: grid; gap: var(--s5);
+/* --d is how far this picture is from the top of the wheel. */
+.ob-scenes { position: absolute; inset: 0; }
+.ob-scene {
+  --d: calc(var(--i) - var(--at)); --far: max(var(--d), -1 * var(--d));
+  position: absolute; left: 50%; top: 58px; bottom: calc(var(--hill) - 4px); width: min(100vw, 620px); container-type: size;
+  display: grid; place-items: end center;
+  transform-origin: 50% 330%; transform: translateX(-50%) rotate(calc(var(--d) * 20deg)); will-change: transform;
+  /* Whole while it is turning, gone by the time the next one has settled. */
+  opacity: calc(1.9 - var(--far) * 1.9);
 }
-.ob-dots { display: flex; justify-content: center; gap: 7px; }
-.ob-dots i {
-  width: 7px; height: 7px; border-radius: var(--r-pill); background: var(--line-strong);
-  transition: width var(--t-med) var(--ease), background var(--t-med);
+.ob-art { position: relative; width: min(97cqw, 100cqh, 500px); aspect-ratio: 1; }
+.ob-art img {
+  display: block; width: 100%; height: 100%; object-fit: contain; filter: var(--art-shadow);
+  animation: ob-float 3.4s ease-in-out infinite alternate;
 }
-.ob-dots i.on { width: 24px; background: var(--brand-grad); }
-.ob-nav { display: flex; align-items: center; gap: var(--s3); }
-.ob-nav .btn-quiet { width: auto; min-width: 64px; }
+.ob-scene:not(.on) .ob-art img { animation-play-state: paused; }
+@keyframes ob-float { from { transform: translateY(2px); } to { transform: translateY(-9px); } }
+
+/* What the picture is about, floating round it. They hang back a little as the
+   wheel turns, so they read as nearer than the picture. */
+.ob-tag {
+  position: absolute; display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  padding: 8px 13px 8px 9px; border-radius: var(--r-pill);
+  background: #0B4A45; color: #F7FFFC; border: 1px solid rgba(128, 242, 214, .34);
+  box-shadow: 0 8px 20px rgba(1, 20, 18, .38);
+  font-size: var(--fs-sm); font-weight: 600; line-height: 1.2;
+  opacity: calc(1 - var(--far) * 2.4); transform: translateX(calc(var(--d) * 70px));
+}
+:root[data-theme="light"] .ob-tag { background: #FFFFFF; color: #092F2D; border-color: rgba(9, 47, 45, .10); box-shadow: 0 8px 20px rgba(9, 47, 45, .16); }
+.ob-tag svg { width: 17px; height: 17px; flex: none; color: var(--gold-text); }
+
+.ob-ground { z-index: 2; padding: var(--s5) var(--s5) max(var(--s5), env(safe-area-inset-bottom)); }
+.ob-words { display: grid; width: min(100%, 460px); margin-inline: auto; }
+.ob-slide {
+  --d: calc(var(--i) - var(--at)); --far: max(var(--d), -1 * var(--d));
+  grid-area: 1 / 1; text-align: center; min-width: 0;
+  opacity: calc(1 - var(--far) * 2.2); transform: translateX(calc(var(--d) * 90px));
+}
+/* Always two lines, the second in gold italic, so all five are set the same way. */
+.ob-slide h1 { font-family: var(--font-show); font-size: clamp(2.125rem, 11vw, 3.25rem); font-weight: 700; letter-spacing: -.012em; line-height: 1.06; }
+.ob-slide h1 b { display: block; font-weight: 700; font-style: italic; color: var(--gold-text); }
+.ob-slide p { margin-top: var(--s4); font-size: 1.0625rem; font-weight: 500; color: var(--text-2); line-height: 1.5; text-wrap: balance; }
+
+.ob-nav { display: flex; align-items: center; gap: var(--s3); width: min(100%, 460px); margin: var(--s6) auto 0; }
+.ob-nav .btn { min-height: max(56px, var(--tap-min)); border-radius: var(--r-pill); }
 .ob-nav .btn-primary { flex: 1; }
+.ob-nav .btn-primary svg { width: 18px; height: 18px; }
+.ob-back { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); color: var(--text); }
+.ob-back[hidden] { display: none; }
+.ob-back svg { width: 20px; height: 20px; transform: rotate(180deg); }
+
+/* A short phone: the words keep their size and the spaces give way. */
+@media (max-height: 700px) {
+  .ob-slide h1 { font-size: clamp(1.75rem, 8.6vw, 2.375rem); }
+  .ob-slide p { margin-top: var(--s2); font-size: var(--fs-body); }
+  .ob-ground { padding-top: var(--s2); padding-bottom: max(var(--s4), env(safe-area-inset-bottom)); }
+  .ob-nav { margin-top: var(--s4); }
+  .ob-tag { padding: 6px 11px 6px 8px; }
+}
+/* On a wide screen the stops gather over the words instead of at the far edges. */
+@media (min-width: 760px) { .ob-line { --from: .34; --step: .08; } }
+/* A phone on its side: picture on the left of the hill, words on the right. */
+@media (min-width: 560px) and (max-height: 480px) {
+  #screen-onboarding.is-active { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .ob-ground { display: grid; align-content: center; padding-top: 56px; }
+  .ob-scene { width: 50vw; }
+  .ob-line { --from: .1; --step: .2; }
+}
 
 /* =========================================================
    3. LOGIN / WELCOME
    ========================================================= */
-#screen-login.is-active,
-#screen-returning.is-active { display: grid; align-content: center; min-height: 100dvh; padding-block: var(--s7); }
 
-.auth-head { display: grid; justify-items: center; gap: var(--s3); text-align: center; margin-bottom: var(--s7); }
-.auth-head .mark { width: 66px; height: 66px; filter: drop-shadow(0 10px 26px var(--accent-soft)); }
-.auth-head .wordmark { font-size: 32px; }
-.auth-head p { color: var(--text-2); font-size: var(--fs-body); }
+/* Sign in and Welcome back share one frame: brand, documents, headline, then the
+   work, with the footer on the bottom edge. */
+.auth-page {
+  display: flex; flex-direction: column; gap: var(--s4);
+  width: min(100%, 460px); min-height: 100dvh;
+  padding-top: calc(var(--s5) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px));
+}
 
-.auth-card { padding: var(--s6) var(--s5); display: grid; gap: var(--s5); }
-.auth-opt { display: grid; gap: 9px; }
-.auth-opt .hint { font-size: var(--fs-sm); color: var(--text-3); line-height: 1.5; text-align: center; }
+/* ---------- The form that fills itself in ----------
+   The paper keeps its own colours in both themes, as paper does. */
+.auth-stage {
+  flex: 1 1 0; min-height: 160px; max-height: 400px; position: relative; overflow: hidden;
+  border-radius: var(--r-xl); color: #16302C;
+  background:
+    linear-gradient(rgba(5, 47, 46, .07) 1px, transparent 1px) 0 -1px / 24px 24px,
+    linear-gradient(90deg, rgba(5, 47, 46, .07) 1px, transparent 1px) -1px 0 / 24px 24px,
+    linear-gradient(135deg, var(--mint), var(--mint-bright));   /* mint in both themes: it is the picture, not a control */
+}
+.live-paper {
+  position: absolute; inset: var(--s4) var(--s4) -12px;
+  display: flex; flex-direction: column; gap: var(--s2);
+  padding: var(--s3) var(--s4); border-radius: var(--r-sm);
+  background: #FFFFFF; box-shadow: 0 14px 30px rgba(5, 47, 46, .28);
+  transition: inset var(--t-slow) var(--ease-out), rotate var(--t-slow) var(--ease-out);
+  animation: lp-in 700ms var(--ease-out) both;
+}
+.live-paper[data-step="choose"] { inset: var(--s6) var(--s7) -16px; rotate: -2.5deg; gap: var(--s2); padding: var(--s3) var(--s5); }
+.lp-head { display: flex; align-items: center; gap: var(--s2); }
+.lp-head .mark { width: 26px; height: 26px; flex: none; }
+.lp-title { flex: 1; white-space: nowrap; font-family: var(--font-brand); font-size: var(--fs-h3); font-weight: var(--w-page); }
+.lp-rows { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1) var(--s4); }
+.lp-row { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s2); min-width: 0; border-bottom: 1px solid #C9D6D2; }
+.lp-row[hidden] { display: none; }
+[data-step="signup"] > .lp-rows > [data-row^="password"], [data-step="reset"] > .lp-rows > [data-row^="password"] { grid-column: auto; }
+.lp-label { flex: none; font-size: var(--fs-xs); color: #5E736E; }
+.lp-value {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  height: 1.7em; line-height: 1.7; font-size: var(--fs-sm); font-weight: var(--w-value); color: #0B6157;
+}
+/* With room and few lines to fill, the lines are written larger. */
+#screen-login:not([data-compact]):not([data-step="signup"]):not([data-step="reset"]) .lp-rows { gap: var(--s3); }
+#screen-login:not([data-compact]):not([data-step="signup"]):not([data-step="reset"]) .lp-row:not([hidden]) { display: grid; gap: 0; }
+#screen-login:not([data-compact]):not([data-step="signup"]):not([data-step="reset"]) .lp-value { font-size: var(--fs-h3); }
+#screen-login:not([data-compact]) .live-paper:is([data-step="signup"], [data-step="reset"]) .lp-rows { row-gap: var(--s2); }
+#screen-login:is([data-step="signin"], [data-step="verify"], [data-step="reset"]) .auth-stage { max-height: 236px; }
+#screen-login[data-step="forgot"] .auth-stage { max-height: 180px; }
+.lp-ink { display: inline-block; animation: lp-ink 200ms var(--ease-out) both; }
 
-.auth-sep { display: flex; align-items: center; gap: var(--s3); color: var(--text-3); font-size: var(--fs-xs); letter-spacing: .1em; }
-.auth-sep::before, .auth-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.lp-seal { width: 38px; height: 38px; flex: none; fill: none; stroke-width: 4; stroke-linecap: round; overflow: visible; }
+.lp-track { stroke: #DDE8E4; }
+.lp-ring {
+  stroke: #0B6157; stroke-linecap: butt; stroke-dasharray: 100 100; stroke-dashoffset: var(--left, 100);
+  rotate: -90deg; transform-origin: center; transition: stroke-dashoffset var(--t-slow) var(--ease-out);
+}
+.lp-stamp { opacity: 0; transform-origin: center; }
+.lp-stamp circle { fill: #0B6157; stroke: #0B6157; }
+.lp-stamp path { stroke: #FFFFFF; }
+.lp-seal[data-done] .lp-stamp { opacity: 1; animation: lp-stamp 420ms 160ms var(--ease-out) both; }
+/* While the server is asked, the seal is not a yes yet. */
+.live-paper[data-busy] .lp-stamp { opacity: 0; animation: none; }
+.live-paper[data-busy] .lp-ring { stroke-dashoffset: 70; animation: lp-turn 900ms linear infinite; }
 
-.auth-foot { margin-top: var(--s6); display: grid; gap: var(--s3); justify-items: center; text-align: center; }
+.lp-sign { display: none; width: 62%; }
+[data-step="choose"] > .lp-sign { display: grid; }
+.lp-sign svg { width: 100%; fill: none; stroke: #0B6157; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; border-bottom: 1px solid #C9D6D2; }
+.lp-sign path { stroke-dasharray: 100 100; stroke-dashoffset: 101; opacity: 0; }
+[data-signed] .lp-sign path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1300ms var(--ease); }
+
+.lp-pen { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin-top: -32px; transition: transform 160ms var(--ease-out), opacity var(--t-med); }
+.lp-pen svg { display: block; width: 100%; height: 100%; transform-origin: 5% 95%; }
+.lp-pen-body { fill: #0B6157; }
+.lp-pen-tip { fill: #E0A83C; }
+.lp-pen .is-writing { animation: lp-write 170ms ease-in-out; }
+[data-signed] > .lp-pen, .live-paper[data-busy] > .lp-pen { opacity: 0; }
+.live-paper.is-refused { animation: lp-refuse 420ms ease-in-out; }
+
+@keyframes lp-in { from { transform: translateY(70px); opacity: 0; } }
+@keyframes lp-ink { from { opacity: 0; transform: translateY(-5px) scale(1.5); } }
+@keyframes lp-stamp { from { opacity: 0; transform: scale(2.1) rotate(-24deg); } }
+@keyframes lp-turn { to { rotate: 270deg; } }
+@keyframes lp-write { 35% { transform: rotate(-9deg) translateY(1px); } 70% { transform: rotate(5deg); } }
+@keyframes lp-refuse { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+/* The tabs already name these two steps, so the headline is for screen readers. */
+#screen-login:is([data-step="signin"], [data-step="signup"]) .auth-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Short screen, or the keyboard is up. The paper stays pinned over the fields. */
+#screen-login[data-compact]:not([data-step="choose"]) .brand-row { display: none; }
+#screen-login[data-compact]:not([data-step="choose"]) .auth-stage {
+  flex: none; height: 156px; min-height: 0; position: sticky; z-index: 2;
+  box-shadow: 0 0 0 10px var(--bg);   /* what scrolls under must not show at the corners */
+  top: calc(var(--s2) + env(safe-area-inset-top, 0px));
+}
+#screen-login[data-compact] .field-input { scroll-margin: 190px 0 var(--s6); }
+
+/* Each part of the form arrives in turn, and a field that is finished says so. */
+#auth-form > :not([hidden]) { animation: field-in 460ms var(--ease-out) both; }
+#auth-form > :nth-child(2) { animation-delay: 50ms; }
+#auth-form > :nth-child(4) { animation-delay: 110ms; }
+#auth-form > :nth-child(5) { animation-delay: 160ms; }
+#auth-form > :nth-child(6) { animation-delay: 210ms; }
+@keyframes field-in { from { transform: translateY(22px); opacity: 0; } }
+.field[data-ok] .field-label::after {
+  content: ""; display: inline-block; width: 4px; height: 8px; margin-left: 9px;
+  border: solid var(--accent-strong); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -1px;
+  animation: tick-in 260ms var(--ease-out) both;
+}
+@keyframes tick-in { from { transform: scale(0); } }
+
+.field-glyph { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.auth-body { display: grid; gap: var(--s3); }
+
+.auth-tabs { display: flex; gap: var(--s6); border-bottom: 1px solid var(--line); }
+.auth-tabs button {
+  position: relative; min-height: var(--tap-min); padding: 0;
+  font-size: var(--fs-h3); font-weight: var(--w-value); color: var(--text-3);
+}
+.auth-tabs button[aria-pressed="true"] { color: var(--text); }
+.auth-tabs button[aria-pressed="true"]::before {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 3px;
+  border-radius: 3px 3px 0 0; background: var(--accent);
+}
+
+.auth-opt { display: grid; gap: 6px; margin-top: var(--s1); }
+.auth-page .hint { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.5; text-align: center; }
+
+
+.auth-foot { margin-top: auto; display: grid; gap: var(--s1); justify-items: center; text-align: center; }
 .auth-links { display: flex; flex-wrap: wrap; justify-content: center; font-size: var(--fs-sm); }
 /* Standalone links, not prose, so they take the full touch minimum. The
    padding also supplies the spacing the row's old gap provided. */
@@ -159,17 +364,104 @@
   padding: 0 8px; color: var(--text-2); text-decoration: none;
 }
 .auth-links a:hover { color: var(--text); text-decoration: underline; }
-.auth-foot .ver { font-size: var(--fs-xs); color: var(--text-3); }
 
-/* Returning user */
-.ret-card { padding: var(--s7) var(--s5) var(--s6); display: grid; gap: var(--s5); justify-items: center; text-align: center; }
 .avatar {
   width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
   font-size: 28px; font-weight: 650; color: var(--on-accent); background: var(--brand-grad);
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent-soft);
+  /* So a profile photo can be laid over the initial and clipped to the circle.
+     Harmless for the header and profile-sheet avatars, which carry no photo. */
+  position: relative; overflow: hidden;
 }
-.ret-card h1 { font-size: var(--fs-h1); font-weight: 660; letter-spacing: -.02em; }
-.ret-actions { display: grid; gap: var(--s3); width: 100%; }
+/* A Google photo covers the initial rather than replacing it, so a picture that
+   fails to load falls back to the letter instead of to an empty disc. */
+.avatar-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Returning user ----------
+   Three bands: who the app is, who you are, what to do next.
+   No panel. A stack of papers with you on the front one, your name the largest thing on the
+   screen, and the actions sit low where a thumb already is.
+
+   The account is one line with its own Switch, because "which account" and
+   "use a different one" are the same question. That leaves one full-width
+   button, so there is no doubt which one opens the app. */
+#screen-returning.is-active { display: grid; grid-template-rows: minmax(250px, 1fr) auto; min-height: 100dvh; overflow: hidden; }
+#screen-returning .brand-row { position: absolute; z-index: 2; top: calc(var(--s5) + env(safe-area-inset-top, 0px)); left: 0; right: 0; justify-content: center; }
+.ret-ground { padding: var(--s2) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom, 0px)); }
+.ret-ground > * { width: min(100%, 420px); margin-inline: auto; }
+@media (min-width: 560px) and (max-height: 480px) {
+  #screen-returning.is-active { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .ret-ground { display: grid; align-content: center; padding-top: var(--s5); }
+  .ret-actions { margin-top: var(--s3); gap: var(--s2); }
+  .ret-ground .ret-name { font-size: 2.25rem; }
+}
+
+.brand-row {
+  display: flex; align-items: center; gap: var(--s2);
+  font-family: var(--font-brand); font-size: var(--fs-h3); font-weight: var(--w-section);
+}
+.brand-row .mark { width: 30px; height: 28px; }
+
+/* The same horizon as the intro. The picture takes whatever height the rest of the
+   screen leaves, so a short phone sees a smaller one rather than a scrollbar. Its
+   front card was drawn empty: the photo or letter of whoever is signed in is laid
+   on it here, at the card's own lean. */
+.ret-pic { position: absolute; inset: 62px 0 calc(var(--hill) - 4px); container-type: size; display: grid; place-items: end center; }
+.ret-stack {
+  --w: min(88cqw, 108cqh, 430px);
+  position: relative; width: var(--w); height: calc(var(--w) * .9);
+  animation: ret-lay 700ms var(--ease-out) both;
+}
+.ret-stack > img { position: absolute; left: 0; top: 50%; width: var(--w); height: var(--w); transform: translateY(-50%); filter: var(--art-shadow); }
+.ret-card-face {
+  position: absolute; left: 69.500%; top: 53%; width: 38%;
+  display: grid; justify-items: center; gap: calc(var(--w) * .034);
+  transform: translate(-50%, -50%) rotate(2.4deg);
+}
+.ret-card-face > i { height: calc(var(--w) * .017); border-radius: var(--r-pill); background: rgba(200, 255, 241, .62); }
+.ret-card-face > i:nth-of-type(1) { width: 84%; margin-top: calc(var(--w) * .02); }
+.ret-card-face > i:nth-of-type(2) { width: 58%; opacity: .7; }
+/* Only the start is written down, so with motion off it is simply there. */
+@keyframes ret-lay { from { transform: translateY(40px) rotate(-9deg); opacity: 0; } }
+@keyframes ret-stamp { from { transform: scale(.4); opacity: 0; } }
+
+.ret-greet { display: grid; gap: var(--s1); text-align: center; min-width: 0; letter-spacing: var(--tracking-h); }
+.ret-hello { font-size: var(--fs-h2); font-weight: var(--w-label); color: var(--text-2); }
+.ret-hello[hidden] { display: none; }
+/* A name can be one long word with nowhere to break. */
+.ret-name {
+  font-family: var(--font-show); font-size: clamp(2.625rem, 14vw, 3.875rem); font-weight: 700; letter-spacing: -.012em;
+  line-height: 1.08; overflow-wrap: anywhere;
+}
+
+.ret-actions { display: grid; gap: var(--s3); margin-top: var(--s5); }
+.ret-actions .btn-primary { min-height: max(56px, var(--tap-min)); border-radius: var(--r-pill); }
+.ret-account {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  min-height: var(--tap-min); border-top: 1px solid var(--line); padding-top: var(--s3);
+}
+.ret-photo {
+  position: relative; overflow: hidden;
+  width: calc(var(--w) * .27); height: calc(var(--w) * .27); border-radius: 50%;
+  display: grid; place-items: center;
+  border: calc(var(--w) * .012) solid transparent;
+  background: linear-gradient(#0A4A44, #0A4A44) padding-box, var(--gold) border-box; color: #E9FFF8;
+  font-family: var(--font-show); font-size: calc(var(--w) * .145); font-weight: 700; line-height: 1;
+  animation: ret-stamp 420ms var(--ease-out) 380ms both;
+}
+.ret-photo .avatar-photo { border-radius: 50%; }
+.ret-email {
+  font-size: var(--fs-sm); color: var(--text-2);
+  min-width: 0; overflow-wrap: anywhere;
+}
+.ret-email[hidden] { display: none; }
+.ret-switch {
+  flex: none; min-width: var(--tap-min); min-height: var(--tap-min); margin-left: auto;
+  padding: 0; text-align: right;
+  font-size: var(--fs-sm); font-weight: var(--w-value); color: var(--accent);
+}
+.ret-switch:hover { text-decoration: underline; }
+.ret-foot { margin-top: var(--s4); gap: var(--s1); }
 
 /* =========================================================
    4. DASHBOARD SHELL
@@ -202,21 +494,37 @@
   position: absolute; top: 6px; right: 7px; width: 8px; height: 8px; border-radius: 50%;
   background: var(--danger); box-shadow: 0 0 0 2px var(--bg);
 }
-.avatar-btn { width: var(--tap-min); height: var(--tap-min); border-radius: 50%; overflow: hidden; border: 1px solid var(--line-strong); }
+/* 🔴 padding:0 is load-bearing. A <button> carries the UA's own 1px 6px, and
+   with box-sizing:border-box that leaves a 44px button only 30px of content
+   width - so the avatar inside rendered as a 30x40 oval with a gap either side,
+   inside a circular frame. The height looked right, which is why it read as
+   correct for so long. */
+.avatar-btn { width: var(--tap-min); height: var(--tap-min); padding: 0; border-radius: 50%; overflow: hidden; border: 1px solid var(--line-strong); }
 .avatar-btn .avatar { width: 100%; height: 100%; font-size: 15px; box-shadow: none; }
 
 .status-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 
 /* Search */
+/* §8. The search bar is a glass surface rather than a filled input: it sits
+   over the ambient background and is the first thing on the page, so it sets
+   the material for everything below it. */
 .search {
   display: flex; align-items: center; gap: var(--s3);
-  margin-top: var(--s5); padding: 0 var(--s3) 0 var(--s4);
+  margin-top: var(--s4); padding: 0 var(--s3) 0 var(--s4);
   /* Derived, not fixed: at the largest text size a 52px row leaves the input
      itself under the (then larger) touch minimum. */
-  min-height: calc(var(--tap-min) + 8px); border-radius: var(--r-md);
-  background: var(--surface); border: 1px solid var(--line);
-  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  min-height: calc(var(--tap-min) + 4px);
+  border-radius: var(--r-card-md);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-med) var(--ease-out);
 }
+/* Focus is a real state change, not a tint: the bar lifts slightly and the
+   accent ring appears. §8 asks it to "expand smoothly" when focused. */
+.search:focus-within { transform: translateY(-1px); }
 .search:focus-within { border-color: var(--accent-line); box-shadow: 0 0 0 4px var(--accent-soft); }
 .search > svg { width: 19px; height: 19px; flex: none; color: var(--text-3); }
 .search input {
@@ -236,41 +544,34 @@
 }
 .recents button:hover { color: var(--text); background: var(--surface-2); }
 
-/* Primary actions */
-.primary-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); margin-top: var(--s6); }
-.pa {
-  display: grid; justify-items: center; gap: 9px; padding: var(--s4) 4px;
-  border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line);
-  transition: transform var(--t-fast) var(--ease), background var(--t-fast), border-color var(--t-fast);
+/* ---------- Swipe-to-reveal (Files tab) ----------
+   The row is a frame the card slides inside. overflow:hidden keeps the
+   action buttons out of sight until the card moves off them, and stops them
+   adding page width, which on this app zooms the whole viewport out. */
+.swipe-row {
+  position: relative; min-width: 0;
+  border-radius: var(--r-card-md); overflow: hidden;
+  /* Safe to pin here and nowhere above: a card row has nothing inside it
+     that scrolls sideways, and without this the WebView cancels the drag
+     halfway through. On a container this would disable horizontal
+     scrolling for the whole subtree. */
+  touch-action: pan-y;
 }
-.pa:hover { background: var(--surface-2); border-color: var(--line-strong); }
-.pa:active { transform: scale(.96); }
-.pa .pa-ico {
-  width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center;
-  background: var(--brand-grad); color: var(--on-accent); box-shadow: 0 6px 16px rgba(12, 9, 6, .38);
+.swipe-row > .file-card { width: 100%; position: relative; z-index: 1; }
+.swipe-acts {
+  position: absolute; inset: 0 0 0 auto; z-index: 0;
+  display: flex; align-items: center; gap: var(--s2); padding-inline: var(--s4);
 }
-.pa .pa-ico svg { width: 23px; height: 23px; }
-/* All four tiles share the accent — the icon does the distinguishing. */
-.pa span { font-size: var(--fs-sm); font-weight: 600; }
-
-/* Continue working */
-.file-card {
-  width: 232px; flex: none; padding: var(--s3); display: grid; gap: var(--s3);
-  text-align: left; transition: transform var(--t-fast) var(--ease), border-color var(--t-fast);
+.swipe-act {
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  border-radius: var(--r-pill); border: 1px solid var(--glass-line);
+  background: var(--surface-2); color: var(--text-2);
 }
-.file-card:hover { border-color: var(--line-strong); }
+.swipe-act svg { width: 19px; height: 19px; }
+.swipe-act[data-do="delete"] { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.swipe-row.is-open > .file-card { box-shadow: var(--shadow-2); }
 .file-card:active { transform: scale(.985); }
-.file-thumb {
-  height: 104px; border-radius: var(--r-sm); position: relative; overflow: hidden;
-  background: linear-gradient(160deg, var(--bg-3), var(--surface-solid));
-  border: 1px solid var(--line); display: grid; place-items: center;
-}
-.file-thumb .thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.file-thumb .lines { position: absolute; inset: 16px 18px auto 16px; display: grid; gap: 7px; }
-.file-thumb .lines i { height: 4px; border-radius: 3px; background: var(--line-strong); }
-.file-thumb .lines i:nth-child(2) { width: 82%; }
-.file-thumb .lines i:nth-child(3) { width: 64%; }
-.file-thumb .lines i:nth-child(4) { width: 74%; }
 .file-thumb .type {
   position: absolute; left: 10px; bottom: 10px;
   padding: 3px 8px; border-radius: 7px; font-size: 10px; font-weight: 700; letter-spacing: .06em;
@@ -278,10 +579,6 @@
   border: 1px solid var(--line-strong);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.file-meta { display: grid; gap: 5px; }
-.file-meta .name { font-size: var(--fs-sm); font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.file-meta .sub { display: flex; align-items: center; gap: 7px; font-size: var(--fs-xs); color: var(--text-3); }
-.file-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 
 .filter-row { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; margin-bottom: var(--s4); }
 .filter-row::-webkit-scrollbar { display: none; }
@@ -293,10 +590,22 @@
   flex: none; min-height: var(--tap-min); min-width: var(--tap-min);
   display: inline-flex; align-items: center; justify-content: center;
   padding: 7px 13px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 550;
-  color: var(--text-2); background: var(--surface); border: 1px solid var(--line);
-  transition: all var(--t-fast);
+  color: var(--text-2);
+  /* §23: the chrome is glass, the file list below it stays solid. */
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast), transform var(--t-fast) var(--ease-out);
 }
-.filter-row button.on { color: var(--on-accent); background: var(--brand-grad); border-color: transparent; font-weight: 640; }
+.filter-row button:active { transform: scale(.96); }
+/* The selected chip is filled AND heavier AND keeps a visible ring, so it does
+   not depend on colour alone (§40). */
+.filter-row button.on {
+  color: var(--on-accent); background: var(--accent);
+  border-color: var(--accent); font-weight: 700;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
 /* Icons inside filter pills — an <svg> with only a viewBox is 300x150 otherwise */
 .filter-row button > svg { width: 15px; height: 15px; flex: none; margin-right: 5px; vertical-align: -2px; }
 /* The Back pill in the trash reuses the chevron, pointing the other way */
@@ -315,7 +624,6 @@
   transition: border-color var(--t-fast), background var(--t-fast);
 }
 .folder-card:hover { border-color: var(--line-strong); background: var(--surface-2); }
-.folder-card.is-new { border-style: dashed; color: var(--accent); }
 .folder-glyph {
   display: grid; place-items: center; flex: none;
   width: 34px; height: 34px; border-radius: 10px;
@@ -336,16 +644,11 @@
 /* Back out of a folder — the shared chevron points forward */
 .folder-head .icon-btn svg { transform: rotate(180deg); }
 
-/* ---------- files tab actions ---------- */
-.files-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s5) 0 var(--s4); }
-.files-actions:empty { display: none; }
-.files-actions .btn > svg { width: 16px; height: 16px; }
-
 /* ---------- batch selection ---------- */
 .selbar {
   position: fixed; left: 0; right: 0; z-index: 55;
-  bottom: calc(var(--navbar-h) + env(safe-area-inset-bottom));
-  display: grid; gap: var(--s2); padding: var(--s3) var(--s4);
+  bottom: 0; padding: var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));
+  display: grid; gap: var(--s2);
   background: color-mix(in srgb, var(--bg-2) 94%, transparent);
   border-top: 1px solid var(--line-strong);
   box-shadow: 0 -10px 30px rgba(12, 9, 6, .38);
@@ -367,9 +670,8 @@
 .selact:disabled { opacity: .38; }
 .selact.is-danger { color: var(--danger); }
 
-/* The page already clears the navbar; while the bar is up it must clear both. */
 :root.sel-mode #screen-app.is-active {
-  padding-bottom: calc(var(--navbar-h) + 116px + env(safe-area-inset-bottom) + var(--s6));
+  padding-bottom: calc(150px + env(safe-area-inset-bottom) + var(--s6));
 }
 
 .file-card.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-line); }
@@ -451,15 +753,28 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
 .file-card.is-trashed .file-foot .btn { flex: 1; padding: 0 var(--s3); }
 
 /* Smart recommendations */
+/* The shared row: projects, checklists, activity, filing rules, portal checks
+   and every other list in the flows are built from this one component, so it
+   carries the glass system's radius, border and press behaviour to all of them
+   at once.
+
+   DELIBERATELY NO backdrop-filter. These rows sit inside sheets that are
+   already glass, and a second blur pass over the first costs real frames on a
+   mid-range phone (§44) while looking no different — the backdrop it would
+   sample has already been blurred. The border and radius are what make it
+   belong to the system; the blur would only make it slow. */
 .rec {
   display: flex; align-items: center; gap: var(--s3); width: 100%; text-align: left;
-  padding: var(--s3) var(--s4); border-radius: var(--r-md);
-  background: var(--surface); border: 1px solid var(--line);
-  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  padding: var(--s3) var(--s4); border-radius: var(--r-card-md);
+  background: var(--surface); border: 1px solid var(--glass-line);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease-out);
 }
 .rec + .rec { margin-top: var(--s2); }
-.rec:hover { background: var(--surface-2); border-color: var(--line-strong); }
-.rec:active { transform: scale(.99); }
+.rec:hover { background: var(--surface-2); border-color: var(--accent-line); }
+/* §36: 98% on press, matching the bento cards, so every tappable surface in
+   the app answers a finger the same way. */
+button.rec:active, a.rec:active { transform: scale(.98); }
 .rec-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .rec-body .t { font-size: var(--fs-sm); font-weight: 620; }
 .rec-body .d { font-size: var(--fs-xs); color: var(--text-3); }
@@ -522,16 +837,24 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
   border: 1px dashed var(--line-strong); color: var(--text-3);
   background: var(--surface); text-align: center;
 }
-.ad-slot.is-native { border: 0; background: none; padding: 0; }
 .ad-tag {
   font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: none;
   color: var(--text-2);
 }
 .ad-note { font-size: var(--fs-xs); line-height: 1.45; max-width: 34ch; }
 
-/* Space for the native banner, which floats above the page above the navbar. */
+/* The native banner is drawn by the OS along the bottom edge, over the page. So
+   everything that lives down there moves up by its height (--ad-h, set by
+   js/ads.js), and the strip it sits in is opaque: until the ad arrives, and
+   while it is hidden, the page would otherwise scroll through the gap. */
 :root.has-ad #screen-app.is-active {
-  padding-bottom: calc(var(--navbar-h) + 62px + env(safe-area-inset-bottom) + var(--s6));
+  padding-bottom: calc(var(--navbar-h) + var(--ad-h) + env(safe-area-inset-bottom) + var(--s6));
+}
+:root.has-ad .toast { bottom: calc(var(--navbar-h) + var(--ad-h) + 20px); }
+/* On body: .screen is its own containing block, so `fixed` inside it scrolls. */
+:root.has-ad body::after {
+  content: ""; position: fixed; inset: auto 0 0; z-index: 29;
+  height: calc(var(--ad-h) + env(safe-area-inset-bottom)); background: var(--bg);
 }
 
 /* The Free ceiling, surfaced in the selection bar rather than sprung on action */
@@ -544,11 +867,6 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
 .selbar-note svg { width: 15px; height: 15px; flex: none; }
 
 /* Empty state */
-.empty { display: grid; gap: var(--s5); justify-items: center; text-align: center; padding: var(--s7) 0 var(--s6); }
-.empty .art { width: 168px; }
-.empty h2 { font-size: var(--fs-h2); font-weight: 660; }
-.empty p { font-size: var(--fs-sm); color: var(--text-2); }
-.empty-actions { display: grid; gap: var(--s3); width: 100%; }
 .empty-act {
   display: flex; align-items: center; gap: var(--s3); text-align: left;
   padding: var(--s4); border-radius: var(--r-md);
@@ -559,44 +877,12 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
 .empty-act .d { font-size: var(--fs-xs); color: var(--text-3); }
 
 /* =========================================================
-   5. BOTTOM NAVIGATION
-   ========================================================= */
-.navbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  height: calc(var(--navbar-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  display: grid; grid-template-columns: repeat(5, 1fr);
-  align-items: center;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid var(--line);
-}
-.nav-item {
-  display: grid; justify-items: center; gap: 4px; color: var(--text-3);
-  font-size: 10.5px; font-weight: 580; padding: 6px 0;
-  transition: color var(--t-fast);
-}
-.nav-item svg { width: 22px; height: 22px; }
-.nav-item.on { color: var(--accent); }
-.nav-item.on svg { filter: drop-shadow(0 0 10px var(--accent-line)); }
-
-.nav-create { position: relative; }
-.nav-create .fab {
-  width: 54px; height: 54px; margin-top: -22px; border-radius: 19px;
-  display: grid; place-items: center; color: var(--on-accent);
-  background: var(--brand-grad); box-shadow: 0 10px 26px rgba(12, 9, 6, .42);
-  transition: transform var(--t-fast) var(--ease);
-}
-.nav-create .fab svg { width: 26px; height: 26px; }
-.nav-create:active .fab { transform: scale(.93); }
-.nav-create span { color: var(--text-3); }
-
-/* =========================================================
    6. SHEETS / MODALS
    ========================================================= */
 .scrim {
   position: fixed; inset: 0; z-index: 40; background: var(--scrim);
-  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  /* 🔴 No blur here. It was redrawn for every frame of anything moving above it, and on a
+     real phone no pop-up opened or scrolled smoothly. The dimming does the job alone. */
   opacity: 0; pointer-events: none; transition: opacity var(--t-med) var(--ease);
 }
 .scrim.on { opacity: 1; pointer-events: auto; }
@@ -606,10 +892,19 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
   width: min(100%, var(--page-max)); margin-inline: auto;
   max-height: 86dvh; overflow-y: auto;
   padding: var(--s3) var(--s5) max(var(--s6), calc(env(safe-area-inset-bottom) + var(--s4)));
-  background: var(--bg-2); border: 1px solid var(--line);
-  border-radius: var(--r-xl) var(--r-xl) 0 0;
-  box-shadow: var(--shadow-2);
-  transform: translateY(102%); transition: transform var(--t-slow) var(--ease-out);
+  /* Solid, not glass: css/sheets.css paints it. A blur nobody can see still costs every frame. */
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card-hero) var(--r-card-hero) 0 0;
+  box-shadow: var(--glass-shadow);
+  /* Past its own height by more than the gap it floats on when wide (--s6). */
+  transform: translateY(calc(100% + 60px)); transition: transform var(--t-slow) var(--ease-out);
+}
+/* The lit top edge, same device as `.glass` — inset so it follows the corners. */
+.sheet::after {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 1px;
+  margin: 0 var(--r-card-hero);
+  background: linear-gradient(90deg, transparent, var(--glass-top), transparent);
+  pointer-events: none;
 }
 .sheet.on { transform: none; }
 .sheet-grab { width: 40px; height: 4px; border-radius: var(--r-pill); background: var(--line-strong); margin: 0 auto var(--s5); }
@@ -734,27 +1029,15 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
 @media (min-width: 760px) {
   :root { --page-max: var(--tablet-max); }
 
-  .primary-actions { max-width: 660px; }
   /* min-width:0 stops grid items from being floored at their min-content size */
   .dash-columns { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--s7); align-items: start; }
   .dash-columns > * { min-width: 0; }
   .dash-columns > .section:first-child { margin-top: 0; }
   .dash-columns .section { margin-top: var(--s6); }
-  .file-card { width: auto; }
-  .continue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--s3); overflow: visible; margin-inline: 0; padding-inline: 0; }
   .tool-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
-  .auth-card, .ret-card { width: min(100%, 460px); margin-inline: auto; }
-  .auth-head { margin-bottom: var(--s7); }
-  .ob-slide { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s8); }
-  .ob-art { width: 100%; max-width: 380px; }
   .sheet { border-radius: var(--r-xl); bottom: var(--s6); max-height: 78dvh; }
-  .navbar { width: min(100%, 620px); left: 50%; transform: translateX(-50%); bottom: var(--s4); border-radius: var(--r-xl); border: 1px solid var(--line); }
-  .empty-actions { grid-template-columns: repeat(3, 1fr); }
 }
 
-@media (min-width: 1100px) {
-  .navbar { width: 660px; }
-}
 
 /* ---------- OCR review ----------
    Word boxes are positioned as PERCENTAGES of the page image, not pixels, so
@@ -792,3 +1075,372 @@ button.tag:hover { color: var(--text); background: var(--surface-2); }
   gap: var(--s3); margin-top: var(--s3);
 }
 .ocr-review-bar .count { font-size: var(--fs-sm); color: var(--text-2); }
+
+/* ============================================================
+   Tablet: navigation moves to a left rail (§35)
+   ============================================================
+   Placed last so it overrides the floating-pill treatment set at 760px.
+
+   900px rather than 760px on purpose: a 10-inch tablet in portrait is about
+   800 CSS px, and a bottom bar is still the better shape there — thumbs reach
+   the bottom of a held tablet far more easily than its left edge. The rail is
+   for landscape tablets and desktops, where the window is wide and the bottom
+   of the screen is a long way from anything.
+
+   Only the navigation moves. The bento grids already widen on their own (§34),
+   so the centre column needs no separate tablet layout. */
+@media (min-width: 900px) {
+  /* Content clears the rail. Padding rather than margin so fixed children
+     inside the app still position against the viewport. */
+  #app { padding-left: 92px; }
+  /* The room is for the tab bar, which these screens do not have. */
+  #app:has(> :is(#screen-onboarding, #screen-login, #screen-returning).is-active) { padding-left: 0; }
+
+  /* Sheets are centred on the remaining width rather than the whole viewport,
+     or they sit visually off-centre behind the rail. */
+  .sheet { left: 92px; }
+}
+
+/* ---------- Auth form (sign in / create account / verify / reset) ----------
+   One card, five steps. A field declares which steps it belongs to in
+   data-auth-on and LoginUI toggles [hidden]; the rules below never hide
+   anything themselves, so what is on screen has exactly one owner.
+
+   🔴 No `width: 100%` on the form. A form-wide width rule crushes the flex
+   rows inside .field-box — the icon and the reveal button are flex items and
+   they collapse to nothing once the input claims the full width. */
+.auth-intro { display: grid; gap: var(--s1); }
+.auth-title { font-size: var(--fs-display); font-weight: var(--w-page); letter-spacing: var(--tracking-h); line-height: 1.12; text-wrap: balance; }
+.auth-lede { font-size: var(--fs-sm); color: var(--text-2); line-height: var(--lh-body); }
+
+.auth-error {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 38%, transparent);
+  color: var(--text); border-radius: var(--r-md);
+  padding: 10px var(--s4); font-size: var(--fs-sm); line-height: 1.45;
+}
+
+.auth-error[data-tone="info"] { background: var(--accent-soft); border-color: var(--accent-line); }
+
+#auth-form { display: grid; gap: var(--s3); }
+
+/* The label sits inside its box, above the value. It stays visible while typing,
+   which a placeholder does not, and costs no extra line. Every height is derived
+   from the type size, so larger text grows the box instead of colliding. */
+#screen-login .field { position: relative; gap: 6px; }
+#screen-login .field-label {
+  position: absolute; z-index: 1; top: 9px; left: calc(var(--s4) + 1px); line-height: 1.4; color: var(--text-3);
+}
+#screen-login .field-box { padding-right: var(--s3); }
+#screen-login .field-input { padding: calc(var(--fs-xs) * 1.4 + 12px) 0 9px; line-height: 1.4; }
+
+.field { display: grid; gap: 7px; }
+.field-label { font-size: var(--fs-xs); font-weight: var(--w-label); color: var(--text-2); letter-spacing: .01em; }
+
+.field-box {
+  display: flex; align-items: center; gap: var(--s3);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--r-md); padding: 0 var(--s4);
+  min-height: var(--tap-min);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.field-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-input {
+  flex: 1 1 auto; min-width: 0;        /* min-width:0 or a long value stretches the row */
+  background: none; border: 0; outline: none;
+  color: var(--text); font: inherit; font-size: var(--fs-body);
+  padding: 12px 0;
+}
+.field-input::placeholder { color: var(--text-3); }
+
+/* The code is read back digit by digit, so it gets the spacing to be read
+   that way. Monospace keeps the six boxes from shifting as they fill. */
+.field-code { font-family: var(--font-mono); letter-spacing: .34em; font-size: 19px; }
+/* The tracking is for digits being read back one at a time. Applied to the
+   placeholder too it spaces out a sentence, so the placeholder opts out. */
+.field-code::placeholder { font-family: var(--font); letter-spacing: 0; font-size: var(--fs-body); }
+
+.field-reveal {
+  flex: none; display: grid; place-items: center;
+  width: var(--tap-min); height: var(--tap-min); margin-right: -6px;
+  border: 0; background: none; color: var(--text-3);
+  border-radius: var(--r-sm); cursor: pointer;
+}
+.field-reveal:hover { color: var(--text); background: var(--surface-2); }
+.field-reveal svg {
+  width: 19px; height: 19px;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+/* One icon at a time, chosen by the button's own pressed state — the single
+   source of truth for whether the password is showing. */
+.field-reveal .reveal-hide { display: none; }
+.field-reveal[aria-pressed="true"] .reveal-show { display: none; }
+.field-reveal[aria-pressed="true"] .reveal-hide { display: block; }
+.field-reveal[aria-pressed="true"] { color: var(--accent-strong); }
+
+.field-help { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.45; }
+
+.auth-row { display: flex; justify-content: center; gap: clamp(var(--s2), 6vw, var(--s6)); }
+.auth-text { white-space: nowrap; min-height: var(--tap-min); padding: 0 var(--s1); color: var(--accent-strong); font-size: var(--fs-body); font-weight: var(--w-control); }
+.auth-text:hover { color: var(--text); }
+.auth-guest { display: grid; justify-items: center; }
+
+/* A step the current mode does not use is removed from the layout, not merely
+   made invisible: a hidden field that still occupies a grid row leaves a gap
+   nobody can explain. */
+[data-auth-on][hidden] { display: none !important; }
+
+/* =========================================================
+   Get started
+   =========================================================
+   Two kinds of thing share this screen, and they are deliberately styled as two
+   kinds of thing. The checklist is one card: a short, finite set of states that
+   change as you use the app. The how-to is a stack of closed topics: long,
+   static, and read one at a time. Given the same treatment they became a wall
+   of identical boxes that nobody would scroll.
+   ========================================================= */
+.g-top {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: max(var(--s3), env(safe-area-inset-top)) var(--s4) var(--s3);
+  border-bottom: 1px solid var(--glass-line);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur-nav)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur-nav)) saturate(var(--glass-sat));
+  position: sticky; top: 0; z-index: 3;
+}
+.g-top h1 { flex: 1; min-width: 0; font-size: var(--fs-h3); font-weight: 650; letter-spacing: -.01em; }
+/* 🔴 .btn is width:100% by default. Left alone it takes the whole row and
+   pushes the title out of the header entirely. */
+.g-top .btn { width: auto; min-height: var(--tap-min); padding: 0 var(--s3); font-size: var(--fs-sm); }
+
+.g-page { display: grid; gap: var(--s6); padding-top: var(--s5); padding-bottom: var(--s8); }
+
+/* ---------- the checklist ---------- */
+.g-hero { padding: var(--s5); display: grid; gap: var(--s4); }
+.g-hero-top { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.g-hero-top h2 { flex: 1; min-width: 0; font-size: var(--fs-h2); font-weight: 650; letter-spacing: -.015em; }
+.g-lede { font-size: var(--fs-sm); color: var(--text-2); line-height: var(--lh-body); }
+
+.g-bar {
+  height: 6px; border-radius: var(--r-pill); overflow: hidden;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.g-bar > span {
+  display: block; height: 100%; width: 0; border-radius: inherit;
+  background: var(--brand-grad);
+  transition: width var(--t-slow) var(--ease-out);
+}
+
+.g-steps { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+/* Grid, not a flex row. The action sits UNDER the text rather than beside it,
+   because beside it a label like "Open the Vault" squeezes the sentence into a
+   column two words wide on a narrow phone. */
+.g-step {
+  display: grid; grid-template-columns: 28px 1fr; gap: var(--s2) var(--s3);
+  align-items: start; padding: var(--s3);
+  border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line);
+}
+.g-step.is-done { background: var(--accent-soft); border-color: var(--accent-line); }
+
+.g-tick {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-size: var(--fs-xs); font-weight: 700;
+  color: var(--text-2); background: var(--surface); border: 1px solid var(--line-strong);
+}
+.g-step.is-done .g-tick { color: var(--on-accent); background: var(--brand-grad); border-color: transparent; }
+.g-tick svg { width: 15px; height: 15px; }
+
+.g-step-text { min-width: 0; display: grid; gap: 3px; }
+.g-step-title { font-size: var(--fs-body); font-weight: 620; display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.g-done-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.g-step-body { font-size: var(--fs-xs); color: var(--text-2); line-height: var(--lh-body); }
+.g-step-go { grid-column: 2; justify-self: start; width: auto; }
+
+/* ---------- the how-to ---------- */
+.g-topics { display: grid; gap: var(--s2); }
+.g-topic { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.g-topic[open] { background: var(--surface-2); border-color: var(--line-strong); }
+
+.g-topic summary {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: var(--s4); min-height: var(--tap-min); cursor: pointer; list-style: none;
+}
+/* Both are needed: one engine draws the triangle from list-style, the other
+   from its own pseudo-element. */
+.g-topic summary::-webkit-details-marker { display: none; }
+.g-topic summary::marker { content: ''; }
+
+.g-topic-icon {
+  flex: none; width: 34px; height: 34px; border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  color: var(--accent); background: var(--accent-soft);
+}
+/* An <svg> carrying only a viewBox lays out at 300x150. */
+.g-topic-icon svg { width: 18px; height: 18px; }
+.g-topic-head { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.g-topic-title { font-size: var(--fs-body); font-weight: 620; }
+.g-topic-lede { font-size: var(--fs-xs); color: var(--text-2); line-height: var(--lh-body); }
+.g-chev { flex: none; width: 16px; height: 16px; color: var(--text-3); transition: transform var(--t-fast) var(--ease); }
+.g-topic[open] .g-chev { transform: rotate(90deg); }
+
+.g-topic-body { display: grid; gap: var(--s4); padding: 0 var(--s4) var(--s4); }
+.g-howto { display: grid; gap: var(--s3); margin: 0; padding-left: var(--s5); }
+.g-howto li { font-size: var(--fs-sm); color: var(--text-2); line-height: var(--lh-body); }
+.g-howto li::marker { color: var(--accent); font-weight: 700; }
+.g-topic-body .btn { width: auto; justify-self: start; }
+
+.g-foot { font-size: var(--fs-xs); color: var(--text-3); text-align: center; line-height: var(--lh-body); }
+
+/* =========================================================
+   First-run walkthrough
+   =========================================================
+   The dimming and the highlight are ONE element: .tour-hole is a small rounded
+   box with an enormous shadow spread, so everything outside it is darkened and
+   the box itself stays clear. Four positioned panels leak at the corners, and
+   clip-path or canvas costs a repaint on every step. Moving the highlight is
+   then just moving one box.
+   ========================================================= */
+.tour {
+  position: fixed; inset: 0; z-index: 90;
+  opacity: 0; transition: opacity var(--t-med) var(--ease);
+}
+.tour[hidden] { display: none; }
+.tour.is-visible { opacity: 1; }
+/* While the Create sheet is open the tour steps out of the way entirely rather
+   than dimming something someone is trying to use. */
+.tour.is-paused { opacity: 0; pointer-events: none; }
+body.tour-open { overflow: hidden; }
+
+.tour-hole {
+  position: absolute;
+  /* Overwritten per step from the target's own radius — see js/tour.js. This is
+     only the value before the first measurement. */
+  border-radius: var(--r-md);
+  /* Ring, glow and dimmer are three layers of ONE shadow, so they move together
+     and cannot drift apart mid-transition. Order matters: the first listed
+     paints on top, so the ring and the glow sit ABOVE the dimmer. Listed the
+     other way round, the 9999px spread swallows both. */
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 28px 6px color-mix(in srgb, var(--mint) 38%, transparent),
+    0 0 0 9999px var(--tour-scrim);
+  pointer-events: none;
+  transition: left var(--t-med) var(--ease-out), top var(--t-med) var(--ease-out),
+              width var(--t-med) var(--ease-out), height var(--t-med) var(--ease-out),
+              border-radius var(--t-med) var(--ease-out);
+}
+/* A halo that breathes outward once every couple of seconds — enough to say
+   "this one", not enough to nag. The hole has no children, so a pseudo here
+   cannot paint over anything that matters. */
+.tour-hole::after {
+  content: ''; position: absolute; inset: -5px;
+  border-radius: inherit; border: 2px solid var(--accent);
+  opacity: 0; animation: tour-halo 2.4s var(--ease) infinite;
+}
+@keyframes tour-halo {
+  0%   { opacity: .55; transform: scale(1); }
+  70%  { opacity: 0;   transform: scale(1.13); }
+  100% { opacity: 0;   transform: scale(1.13); }
+}
+.tour-hole[hidden] { display: none; }
+/* With no cut-out there is no shadow, so the overlay itself has to carry the dim. */
+.tour:has(.tour-hole[hidden]) { background: var(--scrim); }
+/* Engines without :has() dim everywhere instead — harmless, because the
+   spotlight's own shadow covers the same ground when there is one. */
+@supports not selector(:has(*)) { .tour { background: var(--scrim); } }
+
+.tour-card {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  /* Added to the inset, not max()'d against it — max() picks the larger and so
+     collapses the design spacing into the system inset, leaving the card flush
+     against the gesture bar. */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s5));
+  width: min(calc(100% - var(--s6)), 460px);
+  padding: var(--s6) var(--s5) var(--s5);
+  border-radius: var(--r-card-hero); overflow: hidden;
+  background: var(--surface-solid);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 22px 48px -24px rgba(0, 0, 0, .65);
+  transition: bottom var(--t-med) var(--ease-out), top var(--t-med) var(--ease-out);
+}
+/* Flipped up when the thing being described is low on screen — the tab bar, for
+   four of the six steps. */
+.tour-card.is-top { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + var(--s5)); }
+
+/* The progress track. --tour-progress is set by js/tour.js. */
+.tour-card::before {
+  content: ''; position: absolute; left: 0; top: 0; height: 4px;
+  width: calc(var(--tour-progress, 0) * 100%);
+  background: var(--brand-grad); border-radius: 0 var(--r-pill) var(--r-pill) 0;
+  transition: width var(--t-med) var(--ease-out);
+}
+
+.tour-close { position: absolute; top: var(--s3); right: var(--s3); }
+.tour-close svg { width: 18px; height: 18px; }
+
+.tour-step-row { display: flex; align-items: center; gap: var(--s3); padding-right: 40px; }
+.tour-count {
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--r-pill); padding: 3px 10px;
+}
+.tour-dots { display: flex; align-items: center; gap: 5px; }
+.tour-dots i {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong);
+  transition: width var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.tour-dots i.is-current { width: 16px; border-radius: var(--r-pill); background: var(--accent); }
+
+.tour-title {
+  margin-top: var(--s4); font-size: var(--fs-h2); font-weight: 660;
+  letter-spacing: var(--tracking-h); line-height: var(--lh-tight);
+}
+.tour-brand { color: var(--accent); }
+.tour-body { margin-top: var(--s2); font-size: var(--fs-sm); color: var(--text-2); line-height: var(--lh-body); }
+
+/* 🔴 Accented outline, NOT a second solid button. With both this and Next
+   filled mint, the card asked the same question twice in the same voice and
+   neither looked like the way forward. Next is the flow; this is the optional
+   detour. */
+.tour-action {
+  margin-top: var(--s4);
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--accent-line); font-weight: 620;
+}
+.tour-action:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+/* The step's content arrives rather than appearing — staggered just enough to
+   read as a change of subject instead of a text swap. */
+.tour-card.is-stepping .tour-title  { animation: tour-rise 300ms var(--ease-out) both; }
+.tour-card.is-stepping .tour-body   { animation: tour-rise 300ms var(--ease-out) 45ms both; }
+.tour-card.is-stepping .tour-action { animation: tour-rise 300ms var(--ease-out) 90ms both; }
+@keyframes tour-rise { from { opacity: 0; transform: translateY(7px); } }
+
+.tour-nav { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s5); }
+.tour-spacer { flex: 1; }
+/* Skip is on every step — never trap anyone in a walkthrough — but it is the
+   quietest thing on the card. */
+.tour-skip {
+  min-height: var(--tap-min); padding: 0 var(--s3);
+  background: none; border: none; color: var(--text-2);
+  font-size: var(--fs-sm); font-weight: 550; font-family: inherit; cursor: pointer;
+}
+.tour-skip:hover { color: var(--text); }
+/* 🔴 .btn is width:100% — left alone, Next fills the row and pushes Skip off it. */
+.tour-next { width: auto; min-height: var(--tap-min); padding: 0 var(--s5); font-size: var(--fs-sm); }
+.tour-arrow { width: 16px; height: 16px; }
+
+/* Everything above that moves, turned off together. A walkthrough is exactly
+   the kind of screen someone with vestibular trouble cannot simply avoid. */
+@media (prefers-reduced-motion: reduce) {
+  .tour-hole::after { animation: none; }
+  .tour-hole, .tour-card, .tour-card::before { transition: none; }
+  .tour-card.is-stepping .tour-title,
+  .tour-card.is-stepping .tour-body,
+  .tour-card.is-stepping .tour-action { animation: none; }
+}

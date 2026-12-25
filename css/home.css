@@ -1,0 +1,160 @@
+/* =========================================================
+   HOME
+   The pictures in assets/home are the point of this screen, so every tile is
+   built around one: the art is large, sits on a soft pool of light, and the
+   words stay out of its way.
+   ========================================================= */
+:root {
+  --art-pool: rgba(128, 242, 214, .30);
+  --tile: linear-gradient(165deg, rgba(200, 255, 241, .13), rgba(200, 255, 241, .04));
+  --tile-hero: linear-gradient(115deg, #0F6F63 0%, #0B524B 55%, #083F3B 100%);
+  --tile-line: rgba(128, 242, 214, .20);
+  --art-shadow: drop-shadow(0 10px 12px rgba(1, 20, 18, .42));
+}
+:root[data-theme="light"] {
+  --art-pool: rgba(255, 255, 255, .95);
+  --tile: linear-gradient(165deg, #FFFFFF, #E1F6EF);
+  --tile-hero: linear-gradient(115deg, #D5F7EC 0%, #BDEFE0 55%, #A5E6D3 100%);
+  --tile-line: rgba(11, 97, 87, .16);
+  --art-shadow: drop-shadow(0 9px 10px rgba(9, 47, 45, .24));
+}
+/* Every border can be seen, the picture tiles' too. */
+:root[data-contrast="high"][data-theme] { --tile-line: var(--text); }
+
+/* Recent searches: one line that scrolls. Wrapping, five old searches pushed the
+   whole screen down by two rows. */
+#tab-home .recents { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--s5) * -1); padding-inline: var(--s5); }
+#tab-home .recents::-webkit-scrollbar { display: none; }
+#tab-home .recents button { flex: none; }
+#tab-home .status-row:empty { display: none; }
+
+/* ---------- The four actions ---------- */
+.primary-actions {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3); margin-top: var(--s7);
+}
+.qa {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  min-width: 0; padding: var(--s3) 6px var(--s3);
+  border-radius: var(--r-card-lg); border: 1px solid var(--tile-line);
+  background: var(--tile); color: var(--text); text-align: center;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast);
+  animation: qa-in var(--t-slow) var(--ease-out) both;
+}
+.qa:nth-child(2) { animation-delay: 60ms; }
+.qa:nth-child(3) { animation-delay: 110ms; }
+.qa:nth-child(4) { animation-delay: 160ms; }
+.qa:active { transform: scale(.97); }
+.qa:hover { border-color: var(--accent-line); }
+.qa-art { position: relative; display: block; width: 100%; max-width: 70px; aspect-ratio: 1; }
+/* The pool of light. A teal object on a teal card needs something behind it. */
+.qa-art::before {
+  content: ''; position: absolute; inset: -6%;
+  background: radial-gradient(closest-side, var(--art-pool), transparent);
+}
+.qa-art img {
+  position: relative; display: block; width: 100%; height: 100%; object-fit: contain;
+  filter: var(--art-shadow);
+  transition: transform var(--t-med) var(--ease-out);
+}
+.qa:active .qa-art img { transform: translateY(-3px) scale(1.05); }
+.qa-title { font-family: var(--font-brand); font-size: .875rem; font-weight: var(--w-section); letter-spacing: var(--tracking-h); margin-top: 5px; }
+.qa-sub { font-size: var(--fs-xs); line-height: 1.35; color: var(--text-2); margin-top: 2px; }
+
+.qa-hero {
+  grid-column: 1 / -1; flex-direction: row; text-align: left;
+  min-height: 112px; padding: var(--s4) var(--s5); padding-right: 42%;
+  border-radius: var(--r-card-hero); background: var(--tile-hero);
+}
+.qa-hero .qa-words { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.qa-hero .qa-title { font-size: 1.25rem; font-weight: 680; margin: 0; }
+.qa-hero .qa-sub { font-size: var(--fs-sm); color: var(--text); opacity: .86; }
+.qa-hero .qa-go {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s3);
+  padding: 6px 13px; border-radius: var(--r-pill);
+  background: var(--brand-grad); color: var(--on-accent);
+  font-size: var(--fs-sm); font-weight: 650;
+}
+.qa-go svg { width: 15px; height: 15px; }
+/* Taller than its card on purpose: the page and pen rise over the top edge. */
+.qa-hero .qa-art { position: absolute; right: 2%; bottom: 2px; width: 37%; max-width: 138px; }
+
+@keyframes qa-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- Continue working ---------- */
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin: var(--s7) 0 var(--s3); }
+.home-head h2 { font-size: var(--fs-h2); font-weight: 660; letter-spacing: var(--tracking-h); }
+.shelf {
+  display: flex; gap: var(--s3); overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x proximity; scroll-padding-inline: var(--s5);
+  margin-inline: calc(var(--s5) * -1); padding: 2px var(--s5) var(--s2);
+}
+.shelf::-webkit-scrollbar { display: none; }
+.shelf-card {
+  flex: none; width: 124px; padding: 6px 6px var(--s2); scroll-snap-align: start;
+  display: flex; flex-direction: column; text-align: left; color: var(--text);
+  border-radius: var(--r-card-md); border: 1px solid var(--tile-line); background: var(--tile);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.shelf-card:active { transform: scale(.97); }
+.shelf-card .file-thumb { height: 92px; width: 100%; border-radius: 9px; background: #F6FBFA; }   /* paper is white in both themes */
+.shelf-card .file-thumb .thumb-img { object-position: top; }
+.shelf-card .file-thumb .type { left: 6px; bottom: 6px; color: #F7FFFC; background: #0B6157; border-color: transparent; }
+.shelf-name { font-size: var(--fs-sm); font-weight: 620; margin: var(--s2) 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf-meta { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-2); margin: 2px 4px 0; }
+.shelf-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf-meta svg { width: 14px; height: 14px; flex: none; color: var(--accent); }
+
+/* ---------- Picture cards: backup, storage, nothing here yet ---------- */
+.home-bento { margin-top: var(--s6); }
+.pic-card {
+  position: relative; grid-column: span 2; display: flex; align-items: center; gap: var(--s4);
+  width: 100%; min-width: 0; padding: var(--s4) var(--s3) var(--s4) var(--s5);
+  border-radius: var(--r-card-lg); border: 1px solid var(--tile-line); background: var(--tile);
+  box-shadow: var(--shadow-1); text-align: left; color: var(--text);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+button.pic-card:active { transform: scale(.98); }
+.pic-words { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.pic-card .qa-art { flex: none; width: 72px; }
+.pic-title { font-family: var(--font-brand); font-size: var(--fs-body); font-weight: var(--w-section); letter-spacing: var(--tracking-h); }
+.pic-sub { font-size: var(--fs-sm); line-height: 1.45; color: var(--text-2); }
+.pic-foot { font-size: var(--fs-xs); color: var(--text-2); }
+.pic-go { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: 650; color: var(--accent); }
+.pic-go svg { width: 15px; height: 15px; }
+.pic-value { font-family: var(--font-brand); font-size: 1.25rem; font-weight: 680; line-height: 1.1; }
+.pic-value small { font-family: var(--font); font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); }
+
+/* Real proportions of what is stored. The names under it carry the meaning, so
+   the colours are never the only way to tell the parts apart. */
+.mix { display: flex; gap: 3px; width: 100%; height: 8px; margin-top: 3px; }
+.mix i { flex: 1 1 0; min-width: 6px; border-radius: 4px; background: var(--k); }
+.mix-key { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: var(--fs-xs); color: var(--text-2); }
+.mix-key span { display: inline-flex; align-items: center; gap: 5px; }
+.mix-key span::before { content: ''; width: 8px; height: 8px; border-radius: 3px; background: var(--k); }
+.k0 { --k: #2FBF9F; } .k1 { --k: #D9A441; } .k2 { --k: #7FA8A0; } .k3 { --k: #4E7F78; }
+
+@media (min-width: 620px) {
+  .primary-actions { grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr)); max-width: none; }
+  .qa-hero { grid-column: auto; }
+}
+@media (max-width: 339px) {
+  .pic-card .qa-art { width: 64px; }
+  .qa-hero .qa-title { font-size: 1.3rem; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The app draws edge to edge, so a scrolled page passes behind the phone's clock
+   and battery. This keeps them readable on the four tabs; editors have a header
+   of their own. Sized from the inset, so with no status bar it has no height.
+   Only once scrolled: at rest it would be a flat band over the page's glow. */
+.status-fade {
+  position: fixed; inset: 0 0 auto; z-index: 28; pointer-events: none;
+  height: calc(env(safe-area-inset-top, 0px) * 1.55);
+  background: linear-gradient(to bottom, var(--bg) 58%, transparent);
+  opacity: 0; transition: opacity var(--t-fast) linear;
+}
+.status-fade.on { opacity: 1; }
+.navbar[hidden] ~ .status-fade { display: none; }

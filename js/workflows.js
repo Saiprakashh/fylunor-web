@@ -31,7 +31,11 @@ function splitName(name) {
     : { stem: String(name), ext: '' };
 }
 
-function producedName(current, kind, extra) {
+/* `ext` overrides the extension the kind would imply. Needed where a kind does
+   not settle the format on its own: an image step that re-encodes as JPEG has
+   kind 'image', but KIND_EXT says .png, and a JPEG named .png is rejected by
+   the stricter upload portals this app exists to satisfy. */
+function producedName(current, kind, extra, ext) {
   let { stem } = splitName(current);
   const suffix = extra || '';
 
@@ -40,7 +44,7 @@ function producedName(current, kind, extra) {
   if (suffix && !suffix.startsWith('.') && !stem.endsWith(suffix)) stem += suffix;
   else if (suffix.startsWith('.')) stem += suffix;
 
-  const want = KIND_EXT[kind];
+  const want = ext || KIND_EXT[kind];
   return !want || /\.[a-z0-9]{1,5}$/i.test(stem) ? stem : stem + want;
 }
 
@@ -148,6 +152,53 @@ const WORKFLOW_STEPS = {
       const out = await ctx.replace(r.blob, ctx.kind, ' (smaller)');
       // A miss is reported, not hidden behind a green tick.
       return r.ok ? out : { ...out, note: `could not reach ${humanSize(target)} — ${humanSize(r.size)} is the smallest it goes` };
+    }
+  },
+
+  /* The image counterpart to 'compress-to'. Everything else here that shrinks a
+     file only accepts PDFs, which left the batch workspace and the workflow
+     builder with no way to make a photo smaller at all. */
+  'shrink-image': {
+    label: 'Shrink to a size limit',
+    detail: 'Scales down and re-encodes until it fits',
+    accepts: ['image'], produces: 'image', needs: 'size',
+    async run(ctx, target) {
+      const blob = await Storage.blob(ctx.id, 'image/png');
+      if (!blob) throw new Error('that image could not be read');
+      if (blob.size <= target) return { note: `already under ${humanSize(target)}` };
+
+      const bmp = await createImageBitmap(blob);
+      /* Scale first, then quality. Dropping resolution costs less visible
+         detail than pushing JPEG quality into the artefact range, so the
+         widest rung that fits wins rather than the first one that does. */
+      let best = null;
+      for (const edge of [2048, 1600, 1280, 1024, 800]) {
+        const scale = Math.min(1, edge / Math.max(bmp.width, bmp.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(bmp.width * scale));
+        c.height = Math.max(1, Math.round(bmp.height * scale));
+        const g = c.getContext('2d');
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(bmp, 0, 0, c.width, c.height);
+
+        for (const q of [0.85, 0.7, 0.55]) {
+          const out = await canvasBlob(c, 'image/jpeg', q);
+          if (out && (!best || out.size < best.size)) best = out;
+          if (out && out.size <= target) {
+            c.width = c.height = 0;
+            bmp.close?.();
+            return ctx.replace(out, 'image', ' (small)', '.jpg');
+          }
+        }
+        c.width = c.height = 0;
+      }
+      bmp.close?.();
+
+      if (!best) throw new Error('that image could not be re-encoded');
+      // Reported, not hidden behind a tick — same rule as 'compress-to'.
+      const out = await ctx.replace(best, 'image', ' (small)', '.jpg');
+      return { ...out, note: `could not reach ${humanSize(target)} — ${humanSize(best.size)} is the smallest it goes` };
     }
   },
 
@@ -352,56 +403,18 @@ const Workflows = {
       if (def.produces) kind = def.produces;
     }
     return { ok: true, endsAs: kind };
-  },
-
-  /**
-   * Run a workflow over one file. Steps that transform the file create a NEW
-   * one and carry on from there — the original is never overwritten, so a
-   * workflow can be re-run and a bad result simply discarded.
-   */
-  async run(workflow, fileId, onStep) {
-    const start = await Storage.get(fileId);
-    if (!start) throw new Error('File not found');
-
-    const log = [];
-    let current = { id: start.id, kind: start.kind, name: start.name };
-
-    const ctx = {
-      get id() { return current.id; },
-      get kind() { return current.kind; },
-
-      /* Replaces the working file for later steps, as a new record. */
-      async replace(blob, kind, extra) {
-        const name = await uniqueName(producedName(current.name, kind, extra));
-        const rec = await Storage.save({ name, kind, bucket: 'recent' }, blob);
-        current = { id: rec.id, kind, name: rec.name };
-        return { created: rec.name };
-      },
-
-      /* Produces a companion file and keeps working from it. */
-      async branch(content, kind, suffix) {
-        const name = await uniqueName(producedName(current.name, kind, suffix));
-        const rec = await Storage.save({ name, kind, bucket: 'recent' }, content);
-        current = { id: rec.id, kind, name: rec.name };
-        return { created: rec.name };
-      }
-    };
-
-    for (const [i, step] of workflow.steps.entries()) {
-      const def = WORKFLOW_STEPS[step.id];
-      onStep?.(i, workflow.steps.length, def?.label || step.id);
-      if (!def) { log.push({ step: step.id, ok: false, note: 'step no longer exists' }); break; }
-      try {
-        const out = await def.run(ctx, step.arg);
-        log.push({ step: def.label, ok: true, note: out?.created ? `created ${out.created}` : (out?.note || 'done') });
-      } catch (err) {
-        // Stop rather than press on: every later step assumed this one worked.
-        log.push({ step: def.label, ok: false, note: err.message || 'failed' });
-        break;
-      }
-    }
-    return { log, endedOn: current };
   }
+
+  /* There is deliberately no `run` here.
+   *
+   * One existed and nothing called it: `Batch.run` executes workflows, so that
+   * pause, cancel, retry and progress behave for a saved workflow exactly as
+   * they do for an ad-hoc batch. Two executors for one set of steps is one too
+   * many, and the unused one was the worse of the pair — its context dropped
+   * the file's folder and tags, which Batch's preserves.
+   *
+   * The steps themselves are very much alive: `BATCH_ACTIONS` spreads
+   * WORKFLOW_STEPS, so every `run(ctx, arg)` below is reached through there. */
 };
 
 /* The convert flow builds its PDF inline; workflows need the bytes on their

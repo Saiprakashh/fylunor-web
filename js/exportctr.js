@@ -48,19 +48,21 @@ const ExportCentre = {
     }
 
     if (['deck', 'form', 'invoice', 'resume'].includes(rec.kind)) {
+      if (rec.kind === 'deck') return asBytes(await PptxOut.toPdf(typeof raw === 'string' ? raw : new Blob([raw])));
       const text = typeof raw === 'string' ? raw : await new Blob([raw]).text();
       const base = String(rec.name || 'Document').replace(/\.[a-z0-9]+$/i, '');
-      if (rec.kind === 'deck') return asBytes(await deckToPdf(parseDeck(text)));
-      if (rec.kind === 'form') { const d = parseForm(text); return asBytes(await formToPdf(base, d.fields, d.answers)); }
+      if (rec.kind === 'form') { const d = parseForm(text); return asBytes(await formToPdf(base, d)); }
       if (rec.kind === 'invoice') return asBytes(await invoiceToPdf(parseInvoice(text)));
       return asBytes(await resumeToPdf(parseResume(text)));
     }
 
-    return null;   // doc and sheet have no PDF renderer yet — the caller says so
+    if (rec.kind === 'text') return TextFile.pdf(TextFile.read(typeof raw === 'string' ? new TextEncoder().encode(raw) : new Uint8Array(await new Blob([raw]).arrayBuffer())).text, rec.name);
+    if (rec.kind === 'doc') return DocPdf.build(raw instanceof Blob ? await raw.text() : raw, rec.props?.page, rec.name);
+    return null;   // sheet has no PDF renderer yet — the caller says so
   },
 
   /** Which kinds the Export Centre can actually act on. */
-  supports(kind) { return ['pdf', 'image', 'deck', 'form', 'invoice', 'resume'].includes(kind); },
+  supports(kind) { return ['pdf', 'image', 'doc', 'deck', 'text', 'form', 'invoice', 'resume'].includes(kind); },
 
   /**
    * "1-3, 5, 9-" → zero-based page indices, clamped and de-duplicated.
@@ -172,7 +174,7 @@ const ExportCentre = {
           onProgress?.({ stage: 'Rendering page', page: i, pages: pdf.numPages, progress: 0.1 + 0.85 * (i / pdf.numPages) });
           let { canvas } = await PdfView.renderPage(pdf, i, { dpi });
           if (grayscale) canvas = this._toGray(canvas);
-          const blob = await new Promise(r => canvas.toBlob(r, mime, format === 'jpeg' ? 0.88 : undefined));
+          const blob = await canvasBlob(canvas, mime, format === 'jpeg' ? 0.88 : undefined);
           files.push({
             blob,
             filename: pdf.numPages === 1 ? `${baseName}.${format === 'jpeg' ? 'jpg' : 'png'}`

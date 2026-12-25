@@ -18,37 +18,42 @@
 }
 
 :root {
-  /* ---------- Brand: one warm greige family ----------
-     Greige is light and only lightly saturated, so the dark base is a warm
-     near-neutral rather than the golden browns the old beige needed. Against a
-     strongly brown ground a desaturated accent reads as "off-white" instead of
-     as the brand; pulling the darks towards warm grey is what keeps it a
-     colour. */
-  --espresso: #1A1918;       /* primary background */
-  --cocoa: #232221;          /* secondary background */
-  --taupe: #2D2B29;          /* surface */
-  --bark: #55514C;           /* border */
-  --beige: #DDD5CD;          /* primary brand */
-  --beige-bright: #EBE5DF;   /* bright accent */
-  --beige-pale: #F3EFEB;     /* soft accent */
-  --beige-light-surface: #FAF8F6;
+  /* ---------- Brand: teal and mint (§3) ----------
+     SETTLED 2026-08-17: teal, confirmed by Saikumar after the interim warm
+     greige palette. Do not re-open without asking - greige shipped for one day
+     and reverting is a whole-app visual review, not a token swap.
+
+     A single cool family, dark-first. The mints are bright enough to carry the
+     brand on a deep teal ground; on a light ground they are far too pale to be
+     text or a button fill, so light mode remaps the accent to a deep teal
+     below. Components never reference these names directly — only the semantic
+     aliases — so the whole palette can move without touching a component. */
+  --teal-900: #052F2E;       /* primary background */
+  --teal-800: #073B39;       /* secondary background */
+  --teal-700: #0A403D;       /* elevated surface */
+  --teal-500: #247068;       /* border */
+  --mint: #55E2C1;           /* primary brand */
+  --mint-bright: #80F2D6;    /* bright accent */
+  --mint-soft: #C8FFF1;      /* soft accent */
+  --mint-light-surface: #EFFFFA;
 
   /* Semantic aliases — components reference these, never the raw brand names,
      so light and dark can remap without touching a single component. */
-  --accent: var(--beige);
-  --accent-strong: var(--beige-bright);
-  --accent-soft: rgba(221, 213, 205, .14);
-  --accent-line: rgba(221, 213, 205, .38);
-  --on-accent: #23211E;
+  --accent: var(--mint);
+  --accent-strong: var(--mint-bright);
+  --accent-soft: rgba(85, 226, 193, .14);
+  --accent-line: rgba(85, 226, 193, .38);
+  --on-accent: #052F2E;
 
   /* System states only — never decorative (§3) */
   --danger: #FF8A7A;
+  --on-danger: #052F2E;      /* the coral is pale: white on it is 2.3:1 */
   --warning: #F0C078;
-  --success: var(--beige);
+  --success: var(--mint);
 
-  /* Legacy alias: components still say `background: var(--brand-grad)`.
-     It is a flat brand colour, not a gradient. */
-  --brand-grad: var(--accent);
+  /* One accent, not a gradient. Kept as a token so the few places that want a
+     lit edge read from here rather than inventing their own. */
+  --brand-grad: linear-gradient(135deg, var(--mint) 0%, var(--mint-bright) 100%);
 
   /* ---------- Type (§4) ----------
      Sora carries the brand and every heading; Manrope carries the interface. */
@@ -57,25 +62,25 @@
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* Weights, named so intent survives refactors */
-  --w-body: 400;
-  --w-label: 500;
+  --w-body: 500;       /* 400 looked thin and soft on a phone, most of all light on dark */
+  --w-label: 600;
   --w-value: 600;      /* file sizes, counts, statuses */
-  --w-control: 500;    /* buttons */
-  --w-section: 600;    /* section headings */
+  --w-control: 600;    /* buttons */
+  --w-section: 680;    /* section headings */
   --w-page: 700;       /* page headings */
 
   /* rem-based so the OS font-size setting scales the whole app (§4, §32) */
   --fs-display: clamp(1.75rem, 6vw, 2.375rem);
   --fs-h1: clamp(1.375rem, 4.6vw, 1.75rem);
-  --fs-h2: 1.1875rem;
+  --fs-h2: 1.0625rem;
   --fs-h3: 1rem;
   --fs-body: .9375rem;
   --fs-sm: .8125rem;
-  --fs-xs: .72rem;
+  --fs-xs: .75rem;     /* 12px. Half pixels blur small letters */
 
   --lh-tight: 1.2;
   --lh-body: 1.6;
-  --tracking-h: -.02em;
+  --tracking-h: -.01em;
 
   /* ---------- Radius ---------- */
   --r-sm: 10px;
@@ -85,14 +90,35 @@
   --r-pill: 999px;
 
   /* ---------- Spacing ---------- */
-  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
-  --s5: 20px; --s6: 24px; --s7: 32px; --s8: 44px;
+  --s1: 4px;  --s2: 8px;  --s3: 10px; --s4: 14px;
+  --s5: 16px; --s6: 20px; --s7: 26px; --s8: 38px;
 
   /* ---------- Layout ---------- */
   --page-max: 560px;
   --tablet-max: 1080px;
-  --navbar-h: 68px;
+  --navbar-h: 74px;         /* the bar, plus the gap it floats on: see navbar.css */
   --tap-min: 44px;          /* minimum touch target (§34) */
+
+  /* ---------- Glass (§2) ----------
+     Two knobs, deliberately: a blur radius and a surface opacity. Everything
+     that looks like glass reads from these, so "make the glass heavier" is one
+     edit rather than forty. The reduced-transparency mode below moves the same
+     two knobs, which is why it can be a single rule instead of a re-skin. */
+  --glass-blur: 20px;          /* §2 says 16-24; 20 is the middle */
+  --glass-blur-nav: 24px;      /* navigation sits over moving content */
+  --glass-sat: 130%;           /* a little saturation back after blurring */
+
+  /* ---------- Bento (§6, §46) ----------
+     Card sizes are grid spans, not pixels, so the same card can be 2x1 on a
+     phone and 2x2 on a tablet without a second definition. */
+  --bento-gap: var(--s4);
+  --bento-row: 96px;           /* one grid row; a 1x1 card is one row tall */
+
+  /* Radii scale with card size (§46) rather than being chosen per component. */
+  --r-card-sm: 12px;
+  --r-card-md: 14px;
+  --r-card-lg: 18px;
+  --r-card-hero: 20px;
 
   /* ---------- Motion ---------- */
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -102,57 +128,105 @@
   --t-slow: 460ms;
 }
 
-/* ---------- Dark (default) ---------- */
+/* ---------- Dark (default) ----------
+   The signature direction (§42). Deep teal rather than black, mint highlights,
+   frosted dark glass. */
 :root,
 :root[data-theme="dark"] {
-  --bg: var(--espresso);
-  --bg-2: var(--cocoa);
-  --bg-3: var(--taupe);
-  --surface: rgba(250, 242, 226, .05);
-  --surface-2: rgba(250, 242, 226, .09);
-  --surface-solid: #2A241E;
-  --line: rgba(87, 76, 64, .62);
-  --line-strong: var(--bark);
-  --text: #FBF7F0;
-  --text-2: #CFC0AC;   /* 10.0:1 on --bg */
-  /* The quietest text still carries meaning (dates, file details), so it holds
-     AA at 12px rather than fading out: 6.2:1 on --bg. */
-  --text-3: #A79684;
-  --shadow-1: 0 2px 12px rgba(12, 9, 6, .5);
-  --shadow-2: 0 18px 44px rgba(12, 9, 6, .64);
-  --scrim: rgba(14, 11, 8, .74);
+  --bg: var(--teal-900);
+  --bg-2: var(--teal-800);
+  --bg-3: var(--teal-700);
+  --surface: rgba(200, 255, 241, .05);
+  --surface-2: rgba(200, 255, 241, .09);
+  --surface-solid: #0A403D;
+  --line: rgba(36, 112, 104, .62);
+  --line-strong: var(--teal-500);
+  --text: #F7FFFC;
+  --text-2: #C6DFD9;   /* 10:1 on --bg: 8 was readable, but looked soft */
+  /* The quietest text still carries meaning (dates, file details) and often
+     sits on glass, which costs contrast. Measured on the blended glass surface
+     rather than on the page: above 7:1. */
+  --text-3: #A9CAC3;
+  --shadow-1: 0 2px 12px rgba(2, 18, 17, .5);
+  --shadow-2: 0 18px 44px rgba(2, 18, 17, .66);
+  --scrim: rgba(2, 18, 17, .82);
+  /* The walkthrough's own dimmer. A sheet's scrim only has to say "the thing
+     behind is inactive"; a spotlight has to make ONE element the brightest
+     thing on the screen, which needs more. Dark is already there. */
+  --tour-scrim: rgba(2, 18, 17, .76);
+
+  /* Glass, dark (§2). The border carries a faint mint so a card has an edge
+     without a hard line, and the top highlight is what makes it read as glass
+     rather than as a flat tint. */
+  --glass: rgba(7, 59, 57, .72);
+  --glass-2: rgba(10, 64, 61, .80);
+  --glass-line: rgba(128, 242, 214, .14);
+  --glass-top: rgba(200, 255, 241, .10);
+  --glass-shadow: 0 12px 40px rgba(2, 18, 17, .55);
+
+  /* The document page (§28). Its own token because it is not a surface like
+     the others: it is the sheet of paper someone is writing on, and it has to
+     be unmistakably distinct from the ambient background or the editor reads
+     as a floating outline. Reusing --surface-solid put it two shades from the
+     page background and it vanished. */
+  /* Chosen by measurement: 1.81:1 against the page background, so the sheet's
+     edge is unmistakable, while body text on it still holds 7.87:1 (AAA). A
+     darker paper vanished into the background; a lighter one started eating
+     the text contrast. */
+  --paper: #155A55;
+  --paper-line: rgba(128, 242, 214, .18);
   color-scheme: dark;
 }
 
-/* ---------- Light ---------- */
+/* ---------- Light (§41) ----------
+   Not an inversion. A warm mint-white ground, frosted white cards, deep teal
+   text. The brand mints cannot be text or a fill here — they are far too pale
+   — so the accent steps down to a deep teal that clears AA both as link text
+   on the page and as a button fill under white text. */
 :root[data-theme="light"] {
-  /* Greige is far too pale to carry meaning on a light page, so light mode
-     steps the same warm hue down to a deep stone. It has to clear AA twice —
-     as link text on the page, and as a button fill under white text. Measured
-     in the browser against the real blended backgrounds: 5.99:1 both ways. */
-  --accent: #6A625A;
-  --accent-strong: #514A44;
-  --accent-soft: rgba(106, 98, 90, .10);
-  --accent-line: rgba(106, 98, 90, .34);
+  /* Measured in the browser against the real blended backgrounds: 7.11:1 as
+     link text on the page, 7.34:1 as a button fill under white text. */
+  --accent: #0B6157;
+  --accent-strong: #084A43;
+  --accent-soft: rgba(11, 97, 87, .10);
+  --accent-line: rgba(11, 97, 87, .32);
   --on-accent: #FFFFFF;
+  /* Must be remapped along with --on-accent. Left on the dark theme's mints it put
+     white on pale mint, 1.6:1, on every primary button. White on this is 5.2:1 at
+     its lightest end. */
+  --brand-grad: linear-gradient(135deg, var(--accent) 0%, #127A6C 100%);
   --danger: #B3402F;
+  --on-danger: #FFFFFF;
   --warning: #8A5A12;
   --success: var(--accent);
 
-  --bg: var(--beige-light-surface);
+  --bg: var(--mint-light-surface);
   --bg-2: #FFFFFF;
-  --bg-3: #EDE9E4;
-  --surface: rgba(35, 33, 30, .04);
-  --surface-2: rgba(35, 33, 30, .08);
+  --bg-3: #E3F5EF;
+  --surface: rgba(9, 47, 45, .04);
+  --surface-2: rgba(9, 47, 45, .08);
   --surface-solid: #FFFFFF;
-  --line: rgba(35, 33, 30, .13);
-  --line-strong: rgba(35, 33, 30, .26);
-  --text: #23211E;
-  --text-2: #55504A;   /* 7.5:1 on the page */
-  --text-3: #67625B;   /* 5.7:1 — the quietest text still clears AA */
-  --shadow-1: 0 2px 10px rgba(35, 33, 30, .08);
-  --shadow-2: 0 18px 40px rgba(35, 33, 30, .16);
-  --scrim: rgba(35, 33, 30, .44);
+  --line: rgba(9, 47, 45, .13);
+  --line-strong: rgba(9, 47, 45, .26);
+  --text: #092F2D;
+  --text-2: #2B4D48;   /* over 8:1 on the page */
+  --text-3: #42615C;   /* over 6:1, and the same on glass */
+  --shadow-1: 0 2px 10px rgba(9, 47, 45, .07);
+  --shadow-2: 0 18px 40px rgba(9, 47, 45, .14);
+  --scrim: rgba(9, 47, 45, .56);
+  /* 🔴 NOT var(--scrim). At .42 on a near-white app the walkthrough dimmed
+     nothing: the ring was visible but the "lit" element was no brighter than
+     everything around it, so the spotlight read as decoration. */
+  --tour-scrim: rgba(9, 47, 45, .62);
+
+  /* Glass, light (§2) */
+  --glass: rgba(239, 255, 250, .72);
+  --glass-2: rgba(255, 255, 255, .82);
+  --glass-line: rgba(5, 47, 46, .08);
+  --glass-top: rgba(255, 255, 255, .70);
+  --glass-shadow: 0 12px 34px rgba(9, 47, 45, .12);
+  --paper: #FFFFFF;
+  --paper-line: rgba(9, 47, 45, .12);
   color-scheme: light;
 }
 
@@ -180,8 +254,8 @@
 /* ---------- Density ----------
    Spacing only. Text size is the separate axis above. */
 :root[data-density="compact"] {
-  --s4: 12px; --s5: 15px; --s6: 18px; --s7: 24px;
-  --navbar-h: 60px;
+  --s3: 8px; --s4: 11px; --s5: 14px; --s6: 16px; --s7: 20px;
+  --navbar-h: 70px;
 }
 
 /* ---------- Reduced motion ---------- */
@@ -202,4 +276,35 @@
     animation-iteration-count: 1 !important;
     transition-duration: .001ms !important;
   }
+}
+
+/* ---------- Reduced transparency (§43) ----------
+   An accessibility and performance setting, not a theme. It moves the two glass
+   knobs and nothing else: surfaces become near-solid and the blur goes away.
+   Because every glass surface reads from these tokens, this is the whole
+   implementation — there is no second set of styles to keep in step.
+
+   It is also what a device without backdrop-filter support falls back to, so
+   the interface degrades to "solid and readable" rather than to "transparent
+   and unreadable", which is the failure that matters. */
+:root[data-transparency="reduced"] {
+  --glass-blur: 0px;
+  --glass-blur-nav: 0px;
+  --glass-sat: 100%;
+}
+:root[data-transparency="reduced"][data-theme="light"],
+:root[data-transparency="reduced"]:not([data-theme="dark"]) {
+  --glass: rgba(255, 255, 255, .96);
+  --glass-2: #FFFFFF;
+}
+:root[data-transparency="reduced"],
+:root[data-transparency="reduced"][data-theme="dark"] {
+  --glass: rgba(7, 59, 57, .97);
+  --glass-2: #0A403D;
+}
+
+/* A browser with no backdrop-filter gets the same treatment automatically. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: rgba(7, 59, 57, .97); --glass-2: #0A403D; }
+  :root[data-theme="light"] { --glass: rgba(255, 255, 255, .96); --glass-2: #FFFFFF; }
 }

@@ -3,89 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1A1918">
+<meta name="theme-color" content="#052F2E">
 <meta name="description" content="Fylunor — every file, one workspace. Create, scan, edit and manage every document.">
 <title>Fylunor</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/glass.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/files.css">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/navbar.css">
 <link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/doc.css">
+<link rel="stylesheet" href="css/docplus.css">
+<link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/pdf.css">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/image.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/toolkit.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/openfile.css">
+<link rel="stylesheet" href="css/sheets.css">
 </head>
-<body>
+<body class="app-bg">
 
 <!-- ============ SVG defs + icon sprite ============ -->
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <!-- Kept so existing url(#fy-…) references in the onboarding art still
          resolve. There are no gradients in the system: all three are flat, and
-         point at the one beige brand colour. -->
+         point at the one mint brand colour. -->
     <linearGradient id="fy-grad-back" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#DDD5CD"/><stop offset="1" stop-color="#DDD5CD"/>
+      <stop offset="0" stop-color="#C8FFF1"/><stop offset="1" stop-color="#C8FFF1"/>
     </linearGradient>
     <linearGradient id="fy-grad-front" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#EBE5DF"/><stop offset="1" stop-color="#EBE5DF"/>
+      <stop offset="0" stop-color="#80F2D6"/><stop offset="1" stop-color="#80F2D6"/>
     </linearGradient>
     <linearGradient id="fy-line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#DDD5CD"/><stop offset="1" stop-color="#DDD5CD"/>
+      <stop offset="0" stop-color="#C8FFF1"/><stop offset="1" stop-color="#C8FFF1"/>
     </linearGradient>
   </defs>
 
-  <!-- Fylunor mark (spec 5): pocket, layered sheets carrying document, image
-       and spreadsheet hints, sparkle, progress line. Presentation attributes
-       only — <use> clones into a shadow tree outer CSS cannot reach. -->
-  <symbol id="fy-mark" viewBox="0 0 96 96">
-    <!-- The frame travels with the mark: the tray is a dark warm brown, which
-         would vanish against the app background without it. -->
-    <rect width="96" height="96" rx="21" fill="#1A1918"/>
-    <rect x="1.4" y="1.4" width="93.2" height="93.2" rx="19.6" fill="none" stroke="#DDD5CD" stroke-width="2.2" opacity=".9"/>
-    <g class="sheet-rise sheet-rise-1" transform="rotate(-19 30 50)">
-      <rect x="19" y="31" width="19" height="46" rx="2.5" fill="#C9C2BA"/>
-      <g stroke="#6B6660" stroke-width="1.4" stroke-linecap="round" opacity=".8">
-        <path d="M23 40h11M23 45h11M23 50h8"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-5" transform="rotate(19 66 50)">
-      <rect x="58" y="31" width="19" height="46" rx="2.5" fill="#D0C9C2"/>
-      <g stroke="#6B6660" stroke-width="1.4" stroke-linecap="round" opacity=".8">
-        <path d="M62 40h11M62 45h11M62 50h8"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-2" transform="rotate(-9 36 48)">
-      <rect x="26" y="25" width="21" height="50" rx="2.8" fill="#D8D2CB"/>
-      <g stroke="#6B6660" stroke-width="1.2" opacity=".75">
-        <path d="M30 34h13M30 40h13M30 46h13M30 52h13M34 31v24M39 31v24"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-4" transform="rotate(9 60 48)">
-      <rect x="49" y="25" width="21" height="50" rx="2.8" fill="#D3CCC5"/>
-      <rect x="53" y="31" width="8" height="8" rx="1.6" fill="#867F77" opacity=".85"/>
-      <g stroke="#6B6660" stroke-width="1.3" stroke-linecap="round" opacity=".8">
-        <path d="M53 45h13M53 50h13M53 55h9"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-3">
-      <path fill="#FCFAF8" d="M35 20a3 3 0 0 1 3-3h15l8 8v52H38a3 3 0 0 1-3-3z"/>
-      <path fill="#E2DCD5" d="M53 17l8 8h-8z"/>
-      <rect x="39" y="24" width="9" height="9" rx="2" fill="#DDD5CD"/>
-      <g stroke="#C6BFB7" stroke-width="1.6" stroke-linecap="round"><path d="M51 27h6M51 31h6"/></g>
-      <g stroke="#C6BFB7" stroke-width="1.7" stroke-linecap="round"><path d="M39 39h18M39 44h18M39 49h12"/></g>
-      <rect x="39" y="54" width="18" height="13" rx="2" fill="#DDD5CD"/>
-      <circle cx="52" cy="58.5" r="1.8" fill="#FCFAF8"/>
-      <path d="M39 67v-3l4.5-4.5 3.5 3.5 2.5-2.5L57 66v1z" fill="#B4ADA4"/>
-    </g>
-    <path fill="#232221" d="M14 54q17 18 34 18t34-18v22a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7z"/>
-    <path fill="none" stroke="#DDD5CD" stroke-width="1.8" stroke-linecap="round" d="M14 54q17 18 34 18t34-18"/>
-    <g fill="none" stroke="#DDD5CD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
-      <path d="M29.5 73h5l2.5 2.5V82h-7.5z"/><path d="M31.5 77h3M31.5 79.5h3"/>
-      <rect x="43.5" y="73" width="9.5" height="9" rx="1.4"/><circle cx="46.5" cy="76" r="1"/><path d="M43.5 80.5l3-3 2.5 2.5 1.5-1.5 2.5 2.5"/>
-      <rect x="58" y="73" width="9.5" height="9" rx="1.4"/><path d="M58 76.5h9.5M58 79.5h9.5M62.5 73v9"/>
-    </g>
-    <rect x="32" y="88.5" width="32" height="2.4" rx="1.2" fill="#55514C"/>
-    <rect class="mark-progress" x="32" y="88.5" width="17" height="2.4" rx="1.2" fill="#DDD5CD"/>
-    <circle cx="49" cy="89.7" r="2.6" fill="#FCFAF8"/>
+  <!-- Fylunor mark. The mark is now a rendered raster rather than drawn
+       geometry, so the symbol is a single <image>; every existing
+       <use href="#fy-mark"> call site keeps working unchanged. The frame
+       travels with the artwork, so no backing rect is needed here. -->
+  <!-- The tile-free mark, NOT assets/icon.png. The launcher icon is a tile
+       because a launcher icon has to be; a brand lockup inside the app is not,
+       and the tile read as a square box sitting behind the logo on every auth
+       screen. Each call site sizes the box to the artwork's own 1.0887 aspect,
+       so nothing letterboxes. -->
+  <symbol id="fy-mark" viewBox="0 0 1203 1105">
+    <image href="assets/mark.png" x="0" y="0" width="1203" height="1105"/>
   </symbol>
+
+
 
   <!-- UI icons (24x24 stroke style) -->
   <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
@@ -100,6 +79,69 @@
   <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12H9"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 4 4-4 4"/><path d="M20 9H10a6 6 0 0 0 0 12h5"/></symbol>
+  <symbol id="i-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 12 3l6 13M8.3 11h7.4"/><path d="M4 20.5h16" stroke-width="3"/></symbol>
+  <symbol id="i-align-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-align-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+  <symbol id="i-align-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-align-j" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><g fill="currentColor" stroke="none"><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/></g></symbol>
+  <symbol id="i-numbers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M3.5 5 5 4v5M3.3 15.2c.6-1.4 3-1.2 2.9.3-.1 1.200-2.900 2.300-2.900 3.500h3"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.500"/><rect x="3" y="14" width="6" height="6" rx="1.500"/><path d="m4.600 7 1 1 1.900-2.200M13 7h8M13 17h8"/></symbol>
+  <symbol id="i-indent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M11 10h9M11 14h9M4 19h16M4 9.500 6.800 12 4 14.500"/></symbol>
+  <symbol id="i-outdent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M11 10h9M11 14h9M4 19h16M6.800 9.500 4 12l2.800 2.500"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+  <symbol id="i-pagebreak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5M6 15v5h12v-5M3 12h3M9 12h2M13 12h2M18 12h3"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-contents" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h10M19 6h1M19 12h1M19 18h1"/></symbol>
+  <symbol id="i-letterhead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 6.5h3v3H8zM14 7h2M14 9.500h2M8 13.500h8M8 17h5"/></symbol>
+  <symbol id="i-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11zM9 14.500a3 3 0 0 0 3 2.500"/></symbol>
+  <symbol id="i-sum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8V5H7l6 7-6 7h10v-3"/></symbol>
+  <symbol id="i-footnote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 11h12M4 20h16M17 8V3.500l-1.500 1"/><path d="M4 16h5" stroke-dasharray="1.500 2"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.500h5"/></symbol>
+  <symbol id="i-turnpage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M6.500 14.500h7M6.500 17.500h11M5 7.500V5a2 2 0 0 1 2-2h7M11.500.800 14 3l-2.500 2.200"/></symbol>
+  <symbol id="i-mention" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M4 9.500h6M4 14h4"/><path d="M20 20h-6.500a3 3 0 0 1-3-3v-1.500M17.500 17l3 3-3 3"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6M4 10h6M4 15h6M4 20h4M14 5h6M14 10h6M14 15h6M14 20h4"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.500V17h14.500M2.500 7H17v14.500"/></symbol>
+  <symbol id="i-caption" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M6 18h12M9 21h6"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.500 4.500 5 5L11 18H6v-5z"/><path d="m11.500 7.500 5 5M4 21.500h16"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4.600L16.500 4.100a1.600 1.600 0 0 1 2.300 0l1.100 1.100a1.600 1.600 0 0 1 0 2.300L8.600 18.800z"/><path d="m14.500 6 3.500 3.500"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V4.500h14V7M12 4.500v15M9 19.500h6"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5.500 17.500c.8-1.700 1-3.400 1-5.500a5.500 5.500 0 0 1 11 0c0 2.600-.3 4.900-1 7"/><path d="M9 20c1-2.300 1.300-4.800 1.300-8a1.700 1.700 0 0 1 3.400 0c0 3.600-.5 6.300-1.500 9"/><path d="M4 8.500a8.800 8.800 0 0 1 16 0"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3.500h10V9"/><path d="M7 17.500H4.500V9h15v8.500H17"/><path d="M7 14.500h10v6H7z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="2.500 2.500"/><path d="M9 7v10H3z"/><path d="M15 7v10h6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M5.300 18.700l1.500-1.500M17.200 6.800l1.500-1.500"/></symbol>
+  <symbol id="i-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="4.500" width="15" height="15" rx="1.500"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.500" fill="currentColor"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 6.500h15M9 6.500V4.200h6v2.300M6.500 6.500l.9 13.300h9.200l.9-13.300M10.200 10.500v5.500M13.800 10.500v5.500"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2"/><path d="M15.500 5.500V5a1.500 1.500 0 0 0-1.500-1.500H5A1.500 1.500 0 0 0 3.500 5v9A1.500 1.500 0 0 0 5 15.500h.5"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 4 7.500 20M16.500 4l-2 16M4.500 9h16M3.500 15h16"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M8 9.500h8M8 14.500h5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.700"/><circle cx="15" cy="6" r="1.700"/><circle cx="9" cy="12" r="1.700"/><circle cx="15" cy="12" r="1.700"/><circle cx="9" cy="18" r="1.700"/><circle cx="15" cy="18" r="1.700"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.500v15M3.500 16 7 19.500l3.500-3.500M13.500 6h7M13.500 12h5M13.500 18h3"/></symbol>
+  <symbol id="i-bucket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11.500 7.500-7.500 7 7-7 7a1.500 1.500 0 0 1-2.100 0L5 13.600a1.500 1.500 0 0 1 0-2.100zM5 12.500h13.500"/><path d="M20.500 15.500s1.500 2 1.500 3.200a1.500 1.500 0 0 1-3 0c0-1.200 1.500-3.200 1.500-3.200z"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M3.500 9.500h17M3.500 14.500h17"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v5H4zM17 6.500h3V12h-9v3"/><rect x="9.500" y="15" width="3" height="6" rx="1"/></symbol>
+  <symbol id="i-quiet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M20 9V6a2 2 0 0 0-2-2h-3M4 15v3a2 2 0 0 0 2 2h3M20 15v3a2 2 0 0 1-2 2h-3M9 12h6"/></symbol>
+  <symbol id="i-turn-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5"/><path d="M4.700 9A8 8 0 1 1 4 13"/></symbol>
+  <symbol id="i-turn-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v5h-5"/><path d="M19.300 9A8 8 0 1 0 20 13"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.200"/><rect x="14" y="4" width="6" height="6" rx="1.200"/><rect x="4" y="14" width="6" height="6" rx="1.200"/><path d="M14 14h2.500v2.500M20 14v2M14 20h2M20 19.500v.5h-1"/></symbol>
+  <symbol id="i-quick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 11h6M4 16h4"/><path d="M16.500 9l-4 6h5l-1.500 5 4.500-6.500h-5z"/></symbol>
+  <symbol id="i-equation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 13.500h2.300L8 20l4-16h9.500"/><path d="M14 10.500l6 7M20 10.500l-6 7"/></symbol>
+  <symbol id="i-track" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M3 10h6M4 14h5"/><path d="M19.300 7.700a1.800 1.800 0 0 1 2.500 2.500L14.500 17.500l-3.500 1 1-3.500z"/><path d="M4 20.500h16"/></symbol>
+  <symbol id="i-omega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h5v-2.600a7 7 0 1 1 6 0V20h5"/></symbol>
+  <symbol id="i-textbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M8.500 10.500V9h7v1.500M12 9v6.500M10.700 15.500h2.600"/></symbol>
+  <symbol id="i-shapes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.500 12.300 11H3.700z"/><circle cx="7.700" cy="17" r="3.500"/><rect x="14" y="13.500" width="7" height="7" rx="1.200"/><path d="M14.500 6.500h6M18 4l2.500 2.500L18 9"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500v17M3.500 12h17M9.500 6 12 3.500 14.500 6M9.500 18l2.500 2.500 2.500-2.500M6 9.500 3.500 12 6 14.500M18 9.500l2.500 2.500-2.500 2.500"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.500"/><path d="M7.500 9V6.500H10M14 6.500h2.500V9M16.500 15v2.500H14M10 17.500H7.500V15"/></symbol>
+  <symbol id="i-blank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5H4v14h3M17 5h3v14h-3M8.500 15h7"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><path d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800"/></symbol>
+  <symbol id="i-pagesetup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 6.500h7M8.500 17.500h7"/><path d="M8.500 10h7v4h-7z" stroke-dasharray="1.500 2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.2" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.8" r="1.9"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
   <!-- Two symbols rather than one restyled by CSS: a <use> shadow tree keeps the
        symbol's own fill="none" over anything inherited from outside, so the
@@ -117,6 +159,7 @@
   <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 17v-4h1.4a1.3 1.3 0 0 1 0 2.6H8.5M13.5 17v-4h1.5a2 2 0 0 1 0 4z" stroke-width="1.4"/></symbol>
   <symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v5a4 4 0 0 0 4 4h6M19 4v5a4 4 0 0 1-4 4M12 10l3 3-3 3"/></symbol>
   <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M8 7l4-4 4 4M5 13h14M8 21h8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 15h-5v5M9 9 4 4M15 15l5 5"/></symbol>
   <symbol id="i-convert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></symbol>
   <symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3.5 0 4-9 7-9s2.5 7 5 7c1.6 0 2.3-1.5 3-3M4 21h16"/></symbol>
@@ -127,6 +170,15 @@
   <symbol id="i-erase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20 3.8 15.8a2 2 0 0 1 0-2.8l8-8a2 2 0 0 1 2.8 0l5.4 5.4a2 2 0 0 1 0 2.8L13.5 20z"/><path d="M8 20h12M7 11l6 6"/></symbol>
   <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5a3.2 3.2 0 0 1 6 0M14.5 10h4M14.5 14h3"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3h13v18l-2.2-1.6-2.2 1.6-2.1-1.6L9.8 21l-2.1-1.6L5.5 21z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 14.200c.9 1.300 2.100 2 3.500 2s2.600-.7 3.500-2M9 9.800h.01M15 9.800h.01"/></symbol>
+  <symbol id="i-autofix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 15.500 8 5l4.500 10.500M5 12h6M13 18l2.500 2.500 5-6"/></symbol>
+  <symbol id="i-cover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.500" width="14" height="17" rx="2"/><path d="M5 9.500h14M8.500 13.500h7M8.500 16.500h4"/></symbol>
+  <symbol id="i-headfoot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.500" width="14" height="17" rx="2"/><path d="M8 7h5M15.500 7h.5M8 17h3M14 17h2"/><path d="M8 10.500h8M8 13.500h8" stroke-dasharray="1.200 2.400"/></symbol>
+  <symbol id="i-adjust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9M4 12h4M13 12h7"/><circle cx="15.500" cy="7" r="2"/><circle cx="8.500" cy="17" r="2"/><circle cx="10.500" cy="12" r="2"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.200L6 20V5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-tabdots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4M18 8h3M3 16h4M18 16h3"/><path d="M10 9h.01M12.500 9h.01M15 9h.01M10 17h.01M12.500 17h.01M15 17h.01"/></symbol>
+  <symbol id="i-nextcol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5M4 9h5M4 13h3M15 5h5M15 9h5M15 13h5M15 17h5M7 13v5h5M10 15.500l2.500 2.500-2.500 2.500"/></symbol>
+  <symbol id="i-notebox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><path d="M8 4.500v15M11.500 9h5M11.500 12.500h5M11.500 16h3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.8V18c4-.3 6.5.2 8 1.7 1.5-1.5 4-2 8-1.7V4.8c-4-.3-6.5.2-8 1.7z"/><path d="M12 6.5v13"/></symbol>
   <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v3M8.5 21l3.5-3 3.5 3"/></symbol>
   <symbol id="i-ocr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 15l2.6-6.5L13 15M9 12.6h3.2M16 8.5V15"/></symbol>
@@ -157,56 +209,11 @@
   <!-- ================= SPLASH ================= -->
   <section class="screen" id="screen-splash">
     <div class="splash-stack">
-      <!-- Inlined (not <use>) so the sheets can be animated individually -->
+      <!-- Inlined rather than <use> so .splash-mark's settle animation can
+           reach it; the per-sheet stagger is gone with the drawn geometry. -->
       <div class="splash-mark">
-        <svg class="mark" viewBox="0 0 96 96" aria-label="Fylunor">
-    <rect width="96" height="96" rx="21" fill="#1A1918"/>
-    <rect x="1.4" y="1.4" width="93.2" height="93.2" rx="19.6" fill="none" stroke="#DDD5CD" stroke-width="2.2" opacity=".9"/>
-    <g class="sheet-rise sheet-rise-1" transform="rotate(-19 30 50)">
-      <rect x="19" y="31" width="19" height="46" rx="2.5" fill="#C9C2BA"/>
-      <g stroke="#6B6660" stroke-width="1.4" stroke-linecap="round" opacity=".8">
-        <path d="M23 40h11M23 45h11M23 50h8"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-5" transform="rotate(19 66 50)">
-      <rect x="58" y="31" width="19" height="46" rx="2.5" fill="#D0C9C2"/>
-      <g stroke="#6B6660" stroke-width="1.4" stroke-linecap="round" opacity=".8">
-        <path d="M62 40h11M62 45h11M62 50h8"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-2" transform="rotate(-9 36 48)">
-      <rect x="26" y="25" width="21" height="50" rx="2.8" fill="#D8D2CB"/>
-      <g stroke="#6B6660" stroke-width="1.2" opacity=".75">
-        <path d="M30 34h13M30 40h13M30 46h13M30 52h13M34 31v24M39 31v24"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-4" transform="rotate(9 60 48)">
-      <rect x="49" y="25" width="21" height="50" rx="2.8" fill="#D3CCC5"/>
-      <rect x="53" y="31" width="8" height="8" rx="1.6" fill="#867F77" opacity=".85"/>
-      <g stroke="#6B6660" stroke-width="1.3" stroke-linecap="round" opacity=".8">
-        <path d="M53 45h13M53 50h13M53 55h9"/>
-      </g>
-    </g>
-    <g class="sheet-rise sheet-rise-3">
-      <path fill="#FCFAF8" d="M35 20a3 3 0 0 1 3-3h15l8 8v52H38a3 3 0 0 1-3-3z"/>
-      <path fill="#E2DCD5" d="M53 17l8 8h-8z"/>
-      <rect x="39" y="24" width="9" height="9" rx="2" fill="#DDD5CD"/>
-      <g stroke="#C6BFB7" stroke-width="1.6" stroke-linecap="round"><path d="M51 27h6M51 31h6"/></g>
-      <g stroke="#C6BFB7" stroke-width="1.7" stroke-linecap="round"><path d="M39 39h18M39 44h18M39 49h12"/></g>
-      <rect x="39" y="54" width="18" height="13" rx="2" fill="#DDD5CD"/>
-      <circle cx="52" cy="58.5" r="1.8" fill="#FCFAF8"/>
-      <path d="M39 67v-3l4.5-4.5 3.5 3.5 2.5-2.5L57 66v1z" fill="#B4ADA4"/>
-    </g>
-    <path fill="#232221" d="M14 54q17 18 34 18t34-18v22a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7z"/>
-    <path fill="none" stroke="#DDD5CD" stroke-width="1.8" stroke-linecap="round" d="M14 54q17 18 34 18t34-18"/>
-    <g fill="none" stroke="#DDD5CD" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
-      <path d="M29.5 73h5l2.5 2.5V82h-7.5z"/><path d="M31.5 77h3M31.5 79.5h3"/>
-      <rect x="43.5" y="73" width="9.5" height="9" rx="1.4"/><circle cx="46.5" cy="76" r="1"/><path d="M43.5 80.5l3-3 2.5 2.5 1.5-1.5 2.5 2.5"/>
-      <rect x="58" y="73" width="9.5" height="9" rx="1.4"/><path d="M58 76.5h9.5M58 79.5h9.5M62.5 73v9"/>
-    </g>
-    <rect x="32" y="88.5" width="32" height="2.4" rx="1.2" fill="#55514C"/>
-    <rect class="mark-progress" x="32" y="88.5" width="17" height="2.4" rx="1.2" fill="#DDD5CD"/>
-    <circle cx="49" cy="89.7" r="2.6" fill="#FCFAF8"/>
+        <svg class="mark" viewBox="0 0 1203 1105" aria-label="Fylunor">
+          <image href="assets/mark.png" x="0" y="0" width="1203" height="1105"/>
         </svg>
       </div>
       <div class="splash-line"><i></i></div>
@@ -218,43 +225,97 @@
     <div class="studio-credit">
       <span class="studio-credit-from"><span>from</span></span>
       <span class="studio-credit-lockup">
-        <img class="studio-credit-mark" src="assets/lyvorian-mark.png" width="20" height="20" alt=""/>
+        <img class="studio-credit-mark" src="assets/lyvorian-mark-v2.png" width="78" height="96" alt=""/>
         <span class="studio-credit-name">lyvorianstudio.co.in</span>
       </span>
     </div>
   </section>
 
   <!-- ================= ONBOARDING ================= -->
-  <section class="screen" id="screen-onboarding">
+  <section class="screen" id="screen-onboarding" aria-label="What Fylunor does">
     <header class="ob-top">
-      <div class="ob-brand"><svg class="mark"><use href="#fy-mark"/></svg><span>Fylunor</span></div>
+      <div class="ob-brand"><svg class="mark" aria-hidden="true"><use href="#fy-mark"/></svg><span>Fylunor</span></div>
       <button class="btn btn-quiet btn-sm" id="ob-skip">Skip</button>
     </header>
 
-    <div class="ob-track">
-      <div class="ob-rail" id="ob-rail"><!-- slides injected --></div>
+    <div class="hz-sky">
+      <div class="hz-glow"></div>
+      <div class="ob-scenes" id="ob-scenes" aria-hidden="true"><!-- pictures injected --></div>
+      <div class="hz-line ob-line">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="hz-fill" d="M0 100Q500-100 1000 100V102H0Z"/><path class="hz-edge" d="M0 100Q500-100 1000 100"/></svg>
+        <div class="hz-done"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="hz-edge" d="M0 100Q500-100 1000 100"/></svg></div>
+        <div id="ob-stops"></div>
+        <span class="ob-bead"></span>
+      </div>
     </div>
 
-    <footer class="ob-bottom">
-      <div class="ob-dots" id="ob-dots"></div>
+    <div class="hz-ground ob-ground">
+      <div class="ob-words" id="ob-words"><!-- words injected --></div>
       <div class="ob-nav">
-        <button class="btn btn-quiet" id="ob-back">Back</button>
+        <button class="ob-back" id="ob-back" aria-label="Back" hidden><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
         <button class="btn btn-primary" id="ob-next">Next</button>
       </div>
-    </footer>
+    </div>
   </section>
 
-  <!-- ================= LOGIN / WELCOME ================= -->
+  <!-- ================= LOGIN / WELCOME =================
+       ONE route, five steps: signin, signup, verify, forgot, reset. They share
+       a card, a form and an error line, and each field declares the steps it
+       belongs to in data-auth-on. Five separate screens was the other option
+       and it loses what is already typed every time someone crosses between
+       them — the commonest crossing being "this address already has an
+       account", which should not cost you the password you just chose. -->
   <section class="screen" id="screen-login">
-    <div class="page">
-      <div class="auth-head rise">
-        <svg class="mark"><use href="#fy-mark"/></svg>
-        <div class="wordmark">Fylunor</div>
-        <p>Your complete document workspace.</p>
+    <div class="page auth-page">
+      <div class="brand-row rise">
+        <svg class="mark" aria-hidden="true"><use href="#fy-mark"/></svg>
+        <span>Fylunor</span>
       </div>
 
-      <div class="card auth-card rise" style="animation-delay:90ms">
-        <div class="auth-opt">
+      <!-- Fills itself in from the fields below (js/livepaper.js). Decoration, so
+           hidden from screen readers, which have the fields themselves. -->
+      <div class="auth-stage" aria-hidden="true">
+        <div class="live-paper" id="live-paper" data-step="choose">
+          <div class="lp-head">
+            <svg class="mark"><use href="#fy-mark"/></svg>
+            <span class="lp-title">Account form</span>
+            <svg class="lp-seal" viewBox="0 0 48 48">
+              <circle class="lp-track" cx="24" cy="24" r="19"/>
+              <circle class="lp-ring" cx="24" cy="24" r="19" pathLength="100"/>
+              <g class="lp-stamp"><circle cx="24" cy="24" r="19"/><path d="m16 24.5 5.5 5.5L32.500 18.500"/></g>
+            </svg>
+          </div>
+          <div class="lp-rows">
+            <div class="lp-row" data-row="name"><span class="lp-label">Name</span><span class="lp-value"></span></div>
+            <div class="lp-row" data-row="email"><span class="lp-label">Email</span><span class="lp-value"></span></div>
+            <div class="lp-row" data-row="code"><span class="lp-label">Code</span><span class="lp-value"></span></div>
+            <div class="lp-row" data-row="password"><span class="lp-label">Password</span><span class="lp-value"></span></div>
+            <div class="lp-row" data-row="password2"><span class="lp-label">Again</span><span class="lp-value"></span></div>
+          </div>
+          <div class="lp-sign">
+            <svg viewBox="0 0 220 64"><path pathLength="100" d="M14 52C20 34 27 18 33 9c13-5 25 2 20 13-4 9-17 12-26 10 14 1 25 3 31 6 3-6 8-10 13-8-6 4-7 13-1 13 5 0 7-8 9-12-1 5-1 11 4 11s8-7 10-12c-2 7-1 12 4 12s9-8 10-13c-3 14-9 31-18 32-7 0-3-12 9-19 7-4 13-8 17-13-6-2-12 3-12 9 0 7 10 4 13-8-1 6 0 11 5 10 12-2 24-9 66-13"/></svg>
+            <span class="lp-label">Signature</span>
+          </div>
+          <div class="lp-pen"><svg viewBox="0 0 40 40"><path class="lp-pen-body" d="M12.500 21 30 3.500a4.600 4.600 0 0 1 6.500 6.500L19 27.500z"/><path class="lp-pen-tip" d="M12.500 21 19 27.500 2 38z"/></svg></div>
+        </div>
+      </div>
+
+      <div class="auth-intro rise">
+        <h1 class="auth-title" id="auth-title">Every file. One workspace.</h1>
+        <p class="auth-lede" id="auth-lede" hidden></p>
+      </div>
+
+      <div class="auth-body rise" style="animation-delay:90ms">
+        <div class="auth-tabs" data-auth-on="signin signup">
+          <button type="button" data-auth-go="signin">Sign in</button>
+          <button type="button" data-auth-go="signup">Create account</button>
+        </div>
+
+        <!-- Server wording, shown as written. role="alert" so a screen reader
+             hears the reason rather than silently failing to submit. -->
+        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+
+        <div class="auth-opt" data-auth-on="choose">
           <button class="btn btn-google" id="btn-google">
             <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true">
               <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h11.9c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.5-9.5 6.5-16.5z"/>
@@ -264,14 +325,81 @@
             </svg>
             Continue with Google
           </button>
-          <p class="hint">Sign in to back up, restore and synchronise your files with your own Google Drive.</p>
+          <p class="hint">The only way to back up to your own Google Drive.</p>
+          <button class="btn btn-ghost" type="button" data-auth-go="signin">
+            <svg class="field-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.6 8 5.4 8-5.4"/></svg>
+            Continue with email
+          </button>
+          <p class="hint">One account on every device, and Pro goes with it.</p>
         </div>
 
-        <div class="auth-sep">OR</div>
+        <form id="auth-form" data-auth-on="signin signup verify forgot reset" novalidate>
+          <div class="field" data-auth-on="signup">
+            <label class="field-label" for="auth-name">Your name</label>
+            <div class="field-box">
+              <input class="field-input" id="auth-name" type="text" autocomplete="name" placeholder="What should we call you?">
+            </div>
+          </div>
 
-        <div class="auth-opt">
-          <button class="btn btn-ghost" id="btn-guest">Continue as guest</button>
-          <p class="hint">No account required. Your files stay on this device until you enable backup.</p>
+          <div class="field" data-auth-on="signin signup forgot">
+            <label class="field-label" for="auth-email">Email</label>
+            <div class="field-box">
+              <input class="field-input" id="auth-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <!-- verify and reset both land here from an email, so the address is
+               already known and is shown rather than asked for again. -->
+          <div class="field" data-auth-on="verify reset">
+            <label class="field-label" for="auth-code">6-digit code</label>
+            <div class="field-box">
+              <input class="field-input field-code" id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code">
+            </div>
+            <p class="field-help" id="auth-code-help">Sent to your email. It is good for 10 minutes.</p>
+          </div>
+
+          <div class="field" data-auth-on="signin signup reset">
+            <label class="field-label" for="auth-password" id="auth-password-label">Password</label>
+            <div class="field-box">
+              <input class="field-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button type="button" class="field-reveal" data-reveal-for="auth-password" aria-pressed="false" aria-label="Show password">
+                <svg class="reveal-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>
+                <svg class="reveal-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/><path d="M4 4 20 20"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Typed twice when the password is new. A typo in a password you
+               cannot yet sign in with is the one mistake with no cheap way back. -->
+          <div class="field" data-auth-on="signup reset">
+            <label class="field-label" for="auth-password2">Confirm password</label>
+            <div class="field-box">
+              <input class="field-input" id="auth-password2" type="password" autocomplete="new-password" placeholder="Type it again">
+              <button type="button" class="field-reveal" data-reveal-for="auth-password2" aria-pressed="false" aria-label="Show password">
+                <svg class="reveal-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>
+                <svg class="reveal-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/><path d="M4 4 20 20"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit" id="auth-submit">Sign in</button>
+        </form>
+
+        <div class="auth-row" data-auth-on="verify">
+          <button class="auth-text" type="button" id="auth-resend">Send a new code</button>
+        </div>
+
+        <div class="auth-row" data-auth-on="verify forgot reset">
+          <button class="auth-text" type="button" data-auth-go="signin">Back to sign in</button>
+        </div>
+
+        <div class="auth-row" data-auth-on="signin signup">
+          <button class="auth-text" type="button" data-auth-go="forgot" data-auth-on="signin">Forgot password?</button>
+          <button class="auth-text" type="button" data-auth-go="choose">Google or guest</button>
+        </div>
+        <div class="auth-guest" data-auth-on="choose">
+          <button class="auth-text" id="btn-guest">Continue as guest</button>
+          <p class="hint">As a guest, your files stay on this device.</p>
         </div>
       </div>
 
@@ -284,11 +412,10 @@
           <a href="#" data-legal="privacy">Privacy Policy</a>
           <a href="#" data-legal="backup">Backup &amp; privacy</a>
         </div>
-        <p class="ver">Fylunor <span data-ver></span></p>
         <div class="studio-credit studio-credit--flow">
           <span class="studio-credit-from"><span>from</span></span>
           <span class="studio-credit-lockup">
-            <img class="studio-credit-mark" src="assets/lyvorian-mark.png" width="20" height="20" alt=""/>
+            <img class="studio-credit-mark" src="assets/lyvorian-mark-v2.png" width="78" height="96" alt=""/>
             <span class="studio-credit-name">lyvorianstudio.co.in</span>
           </span>
         </div>
@@ -298,37 +425,94 @@
 
   <!-- ================= RETURNING USER ================= -->
   <section class="screen" id="screen-returning">
-    <div class="page">
-      <div class="auth-head rise">
-        <svg class="mark" style="width:44px;height:44px"><use href="#fy-mark"/></svg>
+    <div class="hz-sky">
+      <div class="hz-glow"></div>
+      <div class="brand-row rise">
+        <svg class="mark" aria-hidden="true"><use href="#fy-mark"/></svg>
+        <span>Fylunor</span>
       </div>
 
-      <div class="card ret-card rise" style="animation-delay:80ms">
-        <div class="avatar" id="ret-avatar">N</div>
-        <div>
-          <h1 id="ret-greet">Welcome back, Nani</h1>
-          <p class="tiny" id="ret-backup" style="margin-top:6px">Last backup completed today at 8:42 PM.</p>
+        <!-- Decoration, so hidden from screen readers. -->
+        <div class="ret-pic" aria-hidden="true">
+          <div class="ret-stack">
+            <img src="assets/intro/welcome.webp" alt="" width="880" height="880" draggable="false">
+            <div class="ret-card-face">
+              <div class="ret-photo" id="ret-avatar"><span id="ret-initial">N</span></div>
+              <i></i><i></i>
+            </div>
+          </div>
         </div>
-        <div class="ret-actions">
-          <button class="btn btn-primary" id="ret-continue">Continue</button>
-          <button class="btn btn-ghost" id="ret-switch">Use another account</button>
-          <button class="btn btn-quiet" id="ret-offline">Continue offline</button>
+      <div class="hz-line" aria-hidden="true">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="hz-fill" d="M0 100Q500-100 1000 100V102H0Z"/><path class="hz-edge" style="opacity:1" d="M0 100Q500-100 1000 100"/></svg>
+      </div>
+    </div>
+
+    <div class="hz-ground ret-ground">
+        <h1 class="ret-greet rise" id="ret-greet">
+          <span class="ret-hello" id="ret-hello">Welcome back,</span>
+          <span class="ret-name" id="ret-name"></span>
+        </h1>
+
+      <div class="ret-actions rise" style="animation-delay:110ms">
+        <div class="ret-account">
+          <p class="ret-email" id="ret-email" hidden></p>
+          <button class="ret-switch" id="ret-switch" aria-label="Switch account">Switch</button>
         </div>
+        <button class="btn btn-primary" id="ret-continue">Continue</button>
+        <button class="btn btn-quiet" id="ret-offline">Continue offline</button>
       </div>
 
-      <div class="auth-foot rise" style="animation-delay:150ms">
+      <div class="auth-foot ret-foot rise" style="animation-delay:170ms">
         <div class="auth-links">
           <a href="#" data-legal="terms">Terms of Service</a>
           <a href="#" data-legal="privacy">Privacy Policy</a>
         </div>
-        <p class="ver">Fylunor <span data-ver></span></p>
         <div class="studio-credit studio-credit--flow">
           <span class="studio-credit-from"><span>from</span></span>
           <span class="studio-credit-lockup">
-            <img class="studio-credit-mark" src="assets/lyvorian-mark.png" width="20" height="20" alt=""/>
+            <img class="studio-credit-mark" src="assets/lyvorian-mark-v2.png" width="78" height="96" alt=""/>
             <span class="studio-credit-name">lyvorianstudio.co.in</span>
           </span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GET STARTED ================= -->
+  <section class="screen" id="screen-guide">
+    <header class="g-top">
+      <button class="icon-btn" data-act="guide-close" aria-label="Back to Fylunor">
+        <svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg>
+      </button>
+      <h1>Get started</h1>
+      <button class="btn btn-quiet btn-sm" data-act="guide-close">Done</button>
+    </header>
+
+    <div class="g-scroll">
+      <div class="page g-page">
+
+        <section class="card g-hero">
+          <div class="g-hero-top">
+            <h2>Your first five minutes</h2>
+            <span class="chip" data-tone="info" id="guide-count"><span class="dot"></span>0 of 5 done</span>
+          </div>
+          <p class="g-lede" id="guide-lede"></p>
+          <div class="g-bar" role="progressbar" aria-label="Setup progress" aria-valuemin="0">
+            <span id="guide-bar"></span>
+          </div>
+          <ol class="g-steps" id="guide-steps"></ol>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><h2>How to do things</h2></div>
+          <div class="g-topics" id="guide-topics"></div>
+        </section>
+
+        <p class="g-foot">
+          Every tool here runs on this device. Your documents are never sent to us,
+          and nothing is uploaded unless you turn on backup to your own Drive.
+        </p>
+
       </div>
     </div>
   </section>
@@ -377,15 +561,16 @@
     <!-- FILES -->
     <div class="tab-panel" id="tab-files">
       <div class="page dash-head">
-        <h1 style="font-size:var(--fs-h1);font-weight:680;letter-spacing:-.028em">Files</h1>
+        <div class="files-top"><h1>Files</h1><span id="files-total"></span></div>
         <div class="search" style="margin-top:var(--s4)">
           <svg><use href="#i-search"/></svg>
-          <input type="search" placeholder="Search in your files" aria-label="Search files">
+          <input type="search" placeholder="Search in your files" aria-label="Search files" autocomplete="off" enterkeyhint="search">
         </div>
-        <div class="files-actions" id="files-actions"></div>
+        <div class="kinds" id="files-kinds" role="group" aria-label="Kinds of file"></div>
         <div class="filter-row" id="files-filters"></div>
         <div id="files-folders"></div>
-        <div class="continue-grid hscroll" id="files-grid" style="flex-wrap:wrap"></div>
+        <div class="files-head"><h2 id="files-title" aria-live="polite"></h2><div class="files-actions" id="files-actions"></div></div>
+        <div class="files-list" id="files-grid"></div>
       </div>
     </div>
 
@@ -393,8 +578,12 @@
     <div class="tab-panel" id="tab-tools">
       <div class="page dash-head">
         <h1 style="font-size:var(--fs-h1);font-weight:680;letter-spacing:-.028em">Tools</h1>
-        <p class="tiny" style="margin-top:6px">Every Fylunor tool, grouped by what you're working on.</p>
-        <div id="tools-full" style="margin-top:var(--s6)"></div>
+        <p class="tiny" style="margin-top:6px" id="tools-total"></p>
+        <div class="search" style="margin-top:var(--s4)">
+          <svg><use href="#i-search"/></svg>
+          <input type="search" id="tools-find" placeholder="Find a tool" aria-label="Find a tool" autocomplete="off">
+        </div>
+        <div id="tools-full"></div>
       </div>
     </div>
 
@@ -402,7 +591,7 @@
     <div class="tab-panel" id="tab-profile">
       <div class="page dash-head">
         <h1 style="font-size:var(--fs-h1);font-weight:680;letter-spacing:-.028em">Profile</h1>
-        <div id="profile-body" style="margin-top:var(--s5)"></div>
+        <div id="profile-body"></div>
       </div>
     </div>
 
@@ -427,10 +616,27 @@
         <button class="icon-btn" id="editor-share" aria-label="Share"><svg><use href="#i-share"/></svg></button>
         <button class="icon-btn" id="editor-download" aria-label="Download"><svg><use href="#i-import"/></svg></button>
         <button class="icon-btn" id="editor-backup" aria-label="Back up to Drive"><svg><use href="#i-cloud"/></svg></button>
+        <!-- §55. Both are wide-screen only, and hidden by the same media query
+             that lays out the columns, so neither offers something the window
+             has no room for. -->
+        <button class="icon-btn eside-toggle" id="editor-split-open" aria-label="Open another document beside this"><svg><use href="#i-compare"/></svg></button>
+        <button class="icon-btn eside-toggle" id="editor-side-toggle" aria-label="Show document details" aria-pressed="true"><svg><use href="#i-organise"/></svg></button>
       </div>
     </header>
     <div class="etools" id="editor-tools"></div>
-    <div class="ebody" id="editor-body"></div>
+    <div class="ework">
+      <div class="ebody" id="editor-body"></div>
+      <!-- §55. The companion pane. Read-only by design: `Editor` is a
+           singleton, and two live editors would mean two writers for one
+           record. Empty and display:none until a second document is opened
+           into it, and never laid out below 1200px. -->
+      <aside class="esplit" id="editor-split" aria-label="Second document"></aside>
+      <!-- §55. The third column. Present in the markup at every width but only
+           laid out beside the document on a wide window; below that it is
+           display:none, not merely off-screen, so it costs nothing to render
+           and cannot be reached by tab on a phone. -->
+      <aside class="eside" id="editor-side" aria-label="Document details"></aside>
+    </div>
   </section>
 
   <!-- ================= SIGNATURE PLACEMENT ================= -->
@@ -440,15 +646,18 @@
         <svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg>
       </button>
       <div class="etop-title">
-        <div style="font-size:var(--fs-h3);font-weight:640">Place your signature</div>
+        <div class="etop-name">Place your signature</div>
         <div class="etop-sub"><span id="sign-pageno">Page 1</span></div>
       </div>
       <button class="btn btn-primary btn-sm" id="sign-apply">Apply</button>
     </header>
     <div class="etools">
       <div class="etool-group">
-        <button class="etool" id="sign-prev" title="Previous page"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
-        <button class="etool" id="sign-next" title="Next page"><svg><use href="#i-chev"/></svg></button>
+        <!-- aria-label as well as title: these hold only an SVG chevron, so
+             without it a screen reader announces "button" and nothing else.
+             `title` alone is not a reliable accessible name. -->
+        <button class="etool" id="sign-prev" title="Previous page" aria-label="Previous page"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="etool" id="sign-next" title="Next page" aria-label="Next page"><svg><use href="#i-chev"/></svg></button>
       </div>
       <div class="etool-group"><span class="etool-note">Drag to move · drag the corner to resize</span></div>
     </div>
@@ -469,14 +678,62 @@
 <div class="selbar" id="selbar" hidden role="toolbar" aria-label="Actions for selected files"></div>
 
 <nav class="navbar" id="navbar" aria-label="Main" hidden>
-  <button class="nav-item on" data-tab="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
-  <button class="nav-item" data-tab="files"><svg><use href="#i-files"/></svg><span>Files</span></button>
-  <button class="nav-item nav-create" id="nav-create"><div class="fab"><svg><use href="#i-plus"/></svg></div><span>Create</span></button>
-  <button class="nav-item" data-tab="tools"><svg><use href="#i-tools"/></svg><span>Tools</span></button>
-  <button class="nav-item" data-tab="profile"><svg><use href="#i-user"/></svg><span>Profile</span></button>
+  <span class="nav-bar" aria-hidden="true"><i></i><b><svg viewBox="0 0 124 44">
+    <path class="fill" d="M0 0H14C24 0 27.3 4.9 29.5 12A34 34 0 0 0 94.5 12C96.7 4.9 100 0 110 0H124V44H0Z"/>
+    <path class="edge" d="M0 .5H14C24 .5 27.3 5 29.5 12A34 34 0 0 0 94.5 12C96.7 5 100 .5 110 .5H124"/></svg></b><i></i></span>
+  <span class="nav-pill is-still" aria-hidden="true"><i></i></span>
+  <!-- Drawn in place rather than through <use>: the parts move on their own, and
+       nothing outside a <use> can reach inside it. -->
+  <button class="nav-item on" data-tab="home" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f m-roof" d="M3.5 10.5 12 4l8.5 6.5V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path class="m-door" d="M9.5 21v-6h5v6"/></svg></span><span>Home</span></button>
+  <button class="nav-item" data-tab="files"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f m-folder" d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Files</span></button>
+  <button class="nav-item nav-create" id="nav-create"><span class="fab"><svg aria-hidden="true"><use href="#i-plus"/></svg></span><span>Create</span></button>
+  <button class="nav-item" data-tab="tools"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f m-tile" x="3" y="3" width="7.5" height="7.5" rx="2"/><rect class="f m-tile" x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect class="f m-tile" x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect class="f m-tile" x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span>Tools</span></button>
+  <button class="nav-item" data-tab="profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f m-head" cx="12" cy="8" r="4"/><path class="f m-body" d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Profile</span></button>
 </nav>
 
 <!-- ================= OVERLAYS ================= -->
+<!-- ================= FIRST-RUN WALKTHROUGH =================
+     The dimming and the highlight are ONE element: #tour-hole is a small
+     rounded box with an enormous shadow spread, so everything outside it is
+     darkened while the box itself stays clear. Four positioned panels leak at
+     the corners; clip-path and canvas cost a repaint on every step. Moving the
+     highlight is then just moving one box. -->
+<div id="fy-tour" class="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tour-title" tabindex="-1">
+  <div id="tour-hole" class="tour-hole" aria-hidden="true" hidden></div>
+
+  <div id="tour-card" class="tour-card">
+    <button class="icon-btn tour-close" id="tour-close" data-act="tour-skip" aria-label="Close the walkthrough">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="m7 7 10 10M17 7 7 17"/>
+      </svg>
+    </button>
+
+    <div class="tour-step-row">
+      <p class="tour-count" id="tour-count" aria-live="polite"></p>
+      <!-- The count beside them already says "1 of 6" in words. -->
+      <span class="tour-dots" id="tour-dots" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="tour-title" id="tour-title"></h2>
+    <p class="tour-body" id="tour-body"></p>
+
+    <button class="btn tour-action" id="tour-action" data-act="tour-action" hidden></button>
+
+    <div class="tour-nav">
+      <button class="tour-skip" id="tour-skip" data-act="tour-skip">Skip</button>
+      <span class="tour-spacer"></span>
+      <button class="btn btn-primary tour-next" id="tour-next" data-act="tour-next">
+        <span>Next</span>
+        <svg class="tour-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="status-fade" id="status-fade" aria-hidden="true"></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="sheet-grab"></div>
@@ -486,15 +743,39 @@
 
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/legal.js"></script>
 <script src="js/versions.js"></script>
+<script src="js/diff.js"></script>
 <script src="js/activity.js"></script>
+<script src="js/doctypes.js"></script>
+<script src="js/docmore.js"></script>
+<script src="js/doclang.js"></script>
+<script src="js/docblanks.js"></script>
+<script src="js/docphrases.js"></script>
+<script src="js/doclangmore.js"></script>
+<script src="js/sheetlang.js"></script>
+<script src="js/words.js"></script>
+<script src="js/starts.js"></script>
+<script src="js/startlang.js"></script>
+<script src="js/libletters.js"></script>
+<script src="js/libletters2.js"></script>
+<script src="js/libreports.js"></script>
+<script src="js/libreports2.js"></script>
+<script src="js/libreports3.js"></script>
+<script src="js/libpapers.js"></script>
+<script src="js/libpapers2.js"></script>
 <script src="js/data.js"></script>
 <script src="js/state.js"></script>
 <script src="js/storage.js"></script>
+<script src="js/keeper.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/faces.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/account.js"></script>
 <script src="js/drive.js"></script>
 <script src="js/backup.js"></script>
+<script src="js/saved.js"></script>
+<script src="js/verify.js"></script>
 <script src="js/cleaner.js"></script>
 <script src="js/brand.js"></script>
 <script src="js/pdfview.js"></script>
@@ -504,35 +785,138 @@
 <script src="js/portal.js"></script>
 <script src="js/privacy.js"></script>
 <script src="js/zip.js"></script>
+<script src="js/dochtml.js"></script>
+<script src="js/docframe.js"></script>
+<script src="js/docrefs.js"></script>
+<script src="js/docplus.js"></script>
+<script src="js/doccite.js"></script>
+<script src="js/docqr.js"></script>
+<script src="js/docchart.js"></script>
+<script src="js/docshape.js"></script>
+<script src="js/doccover.js"></script>
+<script src="js/docmath.js"></script>
+<script src="js/doctrack.js"></script>
+<script src="js/docfonts.js"></script>
+<script src="js/fontpick.js"></script>
+<script src="js/pdfwords.js"></script>
+<script src="js/pdflock.js"></script>
+<script src="js/docpdf.js"></script>
+<script src="js/office.js"></script>
+<script src="js/unzip.js"></script>
+<script src="js/sheetcalc.js"></script>
+<script src="js/xlsxread.js"></script>
+<script src="js/docxread.js"></script>
+<script src="js/docold.js"></script>
+<script src="js/pptx.js"></script>
+<script src="js/pptxedit.js"></script>
+<script src="js/pptxnew.js"></script>
+<script src="js/deckart.js"></script>
+<script src="js/deckstarts.js"></script>
+<script src="js/deckwrite.js"></script>
+<script src="js/pptxout.js"></script>
+<script src="js/slidesold.js"></script>
+<script src="js/oldoffice.js"></script>
+<script src="js/openfile.js"></script>
+<script src="js/openmore.js"></script>
+<script src="js/docopen.js"></script>
+<script src="js/docout.js"></script>
+<script src="js/toolkit.js"></script>
+<script src="js/pdftools.js"></script>
+<script src="js/filetools.js"></script>
+<script src="js/doctext.js"></script>
+<script src="js/docfrompdf.js"></script>
+<script src="js/docedit.js"></script>
+<script src="js/doccompare.js"></script>
+<script src="js/formats.js"></script>
 <script src="js/bundle.js"></script>
 <script src="js/checklist.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/filing.js"></script>
+<script src="js/watched.js"></script>
 <script src="js/printing.js"></script>
 <script src="js/redact.js"></script>
 <script src="js/cleanup.js"></script>
 <script src="js/ocr.js"></script>
+<script src="js/ocrstruct.js"></script>
 <script src="js/vault.js"></script>
 <script src="js/workflows.js"></script>
 <script src="js/batch.js"></script>
+<!-- After batch.js: a recipe's steps run through BATCH_ACTIONS. -->
+<script src="js/recipes.js"></script>
+<script src="js/archive.js"></script>
+<script src="js/expiry.js"></script>
+<script src="js/health.js"></script>
+<script src="js/merge.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/compare.js"></script>
+<script src="js/split.js"></script>
+<script src="js/shortcuts.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/sync.js"></script>
 <script src="js/pdftext.js"></script>
 <script src="js/share.js"></script>
 <script src="js/editor-shell.js"></script>
+<script src="js/editors/docshapes.js"></script>
+<script src="js/editors/doctracks.js"></script>
+<script src="js/editors/docmaths.js"></script>
+<script src="js/editors/docextras.js"></script>
+<script src="js/editors/docnumbers.js"></script>
+<script src="js/editors/docsources.js"></script>
+<script src="js/editors/docsort.js"></script>
+<script src="js/editors/docpieces.js"></script>
+<script src="js/editors/docpicture.js"></script>
+<script src="js/editors/docauto.js"></script>
+<script src="js/doccheck.js"></script>
+<script src="js/editors/docsections.js"></script>
+<script src="js/editors/docwork.js"></script>
+<script src="js/editors/doclettertools.js"></script>
+<script src="js/editors/docreporttools.js"></script>
 <script src="js/editors/doc.js"></script>
+<script src="js/docfill.js"></script>
+<script src="js/library.js"></script>
 <script src="js/editors/sheet.js"></script>
+<script src="js/sheetchart.js"></script>
+<script src="js/cropper.js"></script>
+<script src="js/picture.js"></script>
 <script src="js/editors/image.js"></script>
+<script src="js/photomaker.js"></script>
 <script src="js/editors/scan.js"></script>
+<script src="js/pdfmark.js"></script>
 <script src="js/editors/pdf.js"></script>
+<script src="js/deckmore.js"></script>
 <script src="js/editors/deck.js"></script>
+<script src="js/editors/text.js"></script>
+<script src="js/formkit.js"></script>
+<script src="js/formstarts.js"></script>
+<script src="js/formfill.js"></script>
+<script src="js/formpdf.js"></script>
+<script src="js/formback.js"></script>
 <script src="js/editors/form.js"></script>
+<script src="js/leaf.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/cvpage.js"></script>
+<script src="js/cvjobs.js"></script>
+<script src="js/cvlib.js"></script>
+<script src="js/bill.js"></script>
+<script src="js/billlib.js"></script>
 <script src="js/editors/invoice.js"></script>
 <script src="js/editors/resume.js"></script>
 <script src="js/billing.js"></script>
+<script src="js/leaving.js"></script>
 <script src="js/ads.js"></script>
 <script src="js/screens.js"></script>
 <script src="js/flows.js"></script>
 <script src="js/signatures.js"></script>
+<script src="js/signing.js"></script>
 <script src="js/sign.js"></script>
+<script src="js/livepaper.js"></script>
+<script src="js/loginui.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/studio-credit.js"></script>
+<script src="js/gestures.js"></script>
+<script src="js/swipes.js"></script>
+<script src="js/navbar.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

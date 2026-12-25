@@ -20,6 +20,11 @@ body {
   text-rendering: optimizeLegibility;
   overscroll-behavior-y: none;
 }
+/* The app's own words are a step heavier than plain. Never a document's: what someone
+   writes keeps the weight they gave it, on the page and in every preview. */
+.tab-panel, #sheet, .toast { font-weight: var(--w-body); }
+.doc-surface { font-weight: 400; }
+
 /* Jakarta is wider than the old system stack, so headings get tighter tracking
    and body copy a touch more line height to stay comfortable. */
 h1, h2, h3, .wordmark { letter-spacing: var(--tracking-h); font-family: var(--font-brand); }
@@ -44,17 +49,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .ambient::before {
   width: 62vmax; height: 62vmax; left: -22vmax; top: -26vmax;
-  background: radial-gradient(circle, rgba(232, 213, 176, .18), transparent 66%);
+  background: radial-gradient(circle, rgba(85, 226, 193, .18), transparent 66%);
   animation: drift-a 26s var(--ease) infinite alternate;
 }
 .ambient::after {
   width: 58vmax; height: 58vmax; right: -20vmax; bottom: -24vmax;
-  background: radial-gradient(circle, rgba(232, 213, 176, .16), transparent 66%);
+  background: radial-gradient(circle, rgba(85, 226, 193, .16), transparent 66%);
   animation: drift-b 31s var(--ease) infinite alternate;
 }
 :root[data-theme="light"] .ambient::before,
 :root[data-theme="light"] .ambient::after { opacity: .32; }
 
+/* Its lines are as strong as everything else in high contrast, and ran through the words. */
+:root[data-contrast="high"] .ambient .sheet-ghost { display: none; }
 .ambient .sheet-ghost {
   position: absolute; border: 1px solid var(--line);
   border-radius: 8px; opacity: .5;
@@ -95,8 +102,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   /* Derived, never fixed: --tap-min grows with the text-size setting, so a
      hard 50px would fall under the minimum at the largest step. */
-  min-height: max(50px, var(--tap-min)); padding: 0 var(--s5); width: 100%;
-  border-radius: var(--r-md); font-size: var(--fs-h3); font-weight: 600;
+  min-height: max(46px, var(--tap-min)); padding: 0 var(--s5); width: 100%;
+  border-radius: 13px; font-size: var(--fs-body); font-weight: 650;
   transition: transform var(--t-fast) var(--ease), filter var(--t-fast), background var(--t-fast);
 }
 .btn:active { transform: scale(.982); }
@@ -106,7 +113,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn-google:hover { filter: brightness(.97); }
 .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); }
 .btn-ghost:hover { background: var(--surface-2); }
-.btn-danger { background: var(--danger); color: #FFFFFF; }
+.btn-danger { background: var(--danger); color: var(--on-danger); }
 .btn-danger:hover { filter: brightness(1.06); }
 .btn-quiet { background: transparent; color: var(--text-2); font-weight: 550; }
 .btn-quiet:hover { color: var(--text); }

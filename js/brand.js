@@ -132,8 +132,11 @@ const Brand = {
         email: s.business.email || inv.from.email,
         phone: s.business.phone || inv.from.phone,
         address: s.business.address || inv.from.address,
-        taxId: s.business.taxId || inv.from.taxId
+        taxId: s.business.taxId || inv.from.taxId,
+        web: inv.from.web || ''
       },
+      look: { ...inv.look, own: s.colour },
+      logo: s.logo || inv.logo,
       payment: s.payment || inv.payment,
       notes: inv.notes || s.footer,
       brand: s
@@ -154,6 +157,7 @@ const Brand = {
       email: cv.email || s.business.email,
       phone: cv.phone || s.business.phone,
       location: cv.location || (s.business.address || '').split('\n')[0] || '',
+      look: { ...cv.look, own: s.colour },
       brand: s
     };
   },

@@ -134,12 +134,20 @@ const OcrFlow = {
   cancelled: false,
 
   /** Run OCR over a stored file (scan, image, or a PDF built from images). */
-  async runOnFile(id) {
+  /**
+   * @param straightTo 'table' goes to the spreadsheet without stopping at the
+   *                   result sheet — the one-tap path for someone who
+   *                   photographed a table and wants the table. It still stops
+   *                   when there is nothing to go to, because silently landing
+   *                   on an empty sheet explains nothing.
+   */
+  async runOnFile(id, { straightTo = null } = {}) {
     const rec = await Storage.get(id);
     if (!rec) return toast('File not found');
 
     const pages = await this.pagesFor(rec);
     if (!pages.length) return toast('Nothing in that file to read');
+    this.straightTo = straightTo;
     return this.run(pages, rec);
   },
 
@@ -151,7 +159,7 @@ const OcrFlow = {
     }
     // Scans keep their page images as auxiliary blobs — see scan.js afterSave.
     const pages = await Storage.auxBlobs(rec.id, 'page');
-    if (pages.length) return pages;
+    if (pages.length && !rec.props?.sorted) return pages;
 
     if (rec.kind === 'pdf' || rec.kind === 'scan') {
       const bytes = await Storage.bytes(rec.id);
@@ -167,6 +175,10 @@ const OcrFlow = {
   },
 
   async run(pages, rec = null) {
+    /* Cleared before every run: otherwise a second scan of a page with no
+       table would still offer the previous scan's table, which is the kind of
+       stale-state bug nobody reports because it looks like it worked. */
+    this.structure = null;
     this.cancelled = false;
 
     /* Free reads the first few pages rather than refusing the document. The
@@ -199,6 +211,31 @@ const OcrFlow = {
       } });
       this.results = results;
       this.rec = rec;
+      /* EVERY page is analysed, not just the first.
+         It used to read page one alone, on the reasoning that a table rarely
+         spans pages. The opposite is true of the documents people photograph:
+         a bank statement, a ledger and a price list are all one table carried
+         across several sheets of paper. Reading only the first meant the rest
+         silently became paragraph text — complete-looking output with the
+         columns gone. The layout work is geometry on words already in hand, so
+         the extra cost is arithmetic, not another OCR pass. */
+      this.structures = results.map(r => (r.ocr ? OcrStruct.analyse(r.ocr) : null));
+      this.structure = this.structures[0];
+      this.tables = OcrStruct.stitch(this.structures);
+
+      /* The one-tap path. Falls back to the full result sheet rather than
+         failing: someone who asked for a spreadsheet and whose photo had no
+         table in it still has text worth keeping, and the sheet says so. */
+      if (this.straightTo === 'table' && this.tables.length) {
+        this.straightTo = null;
+        await Workspace.reload();
+        return this.saveTable();
+      }
+      if (this.straightTo === 'table') {
+        toast('No table found in that photo — here is what it did read');
+        this.straightTo = null;
+      }
+
       this.renderDone(text, confidence, results.length);
       await Workspace.reload();
       App.refresh();
@@ -241,6 +278,13 @@ const OcrFlow = {
       <div class="create-grid" style="margin-top:var(--s5)">
         <button class="create-item" data-act="ocr-review"><span class="glyph">${icon('i-ocr')}</span><span>Review and correct</span></button>
         <button class="create-item" data-act="ocr-save-doc"><span class="glyph">${icon('i-doc')}</span><span>Save as document</span></button>
+        ${this.tables?.length ? `<button class="create-item" data-act="ocr-table"><span class="glyph">${icon('i-sheet')}</span><span>${
+          this.tables.length === 1
+            ? (this.tables[0].pages.length > 1
+                ? `Table to spreadsheet (${this.tables[0].pages.length} pages)`
+                : 'Table to spreadsheet')
+            : `${this.tables.length} tables to spreadsheets`}</span></button>` : ''}
+        ${this.structure?.fields?.length ? `<button class="create-item" data-act="ocr-fields"><span class="glyph">${icon('i-invoice')}</span><span>What it found</span></button>` : ''}
         <button class="create-item" data-act="ocr-searchable"><span class="glyph">${icon('i-pdf')}</span><span>Searchable PDF</span></button>
         <button class="create-item" data-act="ocr-copy"><span class="glyph">${icon('i-organise')}</span><span>Copy text</span></button>
       </div>
@@ -261,13 +305,79 @@ const OcrFlow = {
     const text = this.text;
     if (!text) return;
     const name = (this.rec?.name || 'Scan').replace(/\.[^.]+$/, '') + ' — text';
-    const html = text.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    /* Where the page's geometry was read, its paragraphs and any table come
+       across intact. Splitting on blank lines is the fallback, and loses both.
+       Every page contributes: the document is the whole scan, not page one. */
+    const measured = (this.structures || []).filter(Boolean);
+    const html = measured.length
+      ? measured.map(s => OcrStruct.toHtml(s)).join('')
+      : text.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
     const saved = await Storage.save({ name, kind: 'doc', bucket: 'recent' }, html);
     Sheet.close();
     await Workspace.reload();
     App.refresh();
     toast('Saved as a document');
     Editor.open('doc', saved.id);
+  },
+
+  /* §23. A table found by geometry becomes a spreadsheet, not a wall of text.
+     Every table found does — one sheet each, in the order they sit in the
+     document, with a table that ran across pages already joined back up. */
+  async saveTable() {
+    const tables = this.tables || [];
+    if (!tables.length) return toast('No table was found in this document');
+
+    const stem = (this.rec?.name || 'Scan').replace(/\.[^.]+$/, '');
+    const saved = [];
+    for (const [i, t] of tables.entries()) {
+      const name = tables.length === 1 ? `${stem} — table` : `${stem} — table ${i + 1}`;
+      saved.push(await Storage.save({ name, kind: 'sheet', bucket: 'recent' }, OcrStruct.toCsv(t)));
+    }
+
+    Sheet.close();
+    await Workspace.reload();
+    App.refresh();
+
+    const rows = tables.reduce((n, t) => n + t.rows.length, 0);
+    const spanned = tables.filter(t => t.pages.length > 1).length;
+    toast(tables.length === 1
+      ? `Saved ${rows} row${rows === 1 ? '' : 's'}${
+          tables[0].pages.length > 1 ? ` from ${tables[0].pages.length} pages` : ''}`
+      : `Saved ${tables.length} tables, ${rows} rows${spanned ? ' — one runs across pages' : ''}`);
+
+    /* Open the biggest, which is the one someone came for. */
+    const biggest = tables.reduce((b, t, i) =>
+      (t.rows.length > tables[b].rows.length ? i : b), 0);
+    Editor.open('sheet', saved[biggest].id);
+  },
+
+  /* Shows what the rules matched AND what they matched on, because the person
+     is the one who has to decide whether it is right. Nothing is filled in
+     anywhere on their behalf. */
+  fieldsFound() {
+    const fields = this.structure?.fields || [];
+    if (!fields.length) return toast('Nothing recognisable was found');
+
+    Sheet.open(`
+      <h2 id="sheet-title">What it found</h2>
+      <p class="sheet-sub">Read off the page by pattern, not understood. Check each one.</p>
+
+      <div class="section" style="margin-top:var(--s4)">
+        ${fields.map(f => `
+          <button class="rec" data-act="ocr-copy-field" data-v="${esc(String(f.value))}">
+            <span class="glyph">${icon('i-organise')}</span>
+            <span class="rec-body">
+              <span class="t">${esc(f.label)}: ${esc(String(f.value))}</span>
+              <span class="d">from “${esc(f.from)}” — ${esc(f.why)}</span>
+            </span>
+          </button>`).join('')}
+      </div>
+
+      <p class="tiny" style="margin-top:var(--s4)">These are pattern matches. A receipt ending
+        “Total savings 50.00” will hand back 50, because that line says total and comes
+        last. Tap one to copy it.</p>
+
+      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
   },
 
   async saveSearchablePdf() {
@@ -490,20 +600,7 @@ const ConvertFlow = {
   async pdfToText() {
     const rec = await this.pickStored(f => f.kind === 'pdf' || f.kind === 'scan', 'Which PDF?');
     if (!rec) return;
-    const bytes = await Storage.bytes(rec.id);
-    if (PdfSec.isEncrypted(new Uint8Array(bytes))) return toast('Unlock this PDF first');
-
-    let text = '';
-    try { text = await PdfView.extractText(bytes); } catch { /* fall through to OCR */ }
-    if (text.trim().length > 20) {
-      const html = text.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
-      const saved = await Storage.save({ name: `${rec.name.replace(/\.pdf$/i, '')} — text`, kind: 'doc', bucket: 'recent' }, html);
-      await this.done('Document created');
-      return Editor.open('doc', saved.id);
-    }
-    // No text layer — it's a scan, so read it
-    toast('No text layer — reading the pages instead');
-    return OcrFlow.runOnFile(rec.id);
+    return DocEdit.fromStored(rec.id);
   },
 
   /* ---- image → another image format ---- */
@@ -529,10 +626,10 @@ const ConvertFlow = {
 
   /* ---- spreadsheet → CSV on disk ---- */
   async sheetToCsv() {
-    const rec = await this.pickStored(f => f.kind === 'sheet', 'Which spreadsheet?');
+    const rec = await this.pickStored(f => f.kind === 'sheet' && !f.kept, 'Which spreadsheet?');
     if (!rec) return;
-    const csv = await Storage.text(rec.id);
-    downloadBlob(new Blob([csv], { type: 'text/csv' }), `${rec.name.replace(/\.csv$/i, '')}.csv`);
+    const out = await SheetOut.make('csv', rec.name, await Storage.text(rec.id), rec.props?.formulas);
+    downloadBlob(out.blob, out.name);
     toast('CSV downloaded');
   },
 
@@ -1104,18 +1201,7 @@ const ExportFlow = {
   async share() {
     if (!this.result || this.result.files.length !== 1) return;
     const f = this.result.files[0];
-    const file = new File([f.blob], f.filename, { type: f.blob.type });
-    if (!Share.canShare(file)) {
-      downloadBlob(f.blob, f.filename);
-      return toast('Sharing is not available in this browser — downloaded instead');
-    }
-    try {
-      await navigator.share({ files: [file], title: f.filename });
-    } catch (err) {
-      if (err?.name === 'AbortError') return;
-      downloadBlob(f.blob, f.filename);
-      toast('Could not open the share sheet — downloaded instead');
-    }
+    return Share.send(f.blob, f.filename);
   }
 };
 
@@ -1149,8 +1235,10 @@ const TemplateStudio = {
       </div>
 
       <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
-        <button class="btn btn-ghost" data-act="tpl-import">Import a template file</button>
-        <button class="btn btn-quiet" data-act="templates">Back to all templates</button>
+        <button class="btn btn-ghost" data-act="tpl-import">Import from a file</button>
+        <button class="btn btn-ghost" data-act="tpl-export-all">Save them all to a file</button>
+        <p class="tiny">That file also holds your quick text. ${State.isSignedIn && Backup.prefs.saved ? 'Both are part of your backup too.' : 'Keep it somewhere safe: it is how to bring them to another phone.'}</p>
+        <button class="btn btn-quiet" data-act="templates" data-kind="own">Back to all templates</button>
       </div>`);
   },
 
@@ -1175,7 +1263,7 @@ const TemplateStudio = {
 
     if (what === 'use') {
       Sheet.close();
-      return Editor.open(t.kind, null, { name: t.name, content: t.content });
+      return openTemplate(t);
     }
 
     if (what === 'rename') {
@@ -1200,13 +1288,13 @@ const TemplateStudio = {
 
     if (what === 'copy') {
       if (!State.can('templates-own')) return Sheets.upgrade('templates-own');
-      await Storage.saveTemplate({ name: `${t.name} copy`, kind: t.kind, detail: t.detail, content: t.content });
+      await Storage.saveTemplate({ name: `${t.name} copy`, kind: t.kind, detail: t.detail, content: t.content, page: t.page });
       toast('Duplicated');
       return this.list();
     }
 
     if (what === 'export') {
-      const json = JSON.stringify({ fylunorTemplate: 1, name: t.name, kind: t.kind, detail: t.detail || '', content: t.content }, null, 2);
+      const json = JSON.stringify({ fylunorTemplate: 1, name: t.name, kind: t.kind, detail: t.detail || '', content: t.content, page: t.page || null }, null, 2);
       downloadBlob(new Blob([json], { type: 'application/json' }), `${t.name}.fylunor-template.json`);
       return toast('Exported');
     }
@@ -1224,8 +1312,8 @@ const TemplateStudio = {
     }
   },
 
-  import() {
-    if (!State.can('templates-own')) return Sheets.upgrade('templates-own');
+  /** `then` is where to go afterwards; the list of templates unless told. */
+  import(then = () => this.list()) {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'application/json,.json';
@@ -1233,14 +1321,17 @@ const TemplateStudio = {
       const file = input.files?.[0];
       if (!file) return;
       try {
-        const d = JSON.parse(await file.text());
+        let d = null; try { d = JSON.parse(await file.text()); } catch { /* said below */ }
+        // Their own things coming back are never held behind Pro.
+        if (d?.fylunorSaved) { const got = await Saved.fromFile(d); toast(got.length ? `Added ${Saved.says(got)}` : 'Everything in that file is already here'); return then(); }
         if (!d || typeof d.content !== 'string') throw new Error('that file is not a Fylunor template');
         if (!Storage.TEMPLATABLE.includes(d.kind)) {
           throw new Error(`templates can only be documents or spreadsheets, not ${d.kind || 'that'}`);
         }
-        await Storage.saveTemplate({ name: d.name || 'Imported template', kind: d.kind, detail: d.detail || '', content: d.content });
+        if (!State.can('templates-own')) return Sheets.upgrade('templates-own');
+        await Storage.saveTemplate({ name: d.name || 'Imported template', kind: d.kind, detail: d.detail || '', content: d.content, page: d.kind === 'doc' && d.page && typeof d.page === 'object' ? d.page : null });
         toast(`Imported "${d.name || 'template'}"`);
-        this.list();
+        then();
       } catch (err) {
         toast('Could not import: ' + (err.message || 'unreadable file'));
       }
@@ -1274,7 +1365,13 @@ const FilingFlow = {
             <span class="chip" data-tone="${r.enabled ? 'ok' : ''}">${r.enabled ? 'On' : 'Off'}</span>
             <span class="go">${icon('i-chev')}</span>
           </button>`).join('')
-        : `<p class="tiny">No rules yet. A rule watches for documents arriving — imported, scanned or created — and files them.</p>`}
+        : `<div class="empty-state">
+             <span class="es-icon">${icon('i-filter')}</span>
+             <span class="es-title">No filing rules yet</span>
+             <span class="es-body">A rule files documents as they arrive — moving, renaming,
+               tagging or starring them. Every change it makes is recorded and can be undone.</span>
+             <button class="btn btn-primary" data-act="fr-new">Create a rule</button>
+           </div>`}
       </div>
 
       <p class="tiny" style="margin-top:var(--s4);color:var(--text-3)">
@@ -1283,7 +1380,7 @@ const FilingFlow = {
         Files in the Vault are never matched.</p>
 
       <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
-        <button class="btn btn-primary" data-act="fr-new">${icon('i-plus')} New rule</button>
+        ${rules.length ? `<button class="btn btn-primary" data-act="fr-new">${icon('i-plus')} New rule</button>` : ''}
         <button class="btn btn-quiet" data-act="close-sheet">Close</button>
       </div>`);
   },
@@ -1568,7 +1665,13 @@ const ProjectFlow = {
 
       <div class="section" style="margin-top:var(--s4)">
         ${live.length ? live.map(card).join('')
-          : '<p class="tiny">No projects yet. One holds everything for a single submission.</p>'}
+          : `<div class="empty-state">
+             <span class="es-icon">${icon('i-board')}</span>
+             <span class="es-title">No projects yet</span>
+             <span class="es-body">A project keeps the files, checklist, tasks and deadline for
+               one submission together. Nothing is moved or renamed by joining one.</span>
+             <button class="btn btn-primary" data-act="pj-new">Create a project</button>
+           </div>`}
       </div>
 
       ${archived.length ? `
@@ -1578,7 +1681,9 @@ const ProjectFlow = {
         </div>` : ''}
 
       <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
-        <button class="btn btn-primary" data-act="pj-new">${icon('i-plus')} New project</button>
+        ${/* The empty state carries this action already; two primary buttons
+              doing the same thing is worse than one. */
+          live.length ? `<button class="btn btn-primary" data-act="pj-new">${icon('i-plus')} New project</button>` : ''}
         <button class="btn btn-quiet" data-act="close-sheet">Close</button>
       </div>`);
   },
@@ -1611,15 +1716,22 @@ const ProjectFlow = {
     /* Every one of these is read from the files, checklists and tasks
        themselves each time this screen opens. None of it is stored on the
        project, so none of it can drift out of date. */
+    /* [caption, value] — caption small, value large. The order matters: these
+       render as cards, where the number is what the eye should land on. Written
+       the other way round (value first) an empty project showed a big "0 files"
+       label above nothing at all. Every entry must have a value; a card with a
+       blank one is a hole in the grid. */
     const facts = [
-      [`${s.files.length} file${s.files.length === 1 ? '' : 's'}`, s.bytes ? humanSize(s.bytes) : ''],
-      s.percent !== null ? [`${s.percent}% ready`, `${s.ready} of ${s.required} documents`] : null,
-      s.openTasks.length ? [`${s.openTasks.length} task${s.openTasks.length === 1 ? '' : 's'} open`, `of ${s.tasks.length}`] : null,
+      ['Files', `${s.files.length}${s.bytes ? ` · ${humanSize(s.bytes)}` : ''}`],
+      /* Rendered as its own large card below, so it is tagged rather than
+         matched on its label text — copy changes should not break layout. */
+      s.percent !== null ? ['Ready', `${s.ready} of ${s.required}`, 'progress'] : null,
+      s.tasks.length ? ['Tasks open', `${s.openTasks.length} of ${s.tasks.length}`] : null,
       s.nextDue ? ['Next deadline', date(s.nextDue)] : null,
       s.backup ? ['Backup', s.backup === 'synced' ? 'All backed up'
-        : s.backup === 'failed' ? 'Some failed' : `${s.notBacked} not backed up`] : null,
-      s.lastActivity ? ['Last change', `${s.lastActivity.fileName || 'A file'} · ${relativeTime(s.lastActivity.at)}`] : null
-    ].filter(Boolean);
+        : s.backup === 'failed' ? 'Some failed' : `${s.notBacked} waiting`] : null,
+      s.lastActivity ? ['Last change', relativeTime(s.lastActivity.at)] : null
+    ].filter(Boolean).filter(([, value]) => value !== '' && value != null);
 
     Sheet.open(`
       <h2 id="sheet-title" style="border-left:3px solid ${hex};padding-left:10px">${esc(project.name)}</h2>
@@ -1630,10 +1742,22 @@ const ProjectFlow = {
       </p>
       ${project.note ? `<p class="tiny" style="margin-top:var(--s2)">${esc(project.note)}</p>` : ''}
 
-      <div class="section" style="margin-top:var(--s4)">
-        ${facts.map(([t, d]) => `
-          <div class="opt-row"><div style="flex:1"><div class="t">${esc(t)}</div>
-          <div class="d">${esc(d)}</div></div></div>`).join('')}
+      ${/* §31. The derived header as a bento rather than a list of rows: these
+            are the numbers someone opens a project to check, and a grid lets
+            them be read at a glance instead of scanned line by line. Progress
+            is the largest because it answers "can I submit yet". */''}
+      <div class="bento proj-bento">
+        ${s.percent !== null ? `
+          <div class="glass bento-card b-2x1">
+            <span class="b-value">${s.percent}%</span>
+            <span class="b-sub">${s.ready} of ${s.required} documents ready</span>
+            <span class="progress-rail"><span style="width:${s.percent}%"></span></span>
+          </div>` : ''}
+        ${facts.filter(([, , tag]) => tag !== 'progress').map(([t, d]) => `
+          <div class="glass bento-card b-1x1">
+            <span class="b-sub">${esc(t)}</span>
+            <span class="b-title">${esc(d)}</span>
+          </div>`).join('')}
       </div>
 
       ${s.gone.length ? `<p class="tiny" style="color:var(--danger)">
@@ -1790,6 +1914,10 @@ const ProjectFlow = {
       ['Note', 'i-write', 'note'],
       [project.pinned ? 'Unpin from home' : 'Pin to home', 'i-star', 'pin'],
       ['Duplicate', 'i-organise', 'copy'],
+      /* Deliberately not called "Archive": the item below already uses that
+         word for the grouping state, and one menu offering two different
+         meanings of it would be a coin toss every time. */
+      ['Download a copy of everything', 'i-import', 'export'],
       [project.archivedAt ? 'Restore from archive' : 'Archive', 'i-files', 'archive'],
       ['Delete project', 'i-erase', 'delete']
     ];
@@ -1848,6 +1976,12 @@ const ProjectFlow = {
       const made = await Projects.duplicate(this.current);
       toast('Duplicated — the same files, in a second grouping');
       return this.detail(made.id);
+    }
+
+    if (what === 'export') {
+      const { files } = await Projects.resolve(project, { activity: false });
+      if (!files.length) return toast('This project has no files yet');
+      return ArchiveFlow.start(files.map(f => f.id), { title: project.name });
     }
 
     if (what === 'archive') {
@@ -1963,11 +2097,20 @@ const ChecklistFlow = {
             </span>
             <span class="go">${icon('i-chev')}</span>
           </button>`).join('')
-        : '<p class="tiny">None yet. Start from a template, or build your own.</p>'}
+        : `<div class="empty-state">
+             <span class="es-icon">${icon('i-form')}</span>
+             <span class="es-title">No checklists yet</span>
+             <span class="es-body">A checklist tracks what a submission needs, with each document
+               either attached or still missing — and it stops claiming you have a file once you
+               delete it.</span>
+             <button class="btn btn-primary" data-act="ck-template">Start from a template</button>
+           </div>`}
       </div>
 
       <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
-        <button class="btn btn-primary" data-act="ck-template">${icon('i-template')} Start from a template</button>
+        ${lists.length
+          ? `<button class="btn btn-primary" data-act="ck-template">${icon('i-template')} Start from a template</button>`
+          : ''}
         <button class="btn btn-ghost" data-act="ck-new">${icon('i-plus')} Empty checklist</button>
         <button class="btn btn-quiet" data-act="close-sheet">Close</button>
       </div>`);
@@ -2379,6 +2522,1420 @@ const BundleFlow = {
 };
 
 /* =========================================================
+   Quick recipes — one-tap presets (§41)
+   The list is filtered to what the file can actually take, so a recipe is
+   never offered and then refused.
+   ========================================================= */
+const RecipeFlow = {
+  rec: null,
+
+  async start(rec) {
+    this.rec = rec;
+    const list = Recipes.for(rec);
+
+    if (!list.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">No recipes for this file</h2>
+        <p class="sheet-sub">Recipes work on PDFs, scans and images. This is a ${esc(rec.type || 'file')}.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    Sheet.open(`
+      <h2 id="sheet-title">Quick recipes</h2>
+      <p class="sheet-sub">One tap. Your original is kept — each recipe makes a new file.</p>
+      <div class="section" style="margin-top:var(--s4)">
+        ${list.map(r => `
+          <button class="rec" data-act="recipe-run" data-id="${r.id}">
+            <span class="glyph">${icon(r.icon)}</span>
+            <span class="rec-body">
+              <span class="t">${esc(r.label)}</span>
+              <span class="d">${esc(r.detail)} — ${esc(r.why)}</span>
+            </span>
+          </button>`).join('')}
+      </div>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  async run(id) {
+    const recipe = Recipes.byId(id);
+    if (!recipe || !this.rec) return;
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(recipe.label)}</h2>
+      <p class="sheet-sub" id="rc-status">Starting…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="rc-bar" style="width:6%"></i></div>
+      <ul class="tiny" style="margin-top:var(--s4)">
+        ${Recipes.describe(recipe).map(s => `<li>${esc(s)}</li>`).join('')}
+      </ul>`);
+
+    let out;
+    try {
+      out = await Recipes.run(id, this.rec.id, ({ label, i, total }) => {
+        const bar = $('#rc-bar'), status = $('#rc-status');
+        const pct = total ? Math.round((i / total) * 100) : 50;
+        if (bar) bar.style.width = `${Math.max(6, pct)}%`;
+        if (status) status.textContent = label;
+      });
+    } catch (err) {
+      console.error('Recipe failed', err);
+      return Sheet.open(`
+        <h2 id="sheet-title">That did not finish</h2>
+        <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
+        <p class="tiny">Your original file is untouched.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    await Workspace.reload();
+    App.refresh();
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(recipe.label)} — done</h2>
+      <p class="sheet-sub">${esc(out.file.name)} · ${humanSize(out.file.size)}</p>
+      ${out.notes.length ? `<ul class="tiny" style="margin-top:var(--s4)">
+        ${out.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      <p class="tiny" style="margin-top:var(--s4)">Your original is still in your files.</p>
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="file-do" data-do="share" data-id="${out.file.id}">Share</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Done</button>
+      </div>`);
+  }
+};
+
+/* =========================================================
+   Watched folders (§42)
+
+   Checked when you open Fylunor, not in the background — every screen says so,
+   because neither a browser nor an Android WebView can be woken by a file
+   appearing in a folder.
+   ========================================================= */
+const WatchedFlow = {
+  async open() {
+    if (!Watched.supported) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Not available on this device</h2>
+        <p class="sheet-sub">Watching a folder needs a browser feature this one does not have.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Desktop Chrome and Edge can open a folder for
+          Fylunor to read. The Android app cannot, so this is not offered there rather than being
+          shown as a button that does nothing.</p>
+        <p class="tiny" style="margin-top:var(--s3)">Importing files by hand works everywhere, and
+          your filing rules run on those exactly the same way.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    const folders = await Watched.all();
+    const rules = (await Filing.list()).filter(r => r.enabled).length;
+
+    Sheet.open(`
+      <h2 id="sheet-title">Watched folders</h2>
+      <p class="sheet-sub">Checked when you open Fylunor — not while it is closed.</p>
+
+      ${folders.length ? `
+        <div class="section" style="margin-top:var(--s4)">
+          ${folders.map(w => `
+            <button class="rec" data-act="wf-open" data-id="${w.id}">
+              <span class="glyph">${icon('i-files')}</span>
+              <span class="rec-body">
+                <span class="t">${esc(w.name)}</span>
+                <span class="d">${w.lastCheckedAt
+                  ? `Last checked ${esc(relativeTime(w.lastCheckedAt))}`
+                  : 'Not checked yet'}${w.enabled ? '' : ' · paused'}</span>
+              </span>
+            </button>`).join('')}
+        </div>` : `
+        <p class="tiny" style="margin-top:var(--s4)">Point Fylunor at a folder — a scanner's output
+          folder, or wherever your downloads land — and new files in it are brought in and filed by
+          your rules.</p>`}
+
+      <p class="tiny" style="margin-top:var(--s4)">${rules
+        ? `${rules} filing rule${rules === 1 ? '' : 's'} will run on whatever arrives.`
+        : 'No filing rules are switched on yet, so files will arrive unfiled.'}
+        Files are copied in — nothing in the folder is moved or deleted.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="wf-add">${icon('i-plus')} Watch a folder</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  async add() {
+    try {
+      const w = await Watched.add();
+      if (!w) return;                       // picker dismissed
+      return this.detail(w.id);
+    } catch (err) { toast(err.message || 'Could not open that folder'); }
+  },
+
+  async detail(id) {
+    const w = await Watched.get(id);
+    if (!w) return this.open();
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(w.name)}</h2>
+      <p class="sheet-sub">Looking at what is in there…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
+
+    let scan;
+    try { scan = await Watched.scan(w); }
+    catch (err) {
+      return Sheet.open(`
+        <h2 id="sheet-title">${esc(w.name)}</h2>
+        <p class="sheet-sub">${esc(err.message)}</p>
+        <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+          <button class="btn btn-primary" data-act="wf-open" data-id="${w.id}">Try again</button>
+          <button class="btn btn-quiet" data-act="wf-forget" data-id="${w.id}">Stop watching it</button>
+        </div>`);
+    }
+
+    const n = scan.files.length;
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(w.name)}</h2>
+      <p class="sheet-sub">${n
+        ? `${n} file${n === 1 ? '' : 's'} Fylunor has not seen`
+        : 'Nothing new in there'}${scan.skipped.length ? ` · ${scan.skipped.length} already brought in` : ''}</p>
+
+      ${n ? `
+        <div class="section" style="margin-top:var(--s4)">
+          ${scan.files.slice(0, 8).map(f => `
+            <div class="rec" style="cursor:default">
+              <span class="glyph">${icon('i-doc')}</span>
+              <span class="rec-body">
+                <span class="t">${esc(f.name)}</span>
+                <span class="d">${esc(humanSize(f.size))}</span>
+              </span>
+            </div>`).join('')}
+        </div>
+        ${n > 8 ? `<p class="tiny" style="margin-top:var(--s3)">and ${n - 8} more</p>` : ''}` : ''}
+
+      ${scan.firstCheck && n ? `
+        <p class="tiny" style="margin-top:var(--s4)">This is the first look at this folder, so
+          nothing has been brought in. Bring these in now, or start from today and let Fylunor
+          take only what arrives after this.</p>` : ''}
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${n ? `<button class="btn btn-primary" data-act="wf-import" data-id="${w.id}">Bring in ${n} file${n === 1 ? '' : 's'}</button>` : ''}
+        ${scan.firstCheck && n ? `<button class="btn btn-ghost" data-act="wf-skip" data-id="${w.id}">Start from today instead</button>` : ''}
+        <button class="btn btn-quiet" data-act="wf-forget" data-id="${w.id}">Stop watching it</button>
+        <button class="btn btn-quiet" data-act="wf-open">Back</button>
+      </div>`);
+  },
+
+  async importNow(id) {
+    const w = await Watched.get(id);
+    if (!w) return this.open();
+    const { files } = await Watched.scan(w);
+    if (!files.length) return this.detail(id);
+
+    Sheet.open(`
+      <h2 id="sheet-title">Bringing them in</h2>
+      <p class="sheet-sub" id="wf-status">Starting…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="wf-bar" style="width:4%"></i></div>`);
+
+    const out = await Watched.importFiles(w, files, ({ what, index, total }) => {
+      const bar = $('#wf-bar'), st = $('#wf-status');
+      if (st) st.textContent = what;
+      if (bar) bar.style.width = `${Math.max(4, Math.round(((index + 1) / total) * 100))}%`;
+    });
+
+    await Workspace.reload();
+    App.refresh();
+
+    Sheet.open(`
+      <h2 id="sheet-title">${out.imported.length} brought in</h2>
+      <p class="sheet-sub">${esc(w.name)}</p>
+      ${out.failed.length ? `<ul class="tiny" style="margin-top:var(--s4)">
+        ${out.failed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      <p class="tiny" style="margin-top:var(--s4)">Your filing rules ran on each one as it arrived,
+        the same as any other import. Everything is still in the folder — nothing was moved.</p>
+      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
+  },
+
+  async startFromToday(id) {
+    const w = await Watched.get(id);
+    if (!w) return this.open();
+    await Watched.markAllSeen(w);
+    toast('Only new files from now on');
+    return this.detail(id);
+  },
+
+  async forget(id) {
+    const w = await Watched.get(id);
+    const yes = await Dialog.confirm({
+      title: 'Stop watching this folder?',
+      message: 'Files already brought in stay in Fylunor. Nothing in the folder is touched.',
+      ok: 'Stop watching'
+    });
+    if (!yes) return this.detail(id);
+    await Watched.remove(id);
+    toast(`No longer watching ${w?.name || 'that folder'}`);
+    return this.open();
+  }
+};
+
+/* =========================================================
+   Signing sequences (§27)
+
+   Several people signing one document in an order, all on this device. The
+   screen says so everywhere, because a signing feature that let someone
+   believe an email had gone out would be the worst kind of wrong.
+   ========================================================= */
+const SigningFlow = {
+  rec: null,
+  draft: null,
+
+  async open(rec) {
+    this.rec = rec;
+    const seq = await Signing.forFile(rec.id);
+    return seq ? this.status(seq.id) : this.setup();
+  },
+
+  /* ---------- setting one up ---------- */
+
+  setup() {
+    this.draft = this.draft || { signers: [{ name: '', role: '' }, { name: '', role: '' }], order: 'sequence' };
+    const d = this.draft;
+
+    Sheet.open(`
+      <h2 id="sheet-title">Who needs to sign?</h2>
+      <p class="sheet-sub">${esc(this.rec.name)}</p>
+
+      <div class="section" style="margin-top:var(--s4)">
+        ${d.signers.map((s, i) => `
+          <div class="card" style="padding:var(--s3) var(--s4);margin-bottom:var(--s2)">
+            <label class="form-field"><span>Signer ${i + 1}</span>
+              <input type="text" data-act="sg-name" data-i="${i}" value="${esc(s.name)}"
+                placeholder="Their name"></label>
+            <label class="form-field"><span>Role <span class="muted">— optional</span></span>
+              <input type="text" data-act="sg-role" data-i="${i}" value="${esc(s.role)}"
+                placeholder="e.g. Tenant, Witness"></label>
+            ${d.signers.length > 1
+              ? `<button class="btn btn-quiet btn-sm" data-act="sg-drop" data-i="${i}">Remove</button>` : ''}
+          </div>`).join('')}
+      </div>
+
+      <button class="btn btn-ghost" data-act="sg-add" style="margin-top:var(--s2)">${icon('i-plus')} Add another signer</button>
+
+      <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">Signing order</div>
+          <div class="d">${d.order === 'sequence'
+            ? 'Each person waits for the one before them.'
+            : 'Anyone can sign whenever they are in front of you.'}</div></div>
+          <div class="seg">
+            <button class="${d.order === 'sequence' ? 'on' : ''}" data-act="sg-order" data-v="sequence">In order</button>
+            <button class="${d.order === 'any' ? 'on' : ''}" data-act="sg-order" data-v="any">Any order</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="tiny" style="margin-top:var(--s4)">Everyone signs on this device, in person.
+        Fylunor does not email anyone, send a link, or notify a signer — it keeps track of
+        whose turn it is and what each person signed.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="sg-create">Start signing</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Cancel</button>
+      </div>`);
+  },
+
+  field(i, key, value) { this.draft.signers[i][key] = value; },
+  setOrder(v) { this.draft.order = v; this.setup(); },
+  add() { this.draft.signers.push({ name: '', role: '' }); this.setup(); },
+  drop(i) { this.draft.signers.splice(i, 1); this.setup(); },
+
+  async create() {
+    // Read the inputs first: a re-render would otherwise discard what was typed.
+    $$('[data-act="sg-name"]').forEach(el => this.field(+el.dataset.i, 'name', el.value));
+    $$('[data-act="sg-role"]').forEach(el => this.field(+el.dataset.i, 'role', el.value));
+
+    const named = this.draft.signers.filter(s => s.name.trim());
+    if (!named.length) return toast('Give at least one signer a name');
+
+    try {
+      const seq = await Signing.start(this.rec, {
+        title: this.rec.name, signers: named, order: this.draft.order
+      });
+      this.draft = null;
+      return this.status(seq.id);
+    } catch (err) { toast(err.message); }
+  },
+
+  /* ---------- the running sequence ---------- */
+
+  async status(seqId) {
+    const seq = await Signing.get(seqId);
+    if (!seq) return toast('That signing no longer exists');
+    const p = Signing.progress(seq);
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(seq.title)}</h2>
+      <p class="sheet-sub">
+        <span class="chip-status" data-state="${p.complete ? 'ok' : p.expired ? 'danger' : 'warn'}">
+          <span class="dot"></span>${p.complete ? 'Everyone has signed'
+            : p.expired ? 'Passed its date' : `${p.done} of ${p.total} signed`}</span></p>
+
+      <div class="section" style="margin-top:var(--s4)">
+        ${seq.signers.map(s => {
+          const turn = p.waitingOn && p.waitingOn.id === s.id;
+          return `
+          <div class="rec" style="cursor:default;align-items:flex-start">
+            <span class="glyph">${icon(s.signedAt ? 'i-check' : turn ? 'i-write' : 'i-user')}</span>
+            <span class="rec-body">
+              <span class="t">${esc(s.name)}${s.role ? ` — ${esc(s.role)}` : ''}</span>
+              <span class="d">${s.signedAt
+                ? `Signed ${esc(new Date(s.signedAt).toLocaleString())}`
+                : turn ? 'Their turn now' : seq.order === 'sequence' ? 'Waiting' : 'Not signed yet'}</span>
+            </span>
+            ${!s.signedAt && Signing.canSign(seq, s.id)
+              ? `<button class="btn btn-quiet btn-sm" data-act="sg-sign" data-seq="${seq.id}" data-signer="${s.id}">Sign</button>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+
+      ${p.complete ? `
+        <p class="tiny" style="margin-top:var(--s4)">A signing record can be added as a final page —
+          it lists who signed and when, and a checksum of the document as it stands.</p>` : `
+        <p class="tiny" style="margin-top:var(--s4)">Hand the device to whoever is next. Nothing has
+          been sent to anyone.</p>`}
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${p.complete ? `<button class="btn btn-primary" data-act="sg-cert" data-seq="${seq.id}">Add the signing record</button>` : ''}
+        <button class="btn btn-ghost" data-act="sg-audit" data-seq="${seq.id}">What has happened</button>
+        ${p.complete ? '' : `<button class="btn btn-quiet" data-act="sg-stop" data-seq="${seq.id}">Stop this signing</button>`}
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  /** Hands off to the existing signature capture, then records the result. */
+  async sign(seqId, signerId) {
+    const saved = await Signatures.list();
+    if (!saved.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">No signature saved yet</h2>
+        <p class="sheet-sub">This signer needs a signature to apply.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Create one from a document's Sign tool first —
+          draw it, type it, or photograph one — and it will be available here.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    const pick = await Dialog.choose({
+      title: 'Which signature?',
+      message: 'The person signing should pick their own.',
+      options: saved.map(s => ({ value: s.id, label: s.name || 'Signature', icon: 'i-write' }))
+    });
+    if (!pick) return this.status(seqId);
+
+    try {
+      const out = await Signing.sign(seqId, signerId, { signatureId: pick });
+      await Workspace.reload();
+      App.refresh();
+      toast(out.complete ? 'Everyone has signed' : 'Signed');
+      return this.status(seqId);
+    } catch (err) {
+      toast(err.message || 'Could not sign');
+      return this.status(seqId);
+    }
+  },
+
+  async audit(seqId) {
+    const seq = await Signing.get(seqId);
+    if (!seq) return;
+    Sheet.open(`
+      <h2 id="sheet-title">What has happened</h2>
+      <p class="sheet-sub">${esc(seq.title)}</p>
+      <div class="section" style="margin-top:var(--s4)">
+        ${seq.audit.slice().reverse().map(a => `
+          <div class="rec" style="cursor:default;align-items:flex-start">
+            <span class="glyph">${icon('i-clock')}</span>
+            <span class="rec-body">
+              <span class="t">${esc(a.who ? `${a.who} — ${a.event}` : a.event)}</span>
+              <span class="d">${esc(new Date(a.at).toLocaleString())}${a.detail ? ` · ${esc(a.detail)}` : ''}</span>
+            </span>
+          </div>`).join('')}
+      </div>
+      <p class="tiny" style="margin-top:var(--s4)">This is what this device observed. It is not
+        evidence of who was holding it.</p>
+      <button class="btn btn-primary" style="margin-top:var(--s5)"
+        data-act="sg-back" data-seq="${seq.id}">Back</button>`);
+  },
+
+  async certificate(seqId) {
+    const seq = await Signing.get(seqId);
+    if (!seq) return;
+    try {
+      const blob = await Signing.certificate(seq);
+      const rec = await Storage.get(seq.fileId);
+      const saved = await Storage.save({
+        name: `${rec.name.replace(/\.pdf$/i, '')} (signed).pdf`, kind: 'pdf', bucket: 'recent',
+        folderId: rec.folderId ?? null
+      }, blob);
+      await Workspace.reload();
+      App.refresh();
+      Sheet.open(`
+        <h2 id="sheet-title">Signing record added</h2>
+        <p class="sheet-sub">${esc(saved.name)}</p>
+        <p class="tiny" style="margin-top:var(--s4)">A new copy, with the record as its final page.
+          The document everyone signed is untouched.</p>
+        <p class="tiny" style="margin-top:var(--s3)">The record says plainly that Fylunor did not
+          verify anyone's identity, and that its checksum detects a later change rather than
+          preventing one.</p>
+        <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+          <button class="btn btn-primary" data-act="file-do" data-do="share" data-id="${saved.id}">Share it</button>
+          <button class="btn btn-quiet" data-act="close-sheet">Done</button>
+        </div>`);
+    } catch (err) { toast(err.message || 'Could not build the record'); }
+  },
+
+  async stop(seqId) {
+    const yes = await Dialog.confirm({
+      title: 'Stop this signing?',
+      message: 'Signatures already applied stay on the document. Only the sequence stops.',
+      ok: 'Stop it'
+    });
+    if (!yes) return this.status(seqId);
+    await Signing.abandon(seqId);
+    Sheet.close();
+    toast('Signing stopped — the document keeps its signatures');
+  }
+};
+
+/* =========================================================
+   Backup verification and selective restore (§53)
+
+   The one screen that answers "would my backup actually come back?" — and the
+   only restore path here that cannot overwrite anything.
+   ========================================================= */
+const VerifyFlow = {
+  report: null,
+
+  open() {
+    Sheet.open(`
+      <h2 id="sheet-title">Check your backup</h2>
+      <p class="sheet-sub">A backup nobody has restored is not yet a backup.</p>
+
+      <div class="section" style="margin-top:var(--s4)">
+        <button class="rec" data-act="vf-run" data-deep="0">
+          <span class="glyph">${icon('i-check')}</span>
+          <span class="rec-body">
+            <span class="t">Quick check</span>
+            <span class="d">Asks Drive what it holds and compares names, sizes and dates.
+              Downloads nothing, so it costs no data.</span>
+          </span>
+        </button>
+        <button class="rec" data-act="vf-run" data-deep="1">
+          <span class="glyph">${icon('i-shield')}</span>
+          <span class="rec-body">
+            <span class="t">Full check</span>
+            <span class="d">Downloads every backed-up file and compares it byte for byte.
+              The only check that proves the files are intact — and it uses as much
+              data as your backup is large.</span>
+          </span>
+        </button>
+      </div>
+
+      <p class="tiny" style="margin-top:var(--s4)">A quick check tells you a file is
+        <i>there</i>. Only a full check tells you it is <i>right</i> — two different files
+        of the same size pass a quick check.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  async run(deep) {
+    Sheet.open(`
+      <h2 id="sheet-title">${deep ? 'Full check' : 'Quick check'}</h2>
+      <p class="sheet-sub" id="vf-status">Asking Drive what it holds…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="vf-bar" style="width:6%"></i></div>`);
+
+    try {
+      this.report = await Verify.run({ deep }, ({ what, index, total }) => {
+        const bar = $('#vf-bar'), st = $('#vf-status');
+        if (st && what) st.textContent = what;
+        if (bar && total) bar.style.width = `${Math.max(6, Math.round(((index + 1) / total) * 100))}%`;
+      });
+    } catch (err) {
+      if (!/Sign in with Google/.test(err.message || '')) console.error('Verify failed', err);
+      return Sheet.open(`
+        <h2 id="sheet-title">Could not check</h2>
+        <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
+        <p class="tiny">Nothing was changed.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+    this.render();
+  },
+
+  render() {
+    const r = this.report;
+    const bad = r.problems.length;
+
+    Sheet.open(`
+      <h2 id="sheet-title">${bad ? `${bad} to look at` : 'Backup looks good'}</h2>
+      <p class="sheet-sub">
+        <span class="chip-status" data-state="${bad ? 'warn' : 'ok'}"><span class="dot"></span>
+          ${r.good} of ${r.total} fine</span></p>
+
+      ${bad ? `
+        <div class="section" style="margin-top:var(--s4)">
+          ${r.problems.map(p => `
+            <div class="rec" style="cursor:default;align-items:flex-start">
+              <span class="glyph">${icon(p.state === 'missing' ? 'i-shield' : 'i-bell')}</span>
+              <span class="rec-body">
+                <span class="t">${esc(p.name)}</span>
+                <span class="d">${esc(p.detail)}</span>
+              </span>
+              ${p.state === 'not-backed-up' || p.state === 'missing'
+                ? '<button class="btn btn-quiet btn-sm" data-act="backup-now">Back up</button>' : ''}
+            </div>`).join('')}
+        </div>` : ''}
+
+      ${r.deep
+        ? `<p class="tiny" style="margin-top:var(--s4)">${r.verified} file${r.verified === 1 ? ' was' : 's were'}
+            compared byte for byte against Drive.</p>`
+        : `<p class="tiny" style="margin-top:var(--s4)">This was a quick check: names, sizes and dates
+            only. It shows a file is there, not that it is intact — run a full check for that.</p>`}
+
+      ${r.onlyOnDrive.length ? `
+        <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+          <div class="opt-row"><div style="flex:1">
+            <div class="t">${r.onlyOnDrive.length} on Drive but not on this device</div>
+            <div class="d">Usually another device's work. Restoring brings them here without
+              touching anything already on this device.</div>
+          </div></div>
+        </div>
+        <div style="display:grid;gap:var(--s2);margin-top:var(--s3)">
+          <button class="btn btn-ghost" data-act="vf-restore">Restore ${r.onlyOnDrive.length} file${r.onlyOnDrive.length === 1 ? '' : 's'}</button>
+        </div>` : ''}
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-ghost" data-act="vf-test">Try restoring one file</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Done</button>
+      </div>`);
+  },
+
+  /* A test restore is offered on the largest backed-up file, because if the
+     biggest one comes back whole the small ones are not the worry. */
+  async test() {
+    const backed = (await Storage.list()).filter(f => f.driveId).sort((a, b) => (b.size || 0) - (a.size || 0));
+    if (!backed.length) return toast('Nothing has been backed up yet');
+    const rec = backed[0];
+
+    Sheet.open(`
+      <h2 id="sheet-title">Test restore</h2>
+      <p class="sheet-sub">Fetching ${esc(rec.name)} from Drive…</p>
+      <p class="tiny" style="margin-top:var(--s4)">Nothing on this device will be written to.</p>`);
+
+    let out;
+    try { out = await Verify.testRestore(rec); }
+    catch (err) {
+      return Sheet.open(`
+        <h2 id="sheet-title">That did not come back</h2>
+        <p class="sheet-sub">${esc(err.message || 'The file could not be restored.')}</p>
+        <p class="tiny">Worth backing up again before relying on it. Nothing on this device was changed.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    Sheet.open(`
+      <h2 id="sheet-title">${out.ok ? 'It came back' : 'It came back damaged'}</h2>
+      <p class="sheet-sub">${esc(rec.name)}</p>
+      <ul class="tiny" style="margin-top:var(--s4)">
+        ${out.checks.map(c => `<li>${esc(c)}</li>`).join('')}
+      </ul>
+      <p class="tiny" style="margin-top:var(--s4)">The downloaded copy was discarded. Nothing on
+        this device was written to, replaced or deleted.</p>
+      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
+  },
+
+  async restore() {
+    const entries = this.report?.onlyOnDrive || [];
+    if (!entries.length) return toast('Nothing to restore');
+
+    Sheet.open(`
+      <h2 id="sheet-title">Restoring</h2>
+      <p class="sheet-sub" id="vf-status">Starting…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="vf-bar" style="width:6%"></i></div>`);
+
+    const out = await Verify.restoreSelected(entries, ({ what, index, total }) => {
+      const bar = $('#vf-bar'), st = $('#vf-status');
+      if (st) st.textContent = what;
+      if (bar) bar.style.width = `${Math.max(6, Math.round(((index + 1) / total) * 100))}%`;
+    });
+
+    await Workspace.reload();
+    App.refresh();
+
+    Sheet.open(`
+      <h2 id="sheet-title">${out.restored.length} restored</h2>
+      <p class="sheet-sub">${out.skipped.length ? `${out.skipped.length} skipped.` : 'Nothing was skipped.'}</p>
+      ${out.skipped.length ? `<ul class="tiny" style="margin-top:var(--s4)">
+        ${out.skipped.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      <p class="tiny" style="margin-top:var(--s4)">Files already on this device were left exactly as
+        they are — a restore never overwrites.</p>
+      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
+  }
+};
+
+/* =========================================================
+   Multi-device sync (§54)
+
+   Runs only when asked. A feature that reaches into someone's files on its own
+   schedule should be one they started deliberately, and the sheet says what it
+   did afterwards rather than a bare tick.
+   ========================================================= */
+const SyncFlow = {
+  async open() {
+    const waiting = State.isSignedIn ? (await Backup.pending()).length : 0;
+    const last = State.data.lastSyncAt
+      ? `Last synced ${relativeDay(State.data.lastSyncAt)} at ${formatTime(State.data.lastSyncAt)}.`
+      : 'This device has not synced yet.';
+
+    Sheet.open(`
+      <h2 id="sheet-title">Sync across your devices</h2>
+      <p class="sheet-sub">${esc(last)}</p>
+
+      <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">Through your own Drive</div>
+          <div class="d">What you changed here goes up to your Google Drive, and what changed
+            elsewhere comes down. Nothing about your files reaches Fylunor's servers.</div>
+        </div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">Deletions go to the trash</div>
+          <div class="d">A file deleted on another device is moved to this device's trash,
+            never erased. Emptying the trash stays your decision, here.</div>
+        </div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">Changed on two devices? You keep both</div>
+          <div class="d">The one that reached Drive first keeps its name. The other stays beside it,
+            with “second copy” in its name.</div>
+        </div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">The Vault stays out</div>
+          <div class="d">Sealed documents and the folders you keep off Drive are not sent, and nothing
+            replaces them.</div>
+        </div></div>
+      </div>
+
+      <p class="tiny" style="margin-top:var(--s4)">${waiting ? `${waiting} file${waiting === 1 ? '' : 's'} here will go up to your Drive. ` : ''}Sync runs when you ask it to, not on a timer. Run it on each device.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="sync-run">${icon('i-cloud')} Sync now</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  async run() {
+    Sheet.open(`
+      <h2 id="sheet-title">Syncing</h2>
+      <p class="sheet-sub" id="sy-status">Reading the other devices…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="sy-bar" style="width:8%"></i></div>`);
+
+    let r;
+    try {
+      r = await Sync.run(({ what, part }) => {
+        const bar = $('#sy-bar'), status = $('#sy-status');
+        if (status && what) status.textContent = what;
+        if (bar && part) bar.style.width = `${Math.max(8, Math.round(part * 100))}%`;
+      });
+    } catch (err) {
+      /* Not signed in is a precondition, not a fault. Logging it as an error
+         puts a red line in the console for something working exactly as
+         intended, which is how real faults come to be ignored. */
+      if (!/Sign in with Google/.test(err.message || '')) console.error('Sync failed', err);
+      await Workspace.reload(); App.refresh();
+      return Sheet.open(`
+        <h2 id="sheet-title">Could not sync</h2>
+        <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
+        <p class="tiny">${State.isSignedIn ? 'Nothing is lost. What had already come over is kept, and the rest follows the next time you sync.' : 'Nothing on this device was changed.'}</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    await Workspace.reload();
+    App.refresh();
+
+    /* Says what happened, item by item. "Synced ✓" would hide the one thing
+       worth knowing — that something was moved to the trash. */
+    const lines = [
+      r.updated  && `${r.updated} brought up to date`,
+      r.both     && `${r.both} changed on two devices, both kept`,
+      r.pulled   && `${r.pulled} file${r.pulled === 1 ? '' : 's'} downloaded from your other devices`,
+      r.trashed  && `${r.trashed} moved to the trash, deleted on another device`,
+      r.restored && `${r.restored} brought back out of the trash`,
+      r.renamed  && `${r.renamed} renamed`,
+      r.retagged && `${r.retagged} had tags or folders updated`,
+      r.folders  && `${r.folders} folder${r.folders === 1 ? '' : 's'} updated`,
+      r.sent     && `${r.sent} sent to your Drive`,
+      r.saved.length && `${Saved.says(r.saved)} brought over`
+    ].filter(Boolean);
+
+    Sheet.open(`
+      <h2 id="sheet-title">${lines.length ? 'Sync finished' : 'Everything already matched'}</h2>
+      <p class="sheet-sub">${lines.length
+        ? 'This device is up to date. Sync your other devices to bring them level.'
+        : 'Nothing needed changing on this device.'}</p>
+
+      ${lines.length ? `<ul class="tiny" style="margin-top:var(--s4)">
+        ${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+
+      ${r.trashed ? `<p class="tiny" style="margin-top:var(--s3)">
+        Nothing was erased — anything removed is in the trash and can be put back.</p>` : ''}
+
+      ${r.both ? `<p class="tiny" style="margin-top:var(--s3)">
+        Look for “second copy” in Files. Compare the two, and delete the one you do not need.</p>` : ''}
+
+      ${r.busy ? `<p class="tiny" style="margin-top:var(--s3)">
+        ${r.busy} left alone because ${r.busy === 1 ? 'it was' : 'they were'} being edited. Sync again when you are done.</p>` : ''}
+
+      ${r.unsent || r.savedError ? `<p class="tiny" style="margin-top:var(--s3)">
+        ${r.unsent ? `${r.unsent} file${r.unsent === 1 ? '' : 's'} could not be sent. ` : ''}${r.savedError ? 'Templates, quick text and page settings could not be sent. ' : ''}They will be tried again next time.</p>` : ''}
+
+      ${r.failed.length ? `<p class="tiny" style="margin-top:var(--s3)">
+        ${r.failed.length} item${r.failed.length === 1 ? '' : 's'} could not be applied and were
+        left as they are. They will be tried again next time.</p>` : ''}
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${r.trashed ? '<button class="btn btn-ghost" data-act="show-trash">Open the trash</button>' : ''}
+        <button class="btn btn-quiet" data-act="close-sheet">Done</button>
+      </div>`);
+  }
+};
+
+/* =========================================================
+   Bulk Document Generation (§45)
+
+   Three screens: choose the list, check the mapping, generate. The middle one
+   is the important one — it shows exactly what will be substituted where,
+   before anything is written, because the alternative is finding out from the
+   two hundredth letter.
+   ========================================================= */
+const MergeFlow = {
+  letter: null,     // the document acting as the template
+  html: '',
+  sheet: null,      // the spreadsheet supplying rows
+  data: null,
+  report: null,
+  pattern: '',
+
+  async start(rec) {
+    this.letter = rec;
+    this.sheet = null; this.data = null; this.report = null;
+
+    const blob = await Storage.blob(rec.id);
+    this.html = blob ? await blob.text() : '';
+
+    const fields = Merge.fields(this.html);
+    if (!fields.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">This document has no fields yet</h2>
+        <p class="sheet-sub">${esc(rec.name)} has nothing to fill in.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Open it and write a field where each
+          person's details should go, in double braces — for example
+          <code>Dear {{Name}},</code> and <code>Your reference is {{Reference}}.</code>
+          Then come back here and pick the spreadsheet those columns live in.</p>
+        <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+          <button class="btn btn-primary" data-act="file-do" data-do="open" data-id="${rec.id}">Open it</button>
+          <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+        </div>`);
+    }
+
+    this.pickSheet(fields);
+  },
+
+  pickSheet(fields) {
+    const sheets = State.files.filter(f => f.kind === 'sheet' && !f.vault && !f.kept);
+
+    if (!sheets.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">No spreadsheet to read</h2>
+        <p class="sheet-sub">${esc(this.letter.name)} is ready — it uses
+          ${fields.length} field${fields.length === 1 ? '' : 's'} — but there is no
+          spreadsheet here to fill them from.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Make one with a column for each field
+          (${fields.map(f => esc(f)).join(', ')}), or bring a CSV in with
+          <b>Tools → CSV to spreadsheet</b>.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    Sheet.open(`
+      <h2 id="sheet-title">Which list?</h2>
+      <p class="sheet-sub">${esc(this.letter.name)} will be written once for every row.</p>
+      <div class="section" style="margin-top:var(--s4)">
+        ${sheets.map(s => `
+          <button class="rec" data-act="merge-sheet" data-id="${s.id}">
+            <span class="glyph">${icon('i-sheet')}</span>
+            <span class="rec-body">
+              <span class="t">${esc(s.name)}</span>
+              <span class="d">${esc(s.edited)}</span>
+            </span>
+          </button>`).join('')}
+      </div>
+      <p class="tiny" style="margin-top:var(--s4)">The document needs
+        ${fields.map(f => `<code>${esc(f)}</code>`).join(', ')} — the spreadsheet's first row
+        should have a column with each of those names.</p>
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-quiet" data-act="close-sheet">Cancel</button>
+      </div>`);
+  },
+
+  async useSheet(id) {
+    const rec = State.files.find(f => f.id === id);
+    if (!rec) return toast('That spreadsheet is no longer here');
+    this.sheet = rec;
+
+    try {
+      this.data = await Merge.data(rec);
+    } catch (err) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Could not read that spreadsheet</h2>
+        <p class="sheet-sub">${esc(err.message)}</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    this.report = Merge.plan(this.html, this.data);
+    this.pattern = this.report.mapping.length
+      ? `${this.letter.name} — {{${this.report.mapping[0].field}}}`
+      : this.letter.name;
+    this.check();
+  },
+
+  check() {
+    const r = this.report;
+    const cap = State.limit('mergeRows');
+    const over = r.count > cap;
+    const willMake = Math.min(r.count, cap);
+    const blocked = r.unmatched.length > 0;
+
+    Sheet.open(`
+      <h2 id="sheet-title">Check the fields</h2>
+      <p class="sheet-sub">${esc(this.letter.name)} × ${esc(this.sheet.name)} —
+        ${r.count} row${r.count === 1 ? '' : 's'}.</p>
+
+      ${blocked ? `
+        <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+          <div class="opt-row"><div style="flex:1">
+            <div class="t">Nothing to fill ${r.unmatched.length === 1 ? 'this field' : 'these fields'} from</div>
+            <div class="d">${r.unmatched.map(f => `<code>{{${esc(f)}}}</code>`).join(' ')}</div>
+          </div></div>
+        </div>
+        <p class="tiny" style="margin-top:var(--s3)">Nothing will be generated until every field
+          has a column. Either rename a column in ${esc(this.sheet.name)} to match, or edit the
+          document to use a name the spreadsheet has:
+          ${this.data.headers.filter(Boolean).map(h => `<code>${esc(h)}</code>`).join(', ')}.</p>
+      ` : ''}
+
+      ${r.mapping.length ? `
+        <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+          <p class="sheet-sub" style="margin:0 0 var(--s2)">What goes where</p>
+          ${r.mapping.map(m => {
+            const sample = this.data.rows[0]?.[m.index];
+            return `<div class="opt-row"><div style="flex:1">
+              <div class="t"><code>{{${esc(m.field)}}}</code> → ${esc(m.column)}</div>
+              <div class="d">First row: ${sample ? esc(String(sample)) : '<i>empty</i>'}</div>
+            </div></div>`;
+          }).join('')}
+        </div>` : ''}
+
+      ${r.clashes.length ? `<p class="tiny" style="margin-top:var(--s3)">
+        ${esc(this.sheet.name)} has more than one column called
+        ${r.clashes.map(c => `<code>${esc(c)}</code>`).join(', ')}. The first one is used.</p>` : ''}
+
+      ${r.blanks.length ? `<p class="tiny" style="margin-top:var(--s3)">
+        Some rows are missing values: ${r.blanks.map(b =>
+          `${esc(b.field)} is empty in ${b.empty} row${b.empty === 1 ? '' : 's'}`).join(', ')}.
+        Those places will simply be blank.</p>` : ''}
+
+      ${blocked ? '' : `
+        <label class="form-field" style="margin-top:var(--s4)"><span>Name each document</span>
+          <input id="mg-pattern" type="text" value="${esc(this.pattern)}"></label>
+        <p class="tiny">Fields work here too — ${r.mapping.map(m => `<code>{{${esc(m.field)}}}</code>`).join(', ')}.</p>`}
+
+      ${over ? `<button class="selbar-note" data-act="upgrade" data-id="merge" style="margin-top:var(--s3)">
+        ${icon('i-sparkle')} Free generates ${cap} at a time — Pro does all ${r.count}</button>` : ''}
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${blocked ? '' : `<button class="btn btn-primary" data-act="merge-run">Generate ${willMake} document${willMake === 1 ? '' : 's'}</button>`}
+        <button class="btn btn-quiet" data-act="close-sheet">Cancel</button>
+      </div>`);
+  },
+
+  async run() {
+    this.pattern = ($('#mg-pattern')?.value || '').trim() || this.letter.name;
+
+    const cap = State.limit('mergeRows');
+    const rows = this.data.rows.slice(0, cap === Infinity ? undefined : cap);
+
+    Sheet.open(`
+      <h2 id="sheet-title">Generating</h2>
+      <p class="sheet-sub" id="mg-status">Writing ${rows.length} document${rows.length === 1 ? '' : 's'}…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="mg-bar" style="width:4%"></i></div>`);
+
+    let out;
+    try {
+      out = await Merge.run({
+        html: this.html, page: this.letter?.props?.page,
+        data: { headers: this.data.headers, rows },
+        plan: { ...this.report, count: rows.length },
+        pattern: this.pattern,
+        folderName: `${this.letter.name} — ${this.sheet.name}`
+      }, ({ index, total }) => {
+        const bar = $('#mg-bar'), status = $('#mg-status');
+        if (bar) bar.style.width = `${Math.max(4, Math.round(((index + 1) / total) * 100))}%`;
+        if (status) status.textContent = `Writing ${index + 1} of ${total}…`;
+      });
+    } catch (err) {
+      console.error('Merge failed', err);
+      return Sheet.open(`
+        <h2 id="sheet-title">Could not generate</h2>
+        <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
+        <p class="tiny">Your document and spreadsheet are unchanged.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    await Workspace.reload();
+    App.refresh();
+
+    Sheet.open(`
+      <h2 id="sheet-title">${out.made.length} document${out.made.length === 1 ? '' : 's'}</h2>
+      <p class="sheet-sub">All of them are in a new folder, ${esc(out.folderName)}.</p>
+      <div class="section" style="margin-top:var(--s4)">
+        ${out.made.slice(0, 5).map(m => `
+          <button class="rec" data-act="file" data-id="${m.id}">
+            <span class="glyph">${icon('i-doc')}</span>
+            <span class="rec-body"><span class="t">${esc(m.name)}</span></span>
+          </button>`).join('')}
+      </div>
+      ${out.made.length > 5 ? `<p class="tiny" style="margin-top:var(--s3)">
+        and ${out.made.length - 5} more in the folder.</p>` : ''}
+      <p class="tiny" style="margin-top:var(--s4)">${esc(this.letter.name)} and
+        ${esc(this.sheet.name)} were only read — neither has changed.</p>
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="merge-folder" data-id="${out.folderId}">Open the folder</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Done</button>
+      </div>`);
+  },
+
+  openFolder(id) {
+    Sheet.close();
+    Dashboard.openFolder = id;
+    App.showTab('files');
+    Dashboard.renderFilesTab();
+  }
+};
+
+/* =========================================================
+   Document Health (§36)
+
+   Reports. Never changes anything. Where it offers a fix, the fix is an action
+   that already exists elsewhere in the app, reached through the same dispatcher
+   the file menu uses — so there is exactly one implementation of "make it
+   smaller", and this screen cannot drift away from it.
+   ========================================================= */
+const HealthFlow = {
+  rec: null,
+
+  async start(rec) {
+    this.rec = rec;
+
+    Sheet.open(`
+      <h2 id="sheet-title">Checking ${esc(rec.name)}</h2>
+      <p class="sheet-sub">Reading the document. Nothing is being changed.</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
+
+    let report;
+    try {
+      report = await Health.inspect(rec);
+    } catch (err) {
+      console.error('Health check failed', err);
+      return Sheet.open(`
+        <h2 id="sheet-title">Could not check this document</h2>
+        <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
+        <p class="tiny">Your document has not been changed.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    this.render(report);
+  },
+
+  render(r) {
+    const good = r.verdict === 'good';
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(this.rec.name)}</h2>
+      <p class="sheet-sub">
+        <span class="chip-status" data-state="${good ? 'ok' : r.findings.some(f => f.tone === 'danger') ? 'danger' : 'warn'}">
+          <span class="dot"></span>${good ? 'Good' : 'Needs attention'}</span>
+      </p>
+
+      ${r.findings.length ? `
+        <div class="section" style="margin-top:var(--s4)">
+          ${r.findings.map((f, i) => `
+            <div class="rec" style="cursor:default;align-items:flex-start">
+              <span class="glyph">${icon(f.tone === 'danger' ? 'i-shield' : 'i-bell')}</span>
+              <span class="rec-body">
+                <span class="t">${esc(f.title)}</span>
+                <span class="d">${esc(f.detail)}</span>
+              </span>
+              ${f.fix ? `<button class="btn btn-quiet btn-sm" data-act="health-fix" data-i="${i}">${esc(f.fix.label)}</button>` : ''}
+            </div>`).join('')}
+        </div>` : ''}
+
+      ${r.passed.length ? `
+        <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+          <p class="sheet-sub" style="margin:0 0 var(--s2)">Checked and fine</p>
+          ${r.passed.map(p => `
+            <div class="opt-row"><div style="flex:1">
+              <div class="t">${esc(p.title)}</div><div class="d">${esc(p.detail)}</div>
+            </div></div>`).join('')}
+        </div>` : ''}
+
+      ${r.unchecked.length ? `
+        <p class="tiny" style="margin-top:var(--s4)">Not checked:
+          ${r.unchecked.map(u => `${esc(u.title.toLowerCase())} — ${esc(u.why)}`).join(' ')}</p>` : ''}
+
+      <p class="tiny" style="margin-top:var(--s4)">This check only reads the document.
+        Nothing here has been changed.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+
+    this.report = r;
+  },
+
+  /* Fixes are the file menu's own actions, dispatched through the same handler.
+     Duplicating any of them here would give the app two "make it smaller"s that
+     could disagree. */
+  fix(i) {
+    const f = this.report?.findings[+i];
+    if (!f?.fix || !this.rec) return;
+    return ACTIONS['file-do']({ dataset: { do: f.fix.act, id: this.rec.id } });
+  }
+};
+
+/* =========================================================
+   Document Expiry Centre (§47)
+
+   Dates are shown, never promised as notifications — the position checklists
+   already took, and for the same reason: a web app cannot reliably wake itself,
+   and a reminder that may not arrive stops people keeping track themselves.
+   ========================================================= */
+const ExpiryFlow = {
+  async open() {
+    const { items, sealed } = await Expiry.list();
+
+    if (!items.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Expiry dates</h2>
+        <p class="sheet-sub">Nothing is being tracked yet.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Open a document and choose
+          <b>Expiry date</b> to start tracking one — a passport, a licence, an
+          insurance policy. Fylunor will show it here and on your home screen as
+          the date gets close.</p>
+        ${sealed ? `<p class="tiny" style="margin-top:var(--s3)">${sealed}
+          tracked document${sealed === 1 ? ' is' : 's are'} in the locked Vault and
+          not shown. Unlock the Vault to see ${sealed === 1 ? 'it' : 'them'}.</p>` : ''}
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    const group = (state) => items.filter(i => i.state === state);
+    const section = (title, list, tone) => list.length ? `
+      <div class="section" style="margin-top:var(--s4)">
+        <p class="sheet-sub" style="margin:0 0 var(--s2)">${title}</p>
+        ${list.map(i => {
+          const k = Expiry.kind(i.entry.category);
+          const name = i.file?.name || 'The document is no longer here';
+          return `
+          <button class="rec" data-act="expiry-menu" data-id="${esc(i.entry.id)}">
+            <span class="glyph">${icon(k.icon)}</span>
+            <span class="rec-body">
+              <span class="t">${esc(name)}</span>
+              <span class="d">${esc(k.label)} · ${esc(i.entry.expiresAt)} · ${
+                i.state === 'expired' ? 'expired' : 'expires'} ${esc(Expiry.phrase(i.days))}${
+                i.gone ? ' · file missing' : ''}</span>
+            </span>
+            <span class="chip-status" data-state="${tone}"><span class="dot"></span></span>
+          </button>`;
+        }).join('')}
+      </div>` : '';
+
+    Sheet.open(`
+      <h2 id="sheet-title">Expiry dates</h2>
+      <p class="sheet-sub">${items.length} document${items.length === 1 ? '' : 's'} tracked.</p>
+
+      ${section('Expired', group('expired'), 'danger')}
+      ${section('Coming up', group('soon'), 'warn')}
+      ${section('Later', group('ok'), 'ok')}
+      ${section('No usable date', group('unknown'), '')}
+
+      ${sealed ? `<p class="tiny" style="margin-top:var(--s4)">${sealed} more
+        ${sealed === 1 ? 'is' : 'are'} in the locked Vault and not shown here.</p>` : ''}
+
+      <p class="tiny" style="margin-top:var(--s4)">Fylunor shows these when you open it.
+        It does not send notifications — a reminder that might not arrive is worse
+        than a date you can check.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  /* ---------- setting a date on one document ---------- */
+
+  async set(rec) {
+    const existing = await Expiry.forFile(rec.id);
+
+    const category = await Dialog.choose({
+      title: existing ? 'Change what this is' : 'What is this document?',
+      message: 'This only decides how far ahead Fylunor starts warning you.',
+      options: Expiry.KINDS.map(k => ({
+        value: k.id, icon: k.icon,
+        label: `${k.label} — ${k.lead >= 180 ? '6 months' : `${k.lead} days`} warning`
+      }))
+    });
+    if (!category) return;
+
+    const date = await Dialog.ask({
+      title: 'Expiry date',
+      message: 'The date printed on the document.',
+      value: existing?.expiresAt || '',
+      type: 'date',
+      ok: 'Save'
+    });
+    if (!date) return;
+
+    if (!Expiry.valid(date)) return toast('That is not a date Fylunor understands');
+
+    try {
+      await Expiry.set(rec.id, { expiresAt: date, category, note: existing?.note || '' });
+    } catch (err) {
+      return toast(err.message || 'Could not save that date');
+    }
+
+    await Workspace.reload();
+    App.refresh();
+
+    const days = Expiry.daysUntil(date);
+    Sheet.close();
+    toast(days < 0
+      ? `Saved — that expired ${Expiry.phrase(days)}`
+      : `Saved — expires ${Expiry.phrase(days)}`);
+  },
+
+  async menu(id) {
+    const entry = await Expiry.get(id);
+    if (!entry) return this.open();
+    const rec = await Storage.get(entry.fileId);
+    const k = Expiry.kind(entry.category);
+    const st = Expiry.status(entry);
+
+    const items = [
+      ...(rec && !rec.deletedAt ? [['Open the document', 'i-doc', 'open']] : []),
+      ['Change the date', 'i-clock', 'edit'],
+      ['Stop tracking', 'i-erase', 'remove']
+    ];
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(rec?.name || 'The document is no longer here')}</h2>
+      <p class="sheet-sub">${esc(k.label)} · ${esc(entry.expiresAt)} ·
+        ${st.state === 'expired' ? 'expired' : 'expires'} ${esc(Expiry.phrase(st.days))}</p>
+      <div class="create-grid">
+        ${items.map(([l, i, a]) => `<button class="create-item" data-act="expiry-do"
+          data-do="${a}" data-id="${esc(id)}"><span class="glyph">${icon(i)}</span><span>${l}</span></button>`).join('')}
+      </div>`);
+  },
+
+  async act(id, what) {
+    const entry = await Expiry.get(id);
+    if (!entry) return this.open();
+
+    if (what === 'open') {
+      const rec = await Storage.get(entry.fileId);
+      if (!rec || rec.deletedAt) return toast('That document is no longer here');
+      Sheet.close();
+      return Editor.open(rec.kind, rec.id);
+    }
+
+    if (what === 'edit') {
+      const rec = await Storage.get(entry.fileId);
+      /* Editing works even when the file is gone — the entry is still there to
+         be corrected or cleared, and refusing would leave it unfixable. */
+      return this.set(rec || { id: entry.fileId });
+    }
+
+    if (what === 'remove') {
+      const ok = await Dialog.confirm({
+        title: 'Stop tracking this date?',
+        message: 'The reminder goes. The document itself is not touched, and stays exactly where it is.',
+        ok: 'Stop tracking'
+      });
+      if (!ok) return this.menu(id);
+      await Expiry.remove(id);
+      await Workspace.reload();
+      App.refresh();
+      toast('No longer tracked — the document is untouched');
+      return this.open();
+    }
+  }
+};
+
+/* =========================================================
+   Archive Builder (§51)
+
+   Deliberately NOT a Pro feature. Everything else that composes a new document
+   can reasonably be sold; this one is how a person gets their own documents out
+   of the app in a form they can verify, and putting that behind a subscription
+   would be exactly the thing the product promises never to do. It is also the
+   best possible argument for trusting the app with the files in the first place.
+   ========================================================= */
+const ArchiveFlow = {
+  files: [],
+  title: 'Archive',
+  note: '',
+  result: null,
+
+  start(ids, { title = 'Archive' } = {}) {
+    const files = ids.map(id => State.files.find(f => f.id === id)).filter(Boolean);
+    if (!files.length) return toast('Nothing to archive');
+    this.files = files;
+    this.title = title;
+    this.note = '';
+    this.result = null;
+    this.render();
+  },
+
+  render() {
+    const plan = Archive.plan(this.files);
+    const bytes = plan.included.reduce((n, f) => n + (f.size || 0), 0);
+    const n = plan.included.length;
+
+    if (!n) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Nothing to archive</h2>
+        <p class="sheet-sub">${plan.vaultSkipped
+          ? 'Everything selected is in the Vault, and Vault files are never packed into an archive.'
+          : 'Those files are in the trash.'}</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    Sheet.open(`
+      <h2 id="sheet-title">Build an archive</h2>
+      <p class="sheet-sub">${n} document${n === 1 ? '' : 's'} · ${humanSize(bytes)} — a zip you can open
+        anywhere, with a list of what is inside.</p>
+
+      <label class="form-field" style="margin-top:var(--s4)"><span>Name</span>
+        <input id="ar-title" type="text" value="${esc(this.title)}" placeholder="Archive"></label>
+
+      <label class="form-field"><span>Note <span class="muted">— optional</span></span>
+        <textarea id="ar-note" rows="2"
+          placeholder="What this is, and why you kept it">${esc(this.note)}</textarea></label>
+      <p class="tiny">Written into README.txt so it still makes sense years from now.</p>
+
+      <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">The documents</div>
+          <div class="d">Exactly as they are, in their folders. Nothing is compressed or converted.</div>
+        </div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">MANIFEST.csv</div>
+          <div class="d">Name, size, type, dates and tags for every document.</div>
+        </div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">CHECKSUMS.txt</div>
+          <div class="d">${Archive.available()
+            ? 'A SHA-256 for each one, so you can prove later that nothing changed.'
+            : 'Not available on this device — checksums need https or localhost, and rather than write a weaker hash under the SHA-256 name, none is written.'}</div>
+        </div></div>
+      </div>
+
+      ${plan.vaultSkipped ? `<p class="tiny" style="margin-top:var(--s3)">
+        ${plan.vaultSkipped} Vault file${plan.vaultSkipped === 1 ? '' : 's'} left out — Vault files are
+        stored encrypted and are only ever exported from the Vault itself.</p>` : ''}
+      ${plan.trashedSkipped ? `<p class="tiny" style="margin-top:var(--s3)">
+        ${plan.trashedSkipped} file${plan.trashedSkipped === 1 ? '' : 's'} in the trash left out.</p>` : ''}
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="ar-build">${icon('i-files')} Build the archive</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Cancel</button>
+      </div>`);
+  },
+
+  async build() {
+    this.title = ($('#ar-title')?.value || '').trim() || 'Archive';
+    this.note = $('#ar-note')?.value || '';
+
+    Sheet.open(`
+      <h2 id="sheet-title">Building ${esc(this.title)}</h2>
+      <p class="sheet-sub" id="ar-status">Reading your documents…</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i id="ar-bar" style="width:6%"></i></div>`);
+
+    try {
+      this.result = await Archive.build(this.files, {
+        title: this.title,
+        note: this.note,
+        folderName: id => State.folderById(id)?.name || ''
+      }, ({ stage, index, total, name }) => {
+        const bar = $('#ar-bar'), status = $('#ar-status');
+        const pct = total ? Math.round(((index + 1) / total) * 100) : 50;
+        if (bar) bar.style.width = `${Math.max(6, pct)}%`;
+        if (status) status.textContent = `${stage} ${index + 1} of ${total}${name ? ` — ${name}` : ''}`;
+      });
+    } catch (err) {
+      console.error('Archive failed', err);
+      return Sheet.open(`
+        <h2 id="sheet-title">Could not build the archive</h2>
+        <p class="sheet-sub">${esc(err.message || 'Something went wrong.')}</p>
+        <p class="tiny">Nothing was changed.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    this.done();
+  },
+
+  done() {
+    const r = this.result;
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(r.name)}</h2>
+      <p class="sheet-sub">${r.count} document${r.count === 1 ? '' : 's'} · ${humanSize(r.blob.size)}</p>
+
+      <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">README.txt</div><div class="d">What this is and how to check it</div></div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">MANIFEST.csv</div><div class="d">${r.count} row${r.count === 1 ? '' : 's'}</div></div></div>
+        ${r.complete ? `<div class="opt-row"><div style="flex:1">
+          <div class="t">CHECKSUMS.txt</div><div class="d">SHA-256 for all ${r.hashed}</div></div></div>` : ''}
+      </div>
+
+      ${r.unreadable.length ? `<p class="tiny" style="margin-top:var(--s4)">
+        Could not be read, and named in the README rather than left out quietly:
+        ${esc(r.unreadable.join(', '))}.</p>` : ''}
+
+      ${r.complete ? `<p class="tiny" style="margin-top:var(--s4)">
+        To check it later, unpack the zip and run <code>sha256sum -c CHECKSUMS.txt</code>
+        (on a Mac, <code>shasum -a 256 -c CHECKSUMS.txt</code>).</p>` : ''}
+
+      <p class="tiny" style="margin-top:var(--s4)">The files are stored rather than compressed, so the
+        archive is about the size of its contents. Every document you chose is untouched.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="ar-download">${icon('i-import')} Download</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Done</button>
+      </div>`);
+  },
+
+  download() {
+    if (!this.result) return;
+    // A zip is not a document Fylunor opens, so it leaves the app rather than
+    // being filed as something the app cannot read back — the same call the
+    // Bundle Builder makes for its zip output.
+    downloadBlob(this.result.blob, this.result.name);
+    toast('Downloaded');
+  }
+};
+
+/* =========================================================
    Privacy Share
    ========================================================= */
 const PrivacyFlow = {
@@ -2552,13 +4109,7 @@ const PrivacyFlow = {
 
   async share() {
     if (!this.result) return;
-    const file = new File([this.result.blob], this.result.name, { type: 'application/pdf' });
-    if (!Share.canShare(file)) {
-      downloadBlob(this.result.blob, this.result.name);
-      return toast('Sharing is not available here — downloaded instead');
-    }
-    try { await navigator.share({ files: [file], title: this.result.name }); }
-    catch (err) { if (err?.name !== 'AbortError') downloadBlob(this.result.blob, this.result.name); }
+    return Share.send(this.result.blob, this.result.name);
   }
 };
 
@@ -3031,11 +4582,18 @@ const BrandFlow = {
 const ProFlow = {
   async settings() {
     const rows = Object.entries(PRO_FEATURES);
+    // So the date and the cancel button are right even after cancelling elsewhere.
+    if (PURCHASED_SOURCES.includes(Billing.source())) await Promise.race([Billing.refresh({ quiet: true }).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
     const pro = State.isPro;
+    /* The server decides what may be offered. Asked every time this screen
+       opens rather than cached across runs, because a launch offer is exactly
+       the kind of thing that ends between one visit and the next. */
+    const offers = pro ? { trialDays: 0, promo: null } : await Billing.offers();
 
     Sheet.open(`
       <h2 id="sheet-title">${pro ? 'Fylunor Pro' : 'Fylunor Free'}</h2>
       <p class="sheet-sub">${esc(Billing.describe())}</p>
+      ${Billing.canCancel ? '<button class="btn btn-ghost" style="margin-top:var(--s4)" data-act="pro-cancel">Cancel Pro</button>' : ''}
       <p class="tiny" style="margin-top:var(--s2)">${pro
         ? 'Everything below is switched on. Here is where each part lives.'
         : 'Everything below works — the Pro column is what changes if you upgrade.'}</p>
@@ -3046,19 +4604,54 @@ const ProFlow = {
             <span class="glyph">${icon(pro ? 'i-check' : 'i-sparkle')}</span>
             <span class="rec-body">
               <span class="t">${esc(f.label)}</span>
-              <span class="d">${esc(f.where)}</span>
-              <span class="d" style="color:${pro ? 'var(--accent)' : 'var(--text-3)'}">
-                ${pro ? esc(f.pro) : `Free: ${esc(f.free)} · Pro: ${esc(f.pro)}`}</span>
+              ${f.where ? `<span class="d">${esc(f.where)}</span>` : ''}
+              ${/* A feature added without comparison copy used to render the
+                    word "undefined" three times to the user. Absent copy is now
+                    absent, not a bug on display. */
+                (f.free || f.pro) ? `
+                <span class="d" style="color:${pro ? 'var(--accent)' : 'var(--text-3)'}">
+                  ${pro ? esc(f.pro || '') : `Free: ${esc(f.free || '—')} · Pro: ${esc(f.pro || 'Included')}`}</span>` : ''}
             </span>
           </div>`).join('')}
       </div>
 
+      ${pro || !Billing.webStore ? '' : `
+        <div class="pricing-grid">
+          ${offers.promo ? `
+            <button class="glass pricing-card is-best" data-act="buy" data-plan="promo">
+              <span class="pc-badge">Launch price</span>
+              <span class="pc-period">Annual</span>
+              <span class="pc-price">${rupees(offers.promo.amount)}<span class="pc-per">/year</span></span>
+              <span class="pc-note">Normally ${PRICING.yearly.label}${
+                offers.promo.endsAt ? ` &middot; until ${esc(offers.promo.endsAt)}` : ''}</span>
+              <span class="pc-save">Save ${promoSaving(offers.promo.amount)}%</span>
+            </button>
+          ` : `
+            <button class="glass pricing-card is-best" data-act="buy" data-plan="yearly">
+              <span class="pc-badge">Best value</span>
+              <span class="pc-period">Annual</span>
+              <span class="pc-price">${PRICING.yearly.label}<span class="pc-per">/year</span></span>
+              <span class="pc-note">${PRICING_YEARLY_PER_MONTH_LABEL} a month, billed yearly</span>
+              <span class="pc-save">Save ${PRICING_SAVING}%</span>
+            </button>
+          `}
+          <button class="glass pricing-card" data-act="buy" data-plan="monthly">
+            <span class="pc-period">Monthly</span>
+            <span class="pc-price">${PRICING.monthly.label}<span class="pc-per">/month</span></span>
+            <span class="pc-note">Cancel any time</span>
+          </button>
+        </div>
+
+        ${offers.trialDays ? `
+          <p class="tiny" style="margin-top:var(--s3);text-align:center">
+            Free for the first ${offers.trialDays} days. Your card is authorised when you
+            start, and the first charge is on ${esc(Billing.firstChargeOn(offers.trialDays))} —
+            cancel before then and nothing is taken.</p>` : ''}`}
+
       <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
         <button class="btn btn-ghost" data-act="pro-expiry">What happens if Pro ends</button>
-        ${pro ? '' : (Billing.webStore ? `
-          <button class="btn btn-primary" data-act="buy" data-plan="monthly">Subscribe monthly</button>
-          <button class="btn btn-ghost" data-act="buy" data-plan="yearly">Subscribe yearly</button>`
-          : '<button class="btn btn-primary" data-act="upgrade">Compare and turn Pro on</button>')}
+        ${pro || Billing.webStore ? ''
+          : '<button class="btn btn-primary" data-act="upgrade">Compare and turn Pro on</button>'}
         ${pro && Billing.isTesting()
           ? '<button class="btn btn-quiet" data-act="toggle-plan">Switch back to Free</button>' : ''}
         <button class="btn btn-quiet" data-act="close-sheet">Close</button>
@@ -3068,9 +4661,10 @@ const ProFlow = {
         ${pro
           ? (Billing.isTesting()
               ? 'This switch is local to this device. Nothing has been charged.'
-              : 'Manage or cancel this subscription wherever you bought it.')
+              : Billing.source() === 'play' ? 'Cancel it in Google Play, under Payments and subscriptions.'
+                : 'Pro follows your account, so it works on every device you sign in on.')
           : (Billing.webStore
-              ? 'The price is shown before you pay. A subscription follows your Google account, not this browser.'
+              ? 'The price is shown before you pay. A subscription follows your account, so it works on every device you sign in on.'
               : 'Payment is not available here yet. The switch is local to this device.')}
       </p>`);
   },
@@ -3082,18 +4676,27 @@ const ProFlow = {
    */
   async buy(plan) {
     try {
+      /* Read before the purchase, so the wording afterwards matches the deal
+         that was actually taken rather than whatever the server says once the
+         offer has moved on. */
+      const { trialDays } = await Billing.offers();
+
       const r = await Billing.purchaseWeb(plan);
       App.refresh();
       if (r.confirmed) {
         Sheet.open(`
-          <h2 id="sheet-title">Fylunor Pro is on</h2>
-          <p class="sheet-sub">Thank you. Everything is unlocked on any device you sign in to.</p>
+          <h2 id="sheet-title">${trialDays ? 'Your trial has started' : 'Fylunor Pro is on'}</h2>
+          <p class="sheet-sub">${trialDays
+            ? `Everything is unlocked now. Nothing has been charged — the first payment is on
+               ${esc(Billing.firstChargeOn(trialDays))}, and cancelling before then costs nothing.`
+            : 'Thank you. Everything is unlocked on any device you sign in to.'}</p>
           <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
       } else {
         /* The payment worked; only the confirmation is late. Saying "failed"
-           here would be the worst thing this screen could do. */
+           here would be the worst thing this screen could do. During a trial it
+           is not a payment at all, so it is not called one. */
         Sheet.open(`
-          <h2 id="sheet-title">Payment received</h2>
+          <h2 id="sheet-title">${trialDays ? 'Trial started' : 'Payment received'}</h2>
           <p class="sheet-sub">${esc(r.message)}</p>
           <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
             <button class="btn btn-ghost" data-act="pro-recheck">Check again</button>
@@ -3412,7 +5015,7 @@ const CleanupFlow = {
   async start(rec) {
     if (!State.can('cleanup')) return Sheets.upgrade('cleanup');
     this.rec = rec;
-    this.opts = { deskew: true, autoCrop: true, whiten: true, grayscale: false };
+    this.opts = { corners: true, deskew: true, autoCrop: true, whiten: true, grayscale: false, punchHoles: true };
 
     Sheet.open(`
       <h2 id="sheet-title">Clean up</h2>
@@ -3433,10 +5036,49 @@ const CleanupFlow = {
     try {
       const canvas = await Cleanup.toCanvas(this.pages[0]);
       this.report = Cleanup.analyse(canvas);
+      /* Two extra findings, both measured on the same downscaled copy the rest
+         of the analysis uses. Neither acts on its own: holes are only filled
+         if the switch is on, and a spread is never split without being asked. */
+      const small = Cleanup.downscale(Cleanup.gray(canvas), Cleanup.ESTIMATE_WIDTH);
+      this.report.holes = Cleanup.findPunchHoles(small).length;
+      this.report.gutter = Cleanup.findGutter(small);
+      this.report.smallWidth = small.w;
     } catch (err) {
       return this.fail(err.message || 'Could not read that image.');
     }
     this.render();
+  },
+
+  /* §22. Cuts a photographed spread into two pages and saves both, leaving the
+     original alone — a split that overwrote the spread would be unrecoverable
+     if the fold was found in the wrong place. */
+  async split() {
+    const g = this.report?.gutter;
+    if (!g) return toast('No fold was found on this page');
+
+    const canvas = await Cleanup.toCanvas(this.pages[0]);
+    const halves = Cleanup.splitAt(canvas, g.x / this.report.smallWidth);
+    const base = (this.rec.name || 'Scan').replace(/\.[^.]+$/, '');
+    const made = [];
+
+    for (const [i, half] of halves.entries()) {
+      const blob = await canvasBlob(half, 'image/jpeg', 0.9);
+      const rec = await Storage.save({
+        name: `${base} — page ${i + 1}`, kind: 'image', bucket: 'recent',
+        folderId: this.rec.folderId ?? null
+      }, blob);
+      made.push(rec.name);
+    }
+
+    await Workspace.reload();
+    App.refresh();
+    Sheet.open(`
+      <h2 id="sheet-title">Split into two pages</h2>
+      <p class="sheet-sub">${made.map(esc).join(' · ')}</p>
+      <p class="tiny" style="margin-top:var(--s4)">The fold was found ${Math.round(g.confidence * 100)}% darker
+        than the paper around it. The original spread is untouched — if the cut is in the wrong
+        place, delete these two and keep it.</p>
+      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
   },
 
   async sourcePages(rec) {
@@ -3481,6 +5123,28 @@ const CleanupFlow = {
                   : 'Straight already'}</div></div>
             <span class="chip" data-tone="${tilted ? 'info' : 'ok'}">${tilted ? `${Math.abs(r.skew.degrees).toFixed(1)}°` : 'OK'}</span>
           </div>
+          ${r.holes ? `
+          <div class="opt-row">
+            <div style="flex:1"><div class="t">Punch holes</div>
+              <div class="d">${r.holes} found in the margin, filled with the paper around them</div></div>
+            <span class="chip" data-tone="info">${r.holes}</span>
+          </div>` : ''}
+          ${r.gutter ? `
+          <div class="opt-row">
+            <div style="flex:1"><div class="t">Two pages in one</div>
+              <div class="d">A book spread — there is a shadowed fold down the middle</div></div>
+            <button class="btn btn-quiet btn-sm" data-act="cu-split">Split</button>
+          </div>` : ''}
+          <div class="opt-row">
+            <div style="flex:1"><div class="t">Corners</div>
+              <div class="d">${r.skewedCorners
+                ? `Shot from an angle — the page is ${r.quad.offSquare.toFixed(1)}° out of square`
+                : r.quad
+                  ? 'Square on — nothing to flatten'
+                  : 'The page outline could not be found, so it is left as it is'}</div></div>
+            <span class="chip" data-tone="${r.skewedCorners ? 'info' : 'ok'}">${
+              r.skewedCorners ? `${r.quad.offSquare.toFixed(1)}°` : 'OK'}</span>
+          </div>
           <div class="opt-row">
             <div style="flex:1"><div class="t">Border</div>
               <div class="d">${r.croppable ? 'There is something around the page to trim' : 'The page fills the frame'}</div></div>
@@ -3503,8 +5167,13 @@ const CleanupFlow = {
       <div class="section" style="margin-top:var(--s4)">
         <div class="section-head"><h2 style="font-size:var(--fs-h3)">What to do</h2></div>
         <div class="card" style="padding:var(--s3) var(--s4)">
+          ${row('corners', 'Square the corners', r.skewedCorners
+            ? 'Flatten the page back to a rectangle, as if it had been scanned'
+            : 'Nothing to flatten on this page', o.corners)}
           ${row('deskew', 'Straighten', tilted ? `Rotate it back ${Math.abs(r.skew.degrees).toFixed(1)}°` : 'Nothing to correct on this page', o.deskew)}
-          ${row('autoCrop', 'Trim the edges', 'Cut away whatever is around the page', o.autoCrop)}
+          ${row('autoCrop', 'Trim the edges', r.skewedCorners
+            ? 'Not needed when the corners are squared — that trims it already'
+            : 'Cut away whatever is around the page', o.autoCrop)}
           ${row('whiten', 'Even out the light', 'Make the paper white without losing faint ink', o.whiten)}
           ${row('grayscale', 'Remove colour', 'Smaller, and what most upload forms want', o.grayscale)}
         </div>
@@ -3840,7 +5509,7 @@ const PrintFlow = {
         <div class="opt-row">
           <div style="flex:1"><div class="t">Paper${lock}</div></div>
           <div class="seg">
-            ${Object.entries(PAPER_SIZES).map(([id, p]) => `<button class="${o.paper === id ? 'on' : ''}" data-act="pr-paper" data-v="${id}">${p.label}</button>`).join('')}
+            ${Object.entries(PAPER_SIZES).filter(([, p]) => !p.own).map(([id, p]) => `<button class="${o.paper === id ? 'on' : ''}" data-act="pr-paper" data-v="${id}">${p.label}</button>`).join('')}
           </div>
         </div>
         <div class="opt-row">
@@ -3988,7 +5657,7 @@ const WorkflowFlow = {
       title: 'What does it start from?',
       message: 'Steps are offered based on the kind of file, so a workflow that cannot run cannot be built.',
       options: kinds.map(k => ({
-        value: k, label: `${KIND_LABEL[k] || k} files`, icon: 'i-doc',
+        value: k, label: kindName(k), kind: k,
         detail: `${State.files.filter(f => f.kind === k).length} in your workspace`
       }))
     });
@@ -4483,16 +6152,14 @@ const CleanerFlow = {
       ${s.byKind.length ? `
       <div class="section" style="margin-top:var(--s5)">
         <div class="section-head"><h2 style="font-size:var(--fs-h3)">By type</h2></div>
-        <div class="card" style="padding:var(--s3) var(--s4)">
-          ${s.byKind.map(k => row(esc(k.label), `${k.count} file${k.count === 1 ? '' : 's'}`, k.bytes)).join('')}
-        </div>
+        ${Sheets.kindBars(State.files)}
       </div>` : ''}
 
       ${s.largest.length ? `
       <div class="section" style="margin-top:var(--s5)">
         <div class="section-head"><h2 style="font-size:var(--fs-h3)">Biggest files</h2></div>
         ${s.largest.map(f => `
-          <div class="rec" style="cursor:default">
+          <div class="rec" data-id="${f.id}" style="cursor:default">
             <span class="glyph">${icon('i-doc')}</span>
             <span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${humanSize(f.size)}</span></span>
           </div>`).join('')}
@@ -4562,7 +6229,7 @@ const BackupFlow = {
   async settings() {
     const caps = Backup.caps();
     const p = Backup.prefs;
-    const [health, cond] = await Promise.all([Backup.health(), Backup.conditions()]);
+    const [health, cond, own, waits] = await Promise.all([Backup.health(), Backup.conditions(), Saved.all(), Saved.waiting()]);
     const folders = State.folders;
 
     const every = [[15, '15 min'], [60, 'Hourly'], [360, '6 hours'], [1440, 'Daily']];
@@ -4617,6 +6284,11 @@ const BackupFlow = {
             <div style="flex:1"><div class="t">${health.synced} of ${health.eligible} backed up</div>
               <div class="d">${health.waiting} waiting${health.failed ? ` · ${health.failed} failed` : ''}${health.excluded ? ` · ${health.excluded} excluded` : ''}</div></div>
             <button class="btn btn-ghost btn-sm" data-act="backup-now">Run now</button>
+          </div>
+          <div class="opt-row">
+            <div style="flex:1"><div class="t">Templates and quick text</div>
+              <div class="d">${!p.saved ? 'Kept on this device only' : !own.length ? 'None saved yet. They will go along when there are' : `${esc(Saved.says(own))}, ${!State.isSignedIn ? 'on this device only until you sign in' : waits ? 'waiting' : 'backed up'}`}</div></div>
+            <button class="switch ${p.saved ? 'on' : ''}" data-act="bk-toggle" data-k="saved" role="switch" aria-checked="${p.saved}" aria-label="Back up templates and quick text"><i></i></button>
           </div>
           ${health.failed ? `
           <div class="opt-row">
@@ -4712,16 +6384,16 @@ const BackupFlow = {
   },
 
   renderPlan() {
-    const p = this.plan;
-    const nothing = !p.fresh.length && !p.conflicts.length;
+    const p = this.plan, own = [...p.saved.fresh, ...p.saved.newer.map(n => n.far)];
+    const nothing = !p.fresh.length && !p.conflicts.length && !own.length;
 
     Sheet.open(`
       <h2 id="sheet-title">${nothing ? 'Everything matches' : 'Differences found'}</h2>
-      <p class="sheet-sub">${p.remoteCount} file${p.remoteCount === 1 ? '' : 's'} in Drive ·
-        ${p.fresh.length} not on this device · ${p.conflicts.length} newer in Drive</p>
+      <p class="sheet-sub">${!p.remoteCount ? 'There are no files in Drive yet' : `${p.remoteCount} file${p.remoteCount === 1 ? '' : 's'} in Drive ·
+        ${p.fresh.length} not on this device · ${p.conflicts.length} newer in Drive`}</p>
 
       ${nothing ? `<p class="tiny" style="margin-top:var(--s4)">
-        Every file in Drive is already here, and none of them has changed since it was uploaded.</p>` : ''}
+        ${p.remoteCount ? 'Every file in Drive is already here, and none of them has changed since it was uploaded.' : 'There is nothing in Drive that is not here.'}</p>` : ''}
 
       ${p.fresh.length ? `
         <div class="section" style="margin-top:var(--s4)">
@@ -4734,6 +6406,19 @@ const BackupFlow = {
             </div>`).join('')}
           ${p.fresh.length > 5 ? `<p class="tiny" style="margin-top:var(--s2)">…and ${p.fresh.length - 5} more</p>` : ''}
           <button class="btn btn-primary" style="margin-top:var(--s3)" data-act="bk-pull">Download ${p.fresh.length}</button>
+        </div>` : ''}
+
+      ${own.length ? `
+        <div class="section" style="margin-top:var(--s5)">
+          <div class="section-head"><h2 style="font-size:var(--fs-h3)">Templates and quick text</h2></div>
+          ${own.slice(0, 5).map(t => `
+            <div class="rec" style="cursor:default">
+              <span class="glyph">${icon(t.kind === 'sheet' ? 'i-sheet' : 'i-doc')}</span>
+              <span class="rec-body"><span class="t">${esc(t.name)}</span>
+                <span class="d">${esc(Saved.KINDS[t.kind])} · ${esc(relativeTime(t.updatedAt))}${p.saved.newer.some(n => n.far === t) ? ' · newer than the one here' : ''}</span></span>
+            </div>`).join('')}
+          ${own.length > 5 ? `<p class="tiny" style="margin-top:var(--s2)">…and ${own.length - 5} more</p>` : ''}
+          <button class="btn btn-primary" style="margin-top:var(--s3)" data-act="bk-saved">Bring back ${own.length === 1 ? 'this one' : `these ${own.length}`}</button>
         </div>` : ''}
 
       ${p.conflicts.length ? `
@@ -4755,6 +6440,13 @@ const BackupFlow = {
         </div>` : ''}
 
       <button class="btn btn-quiet" style="margin-top:var(--s5)" data-act="bk-back">Back</button>`);
+  },
+
+  async bringSaved() {
+    const own = [...this.plan.saved.fresh, ...this.plan.saved.newer.map(n => n.far)];
+    try { await Saved.apply(this.plan.saved); toast(`Brought back ${Saved.says(own)}`); this.plan.saved.fresh = []; this.plan.saved.newer = []; }
+    catch (err) { toast('Could not bring them back: ' + (err.message || 'unknown error')); }
+    this.renderPlan();
   },
 
   async pull() {
@@ -4781,7 +6473,7 @@ const BackupFlow = {
     if (!c) return;
     try {
       if (choice === 'take') {
-        await Backup.takeRemote(c);
+        await Backup.takeRemote(c, this.plan.saved.files);
         toast(`Took the Drive copy — yours is in ${c.local.name}'s history`);
       } else {
         await Backup.keepLocal(c);
@@ -4923,9 +6615,16 @@ const VersionsFlow = {
   /**
    * What changed between a version and the file as it stands.
    *
-   * Text-backed kinds get a real line-level comparison. Everything else gets
-   * size and an identical/different verdict from the hash — claiming to diff a
-   * PDF's pages when all we can do is compare bytes would be a lie.
+   * Three honest answers, one per kind. Documents get a real line diff in
+   * document order; spreadsheets get changed CELLS with their references,
+   * because a changed row tells someone which row and leaves them to find the
+   * number themselves; everything else gets the facts that are knowable and a
+   * plain statement that its contents were not compared.
+   *
+   * Comparing a PDF byte for byte is easy and useless — re-saving an untouched
+   * document changes thousands of bytes as timestamps and object order move,
+   * and a wall of red for a file nobody edited teaches people to ignore the
+   * feature.
    */
   async compare(versionId) {
     const v = await Versions.get(versionId);
@@ -4935,42 +6634,75 @@ const VersionsFlow = {
     ]);
     if (!oldBlob || !nowBlob) return toast('Nothing to compare');
 
-    const textual = ['doc', 'sheet'].includes(this.rec.kind);
+    const r = await Diff.compare(this.rec.kind, oldBlob, nowBlob);
     let body;
 
-    if (textual) {
-      const strip = s => s.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|h[1-6]|li|tr)>/gi, '\n')
-                          .replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
-      const lines = s => strip(s).split('\n').map(l => l.trim()).filter(Boolean);
-      const a = lines(await oldBlob.text());
-      const b = lines(await nowBlob.text());
-      const setA = new Map(), setB = new Map();
-      for (const l of a) setA.set(l, (setA.get(l) || 0) + 1);
-      for (const l of b) setB.set(l, (setB.get(l) || 0) + 1);
-      const removed = a.filter(l => { const n = setB.get(l) || 0; if (n) { setB.set(l, n - 1); return false; } return true; });
-      for (const l of b) setB.set(l, (setB.get(l) || 0));
-      const added = b.filter(l => { const n = setA.get(l) || 0; if (n) { setA.set(l, n - 1); return false; } return true; });
+    if (r.identical === true) {
+      body = '<p class="tiny" style="margin-top:var(--s4)">Identical to the file as it stands now.</p>';
 
-      body = (!added.length && !removed.length)
-        ? '<p class="tiny" style="margin-top:var(--s4)">The text is identical.</p>'
-        : `
-          <p class="tiny" style="margin-top:var(--s4)">${added.length} line${added.length === 1 ? '' : 's'} added ·
-             ${removed.length} removed</p>
-          <div class="section" style="margin-top:var(--s3)">
-            ${removed.slice(0, 6).map(l => `<div class="tiny" style="color:var(--danger)">− ${esc(l.slice(0, 90))}</div>`).join('')}
-            ${added.slice(0, 6).map(l => `<div class="tiny" style="color:var(--accent)">+ ${esc(l.slice(0, 90))}</div>`).join('')}
-            ${added.length + removed.length > 12 ? `<p class="tiny muted" style="margin-top:var(--s2)">…and ${added.length + removed.length - 12} more changes</p>` : ''}
-          </div>`;
+    } else if (r.mode === 'text') {
+      /* Shown in document order with a line of context either side, so a
+         change can be recognised rather than merely counted. */
+      const marks = [];
+      r.parts.forEach((p, i) => { if (p.type !== 'same' && p.text) marks.push(i); });
+      const keep = new Set();
+      for (const i of marks) for (let k = i - 1; k <= i + 1; k++) keep.add(k);
+
+      const rows = [];
+      let last = -2, shown = 0;
+      for (let i = 0; i < r.parts.length && shown < 40; i++) {
+        if (!keep.has(i)) continue;
+        if (i > last + 1 && rows.length) rows.push('<div class="tiny muted">…</div>');
+        const p = r.parts[i];
+        if (!p.text) { last = i; continue; }
+        const colour = p.type === 'add' ? 'var(--accent)' : p.type === 'remove' ? 'var(--danger)' : 'var(--text-3)';
+        const sign = p.type === 'add' ? '+' : p.type === 'remove' ? '−' : ' ';
+        rows.push(`<div class="tiny" style="color:${colour}">${sign} ${esc(p.text.slice(0, 90))}</div>`);
+        last = i; shown++;
+      }
+
+      body = `
+        <p class="tiny" style="margin-top:var(--s4)">${r.added} line${r.added === 1 ? '' : 's'} added ·
+           ${r.removed} removed</p>
+        <div class="section" style="margin-top:var(--s3)">${rows.join('')}</div>
+        ${marks.length > shown ? `<p class="tiny muted" style="margin-top:var(--s2)">and ${marks.length - shown} more</p>` : ''}`;
+
+    } else if (r.mode === 'cells') {
+      const cells = r.changes.filter(c => c.type === 'cell');
+      const rowsAdded = r.changes.filter(c => c.type === 'row-added').length;
+      const rowsGone = r.changes.filter(c => c.type === 'row-removed').length;
+
+      body = `
+        <p class="tiny" style="margin-top:var(--s4)">${cells.length} cell${cells.length === 1 ? '' : 's'} changed${
+          rowsAdded ? ` · ${rowsAdded} row${rowsAdded === 1 ? '' : 's'} added` : ''}${
+          rowsGone ? ` · ${rowsGone} row${rowsGone === 1 ? '' : 's'} removed` : ''}</p>
+        <div class="section" style="margin-top:var(--s3)">
+          ${cells.slice(0, 12).map(c => `
+            <div class="tiny"><b>${esc(Diff.ref(c.row, c.col))}</b>
+              <span style="color:var(--danger)">${esc(String(c.before || '(empty)').slice(0, 30))}</span>
+              → <span style="color:var(--accent)">${esc(String(c.after || '(empty)').slice(0, 30))}</span></div>`).join('')}
+        </div>
+        ${cells.length > 12 ? `<p class="tiny muted" style="margin-top:var(--s2)">and ${cells.length - 12} more</p>` : ''}
+        <p class="tiny muted" style="margin-top:var(--s3)">Rows are matched by position, so inserting a
+          row shifts everything under it.</p>`;
+
+    } else if (r.mode === 'large') {
+      body = `<p class="tiny" style="margin-top:var(--s4)">This document is too long to compare line by
+        line here. It had ${r.before} lines then and has ${r.after} now.</p>`;
+
     } else {
-      const nowHash = await digestHex(await nowBlob.arrayBuffer());
-      const same = nowHash === v.hash;
-      const delta = nowBlob.size - v.size;
-      body = `<p class="tiny" style="margin-top:var(--s4)">
-        ${same ? 'Byte-for-byte identical to the file as it stands now.'
-               : `The contents differ. ${humanSize(v.size)} then, ${humanSize(nowBlob.size)} now — ${delta === 0 ? 'the same size' : `${delta > 0 ? 'up' : 'down'} ${humanSize(Math.abs(delta))}`}.`}
-        </p>
-        <p class="tiny muted" style="margin-top:var(--s3)">
-        A ${esc(KIND_LABEL[this.rec.kind] || this.rec.kind)} file can only be compared byte-for-byte here — open both to see the difference.</p>`;
+      const delta = r.sizeAfter - r.sizeBefore;
+      const pages = (r.pagesBefore != null && r.pagesAfter != null)
+        ? `${r.pagesBefore} page${r.pagesBefore === 1 ? '' : 's'} then, ${r.pagesAfter} now. `
+        : '';
+      body = `
+        <p class="tiny" style="margin-top:var(--s4)">The two are different files. ${esc(pages)}${
+          humanSize(r.sizeBefore)} then, ${humanSize(r.sizeAfter)} now — ${
+          delta === 0 ? 'the same size' : `${delta > 0 ? 'up' : 'down'} ${humanSize(Math.abs(delta))}`}.</p>
+        <p class="tiny muted" style="margin-top:var(--s3)">Their contents were not compared. A
+          ${esc(KIND_LABEL[this.rec.kind] || this.rec.kind)} changes throughout when it is re-saved even
+          if nothing was edited, so a comparison of the bytes would say everything changed and mean
+          nothing. Open both to see the difference.</p>`;
     }
 
     Sheet.open(`
@@ -5094,7 +6826,7 @@ const BatchFlow = {
       <div class="section" style="margin-top:var(--s4)">
         ${available.map(a => `
           <button class="rec" data-act="batch-pick" data-id="${a.id}">
-            <span class="glyph">${icon('i-tools')}</span>
+            ${Face.html(Face.STEPS[a.id] || 'i-tools')}
             <span class="rec-body"><span class="t">${esc(a.label)}</span><span class="d">${esc(a.detail)}</span></span>
             <span class="go">${icon('i-chev')}</span>
           </button>`).join('')}
@@ -5240,5 +6972,583 @@ const BatchFlow = {
   carryOn() {
     const done = new Set(this.summary.results.map(r => r.id));
     this.run(this.todo.filter(f => !done.has(f.id)));
+  }
+};
+
+
+/* =========================================================
+   Reading aloud and voice typing (§56)
+
+   Offered only where the device can actually do them. Voice typing states
+   plainly that speech leaves the device — it is the one thing in Fylunor that
+   does, and someone dictating a medical letter deserves to know that before
+   they start rather than afterwards.
+   ========================================================= */
+const SpeechFlow = {
+  rec: null,
+  parts: [],
+  ocr: false,
+
+  /** The words worth reading from a file, or a reason there are none. */
+  async textFor(rec) {
+    if (rec.kind === 'sheet') return { error: 'sheet' };
+
+    if (['pdf', 'scan', 'image'].includes(rec.kind)) {
+      const pages = rec.props?.ocrPages;
+      if (!pages?.length && rec.kind === 'pdf') return this.fromPdf(rec);
+      if (!pages?.length) return { error: 'notext' };
+      return { text: pages.map(pg => pg.text || '').join('\n'), ocr: true };
+    }
+
+    const blob = await Storage.blob(rec.id);
+    if (!blob) return { error: 'That file could not be opened.' };
+    if (rec.kind === 'deck') return { text: this.fromDeck(await PptxOut.words(blob)), deck: true };
+    const raw = await blob.text();
+
+    if (rec.kind === 'doc') return { text: DocHtml.text(raw) };
+    if (rec.kind === 'text') return { text: raw };
+
+    /* The four own-format editors store JSON. Read raw, that recites braces and
+       field names, so each goes through its own parser — the same one the
+       editor uses, so a shape change cannot leave this reading stale fields. */
+    if (rec.kind === 'form')    return { text: this.fromForm(parseForm(raw)) };
+    if (rec.kind === 'invoice') return { text: this.fromInvoice(parseInvoice(raw)) };
+    if (rec.kind === 'resume')  return { text: this.fromResume(parseResume(raw)) };
+
+    return { error: 'That kind of file has no text to read.' };
+  },
+
+  /** Most PDFs hold their words. Only one made of pictures needs Extract. */
+  async fromPdf(rec) {
+    const bytes = new Uint8Array(await Storage.bytes(rec.id));
+    if (PdfSec.isEncrypted(bytes)) return { error: 'This PDF is locked. Take its password off first, then it can be read.' };
+    DocEdit.busy('Finding the words', rec.name);
+    try {
+      const got = await DocFromPdf.read(bytes);
+      return got.scanned ? { error: 'notext' } : { text: DocHtml.text(got.content) };
+    } catch (err) { console.warn(err); return { error: 'That PDF could not be read. It may be damaged.' }; }
+  },
+
+  fromDeck(slides) {
+    /* Speaker notes are deliberately left out — they are written to be read by
+       the presenter, not spoken, and mixing them into the slide text would
+       make a rehearsal recite both halves as one. The sheet says so. */
+    return slides.map((sl, i) => {
+      const body = sl.body.map(l => l.trim()).filter(Boolean).join('. ');
+      return `Slide ${i + 1}. ${[sl.title, body].filter(Boolean).join('. ')}`;
+    }).join('\n');
+  },
+
+  fromForm(d) {
+    if (!d.fields.length) return '';
+    return FormKit.live(d, d.answers).map(f => !FormKit.asks(f) ? `${f.label}.`
+      : `${f.label || 'Question'}. ${FormKit.words(d, f, d.answers) || 'not answered'}.`).join('\n');
+  },
+
+  fromInvoice(inv) {
+    const t = invoiceTotals(inv);
+    const items = inv.items
+      .filter(i => i.description || Number(i.qty) || Number(i.rate))
+      .map(i => `${i.description || 'Item'}, ${i.qty} at ${i.rate}`);
+    return [
+      `${Bill.title(inv)} ${inv.number}.`,
+      inv.to?.name ? `To ${inv.to.name}.` : '',
+      inv.issued ? `Issued ${inv.issued}.` : '',
+      inv.due ? `Due ${inv.due}.` : '',
+      ...items.map(l => l + '.'),
+      `Total ${inv.currency} ${t.total.toFixed(2)}.`,
+      inv.notes || '', inv.payment || ''
+    ].filter(Boolean).join('\n');
+  },
+
+  fromResume(cv) {
+    return Cv.plain(cv);
+  },
+
+  async readAloud(rec) {
+    if (!Speech.canRead) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Not available on this device</h2>
+        <p class="sheet-sub">This browser has no voice to read text with.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    const got = await this.textFor(rec);
+
+    if (got.error === 'notext') {
+      return Sheet.open(`
+        <h2 id="sheet-title">This has not been read yet</h2>
+        <p class="sheet-sub">${esc(rec.name)} is a picture of text, not text.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Run Extract on it first. Fylunor can then read
+          out what it recognised.</p>
+        <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+          <button class="btn btn-primary" data-act="file-do" data-do="ocr" data-id="${rec.id}">Extract text</button>
+          <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+        </div>`);
+    }
+    if (got.error === 'sheet') {
+      return Sheet.open(`
+        <h2 id="sheet-title">Spreadsheets are not read aloud</h2>
+        <p class="sheet-sub">${esc(rec.name)} is a grid.</p>
+        <p class="tiny" style="margin-top:var(--s4)">Read row by row, a spreadsheet becomes a stream of
+          numbers with nothing to hold them together — you would lose your place by the third row.
+          It is left out rather than done badly.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+    if (got.error) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Nothing to read</h2>
+        <p class="sheet-sub">${esc(got.error)}</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    const parts = Speech.sentences(got.text);
+    if (!parts.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Nothing to read</h2>
+        <p class="sheet-sub">${esc(rec.name)} has no text in it yet.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    const voices = await this.voicesFor(parts);
+    if (!voices) return;
+    this.rec = rec;
+    this.parts = parts;
+    this.voices = voices;
+    this.at = 0;
+    this.ocr = Boolean(got.ocr);
+    this.deck = Boolean(got.deck);
+    this.render(0, 'ready');
+  },
+
+  /**
+   * The languages that can be read here, or nothing when the reading is off.
+   * Someone is told before it starts, not left listening to gaps.
+   */
+  async voicesFor(parts) {
+    let r;
+    try { r = await Speech.ready(parts); } catch { toast('The voice on this device did not answer. Try again'); return null; }
+    if (r.missing.length) {
+      const names = r.missing.map(l => Speech.nameOf(l)), list = word => names.length > 1 ? `${names.slice(0, -1).join(', ')} ${word} ${names[names.length - 1]}` : names[0];
+      const pick = await Dialog.choose({
+        title: `No ${list('or')} voice yet`,
+        message: Speech.phone ? 'Your phone can add one. In voice settings, tap the gear beside the engine, then Install voice data, and pick the language. Then come back here.' : 'This device has no voice of its own for it. One can be added in the settings of the device.',
+        options: [
+          ...(Speech.phone ? [{ value: 'add', label: 'Open voice settings', detail: 'Part of your phone, not of Fylunor', icon: 'i-speaker' }] : []),
+          ...(r.have.length ? [{ value: 'rest', label: 'Read the rest', detail: `${list('and')} ${names.length > 1 ? 'are' : 'is'} passed over`, icon: 'i-down' }] : [])
+        ]
+      });
+      if (pick === 'add') { if (!await Speech.settings()) toast('Open your phone settings and search for text to speech'); return null; }
+      if (pick !== 'rest') return null;
+    }
+    if (r.silent) toast('Your media volume is off. Turn it up to hear this');
+    return r;
+  },
+
+  render(index, state) {
+    const total = this.parts.length;
+    const pct = state === 'ready' ? 0 : Math.round(((index + 1) / total) * 100);
+    const line = state === 'ready' ? 'Ready when you are.'
+      : state === 'paused' ? 'Paused.'
+      : state === 'done' ? 'Finished.'
+      : this.parts[index] || '';
+
+    Sheet.open(`
+      <h2 id="sheet-title">Read aloud</h2>
+      <p class="sheet-sub">${esc(this.rec.name)} · ${total} sentence${total === 1 ? '' : 's'}</p>
+
+      <div class="ocr-bar" style="margin-top:var(--s4)"><i style="width:${Math.max(pct, 2)}%"></i></div>
+      <p class="tiny" id="sp-now" style="margin-top:var(--s3);min-height:3.4em">${esc(line.slice(0, 220))}</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${state === 'reading'
+          ? `<button class="btn btn-ghost" data-act="sp-pause">Pause</button>`
+          : `<button class="btn btn-primary" data-act="sp-play">${
+              state === 'paused' ? 'Continue' : state === 'done' ? 'Read it again' : 'Start reading'}</button>`}
+        <button class="btn btn-quiet" data-act="sp-stop">${state === 'ready' || state === 'done' ? 'Close' : 'Stop'}</button>
+      </div>
+
+      ${this.ocr ? `<p class="tiny muted" style="margin-top:var(--s4)">This is the text that was
+        recognised from the picture. Recognition makes mistakes, so what you hear may not match the
+        page exactly.</p>` : ''}
+      ${this.deck ? `<p class="tiny muted" style="margin-top:var(--s4)">Slide titles and body text.
+        Speaker notes are not read out.</p>` : ''}
+      <p class="tiny muted" style="margin-top:var(--s3)">Uses a voice already on this device.
+        Nothing is sent anywhere.</p>`);
+  },
+
+  async play() {
+    const from = this.at;
+    this.render(from, 'reading');
+    const result = await Speech.read(this.parts.slice(from), {
+      have: this.voices?.have, main: this.voices?.main,
+      /* Re-rendering the sheet per sentence is wasteful but correct, and at one
+         render every few seconds it is not worth a partial update. */
+      onProgress: p => {
+        this.at = from + p.index;
+        // Swiped away or closed some other way: that means stop, not open it again.
+        if (!Sheet.isOpen || !$('#sp-now')) return Speech.stop();
+        this.render(this.at, 'reading');
+      }
+    });
+    if (result.paused) { if (Sheet.isOpen && $('#sp-now')) this.render(this.at, 'paused'); return; }
+    if (result.stopped) return;               // stopped by hand — the sheet has gone
+    if (result.error) {
+      /* A voice that dies mid-document used to just fall silent, which reads as
+         the app having finished. Say what happened instead. */
+      return Sheet.open(`
+        <h2 id="sheet-title">The voice stopped</h2>
+        <p class="sheet-sub">${esc(this.rec.name)}</p>
+        <p class="tiny" style="margin-top:var(--s4)">This device's voice stopped part-way through
+          (${esc(String(result.error))}). Nothing in your document has changed.</p>
+        <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+          <button class="btn btn-primary" data-act="sp-play">Try again</button>
+          <button class="btn btn-quiet" data-act="sp-stop">Close</button>
+        </div>`);
+    }
+    this.at = 0;
+    if (Sheet.isOpen && $('#sp-now')) this.render(this.parts.length - 1, 'done');
+  },
+
+  /* Not every voice can stop inside a sentence, so it goes on from the start of this one. */
+  pause() {
+    Speech.stop();
+    this.render(this.at, 'paused');
+  },
+
+  stop() {
+    Speech.stop();
+    Sheet.close();
+  },
+
+  /* ---------- voice typing ---------- */
+
+  /**
+   * Dictate into a field.
+   *
+   * The warning comes BEFORE the microphone opens, once, and is remembered.
+   * Afterwards is too late for it to be a choice.
+   */
+  async dictateInto(target, { label = 'this field' } = {}) {
+    if (!Speech.canDictate) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Voice typing is not available here</h2>
+        <p class="sheet-sub">${Speech.inWebView
+          ? 'The Fylunor app cannot do speech recognition.'
+          : 'This browser does not offer speech recognition.'}</p>
+        <p class="tiny" style="margin-top:var(--s4)">${Speech.inWebView
+          ? 'Android’s built-in browser engine, which the app is built on, has no speech service behind it. Open Fylunor in Chrome on the same phone and voice typing works there. Typing works everywhere.'
+          : 'Chrome has it; Firefox and Safari largely do not. Typing works everywhere.'}</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    if (!State.data.prefs.dictationAccepted) {
+      const ok = await Dialog.confirm({
+        title: 'Voice typing sends your speech away',
+        message: 'Your documents stay on this device. Dictation does not: what you say is sent to '
+               + 'your browser maker to be turned into text. Nothing else in Fylunor leaves the device.',
+        ok: 'I understand'
+      });
+      if (!ok) return;
+      State.setPref('dictationAccepted', true);
+    }
+
+    let committed = '';
+
+    /* Two kinds of target, two ways to write.
+     *
+     * A plain field is rewritten whole from what has been heard so far, so a
+     * revised phrase replaces the old one cleanly.
+     *
+     * A contenteditable document is different: the text has to land at the
+     * caret, and opening the sheet has already moved focus away from it. The
+     * caret position is therefore captured BEFORE the sheet opens and restored
+     * for each insertion — without that, every dictated phrase lands at the
+     * start of the document.
+     */
+    const editable = target.isContentEditable;
+    const startText = editable ? '' : (target.value || '');
+
+    const sel = window.getSelection();
+    let range = editable && sel.rangeCount && target.contains(sel.anchorNode)
+      ? sel.getRangeAt(0).cloneRange() : null;
+
+    const write = phrase => {
+      if (!editable) {
+        target.value = startText + (startText && committed ? ' ' : '') + committed;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      target.focus();
+      if (range) { sel.removeAllRanges(); sel.addRange(range); }
+      else { /* no caret was set — append at the end rather than refuse */
+        const end = document.createRange();
+        end.selectNodeContents(target); end.collapse(false);
+        sel.removeAllRanges(); sel.addRange(end);
+      }
+      /* Whether a space is needed depends on what is in front of the caret, not
+         on whether this is the first phrase: dictating into the middle of a
+         sentence needs one, dictating into an empty paragraph must not start
+         with one.
+         A space is added whenever anything precedes the caret, rather than only
+         when that text ends in a non-space. Trailing whitespace at the end of a
+         block is present in the DOM but not rendered, and the browser drops it
+         when text is inserted after it — testing for it produced "Dear Sirthank
+         you". Runs of spaces collapse in HTML, so the redundant case is
+         invisible; only a newline is left alone, for the code block, where
+         whitespace is kept as written. */
+      const upto = document.createRange();
+      upto.selectNodeContents(target);
+      try { upto.setEnd(sel.getRangeAt(0).endContainer, sel.getRangeAt(0).endOffset); } catch { /* caret gone */ }
+      const preceding = upto.toString();
+      const needsSpace = preceding.length > 0 && !/\n$/.test(preceding);
+      if (Editor.active?.el === target) Editor.active.note?.();      // tracked, when changes are
+      document.execCommand('insertText', false, (needsSpace ? ' ' : '') + phrase);
+      /* Carry the caret forward so the next phrase follows this one. */
+      range = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    Sheet.open(`
+      <h2 id="sheet-title">Listening</h2>
+      <p class="sheet-sub">Speak, and it appears in ${esc(label)}.</p>
+      <p class="tiny" id="sp-heard" style="margin-top:var(--s4);min-height:3.4em">…</p>
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="sp-listen-stop">Stop listening</button>
+      </div>
+      <p class="tiny muted" style="margin-top:var(--s4)">Your speech is being sent away to be
+        recognised.</p>`);
+
+    try {
+      Speech.dictate({
+        onText: ({ text, final }) => {
+          const heard = $('#sp-heard');
+          if (final) {
+            const phrase = text.trim();
+            if (!phrase) return;
+            committed += (committed ? ' ' : '') + phrase;
+            write(phrase);
+            if (heard) heard.textContent = committed.slice(-220);
+          } else if (heard) {
+            /* Interim words are shown but NOT written into the field: the engine
+               revises them, and text that appears and then rewrites itself under
+               someone's hands is worse than text that arrives a moment late. */
+            heard.textContent = `${committed} ${text}`.trim().slice(-220);
+          }
+        },
+        onEnd: ({ error }) => {
+          Sheet.close();
+          if (error) toast(`Voice typing stopped: ${error}`);
+          else if (committed) toast('Added what was heard');
+        }
+      });
+    } catch (err) {
+      Sheet.close();
+      toast(err.message || 'Could not start voice typing');
+    }
+  },
+
+  stopListening() {
+    Speech.stopDictation();
+    Sheet.close();
+  },
+
+  /** The search row's microphone. */
+  voiceSearch() {
+    const input = $('#search-input');
+    if (!input) return toast('Open search first');
+    return this.dictateInto(input, { label: 'the search box' });
+  }
+};
+
+
+/* =========================================================
+   Comparing two files (§55)
+
+   §49 compares a file with its own past; this compares two files a person
+   chose. Every screen says what was compared and, more importantly, what was
+   not.
+   ========================================================= */
+const CompareFlow = {
+  first: null,
+
+  /** Step one: pick the other file. */
+  start(rec) {
+    if (!Compare.can(rec)) {
+      return Sheet.open(`
+        <h2 id="sheet-title">This cannot be compared</h2>
+        <p class="sheet-sub">${esc(rec.name)}</p>
+        <p class="tiny" style="margin-top:var(--s4)">Documents, spreadsheets and PDFs can be
+          compared. An image has nothing to compare but its pixels, and two photographs of the same
+          page differ in every one of them.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    this.first = rec;
+    /* Only the same kind is offered. A PDF against a document differs
+       everywhere the two programs laid the words out differently, which is a
+       comparison nobody can act on. */
+    const others = State.files.filter(f => f.id !== rec.id && f.kind === rec.kind && !f.vault);
+
+    if (!others.length) {
+      return Sheet.open(`
+        <h2 id="sheet-title">Nothing to compare it with</h2>
+        <p class="sheet-sub">${esc(rec.name)} is the only ${esc(KIND_LABEL[rec.kind] || rec.kind)} here.</p>
+        <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Close</button>`);
+    }
+
+    Sheet.open(`
+      <h2 id="sheet-title">Compare with</h2>
+      <p class="sheet-sub">${esc(rec.name)} against another ${esc(KIND_LABEL[rec.kind] || rec.kind)}.</p>
+      <div class="section" style="margin-top:var(--s4);max-height:52vh;overflow:auto">
+        ${others.slice(0, 60).map(f => `
+          <button class="rec" data-act="cmp-with" data-id="${f.id}">
+            <span class="glyph">${icon('i-compare')}</span>
+            <span class="rec-body"><span class="t">${esc(f.name)}</span>
+              <span class="d">${esc(f.edited)}${f.size ? ` \u00b7 ${humanSize(f.size)}` : ''}</span></span>
+          </button>`).join('')}
+      </div>`);
+  },
+
+  async with(id) {
+    const other = await Storage.get(id);
+    if (!other || !this.first) return toast('File not found');
+
+    Sheet.open(`
+      <h2 id="sheet-title">Comparing…</h2>
+      <p class="sheet-sub">${esc(this.first.name)} and ${esc(other.name)}</p>
+      <div class="ocr-bar" style="margin-top:var(--s5)"><i style="width:40%"></i></div>`);
+
+    let r;
+    try { r = await Compare.run(this.first, other); }
+    catch (err) { return toast(err?.message || 'They could not be compared'); }
+
+    this.render(r, this.first, other);
+  },
+
+  render(r, a, b) {
+    const head = `
+      <h2 id="sheet-title">Compared</h2>
+      <p class="sheet-sub">${esc(a.name)} \u2192 ${esc(b.name)}</p>`;
+    const close = `
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`;
+
+    if (r.mode === 'mismatch') {
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)">These are different kinds of file, so there is
+          nothing meaningful to line up. The same words laid out by two different programs differ
+          in almost every line.</p>${close}`);
+    }
+
+    if (r.mode === 'error') {
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)">${esc(r.why)}</p>${close}`);
+    }
+
+    if (r.mode === 'notext') {
+      /* The branch that matters most: without it, two scans would both extract
+         to nothing and be reported identical. */
+      const which = { both: 'Neither of these PDFs has', first: `${a.name} has no`,
+                      second: `${b.name} has no` }[r.which];
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)"><b>${esc(which)}${
+          r.which === 'both' ? ' a text layer' : ' text layer'}.</b> They are pictures of pages, so
+          there are no words to compare. They were <b>not</b> found to be the same — nothing was
+          compared at all.</p>
+        <p class="tiny muted" style="margin-top:var(--s3)">Run Extract on ${
+          r.which === 'both' ? 'both' : 'it'} first, then compare.</p>
+        <p class="tiny muted" style="margin-top:var(--s3)">${r.pagesA} page${r.pagesA === 1 ? '' : 's'}
+          and ${r.pagesB}.</p>${close}`);
+    }
+
+    if (r.identical) {
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)">${
+          r.mode === 'pdf' ? 'Their text is identical, page for page.' : 'These two are identical.'}</p>
+        ${r.mode === 'pdf' ? `<p class="tiny muted" style="margin-top:var(--s3)">Only the text was
+          compared. A moved picture, a different font or a changed colour would not show here.</p>` : ''}
+        ${close}`);
+    }
+
+    if (r.mode === 'large') {
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)">These are too long to compare line by line here.
+          One has ${r.before} lines, the other ${r.after}.</p>${close}`);
+    }
+
+    if (r.mode === 'cells') {
+      const cells = r.changes.filter(c => c.type === 'cell');
+      const added = r.changes.filter(c => c.type === 'row-added').length;
+      const gone = r.changes.filter(c => c.type === 'row-removed').length;
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)">${cells.length} cell${cells.length === 1 ? ' differs' : 's differ'}${
+          added ? ` \u00b7 ${added} row${added === 1 ? '' : 's'} added` : ''}${
+          gone ? ` \u00b7 ${gone} row${gone === 1 ? '' : 's'} removed` : ''}</p>
+        <div class="section" style="margin-top:var(--s3)">
+          ${cells.slice(0, 14).map(c => `
+            <div class="tiny"><b>${esc(Diff.ref(c.row, c.col))}</b>
+              <span style="color:var(--danger)">${esc(String(c.before || '(empty)').slice(0, 28))}</span>
+              \u2192 <span style="color:var(--accent)">${esc(String(c.after || '(empty)').slice(0, 28))}</span></div>`).join('')}
+        </div>
+        ${cells.length > 14 ? `<p class="tiny muted" style="margin-top:var(--s2)">and ${cells.length - 14} more</p>` : ''}
+        <p class="tiny muted" style="margin-top:var(--s3)">Rows are matched by position, so an
+          inserted row shifts everything under it.</p>${close}`);
+    }
+
+    if (r.mode === 'text') {
+      return Sheet.open(`${head}
+        <p class="tiny" style="margin-top:var(--s4)">${r.added} line${r.added === 1 ? '' : 's'} in the
+          second that are not in the first \u00b7 ${r.removed} the other way</p>
+        <div class="section" style="margin-top:var(--s3)">${this.lines(r.parts, 40)}</div>${close}`);
+    }
+
+    /* PDFs, page by page. */
+    const changed = r.pages.filter(p => p.type !== 'same');
+    return Sheet.open(`${head}
+      <p class="tiny" style="margin-top:var(--s4)">${changed.length} of ${r.pages.length}
+        page${r.pages.length === 1 ? '' : 's'} differ${
+        r.pagesA !== r.pagesB ? ` \u00b7 ${r.pagesA} page${r.pagesA === 1 ? '' : 's'} against ${r.pagesB}` : ''}</p>
+      <div style="margin-top:var(--s3);max-height:46vh;overflow:auto">
+        ${changed.slice(0, 8).map(p => `
+          <div class="section" style="margin-bottom:var(--s3)">
+            <div class="tiny" style="font-weight:640">Page ${p.page}${
+              p.type === 'added' ? ' \u2014 only in the second' :
+              p.type === 'removed' ? ' \u2014 only in the first' :
+              p.type === 'large' ? ' \u2014 too long to compare here' :
+              ` \u2014 ${p.added} added, ${p.removed} removed`}</div>
+            ${p.parts ? this.lines(p.parts, 8) : ''}
+          </div>`).join('')}
+      </div>
+      ${changed.length > 8 ? `<p class="tiny muted">and ${changed.length - 8} more page${
+        changed.length - 8 === 1 ? '' : 's'}</p>` : ''}
+      <p class="tiny muted" style="margin-top:var(--s3)"><b>Only the text was compared.</b> A moved
+        picture, a different font, a changed colour or a shifted layout would not show here.</p>
+      ${close}`);
+  },
+
+  /** Changed lines in order, with a line of context either side. */
+  lines(parts, limit) {
+    const keep = new Set();
+    parts.forEach((p, i) => {
+      if (p.type === 'same' || !p.text) return;
+      for (let k = i - 1; k <= i + 1; k++) keep.add(k);
+    });
+
+    const rows = [];
+    let last = -2, shown = 0;
+    for (let i = 0; i < parts.length && shown < limit; i++) {
+      if (!keep.has(i)) continue;
+      if (i > last + 1 && rows.length) rows.push('<div class="tiny muted">…</div>');
+      const p = parts[i];
+      last = i;
+      if (!p.text) continue;
+      const colour = p.type === 'add' ? 'var(--accent)' : p.type === 'remove' ? 'var(--danger)' : 'var(--text-3)';
+      const sign = p.type === 'add' ? '+' : p.type === 'remove' ? '\u2212' : '\u00a0';
+      rows.push(`<div class="tiny" style="color:${colour}">${sign} ${esc(p.text.slice(0, 88))}</div>`);
+      shown++;
+    }
+    return rows.join('');
   }
 };

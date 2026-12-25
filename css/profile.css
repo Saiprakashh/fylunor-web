@@ -1,0 +1,116 @@
+/* =========================================================
+   PROFILE
+   Who is using it, what is safe, the places files go, then the settings. The
+   tiles are the Tools screen's and the colours are Home's.
+   ========================================================= */
+#profile-body, .pf-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); align-content: start; }
+#profile-body { margin-top: var(--s5); }
+.pf-h { font-size: var(--fs-h2); font-weight: 660; letter-spacing: var(--tracking-h); margin-bottom: var(--s3); }
+
+/* ---------- Who ---------- */
+.pf-id {
+  position: relative; overflow: hidden; padding: var(--s4); border-radius: var(--r-card-hero);
+  border: 1px solid var(--tile-line); background: var(--tile-hero); box-shadow: var(--shadow-2);
+}
+.pf-id::before { content: ''; position: absolute; right: -60px; top: -80px; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(closest-side, var(--art-pool), transparent); opacity: .55; pointer-events: none; }
+.pf-id > * { position: relative; }
+.pf-who { display: flex; align-items: center; gap: var(--s4); }
+.pf-who .avatar { flex: none; width: 52px; height: 52px; font-size: 21px; box-shadow: 0 0 0 2px #E3B65B, 0 6px 16px rgba(1, 20, 18, .3); }
+.pf-name { font-family: var(--font-brand); font-size: 1.125rem; font-weight: 700; letter-spacing: var(--tracking-h); line-height: 1.2; overflow-wrap: anywhere; }
+.pf-mail { margin-top: 1px; font-size: var(--fs-sm); line-height: 1.4; color: var(--text); opacity: .86; overflow-wrap: anywhere; }
+.pf-id .btn-google { width: 100%; margin-top: var(--s4); }
+.pf-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s4); border-top: 1px solid var(--tile-line); padding-top: var(--s2); }
+.pf-facts button { min-height: var(--tap-min); padding: 4px; color: var(--text); text-align: center; border-radius: var(--r-card-sm); }
+.pf-facts button + button { border-left: 1px solid var(--tile-line); border-radius: 0; }
+.pf-facts b { display: block; font-family: var(--font-brand); font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.pf-facts span { font-size: var(--fs-xs); opacity: .86; }
+
+/* ---------- Backup ---------- */
+.pf-safe { border-radius: var(--r-card-lg); border: 1px solid var(--tile-line); background: var(--tile); box-shadow: var(--shadow-1); padding: var(--s3) var(--s4) var(--s4); }
+.pf-safe .pic-words { padding-block: var(--s1); }
+.pf-safe .tl-art { flex: none; width: 68px; max-width: none; }
+.pf-top { display: flex; align-items: center; gap: var(--s4); }
+.pf-do { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s3); }
+.pf-do .btn { min-width: 0; padding-inline: var(--s2); }
+.pf-do .btn-primary { grid-column: 1 / -1; }
+
+/* ---------- Places ---------- */
+.pf-places .tl-pics { margin-top: 0; }
+.pf-places .is-third .tl-words { justify-content: flex-start; }
+.pf-places .is-third .tl-say { font-size: var(--fs-xs); line-height: 1.35; }
+/* In the corner, so a tile with it is as tall as one without. */
+.pf-pro { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 2px 7px; border-radius: var(--r-pill); font-size: .625rem; font-weight: 750; letter-spacing: .04em; color: #4A3205; background: linear-gradient(145deg, #F8DE9A, #DDAA45); }
+.pf-list + .pf-list, .tl-pics + .pf-list { margin-top: var(--s3); }
+
+/* ---------- Rows: the whole row is the button ---------- */
+.pf-list { border-radius: var(--r-card-lg); border: 1px solid var(--tile-line); background: var(--surface); overflow: hidden; }
+.pf-row { position: relative; display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 52px; padding: 7px var(--s4); color: var(--text); text-align: left; }
+.pf-row + .pf-row::before { content: ''; position: absolute; top: 0; right: 0; left: calc(var(--s4) + 34px + var(--s3)); height: 1px; background: var(--line); }
+button.pf-row { transition: background var(--t-fast); }
+button.pf-row:active { background: var(--surface-2); }
+@media (hover: hover) { button.pf-row:hover { background: var(--surface-2); } }
+button.pf-row:focus-visible { outline-offset: -3px; }
+.pf-row .b-icon { flex: none; width: 34px; height: 34px; }
+.pf-row .b-icon svg { width: 18px; height: 18px; }
+.pf-row > .tl-art { flex: none; width: 34px; }
+.pf-words { flex: 1; min-width: 0; }
+.pf-t { display: block; font-size: var(--fs-sm); font-weight: 680; line-height: 1.3; }
+.pf-d { display: block; margin-top: 1px; font-size: var(--fs-xs); line-height: 1.4; color: var(--text-2); }
+.pf-row > svg { flex: none; width: 18px; height: 18px; color: var(--text-3); }
+.pf-row .switch { display: block; }
+.pf-row.is-wrap { flex-wrap: wrap; }
+.pf-note { padding: 0 var(--s2); margin-top: var(--s3); font-size: var(--fs-xs); line-height: 1.5; color: var(--text-2); }
+.pf-bar { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.pf-bar i { display: block; height: 100%; border-radius: 3px; background: var(--brand-grad); }
+
+/* ---------- A choice you can see before you make it ---------- */
+.pf-pick { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s3); margin-bottom: var(--s3); }
+.pf-pick button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: var(--s2) 6px;
+  border-radius: var(--r-card-md); border: 2px solid var(--tile-line); background: var(--surface); color: var(--text);
+  font-size: var(--fs-sm); font-weight: 680; transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast);
+}
+.pf-pick button:active { transform: scale(.98); }
+.pf-pick button.on { border-color: var(--accent); }
+/* On the corner, clear of the letters at every size. */
+.pf-tick { position: absolute; top: -8px; right: -6px; box-shadow: 0 0 0 3px var(--bg); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.pf-tick svg { width: 13px; height: 13px; }
+.pf-pick button:not(.on) .pf-tick { display: none; }
+
+/* The app, drawn small, in the colours that theme really has. */
+.pf-mini { --g: #04302E; --c: #12504A; --l: #A8C9C2; --a: #55E2C1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 72px; padding: 8px 7px 6px; border-radius: 10px; background: var(--g); box-shadow: 0 0 0 1px rgba(128, 242, 214, .28), 0 6px 14px rgba(1, 20, 18, .22); }
+.pf-mini.is-light { --g: #EFFAF6; --c: #FFFFFF; --l: #3D5F5A; --a: #0B6157; box-shadow: 0 0 0 1px rgba(11, 97, 87, .22), 0 6px 14px rgba(1, 20, 18, .14); }
+.pf-mini i { height: 14px; border-radius: 4px; background: var(--c); }
+.pf-mini.is-light i { box-shadow: 0 0 0 1px rgba(11, 97, 87, .14); }
+.pf-mini i:nth-child(1), .pf-mini i:nth-child(2) { grid-column: 1 / -1; height: 5px; width: 62%; border-radius: 3px; background: var(--l); box-shadow: none; }
+.pf-mini i:nth-child(2) { width: 38%; height: 4px; opacity: .55; margin-top: -2px; }
+.pf-mini i:last-child { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--c) 42%, var(--a) 42% 58%, var(--c) 58%); }
+.pf-aa { display: grid; place-items: center; height: 26px; font-family: var(--font-brand); font-weight: 680; line-height: 1; }
+
+/* ---------- Terms and privacy ---------- */
+.legal { margin: var(--s5) 0 0; padding: 0; list-style: none; counter-reset: part; display: grid; gap: var(--s5); }
+.legal h3 { font-size: var(--fs-body); font-weight: var(--w-section); letter-spacing: 0; }
+.legal h3::before { counter-increment: part; content: counter(part) '. '; color: var(--accent); }
+.legal p { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.6; color: var(--text-2); overflow-wrap: break-word; }
+
+/* ---------- Plan ---------- */
+.pf-plan { display: flex; align-items: center; gap: var(--s4); width: 100%; padding: var(--s3) var(--s4); border-radius: var(--r-card-lg); border: 1px solid #C99A3D; background: var(--tile-hero); color: var(--text); text-align: left; box-shadow: var(--shadow-1); margin-bottom: var(--s3); transition: transform var(--t-fast) var(--ease-out); }
+.pf-plan:active { transform: scale(.98); }
+.pf-gem { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #4A3205; background: linear-gradient(145deg, #F8DE9A, #DDAA45 60%, #B98426); box-shadow: 0 5px 12px rgba(1, 20, 18, .28); }
+.pf-gem svg { width: 20px; height: 20px; }
+.pf-plan .pic-sub { color: var(--text); opacity: .88; }
+.pf-end { margin-top: var(--s5); text-align: center; font-size: var(--fs-xs); color: var(--text-2); }
+
+@media (min-width: 900px) {
+  #profile-body { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@media (max-width: 440px) {
+  :root[data-text="larger"] .pf-places .is-third .tl-name { font-size: min(var(--fs-sm), 3.9vw); }
+  :root[data-text="larger"] .pf-safe .tl-art { width: 60px; }
+  :root:is([data-text="large"], [data-text="larger"]) .pf-row .seg { width: 100%; }
+  :root:is([data-text="large"], [data-text="larger"]) .pf-row .seg button { flex: 1; }
+}
+@media (max-width: 380px) {
+  .pf-row .seg { width: 100%; }
+  .pf-row .seg button { flex: 1; }
+}

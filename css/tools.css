@@ -1,0 +1,127 @@
+/* =========================================================
+   TOOLS
+   Pictures for what people come for, rows for the rest. The colours, the pool of
+   light and the tile are Home's (css/home.css), so the two screens are one app.
+   ========================================================= */
+
+/* ---------- The strip that goes to a group ---------- */
+.tl-jump {
+  position: sticky; top: env(safe-area-inset-top); z-index: 6;
+  display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none;
+  margin: var(--s4) calc(var(--s5) * -1) 0; padding: var(--s2) var(--s5);
+}
+.tl-jump::-webkit-scrollbar { display: none; }
+/* Held at the top it needs a ground of its own, up behind the clock too. */
+.tl-under { position: sticky; top: 0; z-index: 5; height: 0; pointer-events: none; }
+.tl-under::before {
+  content: ''; position: absolute; inset: 0 calc(var(--s5) * -1) auto; height: calc(env(safe-area-inset-top) + var(--tap-min) + 14px);
+  background: var(--bg); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity var(--t-fast);
+}
+.is-stuck .tl-under::before { opacity: 1; }
+.tl-chip {
+  flex: none; min-height: var(--tap-min); padding: 0 var(--s4); border-radius: var(--r-pill);
+  border: 1px solid var(--tile-line); background: var(--surface); color: var(--text-2);
+  font-size: var(--fs-sm); font-weight: 600; white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.tl-chip.on { background: var(--brand-grad); border-color: transparent; color: var(--on-accent); }
+
+/* ---------- A group ---------- */
+.tl-group { padding-top: var(--s6); scroll-margin-top: calc(env(safe-area-inset-top) + var(--tap-min) + 2px); }
+.tl-head { display: flex; align-items: center; gap: var(--s3); }
+.tl-head h2 { font-size: var(--fs-h2); font-weight: 660; letter-spacing: var(--tracking-h); }
+.tl-sub { margin-top: 2px; font-size: var(--fs-sm); color: var(--text-2); }
+
+/* ---------- Pictures ---------- */
+.tl-pics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+.tl-pic {
+  position: relative; grid-column: span 2; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; padding: var(--s2) 4px var(--s3);
+  border-radius: var(--r-card-lg); border: 1px solid var(--tile-line); background: var(--tile); box-shadow: var(--shadow-1);
+  color: var(--text); text-align: center;
+  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast);
+}
+.tl-pic:active { transform: scale(.97); }
+.tl-pic:active .tl-art img { transform: translateY(-3px); }
+@media (hover: hover) { .tl-pic:hover, .tl-row:hover { border-color: var(--accent-line); } }
+.tl-art { position: relative; display: block; width: 100%; max-width: 58px; aspect-ratio: 1; }
+.tl-art::before { content: ''; position: absolute; inset: -8%; background: radial-gradient(closest-side, var(--art-pool), transparent); }
+/* The floor it stands on. Thirty blurred shadows cost a phone more than thirty of these. */
+.tl-art::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -5%; height: 13%; background: radial-gradient(closest-side, rgba(1, 20, 18, .42), transparent); }
+:root[data-theme="light"] .tl-art::after { background: radial-gradient(closest-side, rgba(9, 47, 45, .24), transparent); }
+.tl-art img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform var(--t-med) var(--ease-out); }
+.tl-words { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; max-width: 100%; margin-top: 6px; }
+.tl-name { font-size: var(--fs-sm); font-weight: 680; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
+.tl-say { font-size: var(--fs-sm); line-height: 1.4; color: var(--text-2); margin-top: 3px; }
+
+/* Picture beside the words: half the height of a picture above them. */
+.tl-pic.is-half { grid-column: span 3; flex-direction: row; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s3); text-align: left; }
+.tl-pic.is-half .tl-art { flex: none; width: 54px; }
+.tl-pic.is-half .tl-words { margin: 0; }
+.tl-pic.is-half .tl-name { font-family: var(--font-brand); font-size: min(.875rem, 3.4vw); font-weight: var(--w-section); letter-spacing: var(--tracking-h); }
+
+.tl-pic.is-wide { grid-column: 1 / -1; flex-direction: row-reverse; gap: var(--s4); text-align: left; padding: var(--s2) var(--s4) var(--s2) var(--s4); background: var(--tile-hero); }
+.tl-pic.is-wide .tl-art { flex: none; width: 68px; max-width: none; }
+.tl-pic.is-wide .tl-art.is-long { width: 40%; max-width: 180px; aspect-ratio: 640 / 201; margin-block: var(--s3); }
+.tl-pic.is-wide .tl-words { margin: 0; }
+.tl-pic.is-wide .tl-name { font-family: var(--font-brand); font-size: 1rem; font-weight: 680; letter-spacing: var(--tracking-h); }
+.tl-pic.is-wide .tl-say { color: var(--text); opacity: .86; }
+
+/* A pair: what goes in stands behind, what comes out in front. */
+.is-pair .tl-art .from { position: absolute; left: -4%; top: 0; width: 58%; height: 58%; z-index: 0; }
+.is-pair .tl-art .to { position: absolute; right: -4%; bottom: 0; width: 76%; height: 76%; }
+
+/* ---------- Rows ---------- */
+.tl-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: var(--s2); }
+.tl-row {
+  position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 50px; padding: 5px 5px 5px 7px;
+  border-radius: var(--r-card-md); border: 1px solid var(--tile-line); background: var(--surface); color: var(--text); text-align: left;
+  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast);
+}
+.tl-row:active { transform: scale(.98); }
+.tl-rows > .tl-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Picture or icon, the names line up. */
+.tl-row .tl-art { flex: none; width: 36px; }
+.tl-row .b-icon { width: 32px; height: 32px; margin: 0 2px; }
+.tl-row .b-icon svg { width: 17px; height: 17px; }
+.tl-row .tl-name { min-width: 0; font-weight: 640; }
+
+/* Pinned: a shape as well as a colour. */
+:is(.tl-pic, .tl-row).is-pinned::after { content: ''; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+/* ---------- While a word is being looked for ---------- */
+.is-finding :is(.tl-jump, .tl-under, .tl-sub) { display: none; }
+/* What is found is one even list, each with its picture small. */
+.is-finding .tl-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+.is-finding .tl-pic.tl-pic { grid-column: auto; flex-direction: row; gap: 9px; min-height: 50px; padding: var(--s2) var(--s3) var(--s2) 10px; border-radius: var(--r-card-md); background: var(--tile); text-align: left; }
+.is-finding .tl-pic .tl-art.tl-art { flex: none; width: 36px; margin: 0; }
+.is-finding .tl-pic .tl-words { margin: 0; }
+.is-finding .tl-pic .tl-name.tl-name { font: inherit; font-size: var(--fs-sm); font-weight: 640; line-height: 1.25; letter-spacing: 0; }
+.is-finding .tl-say { display: none; }
+.is-finding .tl-rows { margin-top: var(--s2); }
+.is-finding .tl-head + .tl-sub + .tl-rows { margin-top: var(--s3); }
+.is-finding .tl-rows > .tl-row { grid-column: auto; }
+.tools-none { padding: var(--s6) var(--s4); text-align: center; color: var(--text-2); }
+#tools-full [hidden] { display: none; }
+/* The cross stays while there is a word to clear, not only while the box is being typed in. */
+:is(#tools-find, #tab-files .search input)::-webkit-search-cancel-button { opacity: 1; pointer-events: auto; }
+
+/* The largest text on a narrow phone: a long word is never cut in two. */
+@media (max-width: 440px) {
+  :root[data-text="larger"] :is(.tl-rows, .is-finding .tl-pics) { grid-template-columns: minmax(0, 1fr); }
+  :root[data-text="larger"] #tools-full .tl-pic.is-half { grid-column: 1 / -1; }
+  :root[data-text="larger"] .tl-pic.is-half .tl-name { font-size: .875rem; }
+  :root[data-text="larger"] .tl-pic.is-third .tl-name { font-size: min(var(--fs-sm), 3.9vw); }
+}
+
+/* ---------- Wide screens ---------- */
+@media (min-width: 900px) {
+  .tl-groups { columns: 2; column-gap: var(--s7); }
+  .tl-group { break-inside: avoid; }
+  .tl-art { max-width: 72px; }
+  /* Groups stand side by side here, so no one of them is the one being read. */
+  .tl-chip.on { background: var(--surface); border-color: var(--tile-line); color: var(--text-2); }
+  .tl-under::before { inset-inline: -50vw; }
+}
+@media (min-width: 1500px) { .tl-groups { columns: 3; } }
+@media (prefers-reduced-motion: reduce) { .tl-pic, .tl-row, .tl-art img { transition: none; } }

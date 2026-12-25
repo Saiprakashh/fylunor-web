@@ -14,7 +14,7 @@
  */
 
 const DB_NAME = 'fylunor';
-const DB_VERSION = 11;
+const DB_VERSION = 15;
 
 /* How long a trashed file is kept before it is erased on next launch. */
 const TRASH_DAYS = 30;
@@ -22,16 +22,39 @@ const TRASH_DAYS = 30;
 const Storage = {
   db: null,
 
+  /* Ask the device to treat this app's storage as worth keeping.
+
+     🔴 Without this, an origin's storage is "best effort" and the system is
+     free to evict it to reclaim space — and EVERY document in Fylunor lives in
+     the IndexedDB below. A local-first app that never asks for persistence is
+     one disk-pressure event away from an empty workspace.
+
+     Chrome and the Android WebView do not prompt for this: they decide from
+     their own heuristics and resolve the promise either way. That is why this
+     runs on every launch rather than once — a refusal today can become a grant
+     later as the app is used more, and re-asking costs nothing.
+
+     Returns 'granted' | 'refused' | 'unsupported'. It never throws: a browser
+     that cannot answer must not be able to stop the app booting. */
+  async requestPersistence() {
+    if (!navigator.storage?.persist) return 'unsupported';
+    try {
+      if (await navigator.storage.persisted?.()) return 'granted';
+      return (await navigator.storage.persist()) ? 'granted' : 'refused';
+    } catch {
+      return 'unsupported';
+    }
+  },
+
   open() {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
       req.onupgradeneeded = e => {
         const db = e.target.result;
+        if (!e.oldVersion) Keeper.fresh = true;
         if (!db.objectStoreNames.contains('meta')) {
-          const s = db.createObjectStore('meta', { keyPath: 'id' });
-          s.createIndex('updatedAt', 'updatedAt');
-          s.createIndex('kind', 'kind');
+          db.createObjectStore('meta', { keyPath: 'id' });
         }
         if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs');
         // v2. Records written by v1 have no folderId or deletedAt; the readers
@@ -59,8 +82,7 @@ const Storage = {
         // Nothing existing needs migrating — files simply have no history until
         // the next time they are saved over.
         if (!db.objectStoreNames.contains('versions')) {
-          const s = db.createObjectStore('versions', { keyPath: 'id' });
-          s.createIndex('fileId', 'fileId');
+          db.createObjectStore('versions', { keyPath: 'id' });
         }
         // v6. Brand profiles. The logo rides along as a data URL on the record
         // rather than as its own blob — a loose blob key would be reported as
@@ -79,9 +101,7 @@ const Storage = {
         // version that already holds the old bytes, so this store never grows
         // with file size.
         if (!db.objectStoreNames.contains('activity')) {
-          const a = db.createObjectStore('activity', { keyPath: 'id' });
-          a.createIndex('at', 'at');
-          a.createIndex('fileId', 'fileId');
+          db.createObjectStore('activity', { keyPath: 'id' });
         }
         // v9. Checklists. Items point at files by id and are resolved against
         // storage on every read, so a checklist cannot go on showing a tick for
@@ -101,6 +121,63 @@ const Storage = {
         if (!db.objectStoreNames.contains('rules')) {
           db.createObjectStore('rules', { keyPath: 'id' });
         }
+        // v12. Expiry dates. One record per document, pointing at the file by
+        // id — the date is never written onto the file itself, so removing a
+        // reminder cannot reach the document, and existing files need no
+        // migration: a file with no entry simply has no expiry date.
+        // v13. Signing sequences. Held here rather than on the file record so
+        // the audit survives the document being replaced on every signature —
+        // which it must be, since the second signer has to be signing what the
+        // first one signed.
+        // v14. Watched folders. Holds a FileSystemDirectoryHandle, which is
+        // structured-cloneable and therefore survives a restart — the whole
+        // reason a watched folder can be remembered at all. The permission
+        // does not survive, and is asked for again on a user gesture.
+        if (!db.objectStoreNames.contains('watched')) {
+          db.createObjectStore('watched', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('signings')) {
+          db.createObjectStore('signings', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('expiry')) {
+          db.createObjectStore('expiry', { keyPath: 'id' });
+        }
+
+        /* v15. Drop eight indexes that were declared and never queried.
+         *
+         * Every read in this app is a getAll() filtered in JavaScript — there
+         * is not one `.index(` call anywhere — so IndexedDB was maintaining
+         * eight secondary structures on every write for nothing.
+         *
+         * DELETED HERE RATHER THAN JUST REMOVED FROM THE CREATE CALLS. Taking
+         * them out of createObjectStore alone would only affect new databases,
+         * leaving everyone who already installed the app with a different
+         * schema from everyone who installs it tomorrow. Two schemas in the
+         * wild is a worse problem than the waste, because nothing written
+         * afterwards can rely on either.
+         *
+         * Indexes only, never data. deleteIndex removes the lookup structure;
+         * the records are untouched.
+         *
+         * ⚠️ If an index is ever genuinely needed, it CANNOT be added inside
+         * the `if (!contains(store))` blocks above — those run only when the
+         * store is first created, so every existing user would silently skip
+         * it. It needs its own version block, exactly like this one.
+         */
+        const DROP = {
+          meta: ['updatedAt', 'kind'],
+          versions: ['fileId'],
+          activity: ['at', 'fileId'],
+          signings: ['fileId'],
+          expiry: ['fileId', 'expiresAt']
+        };
+        for (const [store, names] of Object.entries(DROP)) {
+          if (!db.objectStoreNames.contains(store)) continue;
+          const s = e.target.transaction.objectStore(store);
+          for (const n of names) {
+            if (s.indexNames.contains(n)) s.deleteIndex(n);
+          }
+        }
       };
       req.onsuccess = () => {
         this.db = req.result;
@@ -118,12 +195,12 @@ const Storage = {
   async tx(stores, mode, fn) {
     const db = await this.open();
     return new Promise((resolve, reject) => {
-      const t = db.transaction(stores, mode);
+      const t = db.transaction(stores, mode), touched = [];
       let out;
-      t.oncomplete = () => resolve(out);
+      t.oncomplete = () => { Keeper.touch(touched); resolve(out); };
       t.onerror = () => reject(t.error);
       t.onabort = () => reject(t.error);
-      out = fn(...stores.map(s => t.objectStore(s)));
+      out = fn(...stores.map(s => mode === 'readwrite' ? Keeper.watch(t.objectStore(s), s, touched) : t.objectStore(s)));
       if (out instanceof IDBRequest) {
         const r = out;
         r.onsuccess = () => { out = r.result; };
@@ -166,7 +243,13 @@ const Storage = {
       updatedAt: now,
       size: 0,
       backup: meta.backup === 'synced' ? 'pending' : (meta.backup || 'pending'),
-      driveId: meta.driveId || null,
+      /* The link to Drive belongs to the store, not to whoever is saving. An
+         editor writes back the record it opened, and a backup that ran in the
+         meantime would be forgotten and the file sent up a second time. */
+      driveId: meta.vault ? null : previous?.driveId || meta.driveId || null,
+      base: meta.vault ? null : (previous || meta).base || null,      // what this device and Drive last agreed on, see drive.js
+      ...((previous || meta).wasDrive ? { wasDrive: (previous || meta).wasDrive } : {}),              // sealed since: its old copy in Drive, see vault.js
+      metaAt: previous ? (previous.name === (meta.name || 'Untitled') ? previous.metaAt || previous.updatedAt : now) : meta.metaAt || now,
       thumb: meta.thumb || null,             // small data: URL, optional
       props: meta.props || {}                // per-editor extras
     };
@@ -209,6 +292,10 @@ const Storage = {
     const rec = await this.get(id);
     if (!rec) return null;
     const next = { ...rec, ...patch, updatedAt: patch.updatedAt ?? Date.now() };
+    /* Naming, starring, tagging, moving and deleting are not edits, so they
+       have a clock of their own. Without it they could never reach another
+       device: nothing about the file looked any newer. */
+    if (!('metaAt' in patch) && ['name', 'tags', 'favourite', 'folderId', 'deletedAt'].some(k => k in patch && JSON.stringify(patch[k] ?? null) !== JSON.stringify(rec[k] ?? null))) next.metaAt = Date.now();
     await this.tx(['meta'], 'readwrite', m => m.put(next));
 
     /* Every user-visible change to a file arrives here — trash, restore, move,
@@ -225,11 +312,20 @@ const Storage = {
 
   /* Erase a record and every byte belonging to it. Irreversible — the trash
      calls this, ordinary deletion does not. */
-  async remove(id) {
+  /**
+   * @param why what to write in the activity log. The default reads as a
+   *        deliberate erase, because that is what an empty-trash is. The
+   *        retention sweep passes its own reason instead — without it the log
+   *        said "Erased permanently · bytes erased" for a file nobody touched,
+   *        which is the app blaming the person for its own timer.
+   */
+  async remove(id, { why = 'bytes erased' } = {}) {
+    // Erased here before the other devices heard it was deleted: Sync still has to tell them.
+    try { const rec = await this.get(id); const d = rec?.driveId || rec?.wasDrive; if (d) this.gone('syncGone', id, { at: rec.deletedAt || Date.now(), driveId: d, ...(rec.vault ? { quiet: true } : {}) }); } catch { /* never blocks a delete */ }
     if (typeof Activity !== 'undefined') {
       try {
         const rec = await this.get(id);
-        if (rec) await Activity.recordIrreversible('erase', rec, 'bytes erased');
+        if (rec) await Activity.recordIrreversible('erase', rec, why);
       } catch { /* the log must never block a delete */ }
     }
     // The version BLOBS are aux keys and go with the sweep below; the version
@@ -244,6 +340,9 @@ const Storage = {
       aux.forEach(k => b.delete(k));
     });
   },
+
+  /** A short memory of what was removed here, for Sync. */
+  gone(list, id, what) { const g = { ...(State.data[list] || {}), [id]: what }; for (const k of Object.keys(g).slice(0, -500)) delete g[k]; State.set({ [list]: g }); },
 
   /* ---------- trash ----------
      `updatedAt` is left alone on the way in and out: trashing a file is not
@@ -280,11 +379,27 @@ const Storage = {
   },
 
   /** Erase anything that has sat in the trash past TRASH_DAYS. Runs at boot. */
+  /**
+   * Erase what has sat in the trash past the retention window.
+   *
+   * THE ONE PLACE FYLUNOR DESTROYS A FILE WITHOUT BEING ASKED. The person did
+   * confirm the deletion that put it in the trash, and the 30 days are stated
+   * where they delete and again on the trash screen — but the erasure itself
+   * happens on a timer, at startup, with nobody watching. So it returns the
+   * NAMES, not just a count: the caller is expected to say what went, and a
+   * count alone cannot do that. Discarding this is how it went unnoticed.
+   */
   async purgeExpiredTrash() {
     const cutoff = Date.now() - TRASH_DAYS * 24 * 60 * 60 * 1000;
     const stale = (await this.listTrash()).filter(f => f.deletedAt < cutoff);
-    for (const f of stale) await this.remove(f.id);
-    return stale.length;
+    const erased = [];
+    for (const f of stale) {
+      /* Names are taken BEFORE the record goes, or there is nothing left to
+         name it by. */
+      erased.push({ name: f.name, kind: f.kind, deletedAt: f.deletedAt });
+      await this.remove(f.id, { why: `in the trash longer than ${TRASH_DAYS} days` });
+    }
+    return { count: erased.length, files: erased };
   },
 
   /* ---------- duplicate detection ----------
@@ -425,7 +540,7 @@ const Storage = {
 
   TEMPLATABLE: ['doc', 'sheet'],
 
-  async saveTemplate({ id, name, kind, detail, content }) {
+  async saveTemplate({ id, name, kind, detail, content, page }) {
     const now = Date.now();
     /* Saving an EXISTING template must not reset when it was first made —
        renaming a template you saved a year ago should not make it look new. */
@@ -438,6 +553,7 @@ const Storage = {
       content: content !== undefined
         ? (typeof content === 'string' ? content : String(content ?? ''))
         : (prev?.content ?? ''),
+      page: page !== undefined ? page : (prev?.page ?? null),   // paper, border and letterhead
       createdAt: prev?.createdAt ?? now,
       updatedAt: now
     };
@@ -457,8 +573,24 @@ const Storage = {
   },
 
   removeTemplate(id) {
+    Saved.forgot(id);
     return this.tx(['templates'], 'readwrite', t => t.delete(id));
   },
+
+  /* ---------- quick text ----------
+     A few words saved to be used again. They share the templates' store under
+     a kind of their own, as portal requirements do. */
+  async listWords() {
+    const all = await this.tx(['templates'], 'readonly', t => t.getAll());
+    return (all || []).filter(t => t.kind === 'words').sort((a, b) => b.updatedAt - a.updatedAt);
+  },
+  async saveWords({ id, name, content }) {
+    const now = Date.now(), prev = id ? await this.tx(['templates'], 'readonly', t => t.get(id)) : null;
+    const rec = { id: id || 'q_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 6), kind: 'words', name, content, createdAt: prev?.createdAt ?? now, updatedAt: now };
+    await this.tx(['templates'], 'readwrite', t => t.put(rec));
+    return rec;
+  },
+  removeWords(id) { Saved.forgot(id); return this.tx(['templates'], 'readwrite', t => t.delete(id)); },
 
   /* ---------- bulk operations ----------
      Each one reports how many records it actually changed, so the confirmation
@@ -517,13 +649,14 @@ const Storage = {
 
   /** Removes the folder itself. Its files are returned to the root, never
       deleted — losing a folder must not quietly lose the work inside it. */
-  async removeFolder(id) {
+  async removeFolder(id, { told = false } = {}) {
     const all = await this.tx(['meta'], 'readonly', m => m.getAll());
     const inside = (all || []).filter(f => f.folderId === id);
     await this.tx(['meta', 'folders'], 'readwrite', (m, f) => {
-      inside.forEach(rec => m.put({ ...rec, folderId: null }));
+      inside.forEach(rec => m.put({ ...rec, folderId: null, ...(told ? {} : { metaAt: Date.now() }) }));
       f.delete(id);
     });
+    if (!told) this.gone('foldersGone', id, Date.now());
     return inside.length;
   },
 
@@ -612,7 +745,7 @@ const Storage = {
   }
 };
 
-const KIND_LABEL = { doc: 'DOCX', sheet: 'XLSX', pdf: 'PDF', image: 'IMG', scan: 'SCAN', deck: 'SLIDES', form: 'FORM', invoice: 'INV', resume: 'CV' };
+const KIND_LABEL = { doc: 'DOCX', sheet: 'XLSX', pdf: 'PDF', image: 'IMG', scan: 'SCAN', deck: 'SLIDES', text: 'TEXT', form: 'FORM', invoice: 'INV', resume: 'CV' };
 
 const TAG_MAX = 24;
 
@@ -679,8 +812,92 @@ function relativeTime(ts) {
   return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
-/* Trigger a browser download for a Blob */
+/* Files leaving the app inside the Android shell.
+ *
+ * Its WebView ignores <a download> and has no navigator.share, and says nothing
+ * about either, so both looked like working buttons that did nothing. Files are
+ * written by the system instead: into Documents/Fylunor to keep, or into the
+ * cache to hand to the share sheet.
+ */
+const NativeFiles = {
+  get fs() { return (globalThis.Capacitor?.isNativePlatform?.() && globalThis.Capacitor.Plugins?.Filesystem) || null; },
+  get sheet() { return (this.fs && globalThis.Capacitor.Plugins?.Share) || null; },
+  queue: Promise.resolve(),
+
+  safe(name) { return String(name || 'Fylunor').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/^\.+/, '').trim().slice(-120) || 'Fylunor'; },
+
+  /* In pieces, because the bridge carries text and a 40 MB scan as one string
+     is 53 MB of it. Each piece is a multiple of three bytes, so base64 joins. */
+  async write(blob, path, directory) {
+    const STEP = 3 * 1024 * 1024;
+    for (let at = 0; at === 0 || at < blob.size; at += STEP) {
+      const data = await new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error);
+        r.readAsDataURL(blob.slice(at, at + STEP));
+      });
+      if (at === 0) await this.fs.writeFile({ path, data, directory, recursive: true });
+      else await this.fs.appendFile({ path, data, directory });
+    }
+  },
+
+  /* The folder people look for in their file manager. Android lets nothing run at
+     install, so this is the first time the app opens. Asked for once: someone who
+     deletes it does not find it back until they save a file. Before Android 11 it
+     would need a permission, so there it waits for the first save. */
+  async makeFolder() {
+    if (!this.fs || State.data.folderMade) return;
+    try {
+      if ((await this.fs.checkPermissions()).publicStorage !== 'granted') return;
+      const there = await this.fs.stat({ path: 'Fylunor', directory: 'DOCUMENTS' }).then(() => true, () => false);
+      if (!there) await this.fs.mkdir({ path: 'Fylunor', directory: 'DOCUMENTS', recursive: true });
+      State.set({ folderMade: true });
+    } catch (err) { console.warn('Could not make the Fylunor folder', err); }
+  },
+
+  /** Never over a file that is already there. Returns the name it got. */
+  async keep(blob, filename) {
+    const name = this.safe(filename), dot = name.lastIndexOf('.');
+    const stem = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : '';
+    let last;
+    for (let n = 1; n < 60; n++) {
+      const as = n === 1 ? name : `${stem} (${n})${ext}`, path = `Fylunor/${as}`;
+      const there = await this.fs.stat({ path, directory: 'DOCUMENTS' }).then(() => true, () => false);
+      if (there) continue;
+      try { await this.write(blob, path, 'DOCUMENTS'); return as; }
+      catch (err) { last = err; if (n > 3) break; }   // a name held by an earlier install refuses too
+    }
+    throw last || new Error('No free name');
+  },
+
+  async share(blob, filename) {
+    const path = `share/${this.safe(filename)}`;
+    await this.write(blob, path, 'CACHE');
+    const { uri } = await this.fs.getUri({ path, directory: 'CACHE' });
+    try { await this.sheet.share({ title: filename, files: [uri] }); }
+    catch (err) { if (!/cancel/i.test(err?.message || '')) throw err; }
+  }
+};
+
+/* Android's own print screen. window.print() does nothing inside the app. True when it was opened. */
+async function printNative(blob, name) {
+  const p = globalThis.Capacitor?.Plugins?.PrintPdf; if (!p || !NativeFiles.fs || !globalThis.Capacitor.isPluginAvailable?.('PrintPdf')) return false;
+  const file = `${Date.now()}.pdf`; await NativeFiles.write(blob, `print/${file}`, 'CACHE');
+  await p.print({ file, title: name }); return true;
+}
+
+/* Save a Blob to the device */
 function downloadBlob(blob, filename) {
+  if (NativeFiles.fs) {
+    // One at a time: two files of one name would otherwise both find it free.
+    return NativeFiles.queue = NativeFiles.queue.then(async () => {
+      try { toast(`Saved ${await NativeFiles.keep(blob, filename)} in Documents, Fylunor folder`); }
+      catch (err) {
+        console.warn('Could not save to Documents', err);
+        try { await NativeFiles.share(blob, filename); } catch { toast('That file could not be saved'); }
+      }
+    });
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = filename;

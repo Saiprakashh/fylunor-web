@@ -6,21 +6,38 @@ const DEFAULT_STATE = {
   onboarded: false,
   session: null,            // null | { mode:'google'|'guest', name, email, picture }
   plan: 'free',             // 'free' | 'pro'
-  planSource: null,         // 'testing' | 'play' — how it came to be Pro (see billing.js)
+  planSource: null,         // 'testing' | 'play' | 'razorpay' — how it came to be Pro (see billing.js)
+  planEnds: null,           // when the paid period ends, in milliseconds
+  planRenews: null,         // false once it is cancelled, or for a plan paid once
   backup: 'disabled',       // synced | syncing | waiting | failed | disabled
   lastBackupAt: null,
+  lastSyncAt: null,       // last multi-device sync — see sync.js
   files: [],                // live files only — see Workspace.reload
   trash: [],                // soft-deleted files, newest first
   folders: [],
   pinnedTools: ['scan-doc', 'pdf-merge', 'scan-ocr'],
   hiddenCategories: [],
   recentSearches: [],
+  tourSeen: false,          // the first-run walkthrough has been finished or skipped
+  usedTools: [],            // tool ids that have actually been run — see noteToolUsed
+  /* What the trash retention sweep last erased, until the person has seen it.
+     null once acknowledged. See State.notePurge. */
+  lastPurge: null,
+  /* 'granted' | 'refused' | 'unsupported' | null (not asked yet). Re-decided
+     on every launch, so it is a cache for rendering and never a verdict. */
+  storagePersist: null,
+  folderMade: false,        // Documents/Fylunor on a phone, made once. See NativeFiles.makeFolder
   prefs: {
     theme: 'dark',
     density: 'comfortable',   // spacing only — text size is its own axis
     motion: 'full',
     textSize: 'normal',       // normal | large | larger
-    contrast: 'normal'        // normal | high
+    contrast: 'normal',       // normal | high
+    editorSide: 'shown',      // §55 details panel — only visible above 1200px
+    /* §56. Set once the person has been told that dictation sends their speech
+       to their browser maker. Declared here so it survives the merge in load()
+       and is not an undeclared key appearing out of nowhere. */
+    dictationAccepted: false
   }
 };
 
@@ -32,6 +49,11 @@ const State = {
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY)); } catch { /* corrupt or unavailable */ }
     this.data = Object.assign(structuredClone(DEFAULT_STATE), saved || {});
     this.data.prefs = Object.assign(structuredClone(DEFAULT_STATE.prefs), this.data.prefs || {});
+    /* A build between 2026-12-15 and 2026-12-16 wrote 'off', which is not one of
+       the five backup states. Every `=== 'disabled'` test then read it as
+       "backup is ON", and the document health report told email-account users
+       that each of their files was waiting to reach a Drive they do not have. */
+    if (this.data.backup === 'off') this.data.backup = 'disabled';
     return this.data;
   },
 
@@ -43,6 +65,8 @@ const State = {
 
   reset() {
     try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+    for (const k of ['fylunor.tpl.lang', 'fylunor.session.v1']) try { localStorage.removeItem(k); } catch { /* ignore */ }
+    DocFill.forget();                        // names and addresses kept for blanks
     this.load();
   },
 
@@ -61,8 +85,31 @@ const State = {
 
   get user() { return this.data.session; },
   get isGuest() { return this.data.session?.mode === 'guest'; },
+  /* 🔴 NOT "is there an account". This is "is there a Google Drive behind this
+     session", and only Drive-backed features may ask it — backup, sync, verify.
+     An email account is a real account with no Drive at all, so it answers
+     false here on purpose and gets the "Sign in with Google" message rather
+     than a Drive call that cannot work. See hasAccount for the other question. */
   get isSignedIn() { return ['google', 'demo'].includes(this.data.session?.mode); },
+
+  /* Anyone who is not a guest. The welcome-back screen asks this, because it
+     exists to confirm WHICH account is about to be opened, and an email account
+     needs that as much as a Google one does. */
+  get hasAccount() { return !!this.data.session && this.data.session.mode !== 'guest'; },
   get isPro() { return this.data.plan === 'pro'; },
+
+  /* Which tools have actually been opened.
+     The Get started checklist asks "has a tool been run", and the honest answer
+     has to come from somewhere other than the checklist's own button - a flag
+     set by tapping that button would make the question answer itself. Capped,
+     because this is evidence that something happened, not a history anyone
+     reads back. */
+  noteToolUsed(id) {
+    if (!id) return;
+    const used = this.data.usedTools || [];
+    if (used.includes(id)) return;
+    this.set({ usedTools: [...used, id].slice(-24) });
+  },
 
   /* The single gate. Callers ask about a named capability rather than testing
      the plan directly, so every refusal can explain which limit was hit. */
@@ -125,6 +172,28 @@ const State = {
       .slice(0, 4);
   },
 
+  /* ---------- the retention sweep ----------
+     What the trash sweep erased, held until the person has been shown it. Kept
+     in saved state rather than in memory because the sweep runs behind the
+     splash: if it were only in memory, closing the tab before reaching the home
+     screen would lose the only notice that files were destroyed.
+
+     At most 50 names. The point is to say what went, and a list longer than
+     that is not read anyway — `count` still carries the true number. */
+  notePurge({ count, files }) {
+    this.data.lastPurge = {
+      at: Date.now(),
+      count,
+      files: (files || []).slice(0, 50).map(f => ({ name: f.name, kind: f.kind }))
+    };
+    this.save();
+  },
+
+  clearPurge() {
+    this.data.lastPurge = null;
+    this.save();
+  },
+
   toolById(id) {
     for (const c of TOOL_CATEGORIES) {
       const t = c.tools.find(t => t.id === id);
@@ -157,6 +226,9 @@ const State = {
   }
 };
 
+/** The clock and battery: dark ones over a light page, light ones over a dark one. */
+function statusIcons(light) { window.Capacitor?.Plugins?.SystemBars?.setStyle?.({ style: light ? 'LIGHT' : 'DARK', bar: 'StatusBar' })?.catch?.(() => {}); }
+
 function applyPrefs(prefs) {
   const root = document.documentElement;
   root.dataset.theme = prefs.theme;
@@ -171,5 +243,9 @@ function applyPrefs(prefs) {
   else delete root.dataset.contrast;
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = prefs.theme === 'light' ? '#FAF8F6' : '#1A1918';
+  if (meta) meta.content = prefs.theme === 'light' ? '#EFFFFA' : '#052F2E';
+
+  /* The phone's clock and battery are drawn over the page. White ones could not be
+     seen on the light theme. Named for the background: LIGHT means dark icons. */
+  statusIcons(prefs.theme === 'light');
 }

@@ -150,7 +150,7 @@ const Redact = {
           ctx.fillRect(x, y, w, h);
         }
 
-        const jpeg = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.85));
+        const jpeg = await canvasBlob(canvas, 'image/jpeg', 0.85);
         const img = await out.embedJpg(await jpeg.arrayBuffer());
         out.addPage([width, height]).drawImage(img, { x: 0, y: 0, width, height });
         await new Promise(r => setTimeout(r, 0));

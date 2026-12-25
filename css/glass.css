@@ -1,0 +1,525 @@
+/* Fylunor — glass and bento (§2, §6, §45).
+ *
+ * WHERE GLASS IS ALLOWED, AND WHERE IT IS NOT
+ * Glass is for chrome: cards, navigation, search, modals, tool panels, floating
+ * controls. It is NOT for reading surfaces — the document canvas, the sheet
+ * grid, the PDF page, long settings text and anything in the Vault stay solid
+ * (§2). A blurred backdrop behind body text is the single fastest way to make a
+ * document app feel cheap and unreadable, so `.solid-surface` exists to say
+ * "this one is deliberately not glass" rather than leaving it to chance.
+ *
+ * HOW IT DEGRADES
+ * Every glass surface reads its background, border and blur from tokens. The
+ * reduced-transparency setting and the no-backdrop-filter fallback both work by
+ * moving those tokens, so there is exactly one implementation of glass and no
+ * parallel set of styles to drift.
+ *
+ * THE TOP EDGE IS WHAT SELLS IT
+ * A translucent fill alone reads as a flat tint. What makes a surface look like
+ * a pane of glass is the single bright hairline along its top edge — light
+ * catching a lip. It is one pseudo-element, and removing it makes every card
+ * look worse for reasons that are hard to name.
+ */
+
+/* ============================================================
+   Glass surface
+   ============================================================ */
+
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card-md);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  /* Own stacking context: without it the blur samples siblings unpredictably
+     and cards flicker as they scroll past one another. */
+  isolation: isolate;
+}
+
+/* The lit top edge. Inset by the radius at both ends so it follows the corner
+   instead of running into it. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  margin: 0 var(--r-card-md);
+  background: linear-gradient(90deg, transparent, var(--glass-top), transparent);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-strong { background: var(--glass-2); }
+.glass-sm { border-radius: var(--r-card-sm); }
+.glass-sm::before { margin: 0 var(--r-card-sm); }
+.glass-lg { border-radius: var(--r-card-lg); }
+.glass-lg::before { margin: 0 var(--r-card-lg); }
+.glass-hero { border-radius: var(--r-card-hero); }
+.glass-hero::before { margin: 0 var(--r-card-hero); }
+
+/* The opposite instruction, stated rather than implied (§2, §28). Reading
+   surfaces opt out of glass explicitly. */
+.solid-surface {
+  background: var(--surface-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ============================================================
+   Ambient background (§4)
+   ============================================================
+   Two very large, very faint radial washes over the base colour. They exist to
+   give the glass something to refract — a card over a flat fill looks like a
+   grey rectangle. Deliberately restrained: no bright blobs, nothing that
+   competes with content, and `fixed` so scrolling does not drag them.
+
+   Painted on a pseudo-element rather than on body so the page background stays
+   available for the solid reading surfaces layered above it. */
+.app-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 12% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(90% 60% at 100% 8%, rgba(128, 242, 214, .07), transparent 62%),
+    radial-gradient(120% 70% at 50% 108%, rgba(36, 112, 104, .18), transparent 70%);
+}
+
+:root[data-theme="light"] .app-bg::after {
+  background:
+    radial-gradient(120% 80% at 12% -10%, rgba(11, 97, 87, .07), transparent 60%),
+    radial-gradient(90% 60% at 100% 8%, rgba(85, 226, 193, .16), transparent 62%),
+    radial-gradient(120% 70% at 50% 108%, rgba(9, 47, 45, .05), transparent 70%);
+}
+
+/* Ambient effects are the first thing to go when transparency is reduced (§43)
+   or the device is struggling (§44) — they cost a full-screen paint and carry
+   no information. */
+:root[data-transparency="reduced"] .app-bg::after { display: none; }
+
+/* ============================================================
+   Bento grid (§6, §34)
+   ============================================================
+   Card size communicates importance, so spans are named for what they are
+   rather than for their dimensions. Mobile is two columns; a card that would be
+   3 wide simply becomes full width rather than overflowing.
+
+   Sizes are a fixed vocabulary on purpose (§6: "Do not create random card
+   sizes"). A card picks one; it does not invent its own. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--bento-row), auto);
+  gap: var(--bento-gap);
+}
+
+.bento > * { min-width: 0; }               /* long file names must not stretch a cell */
+
+.b-1x1 { grid-column: span 1; grid-row: span 1; }
+.b-2x1 { grid-column: span 2; grid-row: span 1; }
+.b-1x2 { grid-column: span 1; grid-row: span 2; }
+.b-2x2 { grid-column: span 2; grid-row: span 2; }
+.b-3x1 { grid-column: span 2; grid-row: span 1; }   /* clamped to 2 on mobile */
+
+@media (min-width: 700px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .b-3x1 { grid-column: span 3; }
+}
+
+@media (min-width: 1100px) {
+  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s5); }
+  /* On a wide grid the small cards would become uselessly large if they kept
+     spanning one of six columns, so the vocabulary widens with the grid. */
+  .b-1x1 { grid-column: span 2; }
+  .b-2x1 { grid-column: span 3; }
+  .b-1x2 { grid-column: span 2; }
+  .b-2x2 { grid-column: span 3; }
+  .b-3x1 { grid-column: span 4; }
+}
+
+/* ============================================================
+   Bento card
+   ============================================================ */
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5);
+  border-radius: var(--r-card-lg);
+  text-align: left;
+  color: var(--text);
+  transition: transform var(--t-fast) var(--ease-out),
+              box-shadow var(--t-med) var(--ease-out),
+              border-color var(--t-med) var(--ease-out);
+}
+.bento-card::before { margin: 0 var(--r-card-lg); }
+
+/* Press feedback (§36): 98%, and only for cards that actually do something. */
+button.bento-card:active,
+a.bento-card:active { transform: scale(.98); }
+
+@media (hover: hover) {
+  button.bento-card:hover,
+  a.bento-card:hover {
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+.bento-card .b-title {
+  font-family: var(--font-brand);
+  font-weight: var(--w-section);
+  font-size: var(--fs-body);
+  letter-spacing: var(--tracking-h);
+}
+
+.bento-card .b-sub {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  line-height: var(--lh-body);
+}
+
+/* A number is the point of the card it sits on, so it is sized and weighted to
+   be read first (§5). */
+.bento-card .b-value {
+  font-weight: var(--w-value);
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+
+/* Deliberately unscoped: the icon tile is used on bento cards, create tiles,
+   tool tiles and anywhere else a small accent glyph is wanted. Scoping it to
+   `.bento-card` left the create panel's icons at their natural SVG size —
+   enormous, and inheriting body colour instead of the accent. */
+.b-icon {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: var(--r-card-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: none;
+}
+.b-icon svg { width: 20px; height: 20px; }
+
+.bento-card .b-foot {
+  margin-top: auto;
+  display: flex; align-items: center; gap: var(--s2);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+/* ============================================================
+   Skeletons (§39)
+   ============================================================
+   Shaped like the card they replace, so the layout does not jump when real
+   content arrives. A dashboard-wide spinner is what this exists to avoid. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--r-card-lg);
+}
+.skeleton::after {
+  content: '';
+  position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--surface-2), transparent);
+  animation: skeleton-sweep 1.4s infinite;
+}
+@keyframes skeleton-sweep { to { transform: translateX(100%); } }
+
+/* ============================================================
+   Status chips (§40)
+   ============================================================
+   Colour is never the only signal: every chip carries a dot whose shape differs
+   by state, so it survives both monochrome vision and a greyscale screenshot. */
+.chip-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--w-label);
+  border: 1px solid var(--glass-line);
+  background: var(--surface);
+  color: var(--text-2);
+}
+.chip-status .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.chip-status[data-state="ok"]     { color: var(--success); }
+.chip-status[data-state="warn"]   { color: var(--warning); }
+.chip-status[data-state="danger"] { color: var(--danger); }
+.chip-status[data-state="danger"] .dot { border-radius: 2px; }   /* square, not round */
+.chip-status[data-state="warn"] .dot   { border-radius: 2px; transform: rotate(45deg); }
+
+/* ============================================================
+   Dashboard bento (§7-§19)
+   ============================================================ */
+
+.bento-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s3); width: 100%;
+}
+
+/* Quick tools (§19) */
+.tool-mini-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2); margin-top: var(--s2);
+}
+.tool-mini {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: var(--s3) var(--s2);
+  border-radius: var(--r-card-sm);
+  background: var(--surface);
+  font-size: var(--fs-xs); color: var(--text-2);
+  text-align: center;
+  transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease-out);
+}
+.tool-mini:active { transform: scale(.97); }
+.tool-mini:hover { background: var(--surface-2); }
+.tool-mini .b-icon { width: 34px; height: 34px; }
+.tool-mini .b-icon svg { width: 18px; height: 18px; }
+
+/* Progress rail (§14, §31). Colour is never the only signal — the fill has a
+   width, which is readable without seeing hue at all. */
+.progress-rail {
+  display: block; height: 6px; margin-top: var(--s2);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress-rail > span {
+  display: block; height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--t-slow) var(--ease-out);
+}
+
+/* ============================================================
+   Create panel (§22)
+   ============================================================ */
+
+.create-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+@media (min-width: 620px) { .create-bento { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.create-tile {
+  display: flex; flex-direction: column; align-items: center; gap: var(--s2);
+  padding: var(--s4) var(--s2);
+  min-height: calc(var(--tap-min) * 2);
+  border-radius: var(--r-card-md);
+  color: var(--text);
+  animation: tile-in var(--t-med) var(--ease-out) both;
+  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease);
+}
+.create-tile::before { margin: 0 var(--r-card-md); }
+.create-tile:active { transform: scale(.97); }
+.create-tile:hover { border-color: var(--accent-line); }
+
+.ct-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--w-label);
+  text-align: center;
+  line-height: 1.25;
+}
+
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* The entrance is decoration. Under reduced motion the tiles are simply
+   there — an animation that only fades is still an animation. */
+:root[data-motion="reduced"] .create-tile { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .create-tile { animation: none; }
+}
+
+.cat-count {
+  font-size: var(--fs-xs);
+  font-weight: var(--w-value);
+  color: var(--text-3);
+  background: var(--surface-2);
+  border-radius: var(--r-pill);
+  padding: 2px 9px;
+}
+
+/* A pinned tool is marked with a shape as well as the accent, so the state does
+   not depend on seeing hue (§40). */
+.tool-mini.is-pinned { position: relative; }
+.tool-mini.is-pinned::after {
+  content: '';
+  position: absolute; top: 6px; right: 6px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The tool label needs two lines on a narrow phone — "Create document" and
+   "Passport photo" do not fit on one — so it wraps rather than being clipped. */
+.tool-mini span:not(.b-icon) {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================
+   Pricing (§26)
+   ============================================================
+   One large annual card and one smaller monthly card, because the annual plan
+   is the recommendation and the layout should say so before the copy does.
+
+   Deliberately absent: countdowns, "limited time", struck-through fake prices,
+   anything that flashes. The saving is real and derived from the two prices,
+   so it needs no theatre. */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--s3);
+  margin-top: var(--s5);
+  align-items: stretch;
+}
+
+.pricing-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: var(--s5) var(--s4);
+  border-radius: var(--r-card-lg);
+  text-align: left;
+  color: var(--text);
+  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease);
+}
+.pricing-card::before { margin: 0 var(--r-card-lg); }
+.pricing-card:active { transform: scale(.98); }
+
+/* The recommended card carries the accent as a ring rather than as a fill, so
+   the price on it stays at full text contrast. */
+.pricing-card.is-best {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--glass-shadow);
+}
+
+.pc-badge {
+  align-self: flex-start;
+  font-size: var(--fs-xs); font-weight: var(--w-value);
+  color: var(--on-accent); background: var(--accent);
+  padding: 3px 9px; border-radius: var(--r-pill);
+  margin-bottom: 2px;
+}
+
+.pc-period {
+  font-family: var(--font-brand);
+  font-size: var(--fs-sm); font-weight: var(--w-section);
+  color: var(--text-2);
+}
+
+.pc-price {
+  font-family: var(--font-brand);
+  font-weight: var(--w-page);
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.pc-per { font-size: var(--fs-sm); font-weight: var(--w-label); color: var(--text-3); }
+
+.pc-note { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.35; margin-top: 2px; }
+
+.pc-save {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: var(--fs-xs); font-weight: var(--w-value);
+  color: var(--accent);
+  padding-top: var(--s2);
+}
+
+/* Below ~360px the two cards stop being readable side by side. */
+@media (max-width: 360px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Empty states (§38)
+   ============================================================
+   Every empty state says what the thing is FOR and offers the one action that
+   fills it. "No projects yet" alone tells a user nothing they cannot already
+   see; what they need is a reason to make one. */
+
+.empty-state {
+  display: grid; justify-items: center; gap: var(--s3);
+  text-align: center;
+  padding: var(--s7) var(--s5);
+  border-radius: var(--r-card-lg);
+  background: var(--surface);
+  border: 1px dashed var(--glass-line);
+}
+
+.empty-state .es-icon {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: var(--r-card-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.empty-state .es-icon svg { width: 26px; height: 26px; }
+
+.empty-state .es-title {
+  font-family: var(--font-brand);
+  font-weight: var(--w-section);
+  font-size: var(--fs-body);
+}
+
+.empty-state .es-body {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  line-height: var(--lh-body);
+  max-width: 34ch;
+}
+
+/* ============================================================
+   Microinteractions (§37)
+   ============================================================
+   A brief confirmation, not a full-screen success page. §37 is explicit that
+   a workflow should not be interrupted unless the operation genuinely
+   warrants it. */
+
+.tick-in {
+  animation: tick-pop var(--t-med) var(--ease-out) both;
+}
+@keyframes tick-pop {
+  0%   { transform: scale(.6); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+:root[data-motion="reduced"] .tick-in { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .tick-in { animation: none; }
+}
+
+/* Skeleton shaped like the dashboard's own cards (§39), so nothing shifts when
+   the real content arrives. */
+.skeleton-bento { display: grid; gap: var(--bento-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skeleton-card { height: calc(var(--bento-row) * 1.6); }
+.skeleton-card.wide { grid-column: span 2; height: var(--bento-row); }
+
+/* Project workspace bento (§31). Denser than the dashboard: these are numbers
+   to be compared, not destinations to be tapped. */
+/* Rows size to their content here, unlike the dashboard. The dashboard's 96px
+   row exists so tappable cards have a comfortable target; these are read, not
+   tapped, and inheriting that height left a two-line stat sitting in a
+   half-empty box. */
+.proj-bento {
+  margin-top: var(--s4); margin-bottom: var(--s3);
+  grid-auto-rows: auto;
+}
+.proj-bento .bento-card { padding: var(--s4); gap: 2px; }
+.proj-bento .b-title { font-size: var(--fs-sm); }
+.proj-bento .b-sub { font-size: var(--fs-xs); color: var(--text-3); }
+.proj-bento .b-value { font-size: clamp(1.6rem, 8vw, 2.1rem); }

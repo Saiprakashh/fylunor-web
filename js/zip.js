@@ -16,8 +16,9 @@
  *     produces, and a truncated archive that looks fine is worse than an error.
  *   - Names are written as UTF-8 with the language-encoding flag set, so
  *     non-ASCII filenames survive.
- *   - Stored entries only. There is no reader here; nothing in Fylunor opens a
- *     zip, and writing one it could not read back would be a false promise.
+ *   - Stored, unless the caller names files worth squeezing. A PowerPoint file
+ *     is mostly XML, and left as it is would come back many times larger than it
+ *     went in, so `squeeze` presses those with the browser's own compressor.
  */
 
 const CRC_TABLE = (() => {
@@ -54,7 +55,7 @@ const Zip = {
    * @param entries [{ name, blob }] — name may contain '/' for folders
    * @returns Blob  a stored (uncompressed) zip
    */
-  async write(entries, { onProgress } = {}) {
+  async write(entries, { onProgress, squeeze } = {}) {
     if (!entries.length) throw new Error('There is nothing to put in the archive');
     if (entries.length > this.MAX_ENTRIES) {
       throw new Error(`An archive here holds at most ${this.MAX_ENTRIES} files`);
@@ -86,17 +87,23 @@ const Zip = {
       const data = new Uint8Array(await entry.blob.arrayBuffer());
       const crc = crc32(data);
       const { time, date } = dosStamp(entry.date);
+      let body = data;
+      if (squeeze?.test(name) && data.length > 200 && typeof CompressionStream === 'function') {
+        const small = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+        if (small.length < data.length) body = small;
+      }
+      const method = body === data ? 0 : 8;
 
       const local = new Uint8Array(30 + nameBytes.length);
       const lv = new DataView(local.buffer);
       lv.setUint32(0, 0x04034B50, true);   // local file header
       lv.setUint16(4, 20, true);           // version needed
       lv.setUint16(6, 0x0800, true);       // flag: names are UTF-8
-      lv.setUint16(8, 0, true);            // method 0 — stored
+      lv.setUint16(8, method, true);       // 0 stored, 8 deflated
       lv.setUint16(10, time, true);
       lv.setUint16(12, date, true);
       lv.setUint32(14, crc, true);
-      lv.setUint32(18, data.length, true); // compressed size
+      lv.setUint32(18, body.length, true); // compressed size
       lv.setUint32(22, data.length, true); // uncompressed size
       lv.setUint16(26, nameBytes.length, true);
       lv.setUint16(28, 0, true);           // no extra field
@@ -108,19 +115,19 @@ const Zip = {
       dv.setUint16(4, 20, true);           // version made by
       dv.setUint16(6, 20, true);           // version needed
       dv.setUint16(8, 0x0800, true);
-      dv.setUint16(10, 0, true);
+      dv.setUint16(10, method, true);
       dv.setUint16(12, time, true);
       dv.setUint16(14, date, true);
       dv.setUint32(16, crc, true);
-      dv.setUint32(20, data.length, true);
+      dv.setUint32(20, body.length, true);
       dv.setUint32(24, data.length, true);
       dv.setUint16(28, nameBytes.length, true);
       dv.setUint32(42, offset, true);      // where the local header sits
       dir.set(nameBytes, 46);
 
-      locals.push(local, data);
+      locals.push(local, body);
       central.push(dir);
-      offset += local.length + data.length;
+      offset += local.length + body.length;
       if (offset > this.MAX_BYTES) {
         throw new Error('That archive would be over 4 GB, which this format cannot hold here');
       }

@@ -3,26 +3,31 @@
 const ONBOARDING = [
   {
     art: 'workspace',
-    title: 'Everything in one workspace',
-    body: 'Documents, scans, PDFs and images live together — no jumping between five different apps.',
+    title: 'Everything in {one workspace}',
+    body: 'Documents, scans, PDFs and images live together. No more jumping between five apps.',
+    /* On the picture: icon, words, and where, as percentages of it. */
+    tags: [['i-doc', 'Documents', 'left:0;top:9%'], ['i-pdf', 'PDFs', 'right:3%;top:26%'], ['i-image', 'Images', 'left:4%;bottom:5%']],
     points: ['Create documents', 'Edit files', 'Scan papers', 'Convert formats', 'Manage PDFs', 'Work with images']
   },
   {
-    art: 'pdftools',
-    title: 'Scan and convert',
-    body: 'Turn paper into clean, searchable files — and move between formats without uploading anything.',
+    art: 'scan',
+    title: 'Scan and {convert}',
+    body: 'Turn paper into clean, searchable files, and change formats without uploading anything.',
+    tags: [['i-scan', 'Finds the edges', 'left:0;top:2%'], ['i-search', 'Searchable', 'right:2%;top:56%'], ['i-convert', 'Changes format', 'right:0;bottom:7%']],
     points: ['Edge detection', 'Perspective correction', 'OCR', 'Searchable PDFs', 'Image conversion', 'File conversion']
   },
   {
-    art: 'scan',
-    title: 'Organise everything',
+    art: 'organise',
+    title: 'Organise {everything}',
     body: 'Folders, tags and one search that looks inside your documents, not just at their names.',
+    tags: [['i-star', 'Favourites', 'right:0;top:8%'], ['i-tag', 'Tags', 'left:1%;top:43%'], ['i-search', 'Search inside', 'left:5%;bottom:5%']],
     points: ['Folders', 'Tags', 'Favourites', 'Recent files', 'Universal search', 'Secure storage']
   },
   {
     art: 'drive',
-    title: 'Your files, your Drive',
+    title: 'Your files, {your Drive}',
     body: 'Backup goes to your own Google Drive. Your documents are never stored on a Fylunor server.',
+    tags: [['i-files', 'Saved on your phone', 'left:0;bottom:5%'], ['i-cloud', 'Your own Drive', 'right:0;top:12%'], ['i-undo', 'Easy to restore', 'right:0;bottom:25%']],
     points: ['Save locally', 'Back up to your Drive', 'Restore on a new device', 'Choose synced folders']
   },
   {
@@ -33,8 +38,9 @@ const ONBOARDING = [
        the subscription check sends is in the privacy policy (screens.js), which
        is where someone goes when they want it. */
     art: 'privacy',
-    title: 'Privacy and control',
+    title: 'Privacy {and control}',
     body: 'You own your files. Scanning, OCR and every tool run on your device, and your documents are never sent to us.',
+    tags: [['i-files', 'Your files', 'left:0;top:7%'], ['i-fingerprint', 'Fingerprint lock', 'right:0;top:32%'], ['i-lock', 'Private folders', 'left:0;bottom:9%']],
     points: ['You own your files', 'Your documents are never sent to us', 'Exclude sensitive folders', 'Biometric protection']
   }
 ];
@@ -47,36 +53,55 @@ const PRIMARY_ACTIONS = [
 ];
 
 const CREATE_OPTIONS = [
-  { id: 'document',     label: 'Document',     icon: 'i-doc' },
-  { id: 'spreadsheet',  label: 'Spreadsheet',  icon: 'i-sheet' },
-  { id: 'presentation', label: 'Presentation', icon: 'i-deck' },
-  { id: 'pdf',          label: 'PDF',          icon: 'i-pdf' },
-  { id: 'scan',         label: 'Scan',         icon: 'i-scan' },
-  { id: 'image',        label: 'Image',        icon: 'i-image' },
-  { id: 'form',         label: 'Form',         icon: 'i-form' },
-  { id: 'invoice',      label: 'Invoice',      icon: 'i-invoice' },
-  { id: 'resume',       label: 'Resume',       icon: 'i-resume' },
-  { id: 'template',     label: 'From template', icon: 'i-template' }
+  { id: 'document',     label: 'Document',      art: 'home/create', size: 'wide', say: 'Write, design and print' },
+  { id: 'spreadsheet',  label: 'Spreadsheet',   art: 'kinds/sheet' },
+  { id: 'presentation', label: 'Presentation',  art: 'kinds/deck' },
+  { id: 'pdf',          label: 'PDF',           art: 'kinds/pdf' },
+  { id: 'scan',         label: 'Scan',          art: 'kinds/scan' },
+  { id: 'image',        label: 'Image',         art: 'kinds/image' },
+  { id: 'form',         label: 'Form',          art: 'kinds/form' },
+  { id: 'invoice',      label: 'Invoice',       art: 'tools/invoice', size: 'half' },
+  { id: 'resume',       label: 'Resume',        art: 'tools/resume', size: 'half' },
+  { id: 'template',     label: 'Ready-made templates', art: 'tools/template', size: 'wide', say: 'Over 800 letters, reports, planners, cards and agreements' }
 ];
 
 const TOOL_CATEGORIES = [
   {
     id: 'documents', label: 'Documents', icon: 'i-doc',
+    short: 'Documents', say: 'Start something new, or open any file',
     tools: [
       { id: 'doc-new',   label: 'Create document', icon: 'i-doc' },
       { id: 'doc-edit',  label: 'Edit document',   icon: 'i-write' },
+      { id: 'file-open', label: 'Open any file',   icon: 'i-files', find: 'word excel powerpoint epub odt import view edit whatsapp chat contacts vcf calendar ics kindle mobi xlsb photoshop psd raw subtitles srt json zip font winmail bank' },
       { id: 'deck-new',    label: 'Presentation',  icon: 'i-deck' },
       { id: 'form-new',    label: 'Form',          icon: 'i-form' },
       { id: 'invoice-new', label: 'Invoice',       icon: 'i-invoice' },
       { id: 'resume',      label: 'Resume',        icon: 'i-resume' },
-      { id: 'letter',    label: 'Letter',          icon: 'i-form' },
-      { id: 'report',    label: 'Report',          icon: 'i-summarise' },
-      { id: 'templates', label: 'Templates',       icon: 'i-template' }
+      { id: 'letter',    label: 'Letter',          icon: 'i-form', find: 'application request complaint bank job leave notice resignation invitation' },
+      { id: 'report',    label: 'Report',          icon: 'i-summarise', find: 'daily weekly monthly project sales incident accident lab site visit inspection' },
+      { id: 'text-new',  label: 'Plain text',      icon: 'i-type', find: 'txt notepad code note' },
+      { id: 'templates', label: 'Templates',       icon: 'i-template', find: 'planner checklist certificate card invitation poster notice agreement register label worksheet' }
+    ]
+  },
+  {
+    id: 'docwork', label: 'Work on documents', icon: 'i-write',
+    short: 'Join and change', say: 'Put together, change and compare',
+    tools: [
+      { id: 'doc-join',     label: 'Join documents',   icon: 'i-merge', find: 'merge combine word' },
+      { id: 'doc-saveas',   label: 'Change file kind', icon: 'i-convert', find: 'convert word to pdf docx odt opendocument libreoffice epub rtf html markdown txt ebook save as' },
+      { id: 'doc-replace',  label: 'Find and change', icon: 'i-search', find: 'replace words everywhere many batch' },
+      { id: 'doc-letters',  label: 'Letters from a list', icon: 'i-people', find: 'mail merge bulk certificates' },
+      { id: 'file-compare', label: 'Compare two files', icon: 'i-compare', find: 'difference changes diff' },
+      { id: 'file-read',    label: 'Read aloud',       icon: 'i-speaker', find: 'listen voice speak audio' },
+      { id: 'file-print',   label: 'Print',            icon: 'i-print' }
     ]
   },
   {
     id: 'pdf', label: 'PDF', icon: 'i-pdf',
+    short: 'PDF', say: 'The everyday PDF jobs',
     tools: [
+      { id: 'pdf-markup',   label: 'Write on PDF', icon: 'i-pencil' },
+      { id: 'pdf-fill',     label: 'Fill a form',  icon: 'i-form' },
       { id: 'pdf-merge',    label: 'Merge',    icon: 'i-merge' },
       { id: 'pdf-split',    label: 'Split',    icon: 'i-split' },
       { id: 'pdf-compress', label: 'Compress', icon: 'i-compress' },
@@ -85,40 +110,109 @@ const TOOL_CATEGORIES = [
       { id: 'portal',       label: 'Portal',   icon: 'i-check' },
       { id: 'privacy',      label: 'Privacy Share', icon: 'i-shield' },
       { id: 'pdf-sign',     label: 'Sign',     icon: 'i-sign' },
-      { id: 'pdf-protect',  label: 'Protect',  icon: 'i-lock' },
-      { id: 'pdf-organise', label: 'Organise', icon: 'i-organise' }
+      { id: 'pdf-protect',  label: 'Protect',  icon: 'i-lock', find: 'password lock encrypt secure' },
+      { id: 'pdf-organise', label: 'Organise', icon: 'i-organise', find: 'reorder delete pages' }
+    ]
+  },
+  {
+    id: 'pdfpages', label: 'PDF pages', icon: 'i-columns',
+    short: 'PDF pages', say: 'Cut, turn and lay out the pages',
+    tools: [
+      { id: 'pdf-crop',      label: 'Crop pages',      icon: 'i-crop', find: 'trim margin cut edges' },
+      { id: 'pdf-turn',      label: 'Turn pages',      icon: 'i-turn-r', find: 'rotate' },
+      { id: 'pdf-size',      label: 'Page size',       icon: 'i-pagesetup', find: 'resize a4 letter scale' },
+      { id: 'pdf-cut',       label: 'Split into files', icon: 'i-split', find: 'bookmark size every ranges burst' },
+      { id: 'pdf-nup',       label: 'Pages per sheet', icon: 'i-columns', find: 'n-up 2 in 1 4 in 1 handout save paper' },
+      { id: 'pdf-booklet',   label: 'Booklet',         icon: 'i-book', find: 'fold print brochure imposition' },
+      { id: 'pdf-poster',    label: 'Poster',          icon: 'i-board', find: 'large tile enlarge' },
+      { id: 'pdf-mix',       label: 'Mix two PDFs',    icon: 'i-merge', find: 'alternate interleave fronts backs scan' },
+      { id: 'pdf-order',     label: 'Reverse order',   icon: 'i-sort' },
+      { id: 'pdf-blank-add', label: 'Add blank pages', icon: 'i-blank', find: 'insert empty' },
+      { id: 'pdf-blank-off', label: 'Remove blank pages', icon: 'i-trash', find: 'delete empty' }
+    ]
+  },
+  {
+    id: 'pdfmarks', label: 'PDF marks and safety', icon: 'i-watermark',
+    short: 'PDF marks', say: 'Headers, stamps, and keeping things private',
+    tools: [
+      { id: 'pdf-header',     label: 'Header and footer', icon: 'i-letterhead', find: 'page numbers date' },
+      { id: 'pdf-water',      label: 'Watermark',      icon: 'i-watermark', find: 'draft logo stamp' },
+      { id: 'pdf-bates',      label: 'Filing numbers', icon: 'i-numbers', find: 'bates stamping court legal' },
+      { id: 'pdf-letterhead', label: 'Put on letterhead', icon: 'i-letterhead', find: 'background overlay stationery' },
+      { id: 'pdf-redact',     label: 'Black out words', icon: 'i-erase', find: 'redact hide censor remove private' },
+      { id: 'pdf-flat',       label: 'Flatten',        icon: 'i-bucket', find: 'forms annotations lock' },
+      { id: 'pdf-colours',    label: 'Black and white', icon: 'i-sun', find: 'grayscale grey dark mode invert colour ink' },
+      { id: 'pdf-details',    label: 'Details',        icon: 'i-tag', find: 'metadata title author properties' },
+      { id: 'pdf-bookmarks',  label: 'Bookmarks',      icon: 'i-contents', find: 'outline contents' },
+      { id: 'pdf-attach',     label: 'Files inside',   icon: 'i-files', find: 'attachments attach embed' },
+      { id: 'pdf-unlock',     label: 'Remove password', icon: 'i-lock', find: 'unlock lock decrypt open' },
+      { id: 'pdf-repair',     label: 'Repair',         icon: 'i-settings', find: 'fix damaged broken corrupt' }
+    ]
+  },
+  {
+    id: 'pdfout', label: 'PDF into something else', icon: 'i-convert',
+    short: 'PDF to…', say: 'Word, Excel, PowerPoint, pictures or text',
+    tools: [
+      { id: 'pdf-to-doc',    label: 'PDF to Word',     icon: 'i-doc', find: 'docx edit convert' },
+      { id: 'pdf-to-sheet',  label: 'PDF to Excel',    icon: 'i-sheet', find: 'xlsx csv table convert' },
+      { id: 'pdf-to-slides', label: 'PDF to PowerPoint', icon: 'i-deck', find: 'pptx slides convert' },
+      { id: 'pdf-to-pics',   label: 'PDF to pictures', icon: 'i-image', find: 'jpg png images long convert' },
+      { id: 'pdf-pictures',  label: 'Take out pictures', icon: 'i-extract', find: 'extract images' },
+      { id: 'pdf-to-text',   label: 'PDF to text',     icon: 'i-type', find: 'txt extract words' }
     ]
   },
   {
     id: 'images', label: 'Images', icon: 'i-image',
+    short: 'Images', say: 'Smaller, cleaner, in the right shape',
     tools: [
       { id: 'img-resize',   label: 'Resize',            icon: 'i-resize' },
       { id: 'img-compress', label: 'Compress',          icon: 'i-compress' },
       { id: 'img-convert',  label: 'Convert',           icon: 'i-convert' },
       { id: 'img-bg',       label: 'Remove background', icon: 'i-erase' },
       { id: 'img-pdf',      label: 'Image to PDF',      icon: 'i-pdf' },
-      { id: 'img-passport', label: 'Passport photo',    icon: 'i-id' }
+      { id: 'img-passport', label: 'Photo and signature', icon: 'i-id', find: 'passport visa exam form' },
+      { id: 'pic-many',     label: 'Many at once', icon: 'i-copy', find: 'change pictures batch bulk resize convert compress rotate' },
+      { id: 'pic-join',     label: 'Join pictures',     icon: 'i-merge', find: 'collage merge combine stitch long' },
+      { id: 'pic-id',       label: 'ID card on one page', icon: 'i-id', find: 'aadhaar pan front back photocopy' },
+      { id: 'pic-words',    label: 'Words on pictures', icon: 'i-type', find: 'watermark date stamp copyright' },
+      { id: 'pic-pad',      label: 'Fit to a shape',    icon: 'i-frame', find: 'square instagram story blur background' },
+      { id: 'pic-tiles',    label: 'Cut into pieces',   icon: 'i-split', find: 'grid split tiles carousel' },
+      { id: 'pic-private',  label: 'Hidden details', icon: 'i-shield', find: 'remove exif location gps metadata privacy' }
     ]
   },
   {
     id: 'scanner', label: 'Scanner', icon: 'i-scan',
+    short: 'Scanner', say: 'Paper into files, with your camera',
     tools: [
       { id: 'scan-doc',     label: 'Document scan', icon: 'i-scan' },
       { id: 'scan-receipt', label: 'Receipt',       icon: 'i-receipt' },
       { id: 'scan-id',      label: 'ID card',       icon: 'i-id' },
       { id: 'scan-book',    label: 'Book',          icon: 'i-book' },
       { id: 'scan-board',   label: 'Whiteboard',    icon: 'i-board' },
-      { id: 'scan-ocr',     label: 'OCR',           icon: 'i-ocr' }
+      { id: 'scan-ocr',     label: 'OCR',           icon: 'i-ocr' },
+      { id: 'scan-table',   label: 'Photo to sheet', icon: 'i-sheet' }
     ]
   },
   {
     id: 'sheets', label: 'Spreadsheets', icon: 'i-sheet',
+    short: 'Sheets', say: 'Money, lists and charts',
     tools: [
       { id: 'sheet-new',     label: 'Create sheet',   icon: 'i-sheet' },
-      { id: 'sheet-csv',     label: 'Import CSV',     icon: 'i-csv' },
+      { id: 'sheet-csv',     label: 'Open Excel or CSV', icon: 'i-csv' },
       { id: 'sheet-expense', label: 'Expense tracker', icon: 'i-receipt' },
       { id: 'sheet-budget',  label: 'Budget',         icon: 'i-budget' },
-      { id: 'sheet-charts',  label: 'Charts',         icon: 'i-chart' }
+      { id: 'sheet-charts',  label: 'Charts',         icon: 'i-chart' },
+      { id: 'sheet-join',    label: 'Join spreadsheets', icon: 'i-merge', find: 'merge combine excel' },
+      { id: 'sheet-saveas',  label: 'Change file kind', icon: 'i-convert', find: 'convert excel xlsx csv pdf html json' }
+    ]
+  },
+  {
+    id: 'files', label: 'Codes and ZIP files', icon: 'i-qr',
+    short: 'Codes and ZIP', say: 'QR codes, and files packed together',
+    tools: [
+      { id: 'qr-make',  label: 'QR code',       icon: 'i-qr', find: 'upi payment wifi contact link barcode' },
+      { id: 'zip-make', label: 'Make a ZIP file', icon: 'i-compress', find: 'archive pack many' },
+      { id: 'zip-open', label: 'Open a ZIP file', icon: 'i-extract', find: 'unzip extract archive' }
     ]
   }
 ];
@@ -130,69 +224,13 @@ const TOOL_CATEGORIES = [
    template is CSV and a document template is HTML.
    ========================================================= */
 const TEMPLATE_LIBRARY = [
-  /* ---- documents ---- */
-  {
-    id: 'resume', kind: 'doc', group: 'Documents', icon: 'i-resume',
-    label: 'Resume', detail: 'Experience, education and skills',
-    name: 'Resume',
-    content: `<h1>Your Name</h1><p>City · email · phone</p><h2>Experience</h2><ul><li>Role — Company (year–year)</li></ul><h2>Education</h2><ul><li>Qualification — Institution</li></ul><h2>Skills</h2><p>Skill, skill, skill</p>`
-  },
-  {
-    id: 'cover-letter', kind: 'doc', group: 'Documents', icon: 'i-write',
-    label: 'Cover letter', detail: 'Application letter for a role',
-    name: 'Cover letter',
-    content: `<p>Your name<br>City · email · phone</p><p>Date</p><p>Hiring manager<br>Company</p><p>Dear …,</p><p>I am writing to apply for the role of … . </p><p>&nbsp;</p><p>Thank you for your time.</p><p>Yours sincerely,<br>Your name</p>`
-  },
-  {
-    id: 'letter', kind: 'doc', group: 'Documents', icon: 'i-form',
-    label: 'Letter', detail: 'Formal letter with address block',
-    name: 'Letter',
-    content: `<p>Date</p><p>Recipient name<br>Address</p><p>Dear …,</p><p>&nbsp;</p><p>Yours sincerely,<br>Your name</p>`
-  },
-  {
-    id: 'report', kind: 'doc', group: 'Documents', icon: 'i-summarise',
-    label: 'Report', detail: 'Summary, findings, recommendation',
-    name: 'Report',
-    content: `<h1>Report title</h1><h2>Summary</h2><p>&nbsp;</p><h2>Findings</h2><p>&nbsp;</p><h2>Recommendation</h2><p>&nbsp;</p>`
-  },
-  {
-    id: 'meeting-notes', kind: 'doc', group: 'Documents', icon: 'i-board',
-    label: 'Meeting notes', detail: 'Attendees, decisions, actions',
-    name: 'Meeting notes',
-    content: `<h1>Meeting notes</h1><p><strong>Date</strong> — · <strong>Present</strong> —</p><h2>Agenda</h2><ul><li>Item</li></ul><h2>Decisions</h2><ul><li>Decision</li></ul><h2>Actions</h2><ul><li>Who — what — by when</li></ul>`
-  },
-  {
-    id: 'project-brief', kind: 'doc', group: 'Documents', icon: 'i-organise',
-    label: 'Project brief', detail: 'Goal, scope, milestones, risks',
-    name: 'Project brief',
-    content: `<h1>Project brief</h1><h2>Goal</h2><p>&nbsp;</p><h2>In scope</h2><ul><li>&nbsp;</li></ul><h2>Out of scope</h2><ul><li>&nbsp;</li></ul><h2>Milestones</h2><ul><li>Date — milestone</li></ul><h2>Risks</h2><ul><li>&nbsp;</li></ul>`
-  },
-  {
-    id: 'invoice', kind: 'doc', group: 'Documents', icon: 'i-invoice',
-    label: 'Invoice', detail: 'Bill-to, line items and total',
-    name: 'Invoice',
-    content: `<h1>Invoice</h1><p><strong>Invoice #</strong> 001 · <strong>Date</strong> —</p><h2>Bill to</h2><p>&nbsp;</p><h2>Items</h2><ul><li>Description — amount</li></ul><h2>Total</h2><p>&nbsp;</p>`
-  },
-  {
-    id: 'checklist', kind: 'doc', group: 'Documents', icon: 'i-check',
-    label: 'Checklist', detail: 'Simple list to work through',
-    name: 'Checklist',
-    content: `<h1>Checklist</h1><ul><li>☐ First item</li><li>☐ Second item</li><li>☐ Third item</li></ul>`
-  },
-  {
-    id: 'form', kind: 'doc', group: 'Documents', icon: 'i-form',
-    label: 'Form', detail: 'Printable fields to fill in by hand',
-    name: 'Form',
-    content: `<h1>Form title</h1><p>Name: ______________________</p><p>Date: ______________________</p><p>Details: ___________________</p>`
-  },
-  {
-    id: 'presentation', kind: 'doc', group: 'Documents', icon: 'i-deck',
-    label: 'Presentation outline', detail: 'Slide-by-slide plan as a document',
-    name: 'Presentation outline',
-    content: `<h1>Title slide</h1><h2>Slide 1</h2><ul><li>Point</li></ul><h2>Slide 2</h2><ul><li>Point</li></ul>`
-  },
+  ...DOC_TYPES,             // js/doctypes.js
+  ...Starts.ALL,            // js/starts.js: letters, reports and templates, made when looked at
 
-  /* ---- spreadsheets ---- */
+  /* ---- spreadsheets ----
+     Totals are real formulas, so a filled column adds up without anyone
+     writing =SUM by hand. Ranges run past the seeded rows on purpose: a person
+     adding rows should not have to fix the total afterwards. */
   {
     id: 'expense', kind: 'sheet', group: 'Spreadsheets', icon: 'i-receipt',
     label: 'Expense tracker', detail: 'Dated spending with a running total',
@@ -222,13 +260,108 @@ const TEMPLATE_LIBRARY = [
     label: 'Inventory', detail: 'Stock count and value per item',
     name: 'Inventory',
     content: 'Item,Location,Quantity,Unit price,Value\r\n,,,,=C2*D2\r\n,,,,=C3*D3\r\n,,,,=C4*D4\r\nTotal,,=SUM(C2:C50),,=SUM(E2:E50)'
+  },
+  {
+    id: 'attendance', kind: 'sheet', group: 'Spreadsheets', icon: 'i-check',
+    label: 'Attendance', detail: 'Who was present, day by day',
+    name: 'Attendance',
+    /* 1 and 0 rather than P and A: they add up, and half a day is 0.5. */
+    content: 'Name,Mon,Tue,Wed,Thu,Fri,Days present\r\n,,,,,,=SUM(B2:F2)\r\n,,,,,,=SUM(B3:F3)\r\n,,,,,,=SUM(B4:F4)\r\nEnter 1 for present and 0 for absent,,,,,,'
+  },
+  {
+    id: 'petty-cash', kind: 'sheet', group: 'Spreadsheets', icon: 'i-budget',
+    label: 'Petty cash', detail: 'Small spending, with a running balance',
+    name: 'Petty cash',
+    content: 'Date,Details,In,Out,Balance\r\n,Opening balance,,,\r\n,,,,=E2+C3-D3\r\n,,,,=E3+C4-D4\r\n,,,,=E4+C5-D5\r\nTotals,,=SUM(C2:C50),=SUM(D2:D50),'
+  },
+  {
+    id: 'ledger', kind: 'sheet', group: 'Spreadsheets', icon: 'i-book',
+    label: 'Ledger', detail: 'Money in and out, with the balance carried',
+    name: 'Ledger',
+    content: 'Date,Particulars,Reference,Debit,Credit,Balance\r\n,,,,,\r\n,,,,,=F2+D3-E3\r\n,,,,,=F3+D4-E4\r\nTotals,,,=SUM(D2:D200),=SUM(E2:E200),'
+  },
+  {
+    id: 'tax-summary', kind: 'sheet', group: 'Spreadsheets', icon: 'i-receipt',
+    label: 'Tax summary', detail: 'Taxable amounts collected per invoice',
+    name: 'Tax summary',
+    content: 'Invoice,Date,Party,Taxable value,Rate %,Tax,Total\r\n,,,,,=D2*E2/100,=D2+F2\r\n,,,,,=D3*E3/100,=D3+F3\r\n,,,,,=D4*E4/100,=D4+F4\r\nTotals,,,=SUM(D2:D200),,=SUM(F2:F200),=SUM(G2:G200)\r\nA working summary for your own records only,,,,,,'
+  },
+  {
+    id: 'price-list', kind: 'sheet', group: 'Spreadsheets', icon: 'i-invoice',
+    label: 'Price list', detail: 'What you charge, with tax worked out',
+    name: 'Price list',
+    content: 'Code,Item,Unit,Price,Tax %,Price with tax\r\n,,,,,=D2*(1+E2/100)\r\n,,,,,=D3*(1+E3/100)\r\n,,,,,=D4*(1+E4/100)'
+  },
+  {
+    id: 'order-tracker', kind: 'sheet', group: 'Spreadsheets', icon: 'i-organise',
+    label: 'Order tracker', detail: 'Orders, stage and what is outstanding',
+    name: 'Order tracker',
+    content: 'Order,Date,Customer,Items,Amount,Paid,Outstanding,Status\r\n,,,,,,=E2-F2,\r\n,,,,,,=E3-F3,\r\n,,,,,,=E4-F4,\r\nTotals,,,,=SUM(E2:E200),=SUM(F2:F200),=SUM(G2:G200),'
+  },
+  {
+    id: 'salary-register', kind: 'sheet', group: 'Spreadsheets', icon: 'i-user',
+    label: 'Salary register', detail: 'Pay, deductions and what was paid out',
+    name: 'Salary register',
+    content: 'Name,Days worked,Basic,Allowances,Deductions,Net pay\r\n,,,,,=C2+D2-E2\r\n,,,,,=C3+D3-E3\r\n,,,,,=C4+D4-E4\r\nTotals,,=SUM(C2:C100),=SUM(D2:D100),=SUM(E2:E100),=SUM(F2:F100)'
+  },
+  {
+    id: 'loan-schedule', kind: 'sheet', group: 'Spreadsheets', icon: 'i-budget',
+    label: 'Loan schedule', detail: 'Instalments and the balance left',
+    name: 'Loan schedule',
+    content: 'No.,Due date,Instalment,Interest,Principal,Balance\r\n,,,,,\r\n,,,,,=F2-E3\r\n,,,,,=F3-E4\r\nTotals,,=SUM(C2:C200),=SUM(D2:D200),=SUM(E2:E200),'
+  },
+  {
+    id: 'savings-tracker', kind: 'sheet', group: 'Spreadsheets', icon: 'i-star',
+    label: 'Savings tracker', detail: 'A goal, and how close you are',
+    name: 'Savings tracker',
+    content: 'Goal,Target,Saved so far,Still needed,By when\r\n,,,=B2-C2,\r\n,,,=B3-C3,\r\n,,,=B4-C4,\r\nTotal,=SUM(B2:B50),=SUM(C2:C50),=SUM(D2:D50),'
+  },
+  {
+    id: 'mileage', kind: 'sheet', group: 'Spreadsheets', icon: 'i-convert',
+    label: 'Mileage log', detail: 'Journeys, distance and what it cost',
+    name: 'Mileage log',
+    content: 'Date,From,To,Purpose,Distance,Rate,Amount\r\n,,,,,,=E2*F2\r\n,,,,,,=E3*F3\r\n,,,,,,=E4*F4\r\nTotals,,,,=SUM(E2:E200),,=SUM(G2:G200)'
+  },
+  {
+    id: 'maintenance', kind: 'sheet', group: 'Spreadsheets', icon: 'i-tools',
+    label: 'Maintenance log', detail: 'Servicing done and what is next',
+    name: 'Maintenance log',
+    content: 'Item,Last service,Work done,Cost,Next due,Done by\r\n,,,,,\r\n,,,,,\r\n,,,,,\r\nTotal,,,=SUM(D2:D100),,'
+  },
+  {
+    id: 'contact-list', kind: 'sheet', group: 'Spreadsheets', icon: 'i-user',
+    label: 'Contact list', detail: 'People, how to reach them and why',
+    name: 'Contact list',
+    content: 'Name,Organisation,Role,Phone,Email,Notes\r\n,,,,,\r\n,,,,,\r\n,,,,,'
+  },
+  {
+    id: 'task-plan', kind: 'sheet', group: 'Spreadsheets', icon: 'i-board',
+    label: 'Task plan', detail: 'Tasks, owners, dates and progress',
+    name: 'Task plan',
+    content: 'Task,Owner,Start,Due,Status,% done\r\n,,,,,\r\n,,,,,\r\n,,,,,\r\nAverage progress,,,,,"=IFERROR(AVERAGE(F2:F100),0)"'
+  },
+  {
+    id: 'stock-movement', kind: 'sheet', group: 'Spreadsheets', icon: 'i-import',
+    label: 'Stock movement', detail: 'What came in, what went out, what is left',
+    name: 'Stock movement',
+    content: 'Date,Item,In,Out,Closing\r\n,,,,=C2-D2\r\n,,,,=E2+C3-D3\r\n,,,,=E3+C4-D4\r\nTotals,,=SUM(C2:C200),=SUM(D2:D200),'
+  },
+  {
+    id: 'reading-log', kind: 'sheet', group: 'Spreadsheets', icon: 'i-book',
+    label: 'Reading log', detail: 'What you read and what you thought',
+    name: 'Reading log',
+    /* Counts the RATING column, not the finished date: COUNT only sees numbers,
+       and a date typed as text would have counted as nothing. */
+    content: 'Title,Author,Started,Finished,Rating,Notes\r\n,,,,,\r\n,,,,,\r\n,,,,,\r\nBooks rated,,,,=COUNT(E2:E200),'
   }
 ];
+
+TEMPLATE_LIBRARY.push(...sheetsInLanguages(TEMPLATE_LIBRARY));     // js/sheetlang.js
 
 /* Flat lookup kept for the create sheet and the tool routes, which address
    templates by id and only need the seed. */
 const TEMPLATES = Object.fromEntries(
-  TEMPLATE_LIBRARY.map(t => [t.id, { name: t.name, content: t.content }])
+  TEMPLATE_LIBRARY.map(t => [t.id, { name: t.name, get content() { return t.content; }, page: t.page }])
 );
 
 /* =========================================================
@@ -243,8 +376,168 @@ const FREE_LIMITS = {
   batchFiles: 3,      // files a single bulk action may touch
   workflows: 1,       // saved workflows kept
   projects: 1,        // project workspaces kept
-  rules: 1            // auto-filing rules kept
+  rules: 1,           // auto-filing rules kept
+  mergeRows: 3        // documents one bulk generation may produce
 };
+
+/* =========================================================
+   Get started
+   =========================================================
+   Two halves, and they do different jobs.
+
+   GUIDE_STEPS is a checklist, and every item reports on REAL state rather than
+   on having been tapped. Someone who already made a file before opening this
+   finds that step done, because it is. `done` is a function so it is answered
+   when the screen renders, never cached.
+
+   GUIDE_TOPICS is the how-to. Every path in it was walked in the app before it
+   was written: the menus named here exist, the tools named here open, and the
+   limits come from FREE_LIMITS rather than being typed in twice. Nothing here
+   describes anything Fylunor cannot do.
+   ========================================================= */
+const GUIDE_STEPS = [
+  {
+    id: 'first-file', art: 'home/create', icon: 'i-doc', title: 'Add your first file',
+    body: 'Write something, scan a page, or bring in a file you already have.',
+    cta: 'Create', act: 'primary', arg: 'create',
+    done: () => State.files.length > 0
+  },
+  {
+    id: 'organise', art: 'home/storage', icon: 'i-sheet', title: 'Give it a folder or a tag',
+    body: 'Both are optional. Search reads what is inside your files either way — this is for when you want to browse rather than search.',
+    cta: 'Open Files', act: 'guide-tab', arg: 'files',
+    done: () => State.data.folders.length > 0 || State.files.some(f => (f.tags || []).length > 0)
+  },
+  {
+    id: 'tool', art: 'tools/merge', icon: 'i-scan', title: 'Run one tool',
+    body: 'Merge a PDF, shrink an image, read the text off a photo. Every tool runs on this device.',
+    cta: 'Browse tools', act: 'guide-tab', arg: 'tools',
+    done: () => (State.data.usedTools || []).length > 0
+  },
+  {
+    id: 'backup', art: 'home/backup', icon: 'i-cloud', title: 'Decide about backup',
+    body: 'Copies go to your own Google Drive. Leaving it off is a choice too — your files simply stay on this device only.',
+    cta: 'Set up', act: 'bk-settings', arg: null,
+    done: () => State.data.backup !== 'disabled'
+  },
+  {
+    id: 'vault', art: 'tools/protect', icon: 'i-lock', title: 'Lock anything private',
+    body: 'The Vault opens with a passphrase you choose. Nothing goes in it until you put it there.',
+    cta: 'Open the Vault', act: 'vault', arg: null,
+    done: () => typeof Vault !== 'undefined' && !!Vault.config
+  }
+];
+
+const GUIDE_TOPICS = [
+  {
+    id: 'write', icon: 'i-doc', title: 'Write a document',
+    lede: 'A document, a letter, an invoice or a resume — they all open the same editor.',
+    steps: [
+      'Home → Create → Document. Or Tools → Documents for a letter, report, form, invoice or resume.',
+      'Start typing. There is no save button: the file is written as you go.',
+      'To send it on, open the file menu and choose Save as Word, or export it as a PDF.'
+    ],
+    act: 'primary', arg: 'create', cta: 'Create a document'
+  },
+  {
+    id: 'scan', icon: 'i-scan', title: 'Scan paper',
+    lede: 'Fylunor looks for the four corners of the page and flattens it back into a rectangle.',
+    steps: [
+      'Home → Scan, or Tools → Scanner.',
+      'Lay the page on a surface that is not the same colour as the paper. That edge is what gets found.',
+      'Pick what it is — Document, Receipt, ID card, Book or Whiteboard. Each one is treated differently.',
+      'If the page cannot be found confidently, Fylunor keeps your photo as it is rather than guessing a crop.'
+    ],
+    act: 'tool', arg: 'scan-doc', cta: 'Scan a document'
+  },
+  {
+    id: 'ocr', icon: 'i-ocr', title: 'Read the text off a page',
+    lede: 'OCR turns a picture of words into words you can search and copy.',
+    steps: [
+      'Tools → Scanner → OCR, then pick a scan, a photo or a PDF.',
+      'The text it reads is stored with the file, so search finds it later and says it matched "scanned text".',
+      `On the free plan it reads the first ${FREE_LIMITS.ocrPages} pages of a document. Pro reads every page.`,
+      'Check names, numbers and dates yourself. OCR gets things wrong, and it is confident when it does.'
+    ],
+    act: 'tool', arg: 'scan-ocr', cta: 'Open OCR'
+  },
+  {
+    id: 'table', icon: 'i-sheet', title: 'Turn a printed table into a spreadsheet',
+    lede: 'For a statement, a price list, a bill — anything laid out in columns.',
+    steps: [
+      'Tools → Scanner → Photo to sheet.',
+      'Tables are found by how the words line up down the page, not by guessing where lines should be.',
+      'A page holding more than one table gives you more than one table — a summary block above a detail block comes through as both.',
+      'It opens as a normal spreadsheet. Check the figures before you work from them.'
+    ],
+    act: 'tool', arg: 'scan-table', cta: 'Open Photo to sheet'
+  },
+  {
+    id: 'pdf', icon: 'i-pdf', title: 'Work with PDFs',
+    lede: 'Ten tools, none of which upload your file anywhere.',
+    steps: [
+      'Tools → PDF.',
+      'Merge joins files; Split pulls pages out; Organise reorders, rotates and deletes pages.',
+      'Compress makes a file smaller to send. Convert moves it to another format.',
+      'Sign places your signature. Protect sets a password that is needed to open the file.'
+    ],
+    act: 'cat-jump', arg: 'pdf', cta: 'Open PDF tools'
+  },
+  {
+    id: 'images', icon: 'i-image', title: 'Fix up images',
+    lede: 'Resizing, shrinking, converting, and the two jobs people actually need.',
+    steps: [
+      'Tools → Images.',
+      'Resize and Compress are for when something is too big to send or upload.',
+      'Remove background takes away a plain background, such as a wall, and can put white behind instead. Image to PDF turns one or many pictures into a single document.',
+      'Photo and signature makes both at the exact size and KB a form asks for, and lays out passport photos to print.'
+    ],
+    act: 'cat-jump', arg: 'images', cta: 'Open image tools'
+  },
+  {
+    id: 'sheets', icon: 'i-sheet', title: 'Keep numbers in a spreadsheet',
+    lede: 'A plain sheet, or one that already knows what it is for.',
+    steps: [
+      'Tools → Spreadsheets.',
+      'Create sheet starts empty. Open Excel or CSV brings in a file you already have, and keeps the original beside it.',
+      'Expense tracker and Budget open with their columns and formulas already set.',
+      'Charts draws bars, a line or a pie from a sheet you have. Save a copy gives you Excel, PDF or CSV.'
+    ],
+    act: 'cat-jump', arg: 'sheets', cta: 'Open spreadsheet tools'
+  },
+  {
+    id: 'find', icon: 'i-search', title: 'Find anything again',
+    lede: 'The search box at the top of Home does not only read file names.',
+    steps: [
+      'It reads the name, the tags, the text inside a document, the cells of a spreadsheet, the words on a slide, and the text OCR has read off a scan.',
+      'Every result says where it matched, so you know why it is in the list.',
+      'Folders, tags and Favourites are for browsing; search is for when you only remember a word that was in it.'
+    ],
+    act: 'guide-tab', arg: 'files', cta: 'Open Files'
+  },
+  {
+    id: 'vault', icon: 'i-lock', title: 'Keep private things private',
+    lede: 'The Vault is for the documents you would not want someone holding your unlocked phone to open.',
+    steps: [
+      'Open any file menu and choose Move to Vault.',
+      'The Vault opens with a passphrase you choose. It is never stored — only a value that can check it is.',
+      'While the Vault is locked, those files are not in your workspace at all, so search cannot reach them.',
+      'Vault files are left out of Drive backup and out of exported archives. That is deliberate: it also means they are the only copy, so keep that in mind.'
+    ],
+    act: 'vault', arg: null, cta: 'Open the Vault'
+  },
+  {
+    id: 'backup', icon: 'i-cloud', title: 'Back up to your own Drive',
+    lede: 'Your Google Drive, not a Fylunor server. Your documents are never sent to us.',
+    steps: [
+      'Profile → Backup → Backup settings.',
+      'Choose whether it runs automatically, and on Wi-Fi only if you would rather.',
+      'Restore compares both copies first and tells you what differs. Nothing is overwritten silently.',
+      'Folders you exclude stay excluded, and Vault files are never included.'
+    ],
+    act: 'bk-settings', arg: null, cta: 'Open backup settings'
+  }
+];
 
 /* Every Pro capability, in one place.
  *
@@ -252,6 +545,44 @@ const FREE_LIMITS = {
  * reads them rather than repeating the numbers, so a limit can only be changed
  * in FREE_LIMITS. `where` is how someone finds the thing once they have it,
  * because a feature nobody can locate may as well not be built. */
+/* What Pro costs, in one place (§26).
+ *
+ * Safe to display, for a reason specific to how these were set up: a Razorpay
+ * plan's amount CANNOT be edited after the plan is created — changing a price
+ * means creating a new plan and migrating. So these numbers cannot drift away
+ * from what is actually charged; they can only be wrong if someone types them
+ * wrongly here, which is why they live in one constant rather than in the
+ * markup of a pricing card.
+ *
+ * If a plan is ever replaced, update these AND the plan ids on the server in
+ * the same change.
+ */
+const PRICING = {
+  monthly: { amount: 149, label: '₹149', period: 'month' },
+  yearly:  { amount: 999, label: '₹999', period: 'year' }
+};
+
+/* Derived rather than written down: a hand-typed "Save 44%" becomes a lie the
+   moment either price moves. */
+const PRICING_SAVING = Math.round(
+  (1 - PRICING.yearly.amount / (PRICING.monthly.amount * 12)) * 100
+);
+const PRICING_YEARLY_PER_MONTH = Math.round(PRICING.yearly.amount / 12);
+
+/* Built from the number, not by editing the monthly label. The pricing card
+   used to do `PRICING.monthly.label.replace('149', ...)`, which quietly stopped
+   working the moment the monthly price was anything but 149 — and failed by
+   printing the wrong price rather than by breaking. */
+const rupees = n => `₹${Number(n).toLocaleString('en-IN')}`;
+const PRICING_YEARLY_PER_MONTH_LABEL = rupees(PRICING_YEARLY_PER_MONTH);
+
+/* What a launch offer would save against the standard yearly price. Derived at
+   render time from the amount the server reports, so it can never disagree with
+   what is actually charged. */
+function promoSaving(amount) {
+  return Math.round((1 - Number(amount) / PRICING.yearly.amount) * 100);
+}
+
 const PRO_FEATURES = {
   'batch': {
     label: 'Bulk actions on more than ' + FREE_LIMITS.batchFiles + ' files',
@@ -285,15 +616,21 @@ const PRO_FEATURES = {
   },
   'signatures-pro': {
     label: 'Several signatures, and signing in bulk',
-    detail: 'Free keeps one signature and places it by hand. Pro saves as many as you like under names, remembers where they go, and signs a whole selection at once.'
+    detail: 'Free keeps one signature and places it by hand. Pro saves as many as you like under names, remembers where they go, and signs a whole selection at once.',
+    where: 'A PDF → Sign',
+    free: 'One signature, one file', pro: 'Several saved, and signing in bulk'
   },
   'ocr-review': {
     label: 'Reviewing and correcting recognised text',
-    detail: 'Shows the page with the words Tesseract was unsure of marked, so they can be read against the original and fixed before the text is trusted.'
+    detail: 'Shows the page with the words Tesseract was unsure of marked, so they can be read against the original and fixed before the text is trusted.',
+    where: 'A scan → Extract → Review',
+    free: '—', pro: 'Check and correct what was read'
   },
   'cleanup': {
     label: 'Scanner cleanup',
-    detail: 'Straightens a photographed page, trims the desk around it and evens out the lighting so the paper comes out white.'
+    detail: 'Straightens a photographed page, trims the desk around it and evens out the lighting so the paper comes out white.',
+    where: 'A scan or image → Clean up',
+    free: '—', pro: 'Straighten, trim and even the lighting'
   },
   'redact': {
     label: 'Permanent redaction',
@@ -303,7 +640,9 @@ const PRO_FEATURES = {
   },
   'checklists': {
     label: 'Document checklists',
-    detail: 'A list of what a submission needs, with each document either attached or still missing — and progress that counts only what is actually required.'
+    detail: 'A list of what a submission needs, with each document either attached or still missing — and progress that counts only what is actually required.',
+    where: 'Settings → Checklists',
+    free: '—', pro: 'Track what a submission still needs'
   },
   'projects': {
     label: 'More than ' + FREE_LIMITS.projects + ' project workspace',
@@ -317,17 +656,29 @@ const PRO_FEATURES = {
     where: 'Settings → Auto filing',
     free: `${FREE_LIMITS.rules} rule`, pro: 'As many as you like'
   },
+  'merge': {
+    label: 'More than ' + FREE_LIMITS.mergeRows + ' documents at once',
+    detail: `Turn one letter and a spreadsheet into a document per row — offer letters, certificates, invoices. Free generates ${FREE_LIMITS.mergeRows} at a time so you can see it work; Pro generates as many rows as your spreadsheet has.`,
+    where: 'A document → Make one per row',
+    free: `${FREE_LIMITS.mergeRows} at a time`, pro: 'As many as your spreadsheet has'
+  },
   'bundle': {
     label: 'Document Bundle',
-    detail: 'Combine several documents into one submission — cover page, section dividers, a contents page that says which page each document starts on, and page numbers. Or a zip of numbered files.'
+    detail: 'Combine several documents into one submission — cover page, section dividers, a contents page that says which page each document starts on, and page numbers. Or a zip of numbered files.',
+    where: 'Files → Select → Bundle',
+    free: '—', pro: 'Cover, sections and a contents page'
   },
   'privacy-share': {
     label: 'Privacy Share',
-    detail: 'Prepare a copy that is safe to send to one person — information permanently removed, metadata stripped, watermarked for the recipient, flattened and password protected. The original is never changed.'
+    detail: 'Prepare a copy that is safe to send to one person — information permanently removed, metadata stripped, watermarked for the recipient, flattened and password protected. The original is never changed.',
+    where: 'A file → Privacy Share',
+    free: '—', pro: 'A copy that is safe to send'
   },
   'portal': {
     label: 'Portal Submission',
-    detail: 'Check a file against what an upload form requires — size, format, dimensions, pages, password — and fix what can be fixed, then check the result again.'
+    detail: 'Check a file against what an upload form requires — size, format, dimensions, pages, password — and fix what can be fixed, then check the result again.',
+    where: 'A file → Portal Submission',
+    free: '—', pro: 'Check against the rules, then fix'
   },
   'brand-kit': {
     label: 'The Brand Kit',
@@ -398,30 +749,102 @@ const POPULAR_TOOL_IDS = ['scan-doc', 'pdf-merge', 'scan-ocr', 'img-pdf', 'pdf-c
 /* Filters describe what Fylunor can actually tell you about a file today.
    Workflow states the app does not yet track (pending signature, failed
    conversion) are deliberately absent rather than shown always-empty. */
+/* `kind` filters are drawn as picture tiles, the rest as pills. `quiet` ones are
+   offered only while they would show something. */
 const FILE_FILTERS = [
-  { id: 'all',       label: 'All' },
+  { id: 'all',       label: 'All files' },
+  { id: 'recent',    label: 'Last 7 days' },
   { id: 'favourite', label: 'Favourites' },
-  { id: 'recent',  label: 'Recently edited' },
-  { id: 'doc',     label: 'Documents' },
-  { id: 'sheet',   label: 'Sheets' },
-  { id: 'pdf',     label: 'PDFs' },
-  { id: 'scan',    label: 'Scans' },
-  { id: 'image',   label: 'Images' },
-  { id: 'deck',    label: 'Presentations' },
-  { id: 'form',    label: 'Forms' },
-  { id: 'invoice', label: 'Invoices' },
-  { id: 'resume',  label: 'Resumes' },
-  { id: 'pending', label: 'Not backed up' },
-  { id: 'failed',  label: 'Backup failed' },
-  // Rendered only when something is actually in it — see Dashboard.renderFilesTab
-  { id: 'trash',   label: 'Trash' }
+  { id: 'doc',     label: 'Documents', kind: true, none: 'No documents yet.' },
+  { id: 'sheet',   label: 'Sheets',    kind: true, none: 'No sheets yet.' },
+  { id: 'pdf',     label: 'PDFs',      kind: true, none: 'No PDFs yet.' },
+  { id: 'scan',    label: 'Scans',     kind: true, none: 'No scans yet.' },
+  { id: 'image',   label: 'Images',    kind: true, none: 'No images yet.' },
+  { id: 'deck',    label: 'Slides',    kind: true, none: 'No presentations yet.' },
+  { id: 'text',    label: 'Text files', kind: true, none: 'No text files yet.' },
+  { id: 'form',    label: 'Forms',     kind: true, none: 'No forms yet.' },
+  { id: 'invoice', label: 'Invoices',  kind: true, none: 'No invoices yet.' },
+  { id: 'resume',  label: 'Resumes',   kind: true, none: 'No resumes yet.' },
+  { id: 'pending', label: 'Not backed up', quiet: true },
+  { id: 'failed',  label: 'Backup failed', quiet: true },
+  { id: 'trash',   label: 'Trash',         quiet: true }
 ];
+
+/* The tools that have a picture. The first of a pair is what goes in, the second what
+   comes out. `say` is for a tile that has a whole line to itself. Adding a
+   picture is one line here or in ROW_ART, and one in sw.js. */
+const TOOL_ART = {
+  'doc-new': ['home/create'], 'doc-edit': ['kinds/doc'], 'file-open': ['home/import'], 'deck-new': ['kinds/deck'],
+  'form-new': ['kinds/form'], letter: ['tools/letter'], report: ['tools/report'], templates: ['tools/template'],
+  'doc-join': ['tools/join'], 'doc-saveas': ['home/convert'],
+  'pdf-markup': ['kinds/pdf'], 'pdf-merge': ['tools/merge'], 'pdf-split': ['tools/split'],
+  'pdf-compress': ['tools/compress'], 'pdf-export': ['tools/export'], 'pdf-protect': ['tools/protect'],
+  'pdf-cut': ['tools/cut'], 'pdf-crop': ['tools/crop'], 'pdf-turn': ['tools/turn'], 'pdf-nup': ['tools/nup'],
+  'pdf-header': ['tools/header'], 'pdf-water': ['tools/water'], 'pdf-bates': ['tools/bates'], 'pdf-unlock': ['tools/unlock'],
+  'pdf-to-doc': ['kinds/pdf', 'kinds/doc'], 'pdf-to-sheet': ['kinds/pdf', 'kinds/sheet'],
+  'pdf-to-slides': ['kinds/pdf', 'kinds/deck'], 'pdf-to-pics': ['kinds/pdf', 'kinds/image'],
+  'img-resize': ['kinds/image'], 'img-compress': ['tools/clamp'], 'img-pdf': ['kinds/image', 'kinds/pdf'],
+  'scan-doc': ['home/scan'], 'scan-receipt': ['tools/receipt'], 'scan-id': ['tools/id'], 'scan-book': ['tools/book'], 'scan-board': ['tools/board'],
+  'scan-ocr': ['tools/ocr'], 'scan-table': ['tools/table'],
+  'sheet-new': ['kinds/sheet'], 'sheet-expense': ['tools/wallet'], 'sheet-budget': ['tools/piggy'], 'sheet-charts': ['tools/chart'],
+  'zip-make': ['tools/pack']
+};
+/* The smaller jobs stay rows, with their picture where the icon would be. One picture
+   each: a pair is a muddle at this size. A tool that
+   is in neither list shows its icon. */
+const ROW_ART = {
+  'invoice-new': 'tools/invoice', resume: 'tools/resume', 'text-new': 'tools/text',
+  'doc-replace': 'tools/replace', 'doc-letters': 'tools/letters', 'file-compare': 'tools/compare',
+  'pdf-fill': 'kinds/form', 'pdf-convert': 'home/convert',
+  'pdf-size': 'tools/size', 'pdf-booklet': 'tools/booklet', 'pdf-poster': 'tools/poster', 'pdf-mix': 'tools/mix',
+  'pdf-order': 'tools/order', 'pdf-blank-add': 'tools/blank-add', 'pdf-blank-off': 'tools/blank-off',
+  'pdf-attach': 'tools/attach', 'pdf-repair': 'tools/repair',
+  'pdf-pictures': 'tools/takeout', 'pdf-to-text': 'tools/totext',
+  'img-convert': 'home/convert',
+  'sheet-csv': 'home/import', 'sheet-saveas': 'home/convert'
+};
+const TOOL_SAY = {
+  'pdf-crop': 'Drag the corners to what should stay', 'pdf-header': 'Page numbers, a title or the date',
+  'pdf-to-doc': 'Words, tables and pictures you can edit', 'scan-table': 'A photo of a table, as cells you can edit',
+  'sheet-new': 'Empty, or from a ready template', 'zip-make': 'Many files packed into one'
+};
+
+/* The picture over each group of templates. The first that matches. */
+const TPL_ART = [
+  [/letter/i, 'tools/letter'], [/school|college|study/i, 'tools/book'], [/bank|money/i, 'tools/wallet'], [/spreadsheet/i, 'kinds/sheet'],
+  [/bill|invoice|shop|sell/i, 'tools/invoice'], [/agreement|legal|rent|declar|affidavit/i, 'tools/protect'], [/invit|event|family|personal|home/i, 'kinds/image'],
+  [/certificate/i, 'tools/resume'], [/form|apply|application/i, 'kinds/form'], [/work|business|office|job/i, 'tools/report']
+];
+
+/* Kinds with a picture in assets/kinds. The others fall back to their icon, so
+   adding one is: drop in the file, name it here, and list it in sw.js. */
+const KIND_ART = ['doc', 'sheet', 'pdf', 'scan', 'image', 'deck', 'form'];
+const KIND_ICON = { text: 'i-type', invoice: 'i-receipt', resume: 'i-resume' };
+
+/** "Documents", "Sheets": the words the Files screen uses for a kind. */
+const kindName = kind => FILE_FILTERS.find(x => x.kind && x.id === kind)?.label || KIND_LABEL[kind] || kind;
+
+function kindArt(kind) {
+  return KIND_ART.includes(kind)
+    ? `<span class="k-art"><img src="assets/kinds/${kind}.webp" alt="" width="320" height="320" draggable="false"></span>`
+    : `<span class="k-art is-icon">${icon(KIND_ICON[kind] || 'i-doc')}</span>`;
+}
+
+/* A file's own preview when there is one, otherwise a picture of what it is. */
+function fileThumb(f, extra = '') {
+  return `<span class="file-thumb${f.thumb ? '' : ' is-art'}">${f.thumb
+    ? `<img src="${f.thumb}" alt="" class="thumb-img">` : kindArt(f.kind)}${extra}</span>`;
+}
 
 /* Suggestions are derived from what is actually in the workspace, never from a
    promotional list — each rule names the real file that triggered it. */
 const first = (s, pred) => s.files.find(pred);
 
 const RECOMMENDATION_RULES = [
+  /* The trash-sweep notice deliberately does NOT live here. Everything in this
+     list is a suggestion someone may ignore; that one reports something already
+     done to their files, and it must appear even when the workspace is empty —
+     which is where this list is never rendered. See Dashboard.purgedNotice. */
   {
     id: 'r-resume', icon: 'i-resume', tone: '',
     title: 'Continue where you left off',
@@ -468,14 +891,14 @@ const RECOMMENDATION_RULES = [
 
 const PERMISSIONS = {
   camera: {
-    icon: 'i-camera', title: 'Camera access for scanning',
+    art: 'home/scan', icon: 'i-camera', title: 'Camera access for scanning',
     why: 'Fylunor uses the camera to capture pages, receipts and ID cards.',
     access: 'Only the frames you capture while the scanner is open. Nothing is recorded in the background.',
     decline: 'You can still import photos from your gallery, but live scanning stays off.',
     later: 'Change this any time in Settings → Permissions, or in your system settings.'
   },
   storage: {
-    icon: 'i-files', title: 'File access for importing',
+    art: 'home/import', icon: 'i-files', title: 'File access for importing',
     why: 'Fylunor needs to read the files you choose to import and save the ones you create.',
     access: 'Only the files and folders you pick. Fylunor does not scan your whole device.',
     decline: 'Importing and exporting are disabled; you can still create files inside Fylunor.',
@@ -489,17 +912,21 @@ const PERMISSIONS = {
     later: 'Change this any time in Settings → Notifications.'
   },
   drive: {
-    icon: 'i-drive', title: 'Google Drive backup',
+    art: 'home/backup', icon: 'i-drive', title: 'Google Drive backup',
     why: 'Backup and restore write to a Fylunor folder inside your own Google Drive.',
     access: 'Only the Fylunor folder it creates. Your other Drive files stay untouched.',
     decline: 'Your files stay on this device only, and will be lost if the device is.',
     later: 'Disconnect Drive any time in Settings → Backup.'
   },
   microphone: {
-    icon: 'i-mic', title: 'Microphone for voice commands',
-    why: 'So you can dictate text and search your files by speaking.',
-    access: 'Audio only while you hold or tap the mic button. Nothing is captured otherwise.',
-    decline: 'Voice search and dictation are hidden; typing works exactly as before.',
+    icon: 'i-mic', title: 'Microphone for voice typing',
+    why: 'So you can search and write by speaking instead of typing.',
+    /* The one place Fylunor's local-first promise does not hold, said plainly.
+       Speech recognition in every browser that has it sends the audio away to
+       be turned into text; burying that in a policy page would be a lie by
+       omission on the screen where the choice is actually made. */
+    access: 'Audio only while the mic is listening. What you say is sent to your browser maker to be turned into text — this is the one part of Fylunor that leaves your device. Your documents never do.',
+    decline: 'Voice typing stays off; typing works exactly as before, and nothing is sent anywhere.',
     later: 'Change this any time in Settings → Permissions.'
   }
 };

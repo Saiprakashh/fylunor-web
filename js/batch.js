@@ -195,8 +195,8 @@ const Batch = {
       get kind() { return current.kind; },
       rename(name) { current.name = name; },
 
-      async replace(blob, kind, extra) {
-        const name = await uniqueName(producedName(current.name, kind, extra), folderId ?? rec.folderId ?? null);
+      async replace(blob, kind, extra, ext) {
+        const name = await uniqueName(producedName(current.name, kind, extra, ext), folderId ?? rec.folderId ?? null);
         const saved = await Storage.save(
           { name, kind, bucket: 'recent', folderId: folderId ?? rec.folderId ?? null, tags: rec.tags },
           blob

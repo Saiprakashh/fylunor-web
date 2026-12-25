@@ -1,0 +1,2344 @@
+[Branch]	[బ్రాంచ్]
+[Subject]	[సబ్జెక్ట్]
+[Trade]	[ట్రేడ్]
+[Course]	[కోర్సు]
+[Days]	[రోజులు]
+[Class]	[తరగతి]
+[Scholarship]	[స్కాలర్‌షిప్ పేరు]
+[University]	[విశ్వవిద్యాలయం]
+[Job]	[ఉద్యోగం పేరు]
+[Project]	[ప్రాజెక్టు పేరు]
+[Old field]	[పాత రంగం]
+[New field]	[కొత్త రంగం]
+[Country]	[దేశం]
+[Present job]	[ప్రస్తుత హోదా]
+[Next job]	[తర్వాతి హోదా]
+[Work]	[ఏ పని]
+[Business]	[వ్యాపారం పేరు]
+[Date]	[తేదీ]
+[Your job]	[మీ ఉద్యోగం]
+[Position]	[హోదా]
+[Industry]	[పరిశ్రమ]
+[Field]	[రంగం]
+[Speciality]	[వైద్య విభాగం]
+[Number]	[సంఖ్య]
+[Post]	[పోస్టు పేరు]
+[Cause]	[సేవా లక్ష్యం]
+[Speed]	[వేగం]
+[Sport]	[క్రీడ]
+[Instrument]	[వాయిద్యం]
+[Language]	[భాష]
+[Kind of licence]	[లైసెన్స్ రకం]
+[Languages]	[భాషలు]
+[Local language]	[స్థానిక భాష]
+[Aircraft]	[విమానం]
+[Programming or design tool]	[ప్రోగ్రామింగ్ లేదా డిజైన్ టూల్]
+[Main skill]	[ముఖ్య నైపుణ్యం]
+[Second skill]	[రెండవ నైపుణ్యం]
+[Software]	[సాఫ్ట్‌వేర్]
+[Test score]	[పరీక్ష స్కోరు]
+[Language or tool]	[భాష లేదా టూల్]
+[Skill that carries over]	[ఇక్కడా పనికొచ్చే నైపుణ్యం]
+[New skill]	[కొత్త నైపుణ్యం]
+[Skill 1]	[నైపుణ్యం 1]
+[Skill 2]	[నైపుణ్యం 2]
+[Skill 3]	[నైపుణ్యం 3]
+[Skill 4]	[నైపుణ్యం 4]
+[Skill 5]	[నైపుణ్యం 5]
+[Skill 6]	[నైపుణ్యం 6]
+[Skill 7]	[నైపుణ్యం 7]
+[Skill 8]	[నైపుణ్యం 8]
+[Detail]	[వివరం]
+[Tool]	[టూల్]
+[Group]	[సమూహం]
+[Skill]	[నైపుణ్యం]
+[Second group]	[రెండవ సమూహం]
+[Method]	[పద్ధతి]
+[Procedure]	[చికిత్సా ప్రక్రియ]
+[College]	[కళాశాల]
+[Place of training]	[శిక్షణ పొందిన చోటు]
+[Year of study]	[చదువుతున్న సంవత్సరం]
+[Start]	[ప్రారంభం]
+[End]	[ముగింపు]
+[Activity]	[కార్యకలాపం]
+[Topic]	[అంశం]
+[Years]	[ఎన్ని]
+[Strength]	[బలం]
+[Length of break]	[ఎంత కాలం]
+[City]	[ఊరు]
+[Month and year]	[నెల, సంవత్సరం]
+[First job]	[మొదటి హోదా]
+[Company]	[కంపెనీ]
+[Tool or support that helps]	[పనికి సహాయపడే టూల్ లేదా సదుపాయం]
+[Places]	[ప్రదేశాలు]
+[Kind of business]	[వ్యాపారం రకం]
+[Subjects]	[సబ్జెక్టులు]
+[Question]	[పరిశోధన ప్రశ్న]
+[Classes]	[తరగతులు]
+[Department]	[విభాగం]
+[Link]	[లింక్]
+[Boards]	[బోర్డుల పేర్లు]
+[One or two lines about yourself.]	[మీ గురించి ఒకటి రెండు వాక్యాలు]
+[Size]	[ఎంత మంది]
+[Area]	[ప్రాంతం]
+[Kind of project]	[ప్రాజెక్టు రకం]
+[Low or high voltage]	[లో లేదా హై వోల్టేజ్]
+[Ward]	[వార్డు]
+[Village or area]	[గ్రామం లేదా ప్రాంతం]
+[Pets or farm animals]	[పెంపుడు జంతువులు లేదా పశువులు]
+[Cuisine]	[ఏ రకం వంటలు]
+[Kind of welding]	[వెల్డింగ్ రకం]
+[Field of law]	[న్యాయ విభాగం]
+[Machine]	[యంత్రం]
+[Ages]	[వయసు]
+[Hours]	[గంటలు]
+[Starting point]	[మొదట ఎంత]
+[Whose diary]	[ఎవరి డైరీ]
+[Amount saved]	[ఎంత ఆదా]
+[Period]	[ఎంత కాలంలో]
+[Field of hiring]	[నియామకాల రంగం]
+[Percent]	[శాతం]
+[How often]	[ఎంత తరచుగా]
+[Size of store]	[స్టోర్ పరిమాణం]
+[Product]	[ఉత్పత్తి]
+[Value]	[విలువ]
+[Market]	[మార్కెట్]
+[Whom]	[ఎవరితో]
+[Feature or product]	[ఫీచర్ లేదా ఉత్పత్తి]
+[Kind of clients]	[ఖాతాదారుల రకం]
+[App name]	[యాప్ పేరు]
+[What you found]	[ఏం తెలిసింది]
+[What changed]	[ఏం మారింది]
+[What]	[దేని]
+[Before]	[ముందు]
+[After]	[తర్వాత]
+[Feature]	[ఫీచర్]
+[Measure]	[కొలమానం]
+[Exam or contest]	[పరీక్ష లేదా పోటీ]
+[How much earlier or on time]	[ఎంత ముందుగా లేదా సమయానికి]
+[Part or machine]	[భాగం లేదా యంత్రం]
+[System]	[సిస్టమ్]
+[Part]	[భాగం]
+[Kind of buildings]	[భవనాల రకం]
+[Projects]	[ప్రాజెక్టుల పేర్లు]
+[Procedures]	[ప్రక్రియల పేర్లు]
+[Standard]	[ప్రమాణం]
+[Kinds of surgery]	[శస్త్రచికిత్సల రకాలు]
+[Club]	[క్లబ్]
+[Contest]	[పోటీ]
+[Exam]	[పరీక్ష]
+[Number of staff]	[సిబ్బంది సంఖ్య]
+[New programme]	[కొత్త కార్యక్రమం]
+[Percent of sales]	[అమ్మకాల్లో శాతం]
+[Guests]	[అతిథుల సంఖ్య]
+[Rooms]	[గదుల సంఖ్య]
+[Products]	[వస్తువుల పేర్లు]
+[Test]	[పరీక్ష పేరు]
+[Number of brides]	[పెళ్లికూతుళ్ల సంఖ్య]
+[Kind of vehicle]	[వాహనం రకం]
+[Size of truck]	[లారీ పరిమాణం]
+[States]	[రాష్ట్రాల పేర్లు]
+[Rating]	[రేటింగ్]
+[Number of items]	[వస్తువుల సంఖ్య]
+[Route]	[రూట్]
+[Number of posts]	[పోస్టుల సంఖ్య]
+[Topics]	[అంశాల జాబితా]
+[Did what]	[ఏం చేశారు]
+[Beat]	[వార్తల విభాగం]
+[Story]	[కథనం]
+[Amount]	[మొత్తం]
+[Keywords]	[కీవర్డులు]
+[Place]	[చోటు]
+[Event]	[కార్యక్రమం పేరు]
+[Minutes]	[ఎన్ని నిమిషాలు]
+[Show or game]	[షో లేదా గేమ్]
+[Artist or film]	[కళాకారులు లేదా సినిమా]
+[Number of students]	[విద్యార్థుల సంఖ్య]
+[Role]	[పాత్ర]
+[Play or film]	[నాటకం లేదా సినిమా]
+[Names]	[పేర్లు]
+[Dance or martial art]	[నృత్యం లేదా యుద్ధ కళ]
+[Number of videos]	[వీడియోల సంఖ్య]
+[Views]	[ఎన్ని వ్యూస్]
+[Brands]	[బ్రాండ్ల పేర్లు]
+[Courts]	[కోర్టుల పేర్లు]
+[Number settled]	[ఎన్ని పరిష్కరించారు]
+[Training]	[శిక్షణ పేరు]
+[Grade]	[గ్రేడ్]
+[Distance]	[దూరం]
+[Time]	[సమయం]
+[Incident]	[సంఘటన]
+[Number trained]	[ఎంత మందికి నేర్పారు]
+[Medal or praise]	[పతకం లేదా ప్రశంస]
+[Schemes]	[పథకాల పేర్లు]
+[Women, youth or seniors]	[మహిళలు, యువత లేదా వృద్ధులు]
+[Marks]	[మార్కులు]
+[Office]	[కార్యాలయం]
+[Shift]	[షిఫ్ట్]
+[Tolerance]	[టాలరెన్స్]
+[Machines or parts]	[యంత్రాలు లేదా భాగాలు]
+[Region]	[పని ప్రాంతం]
+[Months]	[ఎన్ని నెలలు]
+[Kinds of garments]	[దుస్తుల రకాలు]
+[Size of garden]	[తోట పరిమాణం]
+[Acres]	[ఎన్ని ఎకరాలు]
+[Crops]	[పంటలు]
+[Buyers]	[కొనుగోలుదారుల పేర్లు]
+[Kind of incident]	[సంఘటన రకం]
+[Command hours]	[కమాండ్ గంటలు]
+[Ship]	[ఓడ]
+[Students]	[విద్యార్థుల పేర్లు లేదా సంఖ్య]
+[Number of places]	[ఎన్ని ప్రదేశాలు]
+[Turnover]	[వార్షిక టర్నోవర్]
+[New places]	[కొత్త ప్రదేశాలు]
+[Markets]	[మార్కెట్ల పేర్లు]
+[Problem]	[సమస్య]
+[Seats]	[ఎన్ని సీట్లు]
+[Days without accident]	[ప్రమాదం లేని రోజులు]
+[On time percent]	[సమయానికి పూర్తయిన శాతం]
+[What next]	[తర్వాత ఏమిటి]
+Office and admin	ఆఫీసు, పరిపాలన
+Office assistant	ఆఫీస్ అసిస్టెంట్
+B.Com.	బి.కామ్.
+Office	ఆఫీసు
+Receptionist	రిసెప్షనిస్ట్
+B.A.	బి.ఏ.
+Clinic or office	క్లినిక్ లేదా ఆఫీసు
+Data entry operator	డేటా ఎంట్రీ ఆపరేటర్
+Company	కంపెనీ
+Personal assistant	పర్సనల్ అసిస్టెంట్
+Managing director's office	మేనేజింగ్ డైరెక్టర్ కార్యాలయం
+Office manager	ఆఫీస్ మేనేజర్
+BBA	బి.బి.ఏ.
+HR executive	హెచ్ఆర్ ఎగ్జిక్యూటివ్
+MBA (HR)	ఎం.బి.ఏ. (హెచ్ఆర్)
+Recruiter	రిక్రూటర్
+Recruitment agency	రిక్రూట్‌మెంట్ ఏజెన్సీ
+Customer support executive	కస్టమర్ సపోర్ట్ ఎగ్జిక్యూటివ్
+Call centre	కాల్ సెంటర్
+Operations executive	ఆపరేషన్స్ ఎగ్జిక్యూటివ్
+Executive secretary	ఎగ్జిక్యూటివ్ సెక్రటరీ
+Diploma in secretarial practice	సెక్రటేరియల్ ప్రాక్టీస్‌లో డిప్లొమా
+Head office	ప్రధాన కార్యాలయం
+Sales and shops	అమ్మకాలు, దుకాణాలు
+Sales executive	సేల్స్ ఎగ్జిక్యూటివ్
+Shop assistant	షాప్ అసిస్టెంట్
+Class 12	12వ తరగతి
+Shop	దుకాణం
+Cashier	క్యాషియర్
+Supermarket	సూపర్ మార్కెట్
+Store manager	స్టోర్ మేనేజర్
+Retail chain	రిటైల్ చైన్
+Medical representative	మెడికల్ రిప్రజెంటేటివ్
+B.Sc.	బి.ఎస్సీ.
+Pharma company	ఫార్మా కంపెనీ
+Telecaller	టెలికాలర్
+Real estate agent	రియల్ ఎస్టేట్ ఏజెంట్
+Property agency	ప్రాపర్టీ ఏజెన్సీ
+Business development manager	బిజినెస్ డెవలప్‌మెంట్ మేనేజర్
+MBA	ఎం.బి.ఏ.
+Fashion store adviser	ఫ్యాషన్ స్టోర్ అడ్వైజర్
+Diploma in fashion	ఫ్యాషన్‌లో డిప్లొమా
+Clothing store	బట్టల దుకాణం
+Door to door sales person	ఇంటింటి సేల్స్ ప్రతినిధి
+Class 10	10వ తరగతి
+Money and accounts	డబ్బు, లెక్కలు
+Accountant	అకౌంటెంట్
+Accounts assistant	అకౌంట్స్ అసిస్టెంట్
+Firm	సంస్థ
+Bank clerk	బ్యాంక్ క్లర్క్
+Bank	బ్యాంకు
+Bank relationship manager	బ్యాంక్ రిలేషన్‌షిప్ మేనేజర్
+MBA (Finance)	ఎం.బి.ఏ. (ఫైనాన్స్)
+Financial analyst	ఫైనాన్షియల్ అనలిస్ట్
+Chartered accountant	చార్టర్డ్ అకౌంటెంట్
+CA	సి.ఏ.
+Audit firm	ఆడిట్ సంస్థ
+Tax assistant	ట్యాక్స్ అసిస్టెంట్
+Tax office	ట్యాక్స్ కార్యాలయం
+Insurance adviser	బీమా సలహాదారు
+Insurance company	బీమా కంపెనీ
+Payroll officer	పేరోల్ ఆఫీసర్
+Auditor	ఆడిటర్
+M.Com.	ఎం.కామ్.
+Microfinance officer	మైక్రోఫైనాన్స్ ఆఫీసర్
+Finance company	ఫైనాన్స్ కంపెనీ
+Computers	కంప్యూటర్లు
+Software developer	సాఫ్ట్‌వేర్ డెవలపర్
+B.Tech. (Computer Science)	బి.టెక్. (కంప్యూటర్ సైన్స్)
+Software company	సాఫ్ట్‌వేర్ కంపెనీ
+Web developer	వెబ్ డెవలపర్
+B.Sc. (Computer Science)	బి.ఎస్సీ. (కంప్యూటర్ సైన్స్)
+Web agency	వెబ్ ఏజెన్సీ
+Mobile app developer	మొబైల్ యాప్ డెవలపర్
+B.Tech.	బి.టెక్.
+Data analyst	డేటా అనలిస్ట్
+B.Sc. (Statistics)	బి.ఎస్సీ. (గణాంకశాస్త్రం)
+Data scientist	డేటా సైంటిస్ట్
+M.Sc. (Data Science)	ఎం.ఎస్సీ. (డేటా సైన్స్)
+Network engineer	నెట్‌వర్క్ ఇంజనీర్
+B.Tech. (Electronics)	బి.టెక్. (ఎలక్ట్రానిక్స్)
+Service company	సర్వీస్ కంపెనీ
+IT support technician	ఐటీ సపోర్ట్ టెక్నీషియన్
+Diploma in computers	కంప్యూటర్‌లో డిప్లొమా
+Cyber security analyst	సైబర్ సెక్యూరిటీ అనలిస్ట్
+UI UX designer	యూఐ యూఎక్స్ డిజైనర్
+B.Des.	బి.డెస్.
+Design studio	డిజైన్ స్టూడియో
+Software tester	సాఫ్ట్‌వేర్ టెస్టర్
+B.Sc. (Computers)	బి.ఎస్సీ. (కంప్యూటర్స్)
+DevOps engineer	డెవ్‌ఆప్స్ ఇంజనీర్
+Database administrator	డేటాబేస్ అడ్మినిస్ట్రేటర్
+Product manager	ప్రొడక్ట్ మేనేజర్
+Technology company	టెక్నాలజీ కంపెనీ
+Computer teacher	కంప్యూటర్ టీచర్
+BCA	బి.సి.ఏ.
+School	పాఠశాల
+Engineering	ఇంజనీరింగ్
+Civil engineer	సివిల్ ఇంజనీర్
+B.Tech. (Civil)	బి.టెక్. (సివిల్)
+Construction company	నిర్మాణ కంపెనీ
+Site supervisor	సైట్ సూపర్‌వైజర్
+Diploma (Civil)	డిప్లొమా (సివిల్)
+Mechanical engineer	మెకానికల్ ఇంజనీర్
+B.Tech. (Mechanical)	బి.టెక్. (మెకానికల్)
+Manufacturing company	తయారీ కంపెనీ
+Electrical engineer	ఎలక్ట్రికల్ ఇంజనీర్
+B.Tech. (Electrical)	బి.టెక్. (ఎలక్ట్రికల్)
+Power company	విద్యుత్ కంపెనీ
+Electronics engineer	ఎలక్ట్రానిక్స్ ఇంజనీర్
+Electronics company	ఎలక్ట్రానిక్స్ కంపెనీ
+Chemical engineer	కెమికల్ ఇంజనీర్
+B.Tech. (Chemical)	బి.టెక్. (కెమికల్)
+Chemical plant	కెమికల్ ప్లాంట్
+Quality engineer	క్వాలిటీ ఇంజనీర్
+Production engineer	ప్రొడక్షన్ ఇంజనీర్
+B.Tech. (Production)	బి.టెక్. (ప్రొడక్షన్)
+Factory	కర్మాగారం
+Automobile engineer	ఆటోమొబైల్ ఇంజనీర్
+B.Tech. (Automobile)	బి.టెక్. (ఆటోమొబైల్)
+Vehicle company	వాహనాల కంపెనీ
+Architect	ఆర్కిటెక్ట్
+B.Arch.	బి.ఆర్క్.
+Architecture studio	ఆర్కిటెక్చర్ స్టూడియో
+Draughtsman	డ్రాఫ్ట్స్‌మన్
+ITI (Draughtsman)	ఐటీఐ (డ్రాఫ్ట్స్‌మన్)
+Engineering office	ఇంజనీరింగ్ కార్యాలయం
+Solar technician	సోలార్ టెక్నీషియన్
+ITI (Electrician)	ఐటీఐ (ఎలక్ట్రీషియన్)
+Solar company	సోలార్ కంపెనీ
+Health	ఆరోగ్యం
+Nurse	నర్సు
+B.Sc. (Nursing)	బి.ఎస్సీ. (నర్సింగ్)
+Hospital	ఆసుపత్రి
+Staff nurse, ICU	స్టాఫ్ నర్సు, ఐసీయూ
+GNM	జి.ఎన్.ఎం.
+Doctor	డాక్టర్
+MBBS	ఎం.బి.బి.ఎస్.
+Dentist	దంత వైద్యులు
+BDS	బి.డి.ఎస్.
+Dental clinic	దంత వైద్యశాల
+Pharmacist	ఫార్మసిస్ట్
+B.Pharm.	బి.ఫార్మ్.
+Pharmacy	ఫార్మసీ
+Lab technician	ల్యాబ్ టెక్నీషియన్
+DMLT	డి.ఎం.ఎల్.టి.
+Laboratory	ప్రయోగశాల
+Physiotherapist	ఫిజియోథెరపిస్ట్
+BPT	బి.పి.టి.
+Clinic	క్లినిక్
+X-ray technician	ఎక్స్-రే టెక్నీషియన్
+Diploma in radiology	రేడియాలజీలో డిప్లొమా
+Diagnostic centre	డయాగ్నస్టిక్ సెంటర్
+Community health worker	సామాజిక ఆరోగ్య కార్యకర్త
+Health centre	ఆరోగ్య కేంద్రం
+Hospital administrator	ఆసుపత్రి అడ్మినిస్ట్రేటర్
+MBA (Hospital)	ఎం.బి.ఏ. (హాస్పిటల్)
+Dietitian	డైటీషియన్
+M.Sc. (Nutrition)	ఎం.ఎస్సీ. (న్యూట్రిషన్)
+Veterinary doctor	పశు వైద్యులు
+B.V.Sc.	బి.వి.ఎస్సీ.
+Animal hospital	పశువుల ఆసుపత్రి
+Pharmacy assistant	ఫార్మసీ అసిస్టెంట్
+D.Pharm.	డి.ఫార్మ్.
+Medical shop	మందుల దుకాణం
+Care assistant	కేర్ అసిస్టెంట్
+Home care agency	హోమ్ కేర్ ఏజెన్సీ
+Teaching	బోధన
+Primary teacher	ప్రాథమిక పాఠశాల టీచర్
+B.Ed.	బి.ఎడ్.
+High school teacher	హైస్కూల్ టీచర్
+M.Sc., B.Ed.	ఎం.ఎస్సీ., బి.ఎడ్.
+Nursery teacher	నర్సరీ టీచర్
+Diploma in early childhood	బాల్య విద్యలో డిప్లొమా
+Play school	ప్లే స్కూల్
+College lecturer	కళాశాల లెక్చరర్
+M.A., NET	ఎం.ఏ., నెట్
+College	కళాశాల
+Home tutor	హోమ్ ట్యూటర్
+Private tuition	ప్రైవేటు ట్యూషన్
+Special educator	స్పెషల్ ఎడ్యుకేటర్
+B.Ed. (Special)	బి.ఎడ్. (స్పెషల్)
+Sports coach	క్రీడా కోచ్
+B.P.Ed.	బి.పి.ఎడ్.
+School or academy	పాఠశాల లేదా అకాడమీ
+Music teacher	సంగీత టీచర్
+B.A. (Music)	బి.ఏ. (సంగీతం)
+Yoga instructor	యోగా శిక్షకులు
+Yoga certificate course	యోగా సర్టిఫికెట్ కోర్సు
+Studio	స్టూడియో
+School principal	పాఠశాల ప్రిన్సిపాల్
+M.Ed.	ఎం.ఎడ్.
+Librarian	లైబ్రేరియన్
+B.Lib.	బి.లిబ్.
+Library	గ్రంథాలయం
+Hotel, food and travel	హోటల్, వంట, ప్రయాణం
+Cook	వంట మాస్టర్
+Restaurant	రెస్టారెంట్
+Chef	చెఫ్
+Hotel management	హోటల్ మేనేజ్‌మెంట్
+Hotel	హోటల్
+Waiter	వెయిటర్
+Barista	బరిస్టా
+Café	కేఫ్
+Hotel front desk executive	హోటల్ ఫ్రంట్ డెస్క్ ఎగ్జిక్యూటివ్
+Housekeeping supervisor	హౌస్‌కీపింగ్ సూపర్‌వైజర్
+Travel agent	ట్రావెల్ ఏజెంట్
+Diploma in tourism	టూరిజంలో డిప్లొమా
+Travel agency	ట్రావెల్ ఏజెన్సీ
+Tour guide	టూర్ గైడ్
+B.A. (History)	బి.ఏ. (చరిత్ర)
+Tour company	టూర్ కంపెనీ
+Cabin crew	క్యాబిన్ క్రూ
+Airline	ఎయిర్‌లైన్
+Airport ground staff	ఎయిర్‌పోర్ట్ గ్రౌండ్ స్టాఫ్
+Event manager	ఈవెంట్ మేనేజర్
+Event company	ఈవెంట్ కంపెనీ
+Kitchen helper	వంటగది సహాయకులు
+Class 8	8వ తరగతి
+Baker	బేకర్
+Bakery course	బేకరీ కోర్సు
+Bakery	బేకరీ
+Trades and repair	వృత్తి పనులు, మరమ్మతులు
+Electrician	ఎలక్ట్రీషియన్
+Contractor	కాంట్రాక్టర్
+Plumber	ప్లంబర్
+ITI (Plumber)	ఐటీఐ (ప్లంబర్)
+Carpenter	వడ్రంగి
+ITI (Carpenter)	ఐటీఐ (కార్పెంటర్)
+Workshop	వర్క్‌షాప్
+Welder	వెల్డర్
+ITI (Welder)	ఐటీఐ (వెల్డర్)
+Fabrication shop	ఫ్యాబ్రికేషన్ షాప్
+Mechanic	మెకానిక్
+ITI (Motor mechanic)	ఐటీఐ (మోటార్ మెకానిక్)
+Garage	గ్యారేజ్
+AC technician	ఏసీ టెక్నీషియన్
+ITI (Refrigeration)	ఐటీఐ (రిఫ్రిజిరేషన్)
+Painter	పెయింటర్
+Mobile phone repairer	మొబైల్ ఫోన్ రిపేర్ టెక్నీషియన్
+Mobile repair course	మొబైల్ రిపేర్ కోర్సు
+Repair shop	రిపేర్ షాప్
+Tailor	టైలర్
+Tailoring course	టైలరింగ్ కోర్సు
+Tailoring shop	టైలరింగ్ షాప్
+Beautician	బ్యూటీషియన్
+Beautician course	బ్యూటీషియన్ కోర్సు
+Salon	సెలూన్
+Hair stylist	హెయిర్ స్టైలిస్ట్
+Hair styling course	హెయిర్ స్టైలింగ్ కోర్సు
+Driving and delivery	డ్రైవింగ్, డెలివరీ
+Driver	డ్రైవర్
+Company or family	కంపెనీ లేదా కుటుంబం
+Truck driver	లారీ డ్రైవర్
+Transport company	ట్రాన్స్‌పోర్ట్ కంపెనీ
+Delivery partner	డెలివరీ పార్ట్‌నర్
+Delivery company	డెలివరీ కంపెనీ
+Auto or cab driver	ఆటో లేదా క్యాబ్ డ్రైవర్
+Own vehicle	సొంత వాహనం
+Bus driver	బస్సు డ్రైవర్
+School or transport company	పాఠశాల లేదా ట్రాన్స్‌పోర్ట్ కంపెనీ
+Logistics coordinator	లాజిస్టిక్స్ కోఆర్డినేటర్
+Creative and media	సృజనాత్మక పని, మీడియా
+Graphic designer	గ్రాఫిక్ డిజైనర్
+Photographer	ఫోటోగ్రాఫర్
+Diploma in photography	ఫోటోగ్రఫీలో డిప్లొమా
+Video editor	వీడియో ఎడిటర్
+B.A. (Media)	బి.ఏ. (మీడియా)
+Production house	ప్రొడక్షన్ హౌస్
+Content writer	కంటెంట్ రైటర్
+B.A. (English)	బి.ఏ. (ఇంగ్లీష్)
+Agency	ఏజెన్సీ
+Journalist	జర్నలిస్ట్
+M.A. (Journalism)	ఎం.ఏ. (జర్నలిజం)
+Newspaper or channel	పత్రిక లేదా ఛానెల్
+Social media manager	సోషల్ మీడియా మేనేజర్
+Digital marketing executive	డిజిటల్ మార్కెటింగ్ ఎగ్జిక్యూటివ్
+MBA (Marketing)	ఎం.బి.ఏ. (మార్కెటింగ్)
+Interior designer	ఇంటీరియర్ డిజైనర్
+B.Des. (Interior)	బి.డెస్. (ఇంటీరియర్)
+Fashion designer	ఫ్యాషన్ డిజైనర్
+B.Des. (Fashion)	బి.డెస్. (ఫ్యాషన్)
+Label	ఫ్యాషన్ లేబుల్
+Animator	యానిమేటర్
+B.Sc. (Animation)	బి.ఎస్సీ. (యానిమేషన్)
+Musician	సంగీత కళాకారులు
+B.Mus.	బి.మ్యూజ్.
+Freelance	ఫ్రీలాన్స్
+Actor	నటన కళాకారులు
+Acting course	నటన కోర్సు
+Theatre group	నాటక బృందం
+Content creator	కంటెంట్ క్రియేటర్
+Own channel	సొంత ఛానెల్
+Law and public service	న్యాయం, ప్రజా సేవ
+Lawyer	న్యాయవాది
+LL.B.	ఎల్.ఎల్.బి.
+Law office	న్యాయవాది కార్యాలయం
+Legal assistant	లీగల్ అసిస్టెంట్
+Law firm	న్యాయ సంస్థ
+Police constable applicant	పోలీస్ కానిస్టేబుల్ అభ్యర్థి
+Training or volunteer force	శిక్షణ లేదా వాలంటీర్ దళం
+Security guard	సెక్యూరిటీ గార్డు
+Security agency	సెక్యూరిటీ ఏజెన్సీ
+Ex-serviceman	మాజీ సైనికులు
+Army education certificate	ఆర్మీ విద్యా ధృవపత్రం
+Indian Army	భారత సైన్యం
+Social worker	సామాజిక కార్యకర్త
+MSW	ఎం.ఎస్.డబ్ల్యూ.
+NGO	స్వచ్ఛంద సంస్థ
+Government job applicant	ప్రభుత్వ ఉద్యోగ అభ్యర్థి
+Previous work	గత ఉద్యోగం
+Village volunteer	గ్రామ వాలంటీర్
+Village office	గ్రామ సచివాలయం
+Factory and stores	కర్మాగారం, స్టోర్లు
+Factory worker	కర్మాగార కార్మికులు
+Machine operator	మెషిన్ ఆపరేటర్
+ITI	ఐటీఐ
+Fitter	ఫిట్టర్
+ITI (Fitter)	ఐటీఐ (ఫిట్టర్)
+Warehouse worker	గోదాము సిబ్బంది
+Warehouse	గోదాము
+Storekeeper	స్టోర్ కీపర్
+Factory or hotel	కర్మాగారం లేదా హోటల్
+Purchase executive	పర్చేజ్ ఎగ్జిక్యూటివ్
+Supply chain manager	సప్లై చైన్ మేనేజర్
+MBA (Operations)	ఎం.బి.ఏ. (ఆపరేషన్స్)
+Garment worker	గార్మెంట్ కార్మికులు
+Garment unit	గార్మెంట్ యూనిట్
+Safety officer	సేఫ్టీ ఆఫీసర్
+Diploma in industrial safety	పారిశ్రామిక భద్రతలో డిప్లొమా
+Factory or site	కర్మాగారం లేదా సైట్
+Home, farm and other work	ఇల్లు, వ్యవసాయం, ఇతర పనులు
+Housekeeper	ఇంటి పని సహాయకులు
+Private home	ప్రైవేటు ఇల్లు
+Nanny	పిల్లల సంరక్షకులు
+Gardener	తోటమాలి
+Garden or society	తోట లేదా సొసైటీ
+Farm manager	ఫార్మ్ మేనేజర్
+B.Sc. (Agriculture)	బి.ఎస్సీ. (వ్యవసాయం)
+Farm	వ్యవసాయ క్షేత్రం
+Agriculture officer	వ్యవసాయ అధికారి
+Department or company	శాఖ లేదా కంపెనీ
+Gym trainer	జిమ్ ట్రైనర్
+Fitness certificate	ఫిట్‌నెస్ సర్టిఫికెట్
+Gym	జిమ్
+Fire fighter	అగ్నిమాపక సిబ్బంది
+Fire safety course	అగ్ని భద్రత కోర్సు
+Fire service	అగ్నిమాపక శాఖ
+Pilot	పైలట్
+Commercial pilot licence	కమర్షియల్ పైలట్ లైసెన్స్
+Airline or academy	ఎయిర్‌లైన్ లేదా అకాడమీ
+Merchant navy cadet	మర్చంట్ నేవీ క్యాడెట్
+Diploma in nautical science	నాటికల్ సైన్స్‌లో డిప్లొమా
+Shipping company	షిప్పింగ్ కంపెనీ
+Scientist	శాస్త్రవేత్త
+Ph.D.	పీహెచ్.డి.
+Institute	పరిశోధనా సంస్థ
+Managers	మేనేజర్లు
+Project manager	ప్రాజెక్ట్ మేనేజర్
+MBA, PMP	ఎం.బి.ఏ., పి.ఎం.పి.
+General manager	జనరల్ మేనేజర్
+Marketing manager	మార్కెటింగ్ మేనేజర్
+Finance manager	ఫైనాన్స్ మేనేజర్
+CA or MBA (Finance)	సి.ఏ. లేదా ఎం.బి.ఏ. (ఫైనాన్స్)
+Restaurant manager	రెస్టారెంట్ మేనేజర్
+Plant manager	ప్లాంట్ మేనేజర్
+B.Tech., MBA	బి.టెక్., ఎం.బి.ఏ.
+Company director	కంపెనీ డైరెక్టర్
+Business owner	వ్యాపార యజమాని
+Own business	సొంత వ్యాపారం
+Team leader	టీమ్ లీడర్
+Call centre or office	కాల్ సెంటర్ లేదా ఆఫీసు
+First job and studies	మొదటి ఉద్యోగం, చదువు
+Fresher, engineering	ఫ్రెషర్, ఇంజనీరింగ్
+B.Tech. graduate, [Branch]	బి.టెక్. గ్రాడ్యుయేట్, [బ్రాంచ్]
+Fresher, commerce	ఫ్రెషర్, కామర్స్
+B.Com. graduate	బి.కామ్. గ్రాడ్యుయేట్
+Fresher, science	ఫ్రెషర్, సైన్స్
+B.Sc. graduate, [Subject]	బి.ఎస్సీ. గ్రాడ్యుయేట్, [సబ్జెక్ట్]
+Fresher, arts	ఫ్రెషర్, ఆర్ట్స్
+B.A. graduate	బి.ఏ. గ్రాడ్యుయేట్
+Fresher, ITI trade	ఫ్రెషర్, ఐటీఐ ట్రేడ్
+ITI, [Trade]	ఐటీఐ, [ట్రేడ్]
+Fresher, diploma	ఫ్రెషర్, డిప్లొమా
+Diploma holder, [Branch]	డిప్లొమా, [బ్రాంచ్]
+First job after Class 10	10వ తరగతి తర్వాత మొదటి ఉద్యోగం
+Looking for a first job	మొదటి ఉద్యోగం కోసం
+First job after Class 12	12వ తరగతి తర్వాత మొదటి ఉద్యోగం
+Internship	ఇంటర్న్‌షిప్
+[Course] student	విద్యార్థి, [కోర్సు]
+Campus placement	క్యాంపస్ ప్లేస్‌మెంట్
+Final year, [Course]	చివరి సంవత్సరం, [కోర్సు]
+Part-time student job	విద్యార్థికి పార్ట్ టైమ్ ఉద్యోగం
+Student, free on [Days]	విద్యార్థి, ఖాళీ రోజులు: [రోజులు]
+School student	పాఠశాల విద్యార్థి
+Class [Class] student	విద్యార్థి, తరగతి: [తరగతి]
+Scholarship application	స్కాలర్‌షిప్ దరఖాస్తు
+Applicant for [Scholarship]	దరఖాస్తు: [స్కాలర్‌షిప్ పేరు]
+Study abroad	విదేశీ చదువు
+Applicant, [Course] at [University]	దరఖాస్తు: [కోర్సు], [విశ్వవిద్యాలయం]
+MBA application	ఎంబీఏ దరఖాస్తు
+[Job], applying for an MBA	[ఉద్యోగం పేరు], ఎంబీఏ కోసం దరఖాస్తు
+Apprenticeship	అప్రెంటిస్‌షిప్
+Applicant, [Trade] apprentice	అప్రెంటిస్ దరఖాస్తు, [ట్రేడ్]
+Final-year project first	ఫైనల్ ఇయర్ ప్రాజెక్టు ముందు
+[Course] student who built [Project]	విద్యార్థి, [కోర్సు]. చేసిన ప్రాజెక్టు: [ప్రాజెక్టు పేరు]
+Situations	వేర్వేరు పరిస్థితులు
+Changing careers	వృత్తి మార్పు
+From [Old field] to [New field]	[పాత రంగం] నుండి [కొత్త రంగం] వైపు
+Back after a break	విరామం తర్వాత తిరిగి ఉద్యోగం
+[Job], returning to work	[ఉద్యోగం పేరు], తిరిగి ఉద్యోగంలోకి
+Returning parent	పిల్లల పెంపకం తర్వాత తిరిగి ఉద్యోగం
+Coming home from abroad	విదేశాల నుండి తిరిగి రాక
+[Job] with experience in [Country]	[ఉద్యోగం పేరు], అనుభవం ఉన్న దేశం: [దేశం]
+After a company closed	కంపెనీ మూతపడిన తర్వాత
+Promotion in the same company	అదే కంపెనీలో పదోన్నతి
+[Present job], applying for [Next job]	[ప్రస్తుత హోదా], దరఖాస్తు చేసే హోదా: [తర్వాతి హోదా]
+Freelancer	ఫ్రీలాన్సర్
+Freelance [Work]	ఫ్రీలాన్స్, [ఏ పని]
+Several short jobs	అనేక చిన్న ఉద్యోగాలు
+Many years in one company	ఒకే కంపెనీలో చాలా సంవత్సరాలు
+Second career after retirement	పదవీ విరమణ తర్వాత రెండో ఉద్యోగం
+Retired [Job], open to new work	విశ్రాంత [ఉద్యోగం పేరు], కొత్త పనికి సిద్ధం
+From own business to a job	సొంత వ్యాపారం నుండి ఉద్యోగానికి
+Former owner of [Business]	గతంలో సొంత వ్యాపారం: [వ్యాపారం పేరు]
+Contract and shift work	కాంట్రాక్టు, షిఫ్ట్ పని
+[Job], free from [Date]	[ఉద్యోగం పేరు], అందుబాటులో ఉండే తేదీ: [తేదీ]
+Person with a disability	దివ్యాంగుల కోసం
+Kinds of resume	రెజ్యూమె రకాలు
+One page, everything	ఒక పేజీలో అన్నీ
+Two pages, in detail	రెండు పేజీలు, వివరంగా
+Newest job first	కొత్త ఉద్యోగం ముందు
+Skills first	నైపుణ్యాలు ముందు
+Skills and jobs together	నైపుణ్యాలు, ఉద్యోగాలు కలిపి
+Executive	ఎగ్జిక్యూటివ్
+[Position], [Industry]	[హోదా], [పరిశ్రమ]
+Academic CV	అకడమిక్ సీవీ
+[Position], Department of [Subject]	[హోదా], విభాగం: [సబ్జెక్ట్]
+Research CV	పరిశోధన సీవీ
+Researcher in [Field]	పరిశోధకులు, [రంగం]
+Teaching CV	బోధన సీవీ
+Teacher of [Subject]	ఉపాధ్యాయులు, [సబ్జెక్ట్]
+Medical CV	మెడికల్ సీవీ
+[Speciality], registration [Number]	[వైద్య విభాగం], రిజిస్ట్రేషన్ నంబర్ [సంఖ్య]
+Detailed CV for public service	ప్రభుత్వ సేవ కోసం వివరమైన సీవీ
+Applicant for [Post]	దరఖాస్తు, పోస్టు: [పోస్టు పేరు]
+Gulf job CV	గల్ఫ్ ఉద్యోగ సీవీ
+[Job], ready to travel	[ఉద్యోగం పేరు], విదేశాలకు వెళ్లడానికి సిద్ధం
+European CV	యూరోపియన్ సీవీ
+US resume, Letter paper	అమెరికా రెజ్యూమె, లెటర్ పేపర్
+UK CV	యూకే సీవీ
+For online forms	ఆన్‌లైన్ ఫారాల కోసం
+Portfolio resume	పోర్ట్‌ఫోలియో రెజ్యూమె
+Speaker or board profile	వక్త లేదా బోర్డు సభ్యుల పరిచయం
+Volunteer resume	వాలంటీర్ రెజ్యూమె
+Volunteer, [Cause]	వాలంటీర్, [సేవా లక్ష్యం]
+Biodata	బయోడేటా
+Biodata for a job	ఉద్యోగం కోసం బయోడేటా
+Biodata with photo	ఫోటోతో బయోడేటా
+Marriage biodata	వివాహ బయోడేటా
+Filing	ఫైలింగ్
+MS Word	MS Word
+MS Excel	MS Excel
+Typing at [Speed] words a minute	నిమిషానికి [వేగం] పదాల టైపింగ్
+Phone calls	ఫోన్ కాల్స్
+Scheduling	సమయ ప్రణాళిక
+Record keeping	రికార్డుల నిర్వహణ
+Front desk	ఫ్రంట్ డెస్క్
+Phone manners	ఫోన్ మర్యాద
+Appointment booking	అపాయింట్‌మెంట్ బుకింగ్
+MS Office	MS Office
+Visitor records	సందర్శకుల రికార్డులు
+English and Hindi	ఇంగ్లీష్ మరియు హిందీ
+Data checking	డేటా తనిఖీ
+Tally basics	టాలీ ప్రాథమిక పరిజ్ఞానం
+Google Sheets	Google Sheets
+Confidentiality	గోప్యత
+Diary management	డైరీ నిర్వహణ
+Travel booking	ప్రయాణ బుకింగ్
+Minutes of meetings	సమావేశ నివేదికలు
+Email drafting	ఈమెయిల్ రాయడం
+Vendor management	వెండర్ల నిర్వహణ
+Budgeting	బడ్జెట్ తయారీ
+Team leading	టీమ్ నాయకత్వం
+Facilities	సౌకర్యాల నిర్వహణ
+Policy writing	విధానాలు రాయడం
+Problem solving	సమస్యల పరిష్కారం
+Recruitment	నియామకాలు
+Onboarding	కొత్త సిబ్బంది ఆన్‌బోర్డింగ్
+Payroll inputs	పేరోల్ వివరాలు
+Labour law basics	కార్మిక చట్టాల ప్రాథమిక పరిజ్ఞానం
+Employee records	ఉద్యోగుల రికార్డులు
+Interviewing	ఇంటర్వ్యూలు చేయడం
+HR software	హెచ్ఆర్ సాఫ్ట్‌వేర్
+Job portals	జాబ్ పోర్టల్స్
+Screening calls	స్క్రీనింగ్ కాల్స్
+LinkedIn search	LinkedIn లో వెతకడం
+Interview scheduling	ఇంటర్వ్యూల ఏర్పాటు
+Salary discussion	జీతంపై చర్చ
+Follow-up	ఫాలో-అప్
+Phone support	ఫోన్ సపోర్ట్
+Email and chat support	ఈమెయిల్ మరియు చాట్ సపోర్ట్
+CRM software	CRM సాఫ్ట్‌వేర్
+Active listening	శ్రద్ధగా వినడం
+English	ఇంగ్లీష్
+Hindi	హిందీ
+Typing	టైపింగ్
+Process follow-up	ప్రక్రియల ఫాలో-అప్
+Reports	నివేదికలు
+Coordination	సమన్వయం
+Vendor contact	వెండర్లతో సంప్రదింపులు
+Quality checks	నాణ్యత తనిఖీ
+Shorthand	షార్ట్‌హ్యాండ్
+Letter drafting	లేఖలు రాయడం
+Board papers	బోర్డు పత్రాలు
+Travel planning	ప్రయాణ ప్రణాళిక
+Field sales	ఫీల్డ్ సేల్స్
+Lead follow-up	లీడ్ ఫాలో-అప్
+Negotiation	బేరసారాలు
+Product demos	ఉత్పత్తుల ప్రదర్శన
+CRM	CRM
+Target planning	లక్ష్యాల ప్రణాళిక
+Customer relations	కస్టమర్ సంబంధాలు
+Customer service	కస్టమర్ సర్వీస్
+Billing machine	బిల్లింగ్ మెషిన్
+Stock filling	స్టాక్ నింపడం
+Cash handling	నగదు నిర్వహణ
+Display	వస్తువుల అమరిక
+UPI payments	UPI చెల్లింపులు
+Billing software	బిల్లింగ్ సాఫ్ట్‌వేర్
+Card and UPI payments	కార్డు మరియు UPI చెల్లింపులు
+Honesty	నిజాయితీ
+Speed	వేగంగా పని చేయడం
+Team management	టీమ్ నిర్వహణ
+Stock control	స్టాక్ నియంత్రణ
+Sales targets	అమ్మకాల లక్ష్యాలు
+Visual display	ఆకర్షణీయ ప్రదర్శన
+Rosters	డ్యూటీ చార్టులు
+Loss prevention	నష్ట నివారణ
+Training	శిక్షణ
+Product detailing	ఉత్పత్తి వివరణ
+Doctor visits	డాక్టర్లను కలవడం
+Territory planning	ప్రాంత ప్రణాళిక
+Sales reports	అమ్మకాల నివేదికలు
+Presentation	ప్రజెంటేషన్
+Script handling	స్క్రిప్ట్ ప్రకారం మాట్లాడటం
+Lead entry	లీడ్ నమోదు
+Property visits	ప్రాపర్టీ చూపించడం
+Documents	పత్రాలు
+Lead generation	కొత్త కస్టమర్లను వెతకడం
+Local market	స్థానిక మార్కెట్
+Home loans basics	గృహ రుణాల ప్రాథమిక పరిజ్ఞానం
+Market research	మార్కెట్ పరిశోధన
+Pitching	ప్రతిపాదన వివరించడం
+Proposals	ప్రతిపాదనలు
+Key accounts	ముఖ్య ఖాతాలు
+Forecasting	అంచనాలు
+Styling	స్టైలింగ్
+Size advice	సైజు సలహా
+Trends	ట్రెండ్స్
+Billing	బిల్లింగ్
+Local language	స్థానిక భాష
+Product demo	ఉత్పత్తి డెమో
+Cash collection	నగదు వసూలు
+Route planning	రూట్ ప్రణాళిక
+Tally	టాలీ
+GST returns	GST రిటర్నులు
+Bank reconciliation	బ్యాంక్ రికన్సిలియేషన్
+TDS	TDS
+Ledgers	లెడ్జర్లు
+Payroll	పేరోల్
+Voucher entry	వోచర్ ఎంట్రీ
+Bank work	బ్యాంకు పనులు
+Cash counter	క్యాష్ కౌంటర్
+Banking software	బ్యాంకింగ్ సాఫ్ట్‌వేర్
+KYC	KYC
+Accuracy	ఖచ్చితత్వం
+Loans	రుణాలు
+Deposits	డిపాజిట్లు
+Cross-selling	క్రాస్ సెల్లింగ్
+Compliance	నిబంధనల పాటింపు
+Financial analysis	ఆర్థిక విశ్లేషణ
+Financial models	ఫైనాన్షియల్ మోడల్స్
+Power BI	Power BI
+Valuation	విలువ నిర్ధారణ
+Statutory audit	స్టాట్యుటరీ ఆడిట్
+Income tax	ఆదాయపు పన్ను
+GST	GST
+Ind AS	Ind AS
+Internal controls	అంతర్గత నియంత్రణలు
+Client advice	క్లయింట్లకు సలహా
+Income tax returns	ఆదాయపు పన్ను రిటర్నులు
+Client papers	క్లయింట్ల పత్రాలు
+Life and health plans	జీవిత మరియు ఆరోగ్య బీమా
+Needs analysis	అవసరాల విశ్లేషణ
+Client meetings	క్లయింట్ సమావేశాలు
+Claims help	క్లెయిమ్ సహాయం
+Payroll software	పేరోల్ సాఫ్ట్‌వేర్
+PF and ESI	PF మరియు ESI
+Attendance records	హాజరు రికార్డులు
+Internal audit	అంతర్గత ఆడిట్
+Sampling	నమూనా తనిఖీ
+Report writing	నివేదిక రాయడం
+Risk	రిస్క్
+Standards	ప్రమాణాలు
+Group loans	గ్రూప్ రుణాలు
+Field visits	క్షేత్ర పర్యటనలు
+Collection	వసూళ్లు
+Two-wheeler licence	ద్విచక్ర వాహన లైసెన్స్
+JavaScript	JavaScript
+Python	Python
+Java	Java
+SQL	SQL
+Git	Git
+REST APIs	REST APIs
+Testing	టెస్టింగ్
+Linux	Linux
+HTML	HTML
+CSS	CSS
+React	React
+WordPress	WordPress
+Responsive design	రెస్పాన్సివ్ డిజైన్
+Kotlin	Kotlin
+Swift	Swift
+React Native	React Native
+APIs	APIs
+App release	యాప్ విడుదల
+Tableau	Tableau
+Statistics	గణాంకాలు
+Data cleaning	డేటా క్లీనింగ్
+Machine learning	మెషిన్ లెర్నింగ్
+Pandas	Pandas
+Experiments	ప్రయోగాలు
+Routing	రౌటింగ్
+Switching	స్విచింగ్
+Firewalls	ఫైర్‌వాల్స్
+LAN and WAN	LAN మరియు WAN
+Troubleshooting	లోపాలు కనుక్కుని సరిచేయడం
+CCNA topics	CCNA అంశాలు
+Monitoring	పర్యవేక్షణ
+Windows	Windows
+Hardware	హార్డ్‌వేర్
+Printers	ప్రింటర్లు
+Networks	నెట్‌వర్క్‌లు
+Ticket software	టికెట్ సాఫ్ట్‌వేర్
+Remote help	రిమోట్ సహాయం
+Active Directory	Active Directory
+Log analysis	లాగ్ విశ్లేషణ
+SIEM	SIEM
+Vulnerability checks	బలహీనతల తనిఖీ
+Incident response	సంఘటనలపై తక్షణ స్పందన
+Awareness training	అవగాహన శిక్షణ
+Figma	Figma
+User research	యూజర్ రీసెర్చ్
+Wireframes	వైర్‌ఫ్రేమ్స్
+Prototypes	ప్రోటోటైప్స్
+Usability tests	యూజబిలిటీ పరీక్షలు
+Design systems	డిజైన్ సిస్టమ్స్
+Manual testing	మాన్యువల్ టెస్టింగ్
+Selenium	Selenium
+Test cases	టెస్ట్ కేసులు
+Bug reports	బగ్ రిపోర్టులు
+Agile	ఎజైల్
+AWS	AWS
+Docker	Docker
+Kubernetes	Kubernetes
+CI and CD	CI మరియు CD
+Terraform	Terraform
+Oracle	Oracle
+MySQL	MySQL
+SQL tuning	SQL ట్యూనింగ్
+Backup and recovery	బ్యాకప్ మరియు రికవరీ
+Security	భద్రత
+Scripts	స్క్రిప్టులు
+Roadmaps	రోడ్‌మ్యాప్‌లు
+User interviews	యూజర్లతో ఇంటర్వ్యూలు
+Data	డేటా
+Prioritising	ప్రాధాన్యతలు నిర్ణయించడం
+Writing	రాయడం
+Launch planning	లాంచ్ ప్రణాళిక
+Scratch	Scratch
+Python basics	Python ప్రాథమిక పరిజ్ఞానం
+Lesson planning	పాఠ్య ప్రణాళిక
+Lab care	ల్యాబ్ నిర్వహణ
+Online safety	ఆన్‌లైన్ భద్రత
+AutoCAD	AutoCAD
+Site supervision	సైట్ పర్యవేక్షణ
+Quantity estimation	పరిమాణ అంచనా
+Concrete	కాంక్రీట్
+Safety	భద్రతా నియమాలు
+Project planning	ప్రాజెక్టు ప్రణాళిక
+Labour management	కార్మికుల నిర్వహణ
+Drawings	డ్రాయింగ్స్
+Material control	సామగ్రి నియంత్రణ
+Daily reports	రోజువారీ నివేదికలు
+Measurement	కొలతలు తీసుకోవడం
+SolidWorks	SolidWorks
+Maintenance	నిర్వహణ పనులు
+Lean	లీన్ పద్ధతులు
+Quality tools	నాణ్యతా సాధనాలు
+Machines	యంత్రాలు
+Costing	ఖర్చుల లెక్కింపు
+Power systems	పవర్ సిస్టమ్స్
+AutoCAD Electrical	AutoCAD Electrical
+PLC	PLC
+Panels	ప్యానెల్స్
+PCB design	PCB డిజైన్
+Embedded C	Embedded C
+Microcontrollers	మైక్రోకంట్రోలర్లు
+Soldering	సోల్డరింగ్
+Datasheets	డేటాషీట్లు
+Process control	ప్రాసెస్ కంట్రోల్
+Plant safety	ప్లాంట్ భద్రత
+Heat and mass balance	హీట్ మరియు మాస్ బ్యాలెన్స్
+Quality	నాణ్యత
+ISO 9001	ISO 9001
+Inspection	తనిఖీలు
+Root cause analysis	మూల కారణ విశ్లేషణ
+SPC	SPC
+Audits	ఆడిట్లు
+Gauges	గేజ్‌లు
+Line balancing	లైన్ బ్యాలెన్సింగ్
+Planning	ప్రణాళిక
+Time study	టైమ్ స్టడీ
+5S	5S
+Vehicle systems	వాహన వ్యవస్థలు
+Diagnostics	డయాగ్నస్టిక్స్
+CATIA	CATIA
+Service	సర్వీసింగ్
+EV basics	ఈవీ ప్రాథమిక పరిజ్ఞానం
+Revit	Revit
+SketchUp	SketchUp
+Building rules	భవన నిర్మాణ నిబంధనలు
+Site visits	సైట్ సందర్శన
+Models	మోడల్స్ తయారీ
+Civil drawings	సివిల్ డ్రాయింగ్స్
+Mechanical drawings	మెకానికల్ డ్రాయింగ్స్
+Scaling	స్కేలింగ్
+Printing	ప్రింటింగ్
+Site measuring	సైట్ కొలతలు
+Panel fitting	ప్యానెల్స్ అమర్చడం
+Inverters	ఇన్వర్టర్లు
+Wiring	వైరింగ్
+Earthing	ఎర్తింగ్
+Roof safety	పైకప్పుపై భద్రత
+Patient care	రోగుల సంరక్షణ
+Injections and IV	ఇంజెక్షన్లు మరియు ఐవీ
+Vital signs	వైటల్ సైన్స్
+Ward records	వార్డు రికార్డులు
+Infection control	ఇన్ఫెక్షన్ నియంత్రణ
+Emergency care	అత్యవసర సంరక్షణ
+Ventilator care	వెంటిలేటర్ సంరక్షణ
+Emergency drugs	అత్యవసర మందులు
+Charting	చార్టింగ్
+Team work	టీమ్‌లో పని
+Diagnosis	రోగ నిర్ధారణ
+Patient communication	రోగులతో మాట్లాడటం
+Case notes	కేస్ నోట్స్
+Minor procedures	చిన్న చికిత్సా ప్రక్రియలు
+Public health	ప్రజారోగ్యం
+Fillings	ఫిల్లింగ్స్
+Root canal	రూట్ కెనాల్
+Extractions	పన్ను తీయడం
+Crowns	క్రౌన్స్
+X-ray	ఎక్స్-రే
+Patient advice	రోగులకు సలహా
+Dispensing	మందుల పంపిణీ
+Drug interactions	మందుల పరస్పర ప్రభావాలు
+Schedule drugs register	షెడ్యూల్ మందుల రిజిస్టర్
+Blood collection	రక్త నమూనా సేకరణ
+Biochemistry	బయోకెమిస్ట్రీ
+Haematology	హెమటాలజీ
+Microscopy	మైక్రోస్కోపీ
+Quality control	నాణ్యత నియంత్రణ
+Lab software	ల్యాబ్ సాఫ్ట్‌వేర్
+Exercise therapy	వ్యాయామ చికిత్స
+Manual therapy	మాన్యువల్ థెరపీ
+Rehabilitation	పునరావాసం
+Assessment	మదింపు
+Sports injuries	క్రీడా గాయాలు
+Home plans	ఇంటి వ్యాయామ ప్రణాళిక
+CT basics	సీటీ ప్రాథమిక పరిజ్ఞానం
+Radiation safety	రేడియేషన్ భద్రత
+Positioning	సరైన స్థితిలో ఉంచడం
+Image quality	ఇమేజ్ నాణ్యత
+Records	రికార్డులు
+Home visits	ఇంటింటి సందర్శన
+Mother and child care	తల్లీబిడ్డల సంరక్షణ
+Vaccination drives	టీకాల కార్యక్రమాలు
+First aid	ప్రథమ చికిత్స
+Hospital operations	ఆసుపత్రి నిర్వహణ
+Quality standards	నాణ్యతా ప్రమాణాలు
+Vendors	వెండర్లు
+Patient feedback	రోగుల అభిప్రాయాలు
+Diet plans	ఆహార ప్రణాళికలు
+Diabetes care	మధుమేహ సంరక్షణ
+Weight care	బరువు నియంత్రణ
+Local foods	స్థానిక ఆహారం
+Counselling	కౌన్సెలింగ్
+Meal planning	భోజన ప్రణాళిక
+Surgery	శస్త్రచికిత్స
+Vaccination	టీకాలు
+Farm visits	పశువుల ఫారం సందర్శన
+Animal handling	జంతువులను సంభాళించడం
+Medicine names	మందుల పేర్లు
+Expiry checks	గడువు తేదీ తనిఖీ
+Personal care	వ్యక్తిగత సంరక్షణ
+Mobility help	నడవడంలో సహాయం
+Meals	భోజనం
+Medicine reminders	మందులు గుర్తుచేయడం
+Patience	ఓపిక
+Classroom management	తరగతి నిర్వహణ
+Reading and maths	చదవడం మరియు లెక్కలు
+Activities	కార్యకలాపాలు
+Parent meetings	తల్లిదండ్రుల సమావేశాలు
+Child safety	పిల్లల భద్రత
+Subject knowledge	సబ్జెక్టుపై పట్టు
+Exam preparation	పరీక్షలకు సిద్ధం చేయడం
+Lab work	ల్యాబ్ పని
+Smart board	స్మార్ట్ బోర్డ్
+Mentoring	మార్గదర్శనం
+Play learning	ఆటలతో నేర్పడం
+Songs and stories	పాటలు మరియు కథలు
+Child care	పిల్లల సంరక్షణ
+Art and craft	కళలు మరియు చేతిపనులు
+Lecturing	ఉపన్యాసాలు
+Research	పరిశోధన
+Curriculum	పాఠ్యాంశాలు
+Student guidance	విద్యార్థులకు మార్గదర్శనం
+Seminars	సెమినార్లు
+Academic writing	అకడమిక్ రచన
+Maths	గణితం
+Science	విజ్ఞాన శాస్త్రం
+Exam practice	పరీక్షల సాధన
+Progress notes	ప్రగతి నోట్స్
+Individual plans	వ్యక్తిగత ప్రణాళికలు
+Behaviour support	ప్రవర్తనలో సహాయం
+Speech support	మాట్లాడటంలో సహాయం
+Parent guidance	తల్లిదండ్రులకు మార్గదర్శనం
+Fitness training	ఫిట్‌నెస్ శిక్షణ
+Match planning	మ్యాచ్ ప్రణాళిక
+Injury prevention	గాయాల నివారణ
+Team spirit	జట్టు స్ఫూర్తి
+Voice	గాత్రం
+Music theory	సంగీత సిద్ధాంతం
+Choir	బృంద గానం
+Stage shows	వేదిక ప్రదర్శనలు
+Asanas	ఆసనాలు
+Breathing	ప్రాణాయామం
+Meditation	ధ్యానం
+Class planning	తరగతి ప్రణాళిక
+Online classes	ఆన్‌లైన్ తరగతులు
+School leadership	పాఠశాల నాయకత్వం
+Staff training	సిబ్బంది శిక్షణ
+Admissions	ప్రవేశాలు
+Budget	బడ్జెట్
+Parent relations	తల్లిదండ్రులతో సంబంధాలు
+Cataloguing	క్యాటలాగింగ్
+Library software	లైబ్రరీ సాఫ్ట్‌వేర్
+Reading programmes	పఠన కార్యక్రమాలు
+Archives	ఆర్కైవ్స్
+Digital library	డిజిటల్ లైబ్రరీ
+Indian food	భారతీయ వంటలు
+Chinese food	చైనీస్ వంటలు
+Tandoor	తందూర్
+Food safety	ఆహార భద్రత
+Stock	స్టాక్
+Menu planning	మెనూ ప్రణాళిక
+Food cost	ఆహార ఖర్చు
+Plating	ప్లేటింగ్
+Banquets	విందు కార్యక్రమాలు
+Table service	టేబుల్ సర్వీస్
+Order taking	ఆర్డర్లు తీసుకోవడం
+Menu knowledge	మెనూ పరిజ్ఞానం
+Espresso	ఎస్ప్రెసో
+Milk steaming	పాలు స్టీమ్ చేయడం
+Latte art	లాటే ఆర్ట్
+Cleaning	శుభ్రత
+Check-in and check-out	చెక్-ఇన్ మరియు చెక్-అవుట్
+Hotel software	హోటల్ సాఫ్ట్‌వేర్
+Bookings	బుకింగ్‌లు
+Guest care	అతిథి సేవ
+Room checks	గదుల తనిఖీ
+Linen	దుప్పట్లు మరియు తువాళ్లు
+Cleaning products	శుభ్రపరిచే వస్తువులు
+Ticket booking	టికెట్ బుకింగ్
+Tour planning	టూర్ ప్రణాళిక
+Visa help	వీసా సహాయం
+Amadeus	Amadeus
+Customer care	కస్టమర్ కేర్
+Local history	స్థానిక చరిత్ర
+Group handling	బృంద నిర్వహణ
+Safety drills	భద్రతా డ్రిల్స్
+Guest service	అతిథులకు సేవ
+Check-in	చెక్-ఇన్
+Boarding	బోర్డింగ్
+Baggage	బ్యాగేజీ
+Announcements	ప్రకటనలు
+Calm under pressure	ఒత్తిడిలో ప్రశాంతంగా ఉండటం
+Event planning	కార్యక్రమ ప్రణాళిక
+Decor	అలంకరణ
+Guest lists	అతిథుల జాబితా
+Stage timing	వేదిక సమయపాలన
+Cutting	కోయడం
+Washing	కడగడం
+Stock carrying	సరుకు మోయడం
+Bread	బ్రెడ్
+Cakes	కేకులు
+Icing	ఐసింగ్
+Oven control	ఓవెన్ నియంత్రణ
+Recipes	వంటకాల తయారీ
+House wiring	ఇంటి వైరింగ్
+Fault finding	లోపాలు కనుక్కోవడం
+Motors	మోటార్లు
+Pipe fitting	పైపు ఫిట్టింగ్
+Bathrooms	బాత్రూమ్‌లు
+Leak repair	లీకేజీ మరమ్మతు
+Motors and tanks	మోటార్లు మరియు ట్యాంకులు
+Tools	పనిముట్లు
+Furniture	ఫర్నిచర్
+Doors and windows	తలుపులు మరియు కిటికీలు
+Modular kitchens	మాడ్యులర్ కిచెన్
+Measuring	కొలవడం
+Polishing	పాలిషింగ్
+Power tools	విద్యుత్ పనిముట్లు
+Arc welding	ఆర్క్ వెల్డింగ్
+MIG and TIG	MIG మరియు TIG
+Gas cutting	గ్యాస్ కటింగ్
+Grinding	గ్రైండింగ్
+Engine repair	ఇంజిన్ మరమ్మతు
+Brakes	బ్రేకులు
+Electricals	వాహన విద్యుత్ పనులు
+Test drive	టెస్ట్ డ్రైవ్
+Split and window AC	స్ప్లిట్ మరియు విండో ఏసీ
+Gas filling	గ్యాస్ నింపడం
+Copper work	రాగి పైపుల పని
+Refrigerators	ఫ్రిజ్‌లు
+Interior and exterior	లోపలి మరియు బయటి పెయింటింగ్
+Putty	పుట్టీ
+Texture	టెక్స్చర్
+Spray	స్ప్రే
+Colour matching	రంగులు సరిపోల్చడం
+Screens	స్క్రీన్లు
+Batteries	బ్యాటరీలు
+Software	సాఫ్ట్‌వేర్
+Water damage	నీటి వల్ల పాడైన ఫోన్లు
+Stitching	కుట్టు పని
+Alterations	ఆల్టరేషన్లు
+Embroidery	ఎంబ్రాయిడరీ
+Designs	డిజైన్లు
+Facials	ఫేషియల్స్
+Waxing	వ్యాక్సింగ్
+Threading	థ్రెడింగ్
+Bridal make-up	పెళ్లికూతురి మేకప్
+Hair styling	హెయిర్ స్టైలింగ్
+Hygiene	పరిశుభ్రత
+Colouring	జుట్టుకు రంగు వేయడం
+Straightening	జుట్టు స్ట్రెయిట్ చేయడం
+Beard	గడ్డం
+Product advice	ఉత్పత్తులపై సలహా
+[Kind of licence] licence	[లైసెన్స్ రకం] లైసెన్స్
+City and highway	నగరం మరియు హైవే
+Vehicle care	వాహన సంరక్షణ
+Punctual	సమయపాలన
+Heavy vehicle licence	భారీ వాహన లైసెన్స్
+Long routes	దూర ప్రయాణాలు
+Loading	లోడింగ్
+Papers	కాగితాలు
+Small repairs	చిన్న మరమ్మతులు
+Safe driving	సురక్షిత డ్రైవింగ్
+Maps	మ్యాప్‌లు
+Cash and UPI	నగదు మరియు UPI
+Phone apps	ఫోన్ యాప్‌లు
+Commercial licence	కమర్షియల్ లైసెన్స్
+City routes	నగర రూట్లు
+UPI	UPI
+English basics	ప్రాథమిక ఇంగ్లీష్
+Passenger safety	ప్రయాణికుల భద్రత
+Fixed routes	నిర్ణీత రూట్లు
+Vehicle checks	వాహన తనిఖీ
+Vendor follow-up	వెండర్ ఫాలో-అప్
+E-way bills	ఈ-వే బిల్లులు
+Tracking	ట్రాకింగ్
+Photoshop	Photoshop
+Illustrator	Illustrator
+InDesign	InDesign
+Logos	లోగోలు
+Social posts	సోషల్ మీడియా పోస్టులు
+Print	ప్రింట్
+Typography	టైపోగ్రఫీ
+Portraits	పోర్ట్రెయిట్లు
+Weddings	పెళ్లిళ్లు
+Product photos	ఉత్పత్తుల ఫోటోలు
+Lighting	లైటింగ్
+Lightroom	Lightroom
+Drone	డ్రోన్
+Premiere Pro	Premiere Pro
+After Effects	After Effects
+Colour	కలర్ గ్రేడింగ్
+Sound	సౌండ్
+Reels	రీల్స్
+Storytelling	కథ చెప్పడం
+Articles	వ్యాసాలు
+Website text	వెబ్‌సైట్ కంటెంట్
+SEO	SEO
+Editing	ఎడిటింగ్
+Reporting	రిపోర్టింగ్
+Interviews	ఇంటర్వ్యూలు
+Fact checking	వాస్తవాల తనిఖీ
+Video	వీడియో
+Local contacts	స్థానిక పరిచయాలు
+Instagram	Instagram
+YouTube	YouTube
+Facebook	Facebook
+Canva	Canva
+Analytics	అనలిటిక్స్
+Ads	ప్రకటనల నిర్వహణ
+Community care	కమ్యూనిటీ నిర్వహణ
+Google Ads	Google Ads
+Meta ads	Meta ప్రకటనలు
+Email	ఈమెయిల్
+Landing pages	ల్యాండింగ్ పేజీలు
+3D views	3D వ్యూస్
+Materials	మెటీరియల్స్
+Sketching	స్కెచింగ్
+Pattern making	ప్యాటర్న్ తయారీ
+Draping	డ్రేపింగ్
+Fabric	వస్త్రాల పరిజ్ఞానం
+Blender	Blender
+Maya	Maya
+Storyboards	స్టోరీబోర్డులు
+Rigging	రిగ్గింగ్
+Character animation	పాత్రల యానిమేషన్
+Reading music	స్వరలిపి చదవడం
+Recording	రికార్డింగ్
+Live shows	లైవ్ షోలు
+Arranging	సంగీత కూర్పు
+Stage acting	రంగస్థల నటన
+Camera acting	కెమెరా ముందు నటన
+Dance	నృత్యం
+Improvisation	అప్పటికప్పుడు నటన
+Script writing	స్క్రిప్ట్ రాయడం
+Thumbnails	థంబ్‌నెయిల్స్
+Brand deals	బ్రాండ్ ఒప్పందాలు
+Drafting	డ్రాఫ్టింగ్
+Court work	కోర్టు పనులు
+Legal research	న్యాయ పరిశోధన
+Contracts	ఒప్పందాలు
+Case diary	కేస్ డైరీ
+Physical fitness	శారీరక దారుఢ్యం
+Discipline	క్రమశిక్షణ
+Driving	డ్రైవింగ్
+Gate control	గేటు నియంత్రణ
+Patrol	గస్తీ
+CCTV	CCTV
+Visitor register	సందర్శకుల రిజిస్టర్
+Fire safety	అగ్ని భద్రత
+Emergency calls	అత్యవసర కాల్స్
+Leadership	నాయకత్వం
+Logistics	లాజిస్టిక్స్
+Field work	క్షేత్ర పని
+Community meetings	సామాజిక సమావేశాలు
+Government schemes	ప్రభుత్వ పథకాలు
+General knowledge	సాధారణ పరిజ్ఞానం
+Computer basics	కంప్యూటర్ ప్రాథమిక పరిజ్ఞానం
+Surveys	సర్వేలు
+Forms	ఫారాలు నింపడం
+Machine operation	యంత్రాలు నడపడం
+Packing	ప్యాకింగ్
+CNC	CNC
+Lathe	లేత్
+Setting	సెట్టింగ్
+Measuring tools	కొలత పనిముట్లు
+Assembly	అసెంబ్లీ
+Drilling	డ్రిల్లింగ్
+Alignment	అలైన్‌మెంట్
+Pumps	పంపులు
+Picking	పికింగ్
+Scanner	స్కానర్
+Stock counting	స్టాక్ లెక్కింపు
+Stock register	స్టాక్ రిజిస్టర్
+Purchase orders	కొనుగోలు ఆర్డర్లు
+FIFO	FIFO
+Bin cards	బిన్ కార్డులు
+Supplier search	సరఫరాదారులను వెతకడం
+Inventory	ఇన్వెంటరీ
+SAP	SAP
+Single needle	సింగిల్ నీడిల్
+Overlock	ఓవర్‌లాక్
+Finishing	ఫినిషింగ్
+Targets	లక్ష్యాలు
+Risk checks	రిస్క్ తనిఖీ
+Safety training	భద్రతా శిక్షణ
+Fire drills	ఫైర్ డ్రిల్స్
+Accident reports	ప్రమాద నివేదికలు
+PPE	PPE
+Laws	చట్టాలు
+Laundry	బట్టలు ఉతకడం
+Ironing	ఇస్త్రీ చేయడం
+Cooking	వంట చేయడం
+Shopping	కొనుగోళ్లు
+Feeding	అన్నం తినిపించడం
+Play	ఆటలు
+Homework help	హోంవర్క్‌లో సహాయం
+Planting	మొక్కలు నాటడం
+Pruning	కొమ్మల కత్తిరింపు
+Watering	నీళ్లు పోయడం
+Lawns	లాన్‌లు
+Pots	కుండీలు
+Compost	ఎరువు తయారీ
+Crop planning	పంటల ప్రణాళిక
+Irrigation	నీటిపారుదల
+Labour	కూలీల నిర్వహణ
+Machinery	వ్యవసాయ యంత్రాలు
+Soil health	నేల ఆరోగ్యం
+Sales	అమ్మకాలు
+Farmer training	రైతులకు శిక్షణ
+Soil tests	నేల పరీక్షలు
+Pest control	చీడపీడల నియంత్రణ
+Schemes	పథకాలు
+Strength training	స్ట్రెంత్ ట్రైనింగ్
+Weight loss plans	బరువు తగ్గే ప్రణాళికలు
+Assessments	ఫిట్‌నెస్ మదింపు
+Nutrition basics	పోషకాహార ప్రాథమిక పరిజ్ఞానం
+Motivation	ప్రేరణ ఇవ్వడం
+Fire fighting	మంటలు ఆర్పడం
+Rescue	రక్షణ చర్యలు
+Pumps and hoses	పంపులు మరియు హోస్ పైపులు
+Drills	డ్రిల్స్
+[Aircraft] rating	[విమానం] రేటింగ్
+Navigation	నావిగేషన్
+Weather	వాతావరణం
+Crew work	సిబ్బందితో కలిసి పని
+Checklists	చెక్‌లిస్టులు
+Watch keeping	వాచ్ కీపింగ్
+Navigation basics	నావిగేషన్ ప్రాథమిక పరిజ్ఞానం
+Ropes and deck work	తాళ్లు మరియు డెక్ పని
+Data analysis	డేటా విశ్లేషణ
+Grants	గ్రాంట్లు
+Laboratory methods	ప్రయోగశాల పద్ధతులు
+MS Project	MS Project
+Stakeholders	భాగస్వాములతో సమన్వయం
+Strategy	వ్యూహం
+Profit and loss	లాభనష్టాలు
+Team building	టీమ్ నిర్మాణం
+Operations	కార్యకలాపాల నిర్వహణ
+Brand	బ్రాండ్
+Campaigns	ప్రచారాలు
+Digital	డిజిటల్
+Agencies	ఏజెన్సీలు
+Cash flow	నగదు ప్రవాహం
+Audit	ఆడిట్
+Tax	పన్ను
+Controls	నియంత్రణలు
+Hiring	ఉద్యోగ నియామకం
+Licences	లైసెన్సులు
+Production	ఉత్పత్తి
+Union relations	యూనియన్‌తో సంబంధాలు
+Governance	కార్పొరేట్ గవర్నెన్స్
+Investors	పెట్టుబడిదారులు
+Mergers	విలీనాలు
+Public speaking	బహిరంగ ప్రసంగం
+Buying	కొనుగోలు
+Accounts	ఖాతాలు
+GST basics	GST ప్రాథమిక పరిజ్ఞానం
+Coaching	కోచింగ్
+Feedback	ఫీడ్‌బ్యాక్
+Quick learner	త్వరగా నేర్చుకోవడం
+Accounts basics	అకౌంట్స్ ప్రాథమిక పరిజ్ఞానం
+Laboratory work	ప్రయోగశాల పని
+Data notes	డేటా నోట్స్
+Speaking	మాట్లాడటం
+[Trade] work	[ట్రేడ్] పని
+Hand tools	చేతి పనిముట్లు
+Reading drawings	డ్రాయింగ్ చదవడం
+Workshop practice	వర్క్‌షాప్ అభ్యాసం
+Physical work	శారీరక శ్రమ
+Communication	కమ్యూనికేషన్
+On time	సమయానికి రావడం
+Languages	భాషలు
+Reading	చదవడం
+Drawing	బొమ్మలు గీయడం
+Time planning	సమయ నిర్వహణ
+English ([Test score])	ఇంగ్లీష్ ([పరీక్ష స్కోరు])
+Analysis	విశ్లేషణ
+Finance basics	ఫైనాన్స్ ప్రాథమిక పరిజ్ఞానం
+Basic tools	ప్రాథమిక పనిముట్లు
+Listening	వినడం
+Design	డిజైనింగ్
+Organising	క్రమపద్ధతిలో పని
+Safety standards	భద్రతా ప్రమాణాలు
+Reliable	నమ్మకమైన పని
+Training others	ఇతరులకు నేర్పడం
+Client care	క్లయింట్ల సంరక్షణ
+Pricing	ధర నిర్ణయం
+Deadlines	గడువులోగా పూర్తి
+Invoicing	ఇన్వాయిస్ తయారీ
+Fast learner	వేగంగా నేర్చుకోవడం
+Flexible	మార్పుకు సిద్ధం
+Company systems	కంపెనీ సిస్టమ్స్
+Trust	నమ్మకం
+Advice	సలహా
+Judgement	సరైన నిర్ణయం
+Shift work	షిఫ్ట్ పని
+Own tools	సొంత పనిముట్లు
+Main skill	ముఖ్య నైపుణ్యం
+Second skill	రెండవ నైపుణ్యం
+Growth	వృద్ధి
+Finance	ఫైనాన్స్
+Research methods	పరిశోధన పద్ధతులు
+Driving licence [Class]	డ్రైవింగ్ లైసెన్స్ [తరగతి]
+Ideas	కొత్త ఆలోచనలు
+New engineer from [College] who likes to build things and see them work. Looking for a first job in [Field].	[కళాశాల] నుండి ఇటీవలే ఇంజనీరింగ్ పూర్తి. వస్తువులు తయారుచేయడం, అవి పనిచేస్తుంటే చూడటం ఇష్టం. [రంగం] రంగంలో మొదటి ఉద్యోగం కోసం చూస్తున్నాను.
+Commerce graduate with good Tally and Excel, careful with numbers and ready to learn.	కామర్స్ గ్రాడ్యుయేట్. టాలీ, ఎక్సెల్ బాగా వచ్చు. లెక్కల్లో జాగ్రత్త, నేర్చుకునే ఆసక్తి ఉన్నాయి.
+Science graduate used to careful work, clear notes and patient testing.	సైన్స్ గ్రాడ్యుయేట్. జాగ్రత్తగా పని చేయడం, స్పష్టమైన నోట్స్, ఓపికగా పరీక్షించడం అలవాటు.
+Arts graduate who writes well, listens well and works well with people.	ఆర్ట్స్ గ్రాడ్యుయేట్. బాగా రాయడం, శ్రద్ధగా వినడం, అందరితో కలిసి పని చేయడం వచ్చు.
+Trained in [Trade] with workshop practice, safe habits and willing hands.	[ట్రేడ్] లో శిక్షణ, వర్క్‌షాప్ అభ్యాసం, సురక్షితంగా పని చేసే అలవాటు, కష్టపడే తత్వం ఉన్నాయి.
+Diploma holder with practical training at [Place of training], ready for shift work.	డిప్లొమా పూర్తి. ప్రాక్టికల్ శిక్షణ పొందిన చోటు: [శిక్షణ పొందిన చోటు]. షిఫ్ట్ పనికి సిద్ధం.
+Honest, on time and quick to learn. Ready to start at once.	నిజాయితీ, సమయపాలన, త్వరగా నేర్చుకునే గుణం ఉన్నాయి. వెంటనే పనిలో చేరడానికి సిద్ధం.
+Class 12 pass with basic computer skills and a friendly manner.	12వ తరగతి పాస్. కంప్యూటర్ ప్రాథమిక పరిజ్ఞానం, స్నేహపూర్వక స్వభావం ఉన్నాయి.
+Student in [Year of study] looking for an internship in [Field], from [Start] to [End].	చదువుతున్న సంవత్సరం: [చదువుతున్న సంవత్సరం]. [రంగం] రంగంలో ఇంటర్న్‌షిప్ కోసం చూస్తున్నాను. కాలం: [ప్రారంభం] నుండి [ముగింపు] వరకు.
+Final year student with [Number] projects, good marks and a clear aim.	చివరి సంవత్సరం చదువుతున్నాను. [సంఖ్య] ప్రాజెక్టులు, మంచి మార్కులు, స్పష్టమైన లక్ష్యం ఉన్నాయి.
+Student looking for part-time work in the evening and at weekends.	సాయంత్రాలు, వారాంతాల్లో పార్ట్ టైమ్ పని కోసం చూస్తున్నాను.
+School student with interest in [Subject] and [Activity].	పాఠశాలలో చదువుతున్నాను. ఆసక్తులు: [సబ్జెక్ట్], [కార్యకలాపం].
+Hard-working student who has done well with little, and wants to study [Course].	తక్కువ వనరులతోనే కష్టపడి మంచి ఫలితాలు సాధించాను. ఇప్పుడు చదవాలనుకుంటున్న కోర్సు: [కోర్సు].
+Graduate in [Subject] who wants to study [Topic] in depth.	[సబ్జెక్ట్] లో గ్రాడ్యుయేట్. లోతుగా చదవాలనుకుంటున్న అంశం: [అంశం].
+[Years] years of work in [Field], leading small teams and growing fast.	[రంగం] రంగంలో [ఎన్ని] సంవత్సరాల అనుభవం. చిన్న బృందాలను నడిపిస్తూ వేగంగా ఎదుగుతున్నాను.
+Ready to learn [Trade] from skilled people, on time every day.	నిపుణుల దగ్గర [ట్రేడ్] నేర్చుకోవడానికి సిద్ధం. ప్రతిరోజూ సమయానికి వస్తాను.
+The best proof of what I can do is what I have already made.	నేను ఏం చేయగలనో చెప్పే ఉత్తమ రుజువు నేను ఇప్పటికే చేసినవే.
+[Years] years in [Old field] taught me to [Strength]. I now bring that to [New field].	[పాత రంగం] రంగంలో [ఎన్ని] సంవత్సరాల పని నేర్పింది: [బలం]. ఇప్పుడు ఆ బలాన్ని [కొత్త రంగం] రంగంలో ఉపయోగిస్తాను.
+Back at work after [Length of break], with fresh training in [Course] and the same care as before.	[ఎంత కాలం] విరామం తర్వాత తిరిగి పనిలోకి వస్తున్నాను. ఇటీవలి శిక్షణ: [కోర్సు]. అదే శ్రద్ధతో పని చేస్తాను.
+[Years] years of experience before a family break. Ready for full-time or part-time work.	కుటుంబం కోసం విరామానికి ముందు [ఎన్ని] సంవత్సరాల అనుభవం. ఫుల్ టైమ్ లేదా పార్ట్ టైమ్ పనికి సిద్ధం.
+Worked [Years] years in [Country] to high standards. Now settled in [City].	[దేశం] దేశంలో [ఎన్ని] సంవత్సరాలు ఉన్నత ప్రమాణాలతో పని చేశాను. ప్రస్తుతం నివాసం: [ఊరు].
+Steady worker whose last company closed in [Month and year]. Free to join at once.	నమ్మకంగా పని చేసిన రికార్డు ఉంది. గత కంపెనీ మూతపడిన కాలం: [నెల, సంవత్సరం]. వెంటనే చేరగలను.
+[Years] years in this company, from [First job] to [Present job]. I know the work, the people and what comes next.	ఈ కంపెనీలో [ఎన్ని] సంవత్సరాలు, [మొదటి హోదా] నుండి [ప్రస్తుత హోదా] వరకు ఎదిగాను. పని, మనుషులు, తర్వాత ఏం కావాలో నాకు తెలుసు.
+Independent [Work] with [Number] clients in [Field].	స్వతంత్రంగా చేసే పని: [ఏ పని]. [రంగం] రంగంలో [సంఖ్య] మంది క్లయింట్లతో పని చేశాను.
+Worked in [Number] places in [Years] years and learned from each.	[ఎన్ని] సంవత్సరాలలో [సంఖ్య] చోట్ల పని చేసి, ప్రతిచోటా నేర్చుకున్నాను.
+[Years] years with [Company], in [Number] different positions.	[కంపెనీ] లో [ఎన్ని] సంవత్సరాలు, [సంఖ్య] వేర్వేరు హోదాలలో పని చేశాను.
+A lifetime of work in [Field] and plenty of energy. Looking for advisory or part-time work.	[రంగం] రంగంలో జీవితకాల అనుభవం, ఇప్పటికీ మంచి ఉత్సాహం ఉన్నాయి. సలహాదారుగా లేదా పార్ట్ టైమ్ పని కోసం చూస్తున్నాను.
+Ran my own business for [Years] years: sales, staff, money and customers.	[ఎన్ని] సంవత్సరాలు సొంత వ్యాపారం నడిపాను: అమ్మకాలు, సిబ్బంది, డబ్బు, కస్టమర్లు అన్నీ చూసుకున్నాను.
+Ready for contract, shift or night work.	కాంట్రాక్టు, షిఫ్ట్ లేదా రాత్రి పనికి సిద్ధం.
+Skilled [Job]. I work well with [Tool or support that helps].	నైపుణ్యం ఉన్న [ఉద్యోగం పేరు]. పనికి సహాయపడేది: [పనికి సహాయపడే టూల్ లేదా సదుపాయం].
+[Years] years in [Field]. Best at [Strength].	[రంగం] రంగంలో [ఎన్ని] సంవత్సరాలు. ముఖ్య బలం: [బలం].
+[Years] years in [Field], with work in [Places].	[రంగం] రంగంలో [ఎన్ని] సంవత్సరాలు. పని చేసిన చోట్లు: [ప్రదేశాలు].
+The most common kind: work, newest first.	అందరూ వాడే పద్ధతి: కొత్త ఉద్యోగం ముందు.
+For when what you can do says more than where you did it.	ఎక్కడ చేశారనే దానికంటే ఏం చేయగలరో ముఖ్యమైనప్పుడు.
+Both, half and half.	రెండూ, సగం సగం.
+[Years] years of leading [Kind of business] through growth and change.	[ఎన్ని] సంవత్సరాలు వృద్ధి, మార్పుల మధ్య నాయకత్వం వహించిన వ్యాపారం: [వ్యాపారం రకం].
+Research in [Field], teaching in [Subjects].	[రంగం] రంగంలో పరిశోధన. బోధించే సబ్జెక్టులు: [సబ్జెక్టులు].
+I study [Question].	నా పరిశోధన ప్రశ్న: [పరిశోధన ప్రశ్న]
+[Years] years with classes [Classes].	[ఎన్ని] సంవత్సరాల బోధనా అనుభవం. తరగతులు: [తరగతులు].
+[Years] years in [Department].	[విభాగం] విభాగంలో [ఎన్ని] సంవత్సరాల అనుభవం.
+Full record of education and work, as the notice asks.	నోటిఫికేషన్ అడిగినట్లు చదువు, పని పూర్తి వివరాలు.
+[Years] years of experience, [Number] of them in [Country]. Passport ready.	[ఎన్ని] సంవత్సరాల అనుభవం, అందులో [దేశం] లో [సంఖ్య] సంవత్సరాలు. పాస్‌పోర్ట్ సిద్ధంగా ఉంది.
+Experienced [Job], ready to move to [Country].	అనుభవం ఉన్న [ఉద్యోగం పేరు]. వెళ్లడానికి సిద్ధంగా ఉన్న దేశం: [దేశం].
+[Years] years in [Field]. No photo, no age: only the work.	[రంగం] రంగంలో [ఎన్ని] సంవత్సరాలు. ఫోటో లేదు, వయసు లేదు: పని మాత్రమే.
+A short profile, then work, then education.	ముందు చిన్న పరిచయం, తర్వాత పని, తర్వాత చదువు.
+One column, plain headings, nothing that a computer could misread.	ఒకే కాలమ్, సాదా శీర్షికలు, కంప్యూటర్ తప్పుగా చదివేది ఏదీ లేదు.
+See the work first: [Link].	ముందు పని చూడండి: [లింక్]
+Speaks on [Topic] and serves on [Boards].	మాట్లాడే అంశం: [అంశం]. సభ్యత్వం: [బోర్డుల పేర్లు].
+[Years] years of giving time to [Cause].	[ఎన్ని] సంవత్సరాలుగా సమయం ఇస్తున్న సేవ: [సేవా లక్ష్యం].
+Organised office assistant with [Years] years of keeping papers, post and visitors in order.	[ఎన్ని] సంవత్సరాలుగా పత్రాలు, తపాలా, సందర్శకులను క్రమపద్ధతిలో చూసుకుంటున్నాను.
+Friendly receptionist who keeps the front desk calm on a busy day.	రద్దీగా ఉన్న రోజున కూడా ఫ్రంట్ డెస్క్‌ను ప్రశాంతంగా, స్నేహపూర్వకంగా నిర్వహిస్తాను.
+Careful data entry operator who types fast and checks twice.	వేగంగా టైప్ చేసి, రెండుసార్లు సరిచూసే జాగ్రత్త ఉంది.
+Discreet personal assistant who plans ahead and follows up.	ముందుగా ప్రణాళిక, సమయానికి ఫాలో-అప్, పూర్తి గోప్యత పాటిస్తాను.
+Office manager who runs a [Size]-person office smoothly and within budget.	[ఎంత మంది] మంది ఉన్న ఆఫీసును బడ్జెట్‌లో సాఫీగా నడుపుతాను.
+People-focused HR executive with experience from hiring to exit.	నియామకం నుండి వీడ్కోలు వరకు హెచ్ఆర్ అనుభవం, మనుషులకే మొదటి స్థానం.
+Recruiter who finds the right person and keeps everyone informed.	సరైన వ్యక్తిని వెతికి, అందరికీ ఎప్పటికప్పుడు సమాచారం ఇస్తాను.
+Patient support executive who solves the problem on the first call when possible.	సాధ్యమైతే మొదటి కాల్‌లోనే సమస్యను ఓపికగా పరిష్కరిస్తాను.
+Operations executive who keeps daily work on time and easy to follow.	రోజువారీ పని సమయానికి, సులభంగా అర్థమయ్యేలా జరిగేటట్లు చూస్తాను.
+Experienced secretary with fast typing and a calm manner.	వేగమైన టైపింగ్, ప్రశాంత స్వభావంతో సెక్రటరీ పనిలో అనుభవం.
+Sales executive who listens first and closes honestly.	ముందు కస్టమర్ మాట వింటాను, నిజాయితీగా అమ్మకం పూర్తి చేస్తాను.
+Friendly shop assistant who knows the stock and helps without pushing.	సరుకు గురించి బాగా తెలుసు, ఒత్తిడి చేయకుండా సహాయం చేస్తాను.
+Accurate cashier with a clean record of balanced tills.	ప్రతిసారీ లెక్క సరిపోయిన స్వచ్ఛమైన క్యాష్ రికార్డు ఉంది.
+Store manager who grows sales by looking after both staff and customers.	సిబ్బందిని, కస్టమర్లను ఇద్దరినీ చూసుకుంటూ అమ్మకాలు పెంచుతాను.
+Medical representative with good product knowledge and strong doctor contacts.	ఉత్పత్తులపై మంచి పరిజ్ఞానం, డాక్టర్లతో బలమైన పరిచయాలు ఉన్నాయి.
+Clear and polite telecaller who does not give up after the first no.	స్పష్టంగా, మర్యాదగా మాట్లాడతాను. మొదటి "వద్దు"తో వదిలేయను.
+Property agent who knows [Area] street by street.	[ప్రాంతం] లోని ప్రతి వీధీ తెలుసు.
+Business development manager who opens doors and builds long partnerships.	కొత్త అవకాశాలు తెచ్చి, దీర్ఘకాల భాగస్వామ్యాలు నిర్మిస్తాను.
+Style-minded adviser who helps people find what suits them.	ఎవరికి ఏది నప్పుతుందో ఎంచుకోవడంలో సహాయపడతాను.
+Confident field seller, at ease with strangers and long days.	కొత్తవారితో ధైర్యంగా మాట్లాడతాను, ఎక్కువసేపు పని చేయడం అలవాటు.
+Accountant who keeps clean books and closes the month on time.	లెక్కలు శుభ్రంగా ఉంచి, నెల ముగింపు సమయానికి పూర్తి చేస్తాను.
+Neat accounts assistant with good Excel and Tally.	పని శుభ్రంగా చేస్తాను. ఎక్సెల్, టాలీ బాగా వచ్చు.
+Bank clerk trusted with cash and patient with customers.	నగదు విషయంలో నమ్మకం, కస్టమర్లతో ఓపిక ఉన్నాయి.
+Relationship manager who grows deposits by giving honest advice.	నిజాయితీగా సలహా ఇచ్చి డిపాజిట్లు పెంచుతాను.
+Analyst who turns numbers into a clear next step.	అంకెల నుండి తర్వాత ఏం చేయాలో స్పష్టంగా చెబుతాను.
+Chartered accountant with experience in audit, tax and reporting.	ఆడిట్, పన్ను, రిపోర్టింగ్‌లో అనుభవం.
+Tax assistant who gets returns ready early.	రిటర్నులను ముందుగానే సిద్ధం చేస్తాను.
+Insurance adviser who explains the small print before the big promise.	పెద్ద హామీల కంటే ముందు చిన్న అక్షరాల షరతులు వివరిస్తాను.
+Payroll officer who pays [Number] people right, every month.	ప్రతి నెలా [సంఖ్య] మందికి సరైన జీతం అందేలా చూస్తాను.
+Auditor with a sharp eye and a polite way of asking.	చురుకైన చూపు, మర్యాదగా అడిగే తీరు ఉన్నాయి.
+Field officer who knows village families and collects with respect.	గ్రామ కుటుంబాలతో పరిచయం ఉంది, గౌరవంగా వసూలు చేస్తాను.
+Developer who writes clear code and tests it before anybody asks.	స్పష్టమైన కోడ్ రాసి, ఎవరూ అడగకముందే పరీక్షిస్తాను.
+Web developer who builds fast pages that work on every phone.	ప్రతి ఫోన్‌లో పనిచేసే వేగవంతమైన పేజీలు తయారుచేస్తాను.
+App developer with [Number] apps in the store.	స్టోర్‌లో ఉన్న యాప్‌లు: [సంఖ్య].
+Data analyst who answers the question behind the question.	ప్రశ్న వెనుక ఉన్న అసలు ప్రశ్నకు జవాబు ఇస్తాను.
+Data scientist who picks the simplest model that works.	పనిచేసే వాటిలో అతి సరళమైన మోడల్‌ను ఎంచుకుంటాను.
+Network engineer who keeps [Number] places connected.	[సంఖ్య] చోట్లను నెట్‌వర్క్‌తో కలిపి ఉంచుతాను.
+Support technician who fixes the computer and calms the person.	కంప్యూటర్‌ను బాగుచేస్తూ, మనిషికి భరోసా ఇస్తాను.
+Security analyst who watches, asks and acts early.	గమనిస్తాను, ప్రశ్నిస్తాను, త్వరగా చర్య తీసుకుంటాను.
+Designer who watches people use things before drawing them.	గీయడానికి ముందు ప్రజలు వస్తువులను ఎలా వాడతారో గమనిస్తాను.
+Tester who finds the bug and the way to repeat it.	లోపాన్నీ, అది మళ్లీ వచ్చే తీరునూ కనుగొంటాను.
+DevOps engineer who makes releases boring.	ప్రతి రిలీజ్ ఎలాంటి హడావుడి లేకుండా జరిగేలా చూస్తాను.
+Database administrator who has tested every backup.	ప్రతి బ్యాకప్‌నూ పరీక్షించి ఉంచుతాను.
+Product manager who says no clearly and yes with a date.	"కాదు" అని స్పష్టంగా, "అవును" అని తేదీతో చెబుతాను.
+Computer teacher who gets every child to the keyboard.	ప్రతి పిల్లవాడూ కీబోర్డు వాడేలా చూస్తాను.
+Civil engineer with site experience in [Kind of project].	సైట్ అనుభవం ఉన్న ప్రాజెక్టులు: [ప్రాజెక్టు రకం].
+Site supervisor who starts early and checks twice.	పని త్వరగా మొదలుపెట్టి, రెండుసార్లు సరిచూస్తాను.
+Mechanical engineer at home on the shop floor and in CAD.	షాప్ ఫ్లోర్‌లోనూ, CAD లోనూ అలవాటుగా పని చేస్తాను.
+Electrical engineer with experience in [Low or high voltage] systems.	[లో లేదా హై వోల్టేజ్] వ్యవస్థలలో అనుభవం.
+Electronics engineer who can take a board from sketch to shelf.	బోర్డును స్కెచ్ నుండి పూర్తి ఉత్పత్తి వరకు తీసుకెళ్లగలను.
+Chemical engineer who puts safety before output and gets both.	ముందు భద్రత, తర్వాత ఉత్పత్తి. రెండూ సాధిస్తాను.
+Quality engineer who fixes causes, not only parts.	భాగాలను మాత్రమే కాదు, మూల కారణాలను సరిచేస్తాను.
+Production engineer who balances people, machines and time.	మనుషులు, యంత్రాలు, సమయం మధ్య సమతుల్యం ఉంచుతాను.
+Automobile engineer with a love of engines and data.	ఇంజిన్లన్నా, డేటా అన్నా ఇష్టం.
+Architect who designs for the people who will live there.	అక్కడ నివసించేవారి కోసం డిజైన్ చేస్తాను.
+Draughtsman whose drawings can be built from.	నేరుగా నిర్మాణానికి పనికొచ్చే డ్రాయింగ్స్ గీస్తాను.
+Solar technician who installs safely and explains simply.	సురక్షితంగా అమర్చి, సులభంగా వివరిస్తాను.
+Registered nurse with [Years] years in [Ward].	రిజిస్టర్డ్ నర్సు. [వార్డు] లో [ఎన్ని] సంవత్సరాల అనుభవం.
+ICU nurse who stays steady when it matters.	కీలక సమయంలో స్థిరంగా ఉంటాను.
+Doctor who listens before writing.	మందు రాయడానికి ముందు రోగి మాట వింటాను.
+Gentle dentist, good with children and nervous adults.	మృదువుగా చికిత్స చేస్తాను. పిల్లలతో, భయపడేవారితో ఓపికగా ఉంటాను.
+Pharmacist who checks the dose and the person.	మోతాదునూ, మనిషినీ రెండూ సరిచూస్తాను.
+Lab technician with clean technique and exact records.	శుభ్రమైన పద్ధతి, ఖచ్చితమైన రికార్డులు.
+Physiotherapist who sets small goals and reaches them.	చిన్న లక్ష్యాలు పెట్టి, వాటిని చేరుకునేలా చేస్తాను.
+X-ray technician with care for safety and comfort.	భద్రత, రోగి సౌకర్యం రెండింటిపైనా శ్రద్ధ.
+Health worker known and trusted in [Village or area].	[గ్రామం లేదా ప్రాంతం] లో అందరికీ తెలిసిన, నమ్మకమైన కార్యకర్త.
+Administrator who makes the hospital easier for patients and staff.	ఆసుపత్రిని రోగులకు, సిబ్బందికి సులభంగా ఉండేలా చేస్తాను.
+Dietitian who plans meals people will really eat.	ప్రజలు నిజంగా తినే భోజనాన్ని సూచిస్తాను.
+Vet with experience in [Pets or farm animals].	చికిత్స అనుభవం: [పెంపుడు జంతువులు లేదా పశువులు].
+Pharmacy assistant who reads the label twice.	ప్రతి లేబుల్‌ను రెండుసార్లు చదువుతాను.
+Kind and patient care assistant for older people.	వృద్ధులను ప్రేమగా, ఓపికగా చూసుకుంటాను.
+Primary teacher who makes every child feel seen.	ప్రతి పిల్లవాడికీ తాను ముఖ్యమనే భావన కలిగిస్తాను.
+[Subject] teacher with good results and an open door.	[సబ్జెక్ట్] లో మంచి ఫలితాలు, విద్యార్థులకు ఎప్పుడూ అందుబాటు.
+Cheerful nursery teacher who loves small questions.	ఉల్లాసమైన స్వభావం, పిల్లల చిన్న చిన్న ప్రశ్నలంటే ఇష్టం.
+Lecturer who links the book to the world outside.	పుస్తకాన్ని బయటి ప్రపంచంతో కలిపి బోధిస్తాను.
+Home tutor who explains until it is clear.	స్పష్టంగా అర్థమయ్యే వరకు వివరిస్తాను.
+Special educator who finds each child's own way to learn.	ప్రతి పిల్లవాడు నేర్చుకునే సొంత మార్గాన్ని కనుగొంటాను.
+Coach who trains the person and then the player.	ముందు మనిషిని, తర్వాత ఆటగాడిని తీర్చిదిద్దుతాను.
+Music teacher for voice and [Instrument].	గాత్రం, [వాయిద్యం] నేర్పిస్తాను.
+Yoga instructor for beginners, seniors and office groups.	కొత్తవారికి, వృద్ధులకు, ఆఫీసు బృందాలకు యోగా నేర్పిస్తాను.
+Principal who knows the students by name.	విద్యార్థులందరినీ పేరుతో గుర్తుపడతాను.
+Librarian who gets people the right book fast.	సరైన పుస్తకాన్ని త్వరగా అందిస్తాను.
+Cook with a steady hand and a clean kitchen.	నేర్పుగల చేయి, శుభ్రమైన వంటగది.
+Chef with [Years] years in [Cuisine].	[ఏ రకం వంటలు] వంటలలో [ఎన్ని] సంవత్సరాల అనుభవం.
+Quick, polite waiter who remembers faces.	చురుకుగా, మర్యాదగా వడ్డిస్తాను. ముఖాలు గుర్తుంచుకుంటాను.
+Barista who makes the second cup as good as the first.	రెండో కప్పు కూడా మొదటి దాని అంత బాగుండేలా చేస్తాను.
+Front desk executive who solves it with a smile.	ప్రతి సమస్యనూ చిరునవ్వుతో పరిష్కరిస్తాను.
+Housekeeping supervisor who sees the corner others miss.	ఇతరులు గమనించని మూలను కూడా చూస్తాను.
+Travel agent who plans trips as if going along.	నేనే వెళ్తున్నట్లుగా ప్రతి ప్రయాణాన్నీ ప్రణాళిక చేస్తాను.
+Tour guide with stories people repeat at home.	ఇంటికెళ్లి కూడా చెప్పుకునే కథలు వినిపిస్తాను.
+Cabin crew member: safety first, warmth always.	ముందు భద్రత, ఎప్పుడూ ఆత్మీయత.
+Ground staff member who keeps people and bags moving.	ప్రయాణికులు, సామాను ఆగకుండా కదిలేలా చూస్తాను.
+Event manager with a plan and a second plan.	ఒక ప్రణాళిక, దానితో పాటు మరో ప్రణాళిక సిద్ధంగా ఉంటాయి.
+Hard-working kitchen helper, always on time.	కష్టపడతాను, ఎప్పుడూ సమయానికి వస్తాను.
+Baker who starts at four and sells out by ten.	తెల్లవారుజామున నాలుగింటికి మొదలు, పదింటికల్లా అంతా అమ్ముడు.
+Electrician who works safely and leaves no loose wire.	సురక్షితంగా పని చేస్తాను, ఒక్క వైరూ వదులుగా వదలను.
+Plumber who stops the leak and cleans up after.	లీకేజీ ఆపి, తర్వాత శుభ్రం కూడా చేస్తాను.
+Carpenter with an eye for a straight line.	సరళ రేఖను, చక్కటి జోడింపును గుర్తించే చూపు ఉంది.
+Welder certified in [Kind of welding].	[వెల్డింగ్ రకం] లో సర్టిఫికెట్ ఉన్న వెల్డర్.
+Mechanic who tells you what is needed and what can wait.	ఏది ఇప్పుడే అవసరమో, ఏది ఆగవచ్చో స్పష్టంగా చెబుతాను.
+AC technician for homes, shops and offices.	ఇళ్లు, దుకాణాలు, ఆఫీసుల ఏసీ పనులు.
+Painter who prepares the wall before opening the tin.	డబ్బా తెరవడానికి ముందే గోడను సిద్ధం చేస్తాను.
+Phone repairer with steady hands.	స్థిరమైన చేతులతో ఫోన్లు బాగుచేస్తాను.
+Tailor for men's and women's clothes, neat inside as well as outside.	పురుషుల, మహిళల దుస్తులు. బయట ఎంత చక్కగా ఉంటాయో లోపలా అంతే.
+Beautician who keeps clean tools and happy guests.	శుభ్రమైన పరికరాలు, సంతోషంగా వెళ్లే కస్టమర్లు.
+Hair stylist who listens before cutting.	కత్తిరించడానికి ముందు కస్టమర్ మాట వింటాను.
+Careful driver with [Years] years and no serious accident.	[ఎన్ని] సంవత్సరాల జాగ్రత్తైన డ్రైవింగ్, పెద్ద ప్రమాదం ఏదీ లేదు.
+Long-distance truck driver who delivers loads whole and on time.	దూర ప్రయాణాల్లో సరుకును చెక్కుచెదరకుండా, సమయానికి చేరుస్తాను.
+Delivery partner who knows every short cut in [Area].	[ప్రాంతం] లోని ప్రతి దగ్గరి దారీ తెలుసు.
+Cab driver with a clean car and a polite word.	శుభ్రమైన కారు, మర్యాదైన మాట.
+Bus driver trusted with [Number] lives each day.	ప్రతిరోజూ [సంఖ్య] మంది ప్రయాణికుల భద్రత నా బాధ్యత.
+Logistics coordinator who always knows where the truck is.	లారీ ఎక్కడుందో ఎప్పుడూ తెలుసు.
+Graphic designer who makes the message the loudest thing on the page.	పేజీలో ముందుగా సందేశమే కనిపించేలా డిజైన్ చేస్తాను.
+Photographer for weddings, products and people.	పెళ్లిళ్లు, ఉత్పత్తులు, మనుషుల ఫోటోగ్రఫీ.
+Video editor who cuts what does not help the story.	కథకు పనికిరానిది తీసేస్తాను.
+Writer who uses the shorter word.	ఎప్పుడూ చిన్న, సులభమైన పదాన్నే ఎంచుకుంటాను.
+Reporter who checks once more before printing.	ప్రచురించే ముందు మరోసారి సరిచూస్తాను.
+Social media manager who talks with people, not at them.	ప్రజలకు చెప్పడం కాదు, వారితో మాట్లాడతాను.
+Digital marketer who measures before spending more.	ఇంకా ఖర్చు పెట్టే ముందు ఫలితాలు కొలుస్తాను.
+Interior designer for homes and small offices.	ఇళ్లు, చిన్న ఆఫీసుల ఇంటీరియర్ డిజైన్.
+Fashion designer who loves cloth and craft.	వస్త్రాలన్నా, చేతి పనులన్నా ప్రేమ.
+Animator who gives drawings a heartbeat.	బొమ్మలకు ప్రాణం పోస్తాను.
+[Instrument] player for stage and studio.	వేదికపై, స్టూడియోలో వాయించే వాయిద్యం: [వాయిద్యం].
+Actor for stage, film and voice.	రంగస్థలం, సినిమా, గాత్ర నటన.
+Creator who makes [Topic] easy for [Number] followers.	[సంఖ్య] మంది ఫాలోయర్లకు సులభంగా వివరించే అంశం: [అంశం].
+Advocate with practice in [Field of law].	[న్యాయ విభాగం] విభాగంలో న్యాయవాద అనుభవం.
+Legal assistant who never misses a date.	ఏ తేదీనీ ఎప్పుడూ మర్చిపోను.
+Fit and disciplined candidate for police service.	పోలీసు సేవకు తగిన దారుఢ్యం, క్రమశిక్షణ ఉన్నాయి.
+Alert security guard for offices, homes and events.	ఆఫీసులు, ఇళ్లు, కార్యక్రమాలకు అప్రమత్తమైన భద్రత.
+Ex-serviceman with [Years] years of service, ready for civil work.	[ఎన్ని] సంవత్సరాల సేవ తర్వాత పౌర ఉద్యోగానికి సిద్ధం.
+Social worker who stays after the camera leaves.	కెమెరా వెళ్లిపోయిన తర్వాత కూడా ప్రజలతోనే ఉంటాను.
+Graduate preparing for public service, steady and well read.	ప్రజా సేవ కోసం సిద్ధమవుతున్నాను. స్థిరమైన మనసు, మంచి పఠనం ఉన్నాయి.
+Volunteer who takes schemes to the doorstep.	పథకాలను ఇంటి గుమ్మం వరకు చేరుస్తాను.
+Reliable factory worker, used to shifts and targets.	నమ్మకంగా పని చేస్తాను. షిఫ్టులు, లక్ష్యాలు అలవాటే.
+Machine operator for [Machine].	నడిపిన అనుభవం ఉన్న యంత్రం: [యంత్రం].
+Fitter who can read a drawing and trust a gauge.	డ్రాయింగ్ చదవగలను, గేజ్‌తో ఖచ్చితంగా కొలవగలను.
+Quick and careful warehouse worker.	గోదాములో వేగంగా, జాగ్రత్తగా పని చేస్తాను.
+Storekeeper whose book matches the shelf.	రిజిస్టర్, షెల్ఫ్ లెక్క ఎప్పుడూ సరిపోతాయి.
+Purchase executive who compares three prices and one promise.	మూడు ధరలు, ఒక హామీ పోల్చిన తర్వాతే కొంటాను.
+Supply chain manager who plans for the bad week.	కష్టమైన వారానికి కూడా ముందే ప్రణాళిక వేస్తాను.
+Fast and neat machine stitcher.	యంత్రంపై వేగంగా, చక్కగా కుడతాను.
+Safety officer who is seen on the floor, not only on paper.	భద్రత కాగితాలపైనే కాదు, పని చేసే చోటా కనిపించేలా చూస్తాను.
+Trusted housekeeper with good references.	నమ్మకమైన పని, మంచి రిఫరెన్సులు ఉన్నాయి.
+Loving nanny for children from [Ages].	పిల్లలను ప్రేమగా చూసుకుంటాను. పిల్లల వయసు: [వయసు].
+Gardener who knows what grows in this heat.	ఈ ఎండలో ఏది పెరుగుతుందో తెలుసు.
+Farm manager who reads soil, sky and market.	నేల, వాతావరణం, మార్కెట్ మూడింటినీ అర్థం చేసుకుంటాను.
+Agriculture officer who works in the field with farmers.	పొలంలో రైతులతో కలిసి పని చేస్తాను.
+Gym trainer who corrects your form before adding weight.	బరువు పెంచే ముందు సరైన భంగిమ నేర్పిస్తాను.
+Fire fighter, fit and trained for rescue.	మంచి దారుఢ్యం, రక్షణ చర్యల్లో శిక్షణ ఉన్నాయి.
+Pilot with [Hours] hours on [Aircraft].	[విమానం] పై [గంటలు] గంటల ఫ్లయింగ్ అనుభవం.
+Cadet ready for sea and long contracts.	సముద్ర ప్రయాణానికి, దీర్ఘ కాంట్రాక్టులకు సిద్ధం.
+Research scientist in [Field].	[రంగం] రంగంలో శాస్త్రీయ పరిశోధన.
+Project manager who gives bad news early and good plans always.	చెడు వార్తను త్వరగా చెబుతాను, మంచి ప్రణాళిక ఎప్పుడూ సిద్ధంగా ఉంచుతాను.
+General manager with full charge of people, plan and profit.	మనుషులు, ప్రణాళిక, లాభం అన్నింటి పూర్తి బాధ్యత.
+Marketing manager who joins the idea to the sale.	ఆలోచనను అమ్మకంతో కలుపుతాను.
+Finance manager who is a partner to the business.	వ్యాపారానికి ఆర్థిక భాగస్వామిగా పని చేస్తాను.
+Restaurant manager who is on the floor at eight on Saturday.	శనివారం రాత్రి ఎనిమిదింటికి కూడా అతిథుల మధ్యే ఉంటాను.
+Plant manager with [Years] years in [Industry].	[పరిశ్రమ] పరిశ్రమలో [ఎన్ని] సంవత్సరాల అనుభవం.
+Director with a record of growth and good governance.	వృద్ధి, మంచి పాలన రికార్డు ఉన్నాయి.
+Owner who built [Business] from [Starting point].	[వ్యాపారం పేరు] ను [మొదట ఎంత] స్థాయి నుండి నిర్మించాను.
+Team leader promoted from the floor.	కింది స్థాయి నుండి టీమ్ లీడర్‌గా ఎదిగాను.
+Handled post, bills and files for a team of [Number]	[సంఖ్య] మంది బృందానికి తపాలా, బిల్లులు, ఫైళ్లు చూసుకున్నాను
+Prepared letters and simple reports in Word and Excel	Word, Excel లో లేఖలు, సాధారణ నివేదికలు తయారుచేశాను
+Ordered office supplies and kept a stock list	ఆఫీసు సామాను తెప్పించి, స్టాక్ జాబితా ఉంచాను
+Greeted visitors and passed calls to the right person	సందర్శకులను ఆహ్వానించి, కాల్స్‌ను సరైన వ్యక్తికి అందించాను
+Welcomed about [Number] visitors a day	రోజుకు సుమారు [సంఖ్య] మంది సందర్శకులను ఆహ్వానించాను
+Booked and moved appointments without clashes	ఒకదానితో ఒకటి కలవకుండా అపాయింట్‌మెంట్లు పెట్టి, మార్చాను
+Kept the visitor register and issued passes	సందర్శకుల రిజిస్టర్ ఉంచి, పాస్‌లు ఇచ్చాను
+Answered questions by phone, email and chat	ఫోన్, ఈమెయిల్, చాట్‌లో ప్రశ్నలకు జవాబులు ఇచ్చాను
+Entered [Number] records a day with few mistakes	రోజుకు [సంఖ్య] రికార్డులు చాలా తక్కువ తప్పులతో నమోదు చేశాను
+Checked entries against paper forms and fixed gaps	ఎంట్రీలను కాగితపు ఫారాలతో పోల్చి, లోపాలు సరిచేశాను
+Sorted and backed up files every week	ప్రతి వారం ఫైళ్లు సర్ది, బ్యాకప్ తీసుకున్నాను
+Made simple Excel sheets that saved the team time	టీమ్‌కు సమయం ఆదా చేసే సులభమైన Excel షీట్లు చేశాను
+Managed the daily calendar and calls of [Whose diary]	రోజువారీ క్యాలెండర్, కాల్స్ చూసుకున్నాను: [ఎవరి డైరీ]
+Booked travel, hotels and visas	ప్రయాణం, హోటళ్లు, వీసాలు ఏర్పాటు చేశాను
+Wrote minutes and followed up on what was agreed	సమావేశ నివేదికలు రాసి, నిర్ణయించిన పనులను ఫాలో-అప్ చేశాను
+Prepared papers before every meeting	ప్రతి సమావేశానికి ముందు పత్రాలు సిద్ధం చేశాను
+Ran daily work for an office of [Size] people	[ఎంత మంది] మంది ఉన్న ఆఫీసు రోజువారీ పనిని నడిపాను
+Agreed yearly contracts with suppliers and saved [Amount saved]	సరఫరాదారులతో వార్షిక ఒప్పందాలు చేసి ఆదా చేశాను: [ఎంత ఆదా]
+Set up a simple system for leave, stock and repairs	సెలవులు, స్టాక్, మరమ్మతుల కోసం సులభమైన పద్ధతి ఏర్పాటు చేశాను
+Led and trained [Number] support staff	[సంఖ్య] మంది సహాయక సిబ్బందిని నడిపించి, శిక్షణ ఇచ్చాను
+Filled [Number] positions in [Period]	[ఎంత కాలంలో] లో [సంఖ్య] పోస్టులు భర్తీ చేశాను
+Ran joining day and kept staff records complete	చేరిక రోజును నిర్వహించి, సిబ్బంది రికార్డులు పూర్తిగా ఉంచాను
+Prepared monthly attendance and payroll inputs	నెలవారీ హాజరు, పేరోల్ వివరాలు తయారుచేశాను
+Handled staff questions fairly and in private	సిబ్బంది ప్రశ్నలను న్యాయంగా, గోప్యంగా పరిష్కరించాను
+Searched and screened [Number] candidates a week	వారానికి [సంఖ్య] మంది అభ్యర్థులను వెతికి, పరిశీలించాను
+Matched people to jobs in [Field of hiring]	[నియామకాల రంగం] రంగంలో సరైన వ్యక్తులను సరైన ఉద్యోగాలకు కలిపాను
+Arranged interviews and shared feedback the same day	ఇంటర్వ్యూలు ఏర్పాటు చేసి, ఫలితాన్ని అదే రోజు తెలియజేశాను
+Built a list of trusted candidates for quick hiring	త్వరగా నియమించుకోవడానికి నమ్మకమైన అభ్యర్థుల జాబితా తయారుచేశాను
+Answered [Number] calls and chats a day	రోజుకు [సంఖ్య] కాల్స్, చాట్‌లకు జవాబు ఇచ్చాను
+Solved most questions without passing them on	చాలా ప్రశ్నలను నేనే పరిష్కరించాను
+Wrote clear notes for every case	ప్రతి కేసుకూ స్పష్టమైన నోట్స్ రాశాను
+Helped [Number] new colleagues learn the work	[సంఖ్య] మంది కొత్త సహోద్యోగులకు పని నేర్పించాను
+Followed daily orders from start to finish	రోజువారీ ఆర్డర్లను మొదటి నుండి చివరి వరకు గమనించాను
+Prepared reports for the manager every morning	ప్రతి ఉదయం మేనేజర్ కోసం నివేదికలు తయారుచేశాను
+Spoke to suppliers and drivers to solve delays	ఆలస్యాలను తగ్గించడానికి సరఫరాదారులు, డ్రైవర్లతో మాట్లాడాను
+Found and removed [Number] steps that were not needed	అవసరం లేని [సంఖ్య] దశలను గుర్తించి తీసేశాను
+Typed and proofread letters, notes and board papers	లేఖలు, నోట్స్, బోర్డు పత్రాలు టైప్ చేసి, సరిచూశాను
+Kept files so that any paper was found in minutes	ఏ కాగితమైనా నిమిషాల్లో దొరికేలా ఫైళ్లు ఉంచాను
+Planned meetings for [Number] senior people	[సంఖ్య] మంది సీనియర్ అధికారుల సమావేశాలు ఏర్పాటు చేశాను
+Handled private information with care	వ్యక్తిగత సమాచారాన్ని జాగ్రత్తగా చూసుకున్నాను
+Met [Number] customers a week in [Area]	[ప్రాంతం] లో వారానికి [సంఖ్య] మంది కస్టమర్లను కలిశాను
+Reached [Percent]% of the yearly target	వార్షిక లక్ష్యంలో [శాతం]% సాధించాను
+Brought in [Number] new accounts	[సంఖ్య] కొత్త ఖాతాలు తీసుకొచ్చాను
+Kept customers coming back with regular visits	క్రమం తప్పకుండా కలుస్తూ కస్టమర్లను నిలబెట్టుకున్నాను
+Served about [Number] customers a day	రోజుకు సుమారు [సంఖ్య] మంది కస్టమర్లకు సేవ చేశాను
+Kept shelves full, clean and priced	షెల్ఫులను నిండుగా, శుభ్రంగా, ధరలతో ఉంచాను
+Handled cash, card and UPI payments	నగదు, కార్డు, UPI చెల్లింపులు చూసుకున్నాను
+Helped with stock counting every [How often]	స్టాక్ లెక్కింపులో సహాయం చేశాను: [ఎంత తరచుగా]
+Billed about [Number] customers a shift	షిఫ్ట్‌కు సుమారు [సంఖ్య] మంది కస్టమర్లకు బిల్లులు చేశాను
+Closed the till to the rupee at the end of the day	రోజు చివర రూపాయితో సహా నగదు సరిచూశాను
+Spotted wrong prices and told the floor team	తప్పు ధరలను గుర్తించి, ఫ్లోర్ టీమ్‌కు చెప్పాను
+Stayed polite with long queues	పొడవైన క్యూలలో కూడా మర్యాదగా ఉన్నాను
+Led a team of [Number] in a store of [Size of store]	[సంఖ్య] మంది బృందాన్ని నడిపించాను, స్టోర్: [స్టోర్ పరిమాణం]
+Raised sales by [Percent]% in [Period]	[ఎంత కాలంలో] లో అమ్మకాలు [శాతం]% పెంచాను
+Cut stock loss with weekly checks	వారపు తనిఖీలతో స్టాక్ నష్టాన్ని తగ్గించాను
+Trained [Number] staff who were later promoted	[సంఖ్య] మంది సిబ్బందికి శిక్షణ ఇచ్చాను, తర్వాత వారికి పదోన్నతి వచ్చింది
+Visited [Number] doctors and chemists a day	రోజుకు [సంఖ్య] మంది డాక్టర్లు, మందుల దుకాణదారులను కలిశాను
+Launched [Product] in [Area]	[ప్రాంతం] లో [ఉత్పత్తి] ను విడుదల చేశాను
+Kept samples and visit reports up to date	శాంపిళ్లు, సందర్శన నివేదికలు ఎప్పటికప్పుడు పూర్తిగా ఉంచాను
+Reached [Percent]% of the target	లక్ష్యంలో [శాతం]% సాధించాను
+Made [Number] calls a day	రోజుకు [సంఖ్య] కాల్స్ చేశాను
+Turned about [Percent]% of leads into visits	సుమారు [శాతం]% లీడ్‌లను సందర్శనలుగా మార్చాను
+Noted every call so that others could follow	ఇతరులు కొనసాగించేలా ప్రతి కాల్‌నూ నమోదు చేశాను
+Listened to complaints and passed them on	ఫిర్యాదులు విని, సరైన చోటికి చేరవేశాను
+Showed [Number] homes a month to buyers and tenants	నెలకు [సంఖ్య] ఇళ్లను కొనుగోలుదారులకు, అద్దెదారులకు చూపించాను
+Closed [Number] sales and rentals in [Period]	[ఎంత కాలంలో] లో [సంఖ్య] అమ్మకాలు, అద్దె ఒప్పందాలు పూర్తి చేశాను
+Checked papers with the lawyer before every deal	ప్రతి ఒప్పందానికి ముందు న్యాయవాదితో పత్రాలు సరిచూశాను
+Listed homes with good photos and honest details	మంచి ఫోటోలు, నిజమైన వివరాలతో ఇళ్లను జాబితాలో పెట్టాను
+Opened [Number] new accounts worth [Value]	[సంఖ్య] కొత్త ఖాతాలు తెరిచాను, మొత్తం విలువ [విలువ]
+Wrote proposals and presented to senior buyers	ప్రతిపాదనలు రాసి, పెద్ద కొనుగోలుదారులకు వివరించాను
+Built partnerships in [Market]	[మార్కెట్] లో భాగస్వామ్యాలు ఏర్పరిచాను
+Led a team of [Number] sales staff	[సంఖ్య] మంది సేల్స్ సిబ్బంది బృందాన్ని నడిపించాను
+Helped customers choose, match and size clothes	దుస్తులు ఎంచుకోవడం, జత చేయడం, సైజులో కస్టమర్లకు సహాయం చేశాను
+Built window displays every [How often]	షాప్ విండో డిస్‌ప్లేలు చేశాను: [ఎంత తరచుగా]
+Kept a list of regular customers and their taste	తరచూ వచ్చే కస్టమర్ల, వారి ఇష్టాల జాబితా ఉంచాను
+Handled returns fairly	వస్తువుల వాపసులను న్యాయంగా పరిష్కరించాను
+Visited [Number] homes and shops a day	రోజుకు [సంఖ్య] ఇళ్లు, దుకాణాలకు వెళ్లాను
+Showed how the product works on the spot	ఉత్పత్తి ఎలా పనిచేస్తుందో అక్కడే చూపించాను
+Collected payments and gave receipts	డబ్బు వసూలు చేసి, రసీదులు ఇచ్చాను
+Mapped streets so that no house was missed	ఏ ఇల్లూ తప్పిపోకుండా వీధుల మ్యాప్ వేశాను
+Kept daily books in Tally for [Number] companies	[సంఖ్య] కంపెనీల రోజువారీ లెక్కలు టాలీలో ఉంచాను
+Prepared data for GST and TDS returns	GST, TDS రిటర్నుల కోసం డేటా తయారుచేశాను
+Matched bank and ledger every month	ప్రతి నెలా బ్యాంకు, లెడ్జర్ లెక్కలు సరిపోల్చాను
+Helped auditors with papers and answers	ఆడిటర్లకు పత్రాలు, జవాబులు అందించాను
+Entered bills, receipts and vouchers every day	ప్రతిరోజూ బిల్లులు, రసీదులు, వోచర్లు నమోదు చేశాను
+Made and sent [Number] bills a month	నెలకు [సంఖ్య] బిల్లులు తయారుచేసి పంపాను
+Followed up on late payments	ఆలస్యమైన చెల్లింపులను ఫాలో-అప్ చేశాను
+Kept papers ready for audit	ఆడిట్ కోసం పత్రాలు సిద్ధంగా ఉంచాను
+Served [Number] customers a day at the counter	కౌంటర్‌లో రోజుకు [సంఖ్య] మంది కస్టమర్లకు సేవ చేశాను
+Opened accounts and checked KYC papers	ఖాతాలు తెరిచి, KYC పత్రాలు తనిఖీ చేశాను
+Balanced cash at the end of every day	ప్రతిరోజూ చివర నగదు లెక్క సరిచూశాను
+Explained cards, UPI and deposits in simple words	కార్డులు, UPI, డిపాజిట్లను సులభమైన మాటల్లో వివరించాను
+Looked after [Number] customers	[సంఖ్య] మంది కస్టమర్లను చూసుకున్నాను
+Grew deposits by [Percent]% in [Period]	[ఎంత కాలంలో] లో డిపాజిట్లు [శాతం]% పెంచాను
+Processed home and business loans	గృహ, వ్యాపార రుణాల ప్రక్రియ పూర్తి చేశాను
+Kept every file within the rules	ప్రతి ఫైలునూ నిబంధనల ప్రకారం ఉంచాను
+Built models for budget and forecast	బడ్జెట్, అంచనాల కోసం మోడల్స్ తయారుచేశాను
+Explained monthly results to [Whom]	నెలవారీ ఫలితాలు వివరించాను: [ఎవరితో]
+Found savings of [Amount saved]	ఆదా మార్గాలు కనుగొన్నాను, మొత్తం: [ఎంత ఆదా]
+Prepared papers for [Number] investment decisions	[సంఖ్య] పెట్టుబడి నిర్ణయాలకు పత్రాలు తయారుచేశాను
+Led audits of [Number] companies	[సంఖ్య] కంపెనీల ఆడిట్లకు నాయకత్వం వహించాను
+Advised clients on tax and rules	పన్ను, నిబంధనలపై క్లయింట్లకు సలహా ఇచ్చాను
+Reviewed controls and suggested changes that were adopted	నియంత్రణలను సమీక్షించి సూచనలు ఇచ్చాను, అవి అమలయ్యాయి
+Guided [Number] article trainees	[సంఖ్య] మంది ఆర్టికల్ ట్రైనీలకు మార్గదర్శనం చేశాను
+Prepared [Number] returns for people and shops	వ్యక్తులు, దుకాణాల కోసం [సంఖ్య] రిటర్నులు తయారుచేశాను
+Collected and checked client papers	క్లయింట్ల పత్రాలు సేకరించి, సరిచూశాను
+Answered notices with the senior	సీనియర్‌తో కలిసి నోటీసులకు జవాబులు ఇచ్చాను
+Kept a calendar of all last dates	అన్ని చివరి తేదీల క్యాలెండర్ ఉంచాను
+Advised [Number] families on cover they could afford	[సంఖ్య] కుటుంబాలకు భరించగలిగే బీమాపై సలహా ఇచ్చాను
+Helped with [Number] claims until they were paid	[సంఖ్య] క్లెయిమ్‌లలో డబ్బు వచ్చే వరకు సహాయం చేశాను
+Met new clients through visits and events	సందర్శనలు, కార్యక్రమాల ద్వారా కొత్త క్లయింట్లను కలిశాను
+Kept policies renewed on time	పాలసీలు సమయానికి రెన్యూవల్ అయ్యేలా చూశాను
+Ran monthly pay for [Number] staff	[సంఖ్య] మంది సిబ్బందికి నెలవారీ జీతాలు చేశాను
+Checked attendance, leave and overtime	హాజరు, సెలవులు, ఓవర్‌టైమ్ తనిఖీ చేశాను
+Prepared PF, ESI and TDS data	PF, ESI, TDS డేటా తయారుచేశాను
+Answered pay questions the same day	జీతం ప్రశ్నలకు అదే రోజు జవాబు ఇచ్చాను
+Planned and carried out [Number] audits	[సంఖ్య] ఆడిట్లను ప్రణాళిక చేసి, పూర్తి చేశాను
+Wrote reports with clear findings and actions	స్పష్టమైన ఫలితాలు, చర్యలతో నివేదికలు రాశాను
+Followed up until actions were closed	చర్యలు పూర్తయ్యే వరకు ఫాలో-అప్ చేశాను
+Worked with teams across [Number] places	[సంఖ్య] ప్రదేశాల బృందాలతో పని చేశాను
+Formed and guided [Number] groups	[సంఖ్య] గ్రూపులను ఏర్పాటు చేసి, మార్గదర్శనం చేశాను
+Checked homes and papers before a loan	రుణానికి ముందు ఇళ్లు, పత్రాలు తనిఖీ చేశాను
+Collected payments in [Area] on fixed days	[ప్రాంతం] లో నిర్ణీత రోజుల్లో చెల్లింపులు వసూలు చేశాను
+Taught members to keep a small savings book	సభ్యులకు చిన్న పొదుపు పుస్తకం ఉంచడం నేర్పించాను
+Built [Feature or product] used by [Number] people	[ఫీచర్ లేదా ఉత్పత్తి] తయారుచేశాను, దాన్ని [సంఖ్య] మంది వాడుతున్నారు
+Fixed old code and cut errors by [Percent]%	పాత కోడ్ సరిచేసి, లోపాలను [శాతం]% తగ్గించాను
+Wrote tests and reviewed code for the team	టీమ్ కోసం టెస్టులు రాసి, కోడ్ సమీక్షించాను
+Worked with design and support to plan each release	ప్రతి రిలీజ్‌ను డిజైన్, సపోర్ట్ బృందాలతో కలిసి ప్రణాళిక చేశాను
+Built [Number] websites for [Kind of clients]	[సంఖ్య] వెబ్‌సైట్లు తయారుచేశాను, క్లయింట్లు: [ఖాతాదారుల రకం]
+Made pages load in under [Number] seconds	పేజీలు [సంఖ్య] సెకన్లలోపే తెరుచుకునేలా చేశాను
+Fixed layout problems on small screens	చిన్న స్క్రీన్లలో లేఅవుట్ సమస్యలు సరిచేశాను
+Kept sites updated and backed up	వెబ్‌సైట్లను అప్‌డేట్ చేస్తూ, బ్యాకప్ ఉంచాను
+Built and released [App name]	[యాప్ పేరు] ను తయారుచేసి, విడుదల చేశాను
+Improved start time by [Percent]%	యాప్ తెరుచుకునే సమయాన్ని [శాతం]% మెరుగుపరిచాను
+Read user reviews and fixed what hurt most	యూజర్ల రివ్యూలు చదివి, ఎక్కువ ఇబ్బంది పెట్టినవి సరిచేశాను
+Added payments, maps and notifications	చెల్లింపులు, మ్యాప్‌లు, నోటిఫికేషన్లు జోడించాను
+Built dashboards used by [Whom] every week	ప్రతి వారం వాడే డాష్‌బోర్డులు తయారుచేశాను, వాడేవారు: [ఎవరితో]
+Cleaned and joined data from [Number] sources	[సంఖ్య] మూలాల డేటాను శుభ్రం చేసి కలిపాను
+Found that [What you found], which changed [What changed]	కనుగొన్నది: [ఏం తెలిసింది]. దీనివల్ల మారింది: [ఏం మారింది]
+Taught colleagues to read the numbers themselves	సహోద్యోగులకు స్వయంగా అంకెలు చదవడం నేర్పించాను
+Built a model that predicts [What]	అంచనా వేసే మోడల్ తయారుచేశాను: [దేని]
+Ran experiments and measured the real effect	ప్రయోగాలు చేసి, అసలు ప్రభావాన్ని కొలిచాను
+Moved models into daily use with engineers	ఇంజనీర్లతో కలిసి మోడల్స్‌ను రోజువారీ వాడుకలోకి తెచ్చాను
+Explained results to people who do not use statistics	గణాంకాలు తెలియనివారికి కూడా ఫలితాలు వివరించాను
+Set up and cared for networks in [Number] offices	[సంఖ్య] ఆఫీసుల్లో నెట్‌వర్క్‌లు ఏర్పాటు చేసి, చూసుకున్నాను
+Found and fixed faults, often before users noticed	లోపాలను, తరచుగా ఎవరూ గమనించకముందే, సరిచేశాను
+Kept drawings and passwords in order	డ్రాయింగ్స్, పాస్‌వర్డ్‌లు క్రమంలో ఉంచాను
+Took part in a [Hours]-hour support roster	[గంటలు] గంటల సపోర్ట్ డ్యూటీలో పాల్గొన్నాను
+Solved [Number] requests a week	వారానికి [సంఖ్య] అభ్యర్థనలు పరిష్కరించాను
+Set up computers and accounts for new staff	కొత్త సిబ్బందికి కంప్యూటర్లు, ఖాతాలు సిద్ధం చేశాను
+Wrote short how-to notes that cut repeat calls	మళ్లీ మళ్లీ వచ్చే కాల్స్ తగ్గించే చిన్న సూచనలు రాశాను
+Kept a list of all machines and licences	అన్ని యంత్రాలు, లైసెన్సుల జాబితా ఉంచాను
+Watched alerts and handled [Number] incidents	అలర్ట్‌లను గమనిస్తూ [సంఖ్య] సంఘటనలను పరిష్కరించాను
+Checked systems and followed up until gaps were closed	సిస్టమ్స్ తనిఖీ చేసి, లోపాలు పోయే వరకు ఫాలో-అప్ చేశాను
+Ran staff training on phishing	ఫిషింగ్‌పై సిబ్బందికి శిక్షణ ఇచ్చాను
+Wrote steps for the first hour of an incident	సంఘటన జరిగిన మొదటి గంటలో చేయాల్సిన దశలు రాశాను
+Designed [Product] from first sketch to release	[ఉత్పత్తి] ను మొదటి స్కెచ్ నుండి విడుదల వరకు డిజైన్ చేశాను
+Tested with [Number] people and changed what confused them	[సంఖ్య] మందితో పరీక్షించి, గందరగోళం కలిగించినవి మార్చాను
+Built a set of parts the whole team uses	టీమ్ అంతా వాడే డిజైన్ భాగాల సెట్ తయారుచేశాను
+Worked with developers until it looked right	సరిగ్గా కనిపించే వరకు డెవలపర్లతో కలిసి పని చేశాను
+Wrote and ran [Number] test cases for each release	ప్రతి రిలీజ్‌కు [సంఖ్య] టెస్ట్ కేసులు రాసి, నడిపాను
+Automated the checks done every day	రోజూ చేసే తనిఖీలను ఆటోమేట్ చేశాను
+Reported bugs with clear steps and pictures	స్పష్టమైన దశలు, చిత్రాలతో బగ్‌లు తెలియజేశాను
+Stopped [Number] serious faults before release	విడుదలకు ముందే [సంఖ్య] తీవ్రమైన లోపాలను ఆపాను
+Cut release time from [Before] to [After]	రిలీజ్ సమయాన్ని [ముందు] నుండి [తర్వాత] కు తగ్గించాను
+Built pipelines that test and ship by themselves	తమంతట తామే పరీక్షించి, విడుదల చేసే పైప్‌లైన్లు తయారుచేశాను
+Lowered cloud cost by [Percent]%	క్లౌడ్ ఖర్చు [శాతం]% తగ్గించాను
+Set alerts that wake people only when it matters	అవసరమైనప్పుడే మేల్కొలిపే అలర్ట్‌లు పెట్టాను
+Looked after [Number] databases	[సంఖ్య] డేటాబేస్‌లను చూసుకున్నాను
+Made slow reports [Number] times faster	నెమ్మదైన నివేదికలను [సంఖ్య] రెట్లు వేగవంతం చేశాను
+Tested recovery every [How often]	రికవరీని పరీక్షించాను: [ఎంత తరచుగా]
+Planned upgrades with no lost data	డేటా పోకుండా అప్‌గ్రేడ్‌లు ప్రణాళిక చేశాను
+Led [Product] with a team of [Number]	[సంఖ్య] మంది బృందంతో [ఉత్పత్తి] కు నాయకత్వం వహించాను
+Spoke to [Number] users before each big decision	ప్రతి పెద్ద నిర్ణయానికి ముందు [సంఖ్య] మంది యూజర్లతో మాట్లాడాను
+Launched [Feature], which raised [Measure] by [Percent]%	[ఫీచర్] ను విడుదల చేశాను, దీనివల్ల [కొలమానం] లో [శాతం]% పెరుగుదల వచ్చింది
+Wrote short plans everybody could follow	అందరూ అనుసరించగల చిన్న ప్రణాళికలు రాశాను
+Taught classes [Classes] for [Number] hours a week	వారానికి [సంఖ్య] గంటలు బోధించాను, తరగతులు: [తరగతులు]
+Kept a lab of [Number] computers running	[సంఖ్య] కంప్యూటర్ల ల్యాబ్‌ను నడిపాను
+Prepared students for [Exam or contest]	విద్యార్థులను సిద్ధం చేశాను: [పరీక్ష లేదా పోటీ]
+Ran a coding club after school	పాఠశాల తర్వాత కోడింగ్ క్లబ్ నడిపాను
+Supervised work on [Project] worth [Value]	[ప్రాజెక్టు పేరు] పనిని పర్యవేక్షించాను, విలువ [విలువ]
+Checked levels, steel and concrete on site	సైట్‌లో లెవెల్స్, స్టీల్, కాంక్రీట్ తనిఖీ చేశాను
+Prepared bills of quantities	పరిమాణాల పట్టికలు (BOQ) తయారుచేశాను
+Finished [How much earlier or on time] with no serious accident	పెద్ద ప్రమాదం లేకుండా పూర్తి చేశాను: [ఎంత ముందుగా లేదా సమయానికి]
+Led [Number] workers on site	సైట్‌లో [సంఖ్య] మంది కార్మికులను నడిపించాను
+Read drawings and set out the work	డ్రాయింగ్స్ చదివి, పనికి గుర్తులు వేశాను
+Kept a daily report of labour and material	కార్మికులు, సామగ్రి రోజువారీ నివేదిక ఉంచాను
+Stopped unsafe work at once	భద్రత లేని పనిని వెంటనే ఆపించాను
+Designed [Part or machine] that is now in use	[భాగం లేదా యంత్రం] డిజైన్ చేశాను, అది ఇప్పుడు వాడుకలో ఉంది
+Cut machine stops by [Percent]%	యంత్రాలు ఆగిపోవడాన్ని [శాతం]% తగ్గించాను
+Wrote a maintenance plan for [Number] machines	[సంఖ్య] యంత్రాలకు నిర్వహణ ప్రణాళిక రాశాను
+Worked with suppliers on cost and quality	ఖర్చు, నాణ్యతపై సరఫరాదారులతో పని చేశాను
+Designed and tested panels for [Project]	[ప్రాజెక్టు పేరు] కోసం ప్యానెల్స్ డిజైన్ చేసి, పరీక్షించాను
+Kept [Number] machines supplied without a break	[సంఖ్య] యంత్రాలకు ఆగకుండా విద్యుత్ అందించాను
+Checked earthing and safety devices	ఎర్తింగ్, భద్రతా పరికరాలు తనిఖీ చేశాను
+Lowered the power bill by [Percent]%	విద్యుత్ బిల్లు [శాతం]% తగ్గించాను
+Designed boards for [Product]	[ఉత్పత్తి] కోసం బోర్డులు డిజైన్ చేశాను
+Wrote firmware and tested it on the bench	ఫర్మ్‌వేర్ రాసి, బెంచ్‌పై పరీక్షించాను
+Found the cause of field failures	ఫీల్డ్‌లో వచ్చిన లోపాల కారణం కనుగొన్నాను
+Prepared papers for approval tests	అనుమతి పరీక్షలకు పత్రాలు తయారుచేశాను
+Ran a shift of [Number] operators	[సంఖ్య] మంది ఆపరేటర్ల షిఫ్ట్ నడిపాను
+Raised yield by [Percent]%	దిగుబడిని [శాతం]% పెంచాను
+Updated safety steps after each check	ప్రతి తనిఖీ తర్వాత భద్రతా దశలు మెరుగుపరిచాను
+Kept records for inspectors	తనిఖీ అధికారుల కోసం రికార్డులు ఉంచాను
+Cut rejects from [Before] to [After]	లోపభూయిష్ట వస్తువులను [ముందు] నుండి [తర్వాత] కు తగ్గించాను
+Led audits inside and at suppliers	మా దగ్గర, సరఫరాదారుల దగ్గర ఆడిట్లు నడిపాను
+Trained operators to check their own work	తమ పనిని తామే తనిఖీ చేసుకోవడం ఆపరేటర్లకు నేర్పించాను
+Answered customer complaints with proof	కస్టమర్ల ఫిర్యాదులకు రుజువులతో జవాబు ఇచ్చాను
+Planned daily output of [Number] units	రోజుకు [సంఖ్య] యూనిట్ల ఉత్పత్తి ప్రణాళిక చేశాను
+Removed waiting time between two stations	రెండు స్టేషన్ల మధ్య వేచి ఉండే సమయాన్ని తొలగించాను
+Set up a new line for [Product]	[ఉత్పత్తి] కోసం కొత్త లైన్ ఏర్పాటు చేశాను
+Kept targets visible for every shift	ప్రతి షిఫ్ట్‌కూ లక్ష్యాలు అందరికీ కనిపించేలా ఉంచాను
+Tested [System] on road and bench	[సిస్టమ్] ను రోడ్డుపై, బెంచ్‌పై పరీక్షించాను
+Read fault data and suggested changes	లోపాల డేటా చదివి, మార్పులు సూచించాను
+Worked with suppliers on [Part]	[భాగం] విషయంలో సరఫరాదారులతో పని చేశాను
+Wrote a service guide for workshops	వర్క్‌షాప్‌ల కోసం సర్వీస్ గైడ్ రాశాను
+Designed [Number] homes and [Kind of buildings]	[సంఖ్య] ఇళ్లు, [భవనాల రకం] డిజైన్ చేశాను
+Prepared drawings for approval	అనుమతి కోసం డ్రాయింగ్స్ తయారుచేశాను
+Visited sites weekly and solved clashes	ప్రతి వారం సైట్లు చూసి, సమస్యలు పరిష్కరించాను
+Kept projects within the client's budget	ప్రాజెక్టులను క్లయింట్ బడ్జెట్‌లోనే ఉంచాను
+Made [Number] drawings for [Projects]	[ప్రాజెక్టుల పేర్లు] కోసం [సంఖ్య] డ్రాయింగ్స్ చేశాను
+Changed drawings the same day after site notes	సైట్ నోట్స్ వచ్చిన రోజే డ్రాయింగ్స్ మార్చాను
+Kept a clear number and date on every sheet	ప్రతి షీట్‌పై స్పష్టమైన నంబరు, తేదీ ఉంచాను
+Measured sites and drew what was there	సైట్లు కొలిచి, ఉన్నది ఉన్నట్లు గీశాను
+Installed [Number] rooftop systems	పైకప్పులపై [సంఖ్య] సోలార్ సిస్టమ్స్ అమర్చాను
+Tested output and handed over with papers	ఉత్పత్తి పరీక్షించి, పత్రాలతో అప్పగించాను
+Found and fixed faults in older systems	పాత సిస్టమ్స్‌లో లోపాలు కనుక్కుని సరిచేశాను
+Showed families how to clean and read the meter	శుభ్రం చేయడం, మీటర్ చదవడం కుటుంబాలకు చూపించాను
+Cared for [Number] patients a shift	షిఫ్ట్‌కు [సంఖ్య] మంది రోగులను చూసుకున్నాను
+Gave medicines and kept exact charts	మందులు ఇచ్చి, ఖచ్చితమైన చార్టులు ఉంచాను
+Helped doctors in [Procedures]	ప్రక్రియలలో డాక్టర్లకు సహాయం చేశాను: [ప్రక్రియల పేర్లు]
+Taught families how to care at home	ఇంటి దగ్గర ఎలా చూసుకోవాలో కుటుంబాలకు నేర్పించాను
+Looked after [Number] critical patients a shift	షిఫ్ట్‌కు [సంఖ్య] మంది తీవ్ర రోగులను చూసుకున్నాను
+Noticed changes early and called the doctor	మార్పులను ముందుగానే గుర్తించి, డాక్టర్‌ను పిలిచాను
+Kept emergency trolley checked and full	అత్యవసర ట్రాలీని తనిఖీ చేసి, నిండుగా ఉంచాను
+Guided new nurses in the unit	యూనిట్‌లో కొత్త నర్సులకు మార్గదర్శనం చేశాను
+Saw [Number] patients a day in [Department]	[విభాగం] లో రోజుకు [సంఖ్య] మంది రోగులను చూశాను
+Worked in emergency on night duty	రాత్రి డ్యూటీలో అత్యవసర విభాగంలో పని చేశాను
+Kept complete case notes	పూర్తి కేస్ నోట్స్ ఉంచాను
+Took part in [Number] health camps	[సంఖ్య] ఆరోగ్య శిబిరాల్లో పాల్గొన్నాను
+Treated [Number] patients a week	వారానికి [సంఖ్య] మంది రోగులకు చికిత్స చేశాను
+Explained choices and cost before starting	మొదలుపెట్టే ముందు ఎంపికలు, ఖర్చు వివరించాను
+Kept tools and rooms to hygiene rules	పరికరాలు, గదులు పరిశుభ్రత నియమాల ప్రకారం ఉంచాను
+Ran a school check-up day	పాఠశాలలో దంత పరీక్షల రోజు నిర్వహించాను
+Filled [Number] prescriptions a day	రోజుకు [సంఖ్య] ప్రిస్క్రిప్షన్లకు మందులు ఇచ్చాను
+Caught wrong doses and called the doctor	తప్పు మోతాదులను గుర్తించి, డాక్టర్‌కు ఫోన్ చేశాను
+Kept stock fresh and free of expired drugs	స్టాక్ తాజాగా, గడువు ముగిసిన మందులు లేకుండా ఉంచాను
+Explained medicines in the local language	మందుల గురించి స్థానిక భాషలో వివరించాను
+Collected and tested [Number] samples a day	రోజుకు [సంఖ్య] నమూనాలు సేకరించి, పరీక్షించాను
+Ran control samples before each batch	ప్రతి బ్యాచ్‌కు ముందు కంట్రోల్ నమూనాలు నడిపాను
+Repeated any result that looked wrong	తప్పుగా అనిపించిన ఫలితాన్ని మళ్లీ పరీక్షించాను
+Cared for machines and kept logs	యంత్రాలను చూసుకుని, లాగ్‌లు ఉంచాను
+Treated [Number] patients a day	రోజుకు [సంఖ్య] మంది రోగులకు చికిత్స చేశాను
+Wrote plans for after surgery and stroke	శస్త్రచికిత్స, పక్షవాతం తర్వాత ప్రణాళికలు రాశాను
+Taught exercises families could continue	కుటుంబాలు కొనసాగించగల వ్యాయామాలు నేర్పించాను
+Kept notes of progress at each visit	ప్రతి సందర్శనలో ప్రగతిని నమోదు చేశాను
+Took [Number] X-rays a day	రోజుకు [సంఖ్య] ఎక్స్-రేలు తీశాను
+Kept repeat pictures low with careful positioning	జాగ్రత్తగా ఉంచి తీయడంతో మళ్లీ తీయాల్సిన అవసరం తగ్గించాను
+Followed radiation rules for staff and patients	సిబ్బంది, రోగుల కోసం రేడియేషన్ నియమాలు పాటించాను
+Sent pictures to doctors without delay	చిత్రాలను ఆలస్యం లేకుండా డాక్టర్లకు పంపాను
+Visited [Number] families every month	ప్రతి నెలా [సంఖ్య] కుటుంబాలను కలిశాను
+Brought children to vaccination on time	పిల్లలకు సమయానికి టీకాలు వేయించాను
+Told mothers about food and check-ups	ఆహారం, పరీక్షల గురించి తల్లులకు చెప్పాను
+Kept registers complete for the centre	కేంద్రం రిజిస్టర్లను పూర్తిగా ఉంచాను
+Ran daily work of [Number] departments	[సంఖ్య] విభాగాల రోజువారీ పనిని నడిపాను
+Cut waiting time from [Before] to [After]	వేచి ఉండే సమయాన్ని [ముందు] నుండి [తర్వాత] కు తగ్గించాను
+Prepared the hospital for [Standard] check	[ప్రమాణం] తనిఖీ కోసం ఆసుపత్రిని సిద్ధం చేశాను
+Solved complaints within a day	ఫిర్యాదులను ఒక్క రోజులో పరిష్కరించాను
+Made plans for [Number] patients a week	వారానికి [సంఖ్య] మంది రోగులకు ప్రణాళికలు చేశాను
+Checked kitchen meals for ward patients	వార్డు రోగుల వంటశాల భోజనాన్ని తనిఖీ చేశాను
+Gave talks on sugar and salt	చక్కెర, ఉప్పుపై అవగాహన ప్రసంగాలు ఇచ్చాను
+Followed up and changed plans by result	ఫలితాలను బట్టి ప్రణాళికలు మార్చాను
+Treated [Number] animals a day	రోజుకు [సంఖ్య] జంతువులకు చికిత్స చేశాను
+Did [Kinds of surgery]	చేసిన శస్త్రచికిత్సలు: [శస్త్రచికిత్సల రకాలు]
+Ran vaccination camps in villages	గ్రామాల్లో టీకా శిబిరాలు నిర్వహించాను
+Taught owners about feed and cleaning	మేత, శుభ్రతపై యజమానులకు నేర్పించాను
+Helped fill prescriptions under the pharmacist	ఫార్మసిస్ట్ పర్యవేక్షణలో మందులు ఇవ్వడంలో సహాయం చేశాను
+Checked expiry dates every week	ప్రతి వారం గడువు తేదీలు తనిఖీ చేశాను
+Arranged stock so that it is found fast	త్వరగా దొరికేలా స్టాక్ సర్దాను
+Billed and handled cash and UPI	బిల్లులు చేసి, నగదు, UPI చూసుకున్నాను
+Helped [Number] people wash, dress and eat	[సంఖ్య] మందికి స్నానం, దుస్తులు, భోజనంలో సహాయం చేశాను
+Kept a daily note for the family	కుటుంబం కోసం రోజువారీ నోట్ ఉంచాను
+Watched for changes and told the nurse	మార్పులను గమనించి, నర్సుకు చెప్పాను
+Kept company, read and went for walks	తోడుగా ఉండి, చదివి వినిపించి, నడకకు తీసుకెళ్లాను
+Taught a class of [Number] children in class [Class]	[సంఖ్య] మంది పిల్లలకు బోధించాను, తరగతి: [తరగతి]
+Planned lessons with play, songs and stories	ఆటలు, పాటలు, కథలతో పాఠాలు ప్రణాళిక చేశాను
+Helped slow readers catch up	నెమ్మదిగా చదివే పిల్లలు ముందుకు రావడానికి సహాయం చేశాను
+Met parents every [How often]	తల్లిదండ్రులను కలిశాను: [ఎంత తరచుగా]
+Taught [Subject] to classes [Classes]	[సబ్జెక్ట్] బోధించాను, తరగతులు: [తరగతులు]
+[Percent]% of students passed the board exam	బోర్డు పరీక్షలో [శాతం]% విద్యార్థులు పాస్ అయ్యారు
+Set and marked papers fairly	ప్రశ్నపత్రాలు తయారుచేసి, న్యాయంగా దిద్దాను
+Ran the [Club] club	[క్లబ్] క్లబ్ నడిపాను
+Cared for [Number] children aged [Ages]	[సంఖ్య] మంది పిల్లలను చూసుకున్నాను, వయసు: [వయసు]
+Planned a day of play, food and rest	ఆట, భోజనం, విశ్రాంతితో రోజును ప్రణాళిక చేశాను
+Told parents about each child's day	ప్రతి పిల్లవాడి రోజు గురించి తల్లిదండ్రులకు చెప్పాను
+Kept toys and rooms clean and safe	బొమ్మలు, గదులు శుభ్రంగా, సురక్షితంగా ఉంచాను
+Taught [Subjects] to [Number] students	[సంఖ్య] మంది విద్యార్థులకు బోధించాను, సబ్జెక్టులు: [సబ్జెక్టులు]
+Guided [Number] projects	[సంఖ్య] ప్రాజెక్టులకు మార్గదర్శనం చేశాను
+Published [Number] papers	[సంఖ్య] పరిశోధన పత్రాలు ప్రచురించాను
+Organised a seminar on [Topic]	[అంశం] పై సెమినార్ నిర్వహించాను
+Taught [Number] students of classes [Classes]	[సంఖ్య] మంది విద్యార్థులకు బోధించాను, తరగతులు: [తరగతులు]
+Raised marks from [Before] to [After]	మార్కులను [ముందు] నుండి [తర్వాత] కు పెంచాను
+Made short tests every week	ప్రతి వారం చిన్న పరీక్షలు పెట్టాను
+Told parents what went well and what to practise	ఏది బాగా వచ్చిందో, ఏది సాధన చేయాలో తల్లిదండ్రులకు చెప్పాను
+Wrote and followed plans for [Number] children	[సంఖ్య] మంది పిల్లలకు ప్రణాళికలు రాసి, అమలు చేశాను
+Worked beside class teachers	తరగతి ఉపాధ్యాయులతో కలిసి పని చేశాను
+Made simple picture tools	బొమ్మలతో సులభమైన బోధనా సాధనాలు చేశాను
+Shared small wins with families	చిన్న చిన్న విజయాలను కుటుంబాలతో పంచుకున్నాను
+Coached [Number] players aged [Ages]	[సంఖ్య] మంది ఆటగాళ్లకు శిక్షణ ఇచ్చాను, వయసు: [వయసు]
+Took the team to [Contest]	జట్టును [పోటీ] వరకు తీసుకెళ్లాను
+Planned fitness for each season	ప్రతి సీజన్‌కూ ఫిట్‌నెస్ ప్రణాళిక చేశాను
+Taught fair play and discipline	క్రీడా స్ఫూర్తి, క్రమశిక్షణ నేర్పించాను
+Taught [Number] students in groups and alone	[సంఖ్య] మంది విద్యార్థులకు బృందాలుగా, విడిగా నేర్పించాను
+Prepared the choir for school functions	పాఠశాల కార్యక్రమాలకు బృంద గానాన్ని సిద్ధం చేశాను
+Got students ready for [Exam]	విద్యార్థులను [పరీక్ష] కోసం సిద్ధం చేశాను
+Kept instruments tuned	వాయిద్యాలను శ్రుతిలో ఉంచాను
+Led [Number] classes a week	వారానికి [సంఖ్య] తరగతులు నడిపాను
+Changed poses for bad knees and backs	మోకాళ్ల, నడుము నొప్పి ఉన్నవారికి తగ్గట్లు ఆసనాలు మార్చాను
+Ran office sessions for [Company]	[కంపెనీ] ఆఫీసులో సెషన్లు నడిపాను
+Grew a regular group of [Number]	క్రమం తప్పకుండా వచ్చే [సంఖ్య] మంది బృందాన్ని తయారుచేశాను
+Led a school of [Number] students and [Number of staff] staff	[సంఖ్య] మంది విద్యార్థులు, [సిబ్బంది సంఖ్య] మంది సిబ్బంది ఉన్న పాఠశాలను నడిపించాను
+Raised results from [Before] to [After]	ఫలితాలను [ముందు] నుండి [తర్వాత] కు పెంచాను
+Started [New programme]	[కొత్త కార్యక్రమం] ప్రారంభించాను
+Kept the school open to parents	తల్లిదండ్రులకు పాఠశాల తలుపులు ఎప్పుడూ తెరిచి ఉంచాను
+Looked after [Number] books and journals	[సంఖ్య] పుస్తకాలు, పత్రికలను చూసుకున్నాను
+Moved the card list to a computer	కార్డుల జాబితాను కంప్యూటర్‌లోకి మార్చాను
+Ran a reading hour for children	పిల్లల కోసం పఠన సమయం నడిపాను
+Helped students find sources	మూలాలు వెతకడంలో విద్యార్థులకు సహాయం చేశాను
+Cooked for [Number] guests a day	రోజుకు [సంఖ్య] మంది అతిథులకు వంట చేశాను
+Kept taste the same on busy nights	రద్దీ రాత్రుల్లో కూడా ఒకే రుచి ఉంచాను
+Planned daily buying with little waste	వృథా తక్కువగా ఉండేలా రోజువారీ కొనుగోళ్లు ప్రణాళిక చేశాను
+Followed cleaning rules strictly	శుభ్రతా నియమాలను కచ్చితంగా పాటించాను
+Led a kitchen of [Number]	[సంఖ్య] మంది ఉన్న వంటగదిని నడిపించాను
+Wrote a new menu that raised sales by [Percent]%	కొత్త మెనూ తయారుచేశాను, దానితో అమ్మకాలు [శాతం]% పెరిగాయి
+Kept food cost at [Percent of sales]%	ఆహార ఖర్చును [అమ్మకాల్లో శాతం]% వద్ద ఉంచాను
+Served banquets for up to [Guests] guests	[అతిథుల సంఖ్య] మంది అతిథుల వరకు విందులు వడ్డించాను
+Served [Number] tables a shift	షిఫ్ట్‌కు [సంఖ్య] టేబుళ్లకు వడ్డించాను
+Explained dishes and took allergies seriously	వంటకాలు వివరించి, అలర్జీలను జాగ్రత్తగా పట్టించుకున్నాను
+Handled bills and cash	బిల్లులు, నగదు చూసుకున్నాను
+Helped new staff learn the floor	కొత్త సిబ్బందికి పని నేర్చుకోవడంలో సహాయం చేశాను
+Made [Number] drinks a day	రోజుకు [సంఖ్య] పానీయాలు తయారుచేశాను
+Opened and closed the café	కేఫ్ తెరవడం, మూయడం చూసుకున్నాను
+Knew the usual order of regular guests	తరచూ వచ్చే అతిథుల ఆర్డర్లు గుర్తుంచుకున్నాను
+Kept machines clean and set	యంత్రాలను శుభ్రంగా, సరైన సెట్టింగ్‌లో ఉంచాను
+Checked in [Number] guests a day	రోజుకు [సంఖ్య] మంది అతిథులకు చెక్-ఇన్ చేశాను
+Handled bookings from phone and web	ఫోన్, వెబ్ బుకింగ్‌లు చూసుకున్నాను
+Turned complaints into thank you notes	ఫిర్యాదులను కృతజ్ఞతలుగా మార్చాను
+Worked with housekeeping to get rooms ready	గదులు సిద్ధం చేయడానికి హౌస్‌కీపింగ్‌తో కలిసి పని చేశాను
+Led [Number] room staff	[సంఖ్య] మంది గదుల సిబ్బందిని నడిపించాను
+Checked [Rooms] rooms a day	రోజుకు [గదుల సంఖ్య] గదులు తనిఖీ చేశాను
+Cut linen loss with a simple count	సులభమైన లెక్కతో దుప్పట్లు, తువాళ్ల నష్టం తగ్గించాను
+Trained staff on safe use of cleaners	క్లీనర్లను సురక్షితంగా వాడటంపై సిబ్బందికి శిక్షణ ఇచ్చాను
+Planned [Number] trips a month in India and abroad	నెలకు దేశ, విదేశాల్లో [సంఖ్య] ప్రయాణాలు ప్రణాళిక చేశాను
+Booked air, rail, bus and hotels	విమానం, రైలు, బస్సు, హోటళ్లు బుక్ చేశాను
+Helped with visa papers	వీసా పత్రాలలో సహాయం చేశాను
+Stayed on call when plans changed	ప్రణాళికలు మారినప్పుడు ఫోన్‌లో అందుబాటులో ఉన్నాను
+Guided [Number] groups in [City]	[ఊరు] లో [సంఖ్య] బృందాలకు గైడ్‌గా ఉన్నాను
+Planned routes for families and seniors	కుటుంబాలు, వృద్ధుల కోసం మార్గాలు ప్రణాళిక చేశాను
+Handled delays and lost items calmly	ఆలస్యాలు, పోయిన వస్తువులను ప్రశాంతంగా పరిష్కరించాను
+Received good reviews from guests	అతిథుల నుండి మంచి సమీక్షలు వచ్చాయి
+Served on [Number] flights a month	నెలకు [సంఖ్య] విమానాల్లో పని చేశాను
+Kept safety checks before each flight	ప్రతి విమానానికి ముందు భద్రతా తనిఖీలు చేశాను
+Helped children, seniors and sick guests	పిల్లలు, వృద్ధులు, అనారోగ్య ప్రయాణికులకు సహాయం చేశాను
+Handled difficult moments quietly	కష్టమైన సందర్భాలను ప్రశాంతంగా ఎదుర్కొన్నాను
+Checked in [Number] passengers a shift	షిఫ్ట్‌కు [సంఖ్య] మంది ప్రయాణికులకు చెక్-ఇన్ చేశాను
+Helped people with wheelchairs and children	వీల్‌చైర్, పిల్లలతో ఉన్నవారికి సహాయం చేశాను
+Solved baggage and seat problems	బ్యాగేజీ, సీటు సమస్యలు పరిష్కరించాను
+Worked with security for on-time boarding	సమయానికి బోర్డింగ్ కోసం భద్రతా సిబ్బందితో పని చేశాను
+Ran [Number] events for up to [Guests] guests	[అతిథుల సంఖ్య] మంది అతిథుల వరకు [సంఖ్య] కార్యక్రమాలు నిర్వహించాను
+Agreed prices with vendors and stayed in budget	వెండర్లతో ధరలు మాట్లాడి, బడ్జెట్‌లోనే ఉంచాను
+Made a minute-by-minute plan for each day	ప్రతి రోజుకూ నిమిషాల వారీ ప్రణాళిక చేశాను
+Solved problems before guests noticed	అతిథులు గమనించకముందే సమస్యలు పరిష్కరించాను
+Cut and cleaned vegetables and meat for the cooks	వంటవారి కోసం కూరగాయలు, మాంసం కోసి, శుభ్రం చేశాను
+Washed dishes and kept floors dry	గిన్నెలు కడిగి, నేల పొడిగా ఉంచాను
+Put stock away in date order	సరుకును తేదీల క్రమంలో సర్దాను
+Helped in busy hours without being asked	రద్దీ సమయంలో అడగకముందే సహాయం చేశాను
+Baked [Number] kilos of bread and cakes a day	రోజుకు [సంఖ్య] కిలోల బ్రెడ్, కేకులు చేశాను
+Made birthday and wedding cakes to order	ఆర్డర్‌పై పుట్టినరోజు, పెళ్లి కేకులు చేశాను
+Kept recipes exact	వంటకాల కొలతలు ఖచ్చితంగా పాటించాను
+Tried new items that stayed on the shelf	కొత్త వంటకాలు ప్రయత్నించాను, అవి అమ్మకంలో నిలిచాయి
+Wired [Number] homes and shops	[సంఖ్య] ఇళ్లు, దుకాణాలకు వైరింగ్ చేశాను
+Found faults and fixed them on the first visit	మొదటిసారి వెళ్లినప్పుడే లోపం కనుక్కుని సరిచేశాను
+Fitted panels, fans, lights and motors	ప్యానెల్స్, ఫ్యాన్లు, లైట్లు, మోటార్లు అమర్చాను
+Followed safety steps every time	ప్రతిసారీ భద్రతా దశలు పాటించాను
+Fitted water and drain lines in [Number] homes	[సంఖ్య] ఇళ్లలో నీటి, డ్రైనేజీ లైన్లు వేశాను
+Repaired leaks without breaking more than needed	అవసరానికి మించి పగలగొట్టకుండా లీకేజీలు సరిచేశాను
+Installed taps, geysers and pumps	కుళాయిలు, గీజర్లు, పంపులు అమర్చాను
+Gave the customer a fair price before starting	పని మొదలుపెట్టే ముందే కస్టమర్‌కు సరైన ధర చెప్పాను
+Made and fitted furniture for [Number] homes	[సంఖ్య] ఇళ్లకు ఫర్నిచర్ చేసి, అమర్చాను
+Read drawings and cut with little waste	డ్రాయింగ్స్ చదివి, తక్కువ వృథాతో కోశాను
+Fitted modular kitchens and wardrobes	మాడ్యులర్ కిచెన్లు, వార్డ్‌రోబ్‌లు అమర్చాను
+Finished on the day promised	చెప్పిన రోజుకే పూర్తి చేశాను
+Welded [Products] to drawing	డ్రాయింగ్ ప్రకారం వెల్డింగ్ చేశాను: [వస్తువుల పేర్లు]
+Passed [Test] weld checks	వెల్డ్ తనిఖీలు పాస్ అయ్యాను: [పరీక్ష పేరు]
+Kept machines and cables in good order	యంత్రాలు, కేబుళ్లు మంచి స్థితిలో ఉంచాను
+Always wore and checked safety gear	భద్రతా పరికరాలు ఎప్పుడూ తనిఖీ చేసి, ధరించాను
+Serviced [Number] vehicles a month	నెలకు [సంఖ్య] వాహనాలు సర్వీస్ చేశాను
+Found faults with scanner and by ear	స్కానర్‌తో, శబ్దం వినడంతో లోపాలు కనుగొన్నాను
+Repaired engines, clutches and brakes	ఇంజిన్లు, క్లచ్‌లు, బ్రేకులు బాగుచేశాను
+Explained the bill to every customer	ప్రతి కస్టమర్‌కూ బిల్లు వివరించాను
+Installed and serviced [Number] units a season	సీజన్‌కు [సంఖ్య] ఏసీలు అమర్చి, సర్వీస్ చేశాను
+Found gas leaks and repaired them properly	గ్యాస్ లీకులు కనుక్కుని, సరిగ్గా బాగుచేశాను
+Kept yearly service customers	వార్షిక సర్వీస్ కస్టమర్లను నిలబెట్టుకున్నాను
+Carried the right parts and tools	సరైన భాగాలు, పనిముట్లు వెంట ఉంచుకున్నాను
+Painted [Number] homes and offices	[సంఖ్య] ఇళ్లు, ఆఫీసులకు రంగులు వేశాను
+Prepared walls with putty and primer	పుట్టీ, ప్రైమర్‌తో గోడలు సిద్ధం చేశాను
+Covered floors and furniture	నేల, ఫర్నిచర్ కప్పి ఉంచాను
+Finished inside the estimate	అంచనా ఖర్చులోపే పూర్తి చేశాను
+Repaired [Number] phones a week	వారానికి [సంఖ్య] ఫోన్లు బాగుచేశాను
+Changed screens, ports and batteries	స్క్రీన్లు, పోర్టులు, బ్యాటరీలు మార్చాను
+Saved photos before every repair	ప్రతి రిపేర్‌కు ముందు ఫోటోలు భద్రపరిచాను
+Gave honest advice when repair was not worth it	బాగుచేయడం లాభం కానప్పుడు నిజాయితీగా చెప్పాను
+Stitched [Number] pieces a week	వారానికి [సంఖ్య] దుస్తులు కుట్టాను
+Made blouses, suits and uniforms to size	కొలతల ప్రకారం బ్లౌజులు, సూట్లు, యూనిఫారాలు కుట్టాను
+Altered ready-made clothes	రెడీమేడ్ దుస్తులను సరిచేశాను
+Delivered before the function, not after	శుభకార్యానికి ముందే అందించాను
+Served [Number] guests a day	రోజుకు [సంఖ్య] మంది అతిథులకు సేవ చేశాను
+Did bridal make-up for [Number of brides] brides	[పెళ్లికూతుళ్ల సంఖ్య] మంది పెళ్లికూతుళ్లకు మేకప్ చేశాను
+Suggested care by skin type	చర్మ రకాన్ని బట్టి సంరక్షణ సూచించాను
+Kept tools clean between guests	ప్రతి అతిథి తర్వాత పరికరాలు శుభ్రం చేశాను
+Cut and styled [Number] guests a day	రోజుకు [సంఖ్య] మందికి జుట్టు కత్తిరించి, స్టైల్ చేశాను
+Did colour and care treatments	జుట్టుకు రంగు, సంరక్షణ చికిత్సలు చేశాను
+Built a list of regular guests	తరచూ వచ్చే అతిథుల జాబితా తయారుచేశాను
+Helped train juniors	జూనియర్లకు శిక్షణలో సహాయం చేశాను
+Drove [Kind of vehicle] in [City] every day	[ఊరు] లో ప్రతిరోజూ నడిపిన వాహనం: [వాహనం రకం]
+Kept a trip and fuel book	ప్రయాణాలు, ఇంధనం లెక్కల పుస్తకం ఉంచాను
+Checked oil, tyres and brakes each morning	ప్రతి ఉదయం ఆయిల్, టైర్లు, బ్రేకులు తనిఖీ చేశాను
+Took families and guests safely and on time	కుటుంబాలను, అతిథులను సురక్షితంగా, సమయానికి చేర్చాను
+Drove [Size of truck] on routes across [States]	[రాష్ట్రాల పేర్లు] రూట్లలో నడిపిన లారీ: [లారీ పరిమాణం]
+Checked load, ropes and papers before leaving	బయలుదేరే ముందు సరుకు, తాళ్లు, కాగితాలు తనిఖీ చేశాను
+Did small repairs on the road	దారిలో చిన్న మరమ్మతులు నేనే చేశాను
+Kept rest hours and speed limits	విశ్రాంతి గంటలు, వేగ పరిమితి పాటించాను
+Delivered [Number] orders a day	రోజుకు [సంఖ్య] ఆర్డర్లు చేర్చాను
+Kept a rating of [Rating]	[రేటింగ్] రేటింగ్ నిలబెట్టుకున్నాను
+Handled cash and returned it the same day	నగదు తీసుకుని, అదే రోజు జమ చేశాను
+Rode safely in rain and traffic	వర్షం, ట్రాఫిక్‌లో కూడా సురక్షితంగా నడిపాను
+Completed [Number] trips with a rating of [Rating]	[సంఖ్య] ట్రిప్పులు పూర్తి చేశాను, రేటింగ్ [రేటింగ్]
+Kept the car clean and serviced	కారును శుభ్రంగా, సర్వీస్ చేయించి ఉంచాను
+Helped older riders with doors and bags	వృద్ధ ప్రయాణికులకు తలుపులు, సామానులో సహాయం చేశాను
+Returned [Number of items] lost items	పోయిన [వస్తువుల సంఖ్య] వస్తువులు తిరిగి ఇచ్చాను
+Drove route [Route] twice a day	రోజుకు రెండుసార్లు నడిపిన రూట్: [రూట్]
+Did a full check before the first trip	మొదటి ట్రిప్‌కు ముందు పూర్తి తనిఖీ చేశాను
+Waited until every child was inside the gate	ప్రతి పిల్లవాడూ గేటు లోపలికి వెళ్లే వరకు వేచి ఉన్నాను
+Kept time with the timetable	టైమ్‌టేబుల్ ప్రకారం నడిపాను
+Planned [Number] loads a day	రోజుకు [సంఖ్య] లోడ్‌లు ప్రణాళిక చేశాను
+Followed trucks and told customers early about delays	లారీలను గమనిస్తూ, ఆలస్యం గురించి కస్టమర్లకు ముందే చెప్పాను
+Checked bills and delivery proofs	బిల్లులు, డెలివరీ రుజువులు తనిఖీ చేశాను
+Lowered empty trips by [Percent]%	ఖాళీ ట్రిప్పులను [శాతం]% తగ్గించాను
+Designed logos, posters and packs for [Number] clients	[సంఖ్య] మంది క్లయింట్లకు లోగోలు, పోస్టర్లు, ప్యాకింగ్ డిజైన్ చేశాను
+Made [Number of posts] social posts a month	నెలకు [పోస్టుల సంఖ్య] సోషల్ మీడియా పోస్టులు చేశాను
+Prepared files that printed right the first time	మొదటిసారే సరిగ్గా ప్రింట్ అయ్యే ఫైళ్లు తయారుచేశాను
+Worked to short deadlines	తక్కువ గడువులో పని పూర్తి చేశాను
+Shot [Number] weddings and events	[సంఖ్య] పెళ్లిళ్లు, కార్యక్రమాల ఫోటోలు తీశాను
+Edited and delivered within [Days] days	[రోజులు] రోజుల్లోపే ఎడిట్ చేసి ఇచ్చాను
+Set up lights for product pictures	ఉత్పత్తుల చిత్రాల కోసం లైట్లు ఏర్పాటు చేశాను
+Put shy people at ease	సిగ్గుపడేవారిని సౌకర్యంగా ఉండేలా చేశాను
+Edited [Number] videos for [Kind of clients]	[సంఖ్య] వీడియోలు ఎడిట్ చేశాను, క్లయింట్లు: [ఖాతాదారుల రకం]
+Made short clips from long talks	పెద్ద ప్రసంగాల నుండి చిన్న క్లిప్‌లు చేశాను
+Matched colour and sound across cameras	వేర్వేరు కెమెరాల రంగు, సౌండ్ సరిపోల్చాను
+Raised watch time by [Percent]%	వీడియో చూసే సమయాన్ని [శాతం]% పెంచాను
+Wrote [Number] articles on [Topics]	[అంశాల జాబితా] పై [సంఖ్య] వ్యాసాలు రాశాను
+Rewrote website pages so that more people [Did what]	వెబ్‌సైట్ పేజీలు తిరిగి రాశాను, ఫలితం: [ఏం చేశారు]
+Checked facts and gave sources	వాస్తవాలు సరిచూసి, మూలాలు ఇచ్చాను
+Kept the brand's voice	బ్రాండ్ శైలిని నిలబెట్టాను
+Covered [Beat] in [Area]	[ప్రాంతం] లో [వార్తల విభాగం] వార్తలు అందించాను
+Broke the story on [Story]	[కథనం] కథనాన్ని మొదట వెలుగులోకి తెచ్చాను
+Wrote [Number] reports a week	వారానికి [సంఖ్య] వార్తలు రాశాను
+Used records and data to back each claim	ప్రతి విషయానికీ రికార్డులు, డేటాతో ఆధారం చూపించాను
+Grew followers from [Before] to [After]	ఫాలోయర్లను [ముందు] నుండి [తర్వాత] కు పెంచాను
+Planned a month of posts ahead	నెల పోస్టులను ముందే ప్రణాళిక చేశాను
+Answered comments within the day	వ్యాఖ్యలకు అదే రోజు జవాబు ఇచ్చాను
+Ran ads with a budget of [Amount]	[మొత్తం] బడ్జెట్‌తో ప్రకటనలు నడిపాను
+Brought in [Number] leads a month	నెలకు [సంఖ్య] లీడ్‌లు తీసుకొచ్చాను
+Cut the cost of a lead by [Percent]%	ఒక్కో లీడ్ ఖర్చును [శాతం]% తగ్గించాను
+Improved search place for [Keywords]	సెర్చ్‌లో స్థానం మెరుగుపరిచాను, కీవర్డులు: [కీవర్డులు]
+Tested pages and kept what worked	పేజీలు పరీక్షించి, పనిచేసినవి ఉంచాను
+Designed [Number] homes from plan to handover	[సంఖ్య] ఇళ్లను ప్రణాళిక నుండి అప్పగింత వరకు డిజైన్ చేశాను
+Showed 3D views before work began	పని మొదలయ్యే ముందు 3D చిత్రాలు చూపించాను
+Chose materials within budget	బడ్జెట్‌లో మెటీరియల్స్ ఎంచుకున్నాను
+Led carpenters and electricians on site	సైట్‌లో వడ్రంగులు, ఎలక్ట్రీషియన్లను నడిపించాను
+Designed a collection of [Number] pieces	[సంఖ్య] దుస్తుల కలెక్షన్ డిజైన్ చేశాను
+Worked with weavers from [Place]	[చోటు] నేత కళాకారులతో కలిసి పని చేశాను
+Kept samples within cost	శాంపిళ్లను ఖర్చు పరిమితిలో ఉంచాను
+Showed at [Event]	[కార్యక్రమం పేరు] లో నా డిజైన్లు ప్రదర్శించాను
+Animated [Minutes] minutes for [Show or game]	[షో లేదా గేమ్] కోసం [ఎన్ని నిమిషాలు] నిమిషాల యానిమేషన్ చేశాను
+Drew storyboards with the director	డైరెక్టర్‌తో కలిసి స్టోరీబోర్డులు గీశాను
+Rigged characters for the team	టీమ్ కోసం పాత్రలకు రిగ్గింగ్ చేశాను
+Took notes well and finished on time	సూచనలు బాగా తీసుకుని, సమయానికి పూర్తి చేశాను
+Played [Number] shows in [Places]	[ప్రదేశాలు] లో [సంఖ్య] ప్రదర్శనలు ఇచ్చాను
+Recorded for [Artist or film]	[కళాకారులు లేదా సినిమా] కోసం రికార్డింగ్ చేశాను
+Arranged songs for a group of [Size]	[ఎంత మంది] మంది బృందం కోసం పాటలు కూర్చాను
+Taught [Number of students] students	[విద్యార్థుల సంఖ్య] మంది విద్యార్థులకు నేర్పించాను
+Played [Role] in [Play or film]	[నాటకం లేదా సినిమా] లో [పాత్ర] పాత్ర పోషించాను
+Worked with directors [Names]	పని చేసిన దర్శకులు: [పేర్లు]
+Recorded voice for [Work]	గాత్రం రికార్డ్ చేశాను: [ఏ పని]
+Trained in [Dance or martial art]	[నృత్యం లేదా యుద్ధ కళ] లో శిక్షణ పొందాను
+Published [Number of videos] videos on [Topic]	[అంశం] పై [వీడియోల సంఖ్య] వీడియోలు ప్రచురించాను
+Reached [Views] views a month	నెలకు [ఎన్ని వ్యూస్] వ్యూస్ సాధించాను
+Worked with [Brands]	పని చేసిన బ్రాండ్లు: [బ్రాండ్ల పేర్లు]
+Answered viewers and used their ideas	ప్రేక్షకులకు జవాబిచ్చి, వారి ఆలోచనలు వాడాను
+Appeared in [Number] matters before [Courts]	[కోర్టుల పేర్లు] లో [సంఖ్య] కేసుల్లో వాదించాను
+Drafted petitions, replies and contracts	పిటిషన్లు, జవాబులు, ఒప్పందాలు రాశాను
+Advised clients clearly on risk and cost	రిస్క్, ఖర్చు గురించి క్లయింట్లకు స్పష్టంగా చెప్పాను
+Settled [Number settled] matters out of court	[ఎన్ని పరిష్కరించారు] కేసులను కోర్టు బయట పరిష్కరించాను
+Kept the diary for [Number] matters	[సంఖ్య] కేసుల డైరీ ఉంచాను
+Found cases and prepared short notes	సంబంధిత తీర్పులు వెతికి, చిన్న నోట్స్ తయారుచేశాను
+Filed papers in court on time	కోర్టులో పత్రాలు సమయానికి దాఖలు చేశాను
+Kept client papers in order	క్లయింట్ల పత్రాలు క్రమంలో ఉంచాను
+Completed [Training] with [Grade]	[శిక్షణ పేరు] పూర్తి చేశాను, గ్రేడ్: [గ్రేడ్]
+Ran [Distance] in [Time]	[దూరం] పరుగు [సమయం] లో పూర్తి చేశాను
+Helped with crowds at [Event]	[కార్యక్రమం పేరు] లో జనసమూహాన్ని నియంత్రించడంలో సహాయం చేశాను
+Served as NCC cadet for [Years] years	[ఎన్ని] సంవత్సరాలు ఎన్‌సీసీ క్యాడెట్‌గా సేవ చేశాను
+Guarded [Place] on day and night shifts	పగలు, రాత్రి షిఫ్టుల్లో [చోటు] కు కాపలా ఉన్నాను
+Checked visitors, vehicles and passes	సందర్శకులు, వాహనాలు, పాస్‌లు తనిఖీ చేశాను
+Watched cameras and wrote reports	కెమెరాలు గమనించి, నివేదికలు రాశాను
+Acted fast during [Incident]	[సంఘటన] సమయంలో వెంటనే స్పందించాను
+Led a team of [Number] in [Role]	[సంఖ్య] మంది బృందాన్ని నడిపించాను, పాత్ర: [పాత్ర]
+Looked after stores and vehicles	స్టోర్లు, వాహనాలు చూసుకున్నాను
+Trained [Number trained] new soldiers	[ఎంత మందికి నేర్పారు] మంది కొత్త సైనికులకు శిక్షణ ఇచ్చాను
+Received [Medal or praise]	పొందిన గౌరవం: [పతకం లేదా ప్రశంస]
+Worked with [Number] families in [Area]	[ప్రాంతం] లో [సంఖ్య] కుటుంబాలతో పని చేశాను
+Helped people get [Schemes]	ప్రజలు పథకాలు పొందేలా సహాయం చేశాను: [పథకాల పేర్లు]
+Ran groups for [Women, youth or seniors]	[మహిళలు, యువత లేదా వృద్ధులు] కోసం బృందాలు నడిపాను
+Wrote reports for donors	దాతల కోసం నివేదికలు రాశాను
+Passed [Exam] with [Marks]	[పరీక్ష] పాస్ అయ్యాను, మార్కులు: [మార్కులు]
+Worked as [Role] on contract at [Office]	[కార్యాలయం] లో కాంట్రాక్టుపై పని చేశాను, పాత్ర: [పాత్ర]
+Helped people fill forms	ఫారాలు నింపడంలో ప్రజలకు సహాయం చేశాను
+Kept registers neat and complete	రిజిస్టర్లను చక్కగా, పూర్తిగా ఉంచాను
+Looked after [Number] homes	[సంఖ్య] ఇళ్ల బాధ్యత చూసుకున్నాను
+Helped with pension, ration and health forms	పెన్షన్, రేషన్, ఆరోగ్య ఫారాల్లో సహాయం చేశాను
+Filled surveys on the phone	ఫోన్‌లో సర్వేలు నింపాను
+Told the office about problems early	సమస్యలను కార్యాలయానికి ముందుగానే చెప్పాను
+Ran [Machine] on [Shift] shift	[షిఫ్ట్] షిఫ్ట్‌లో [యంత్రం] నడిపాను
+Reached the daily target of [Number] pieces	రోజుకు [సంఖ్య] పీసుల లక్ష్యం పూర్తి చేశాను
+Checked pieces and set aside bad ones	పీసులు తనిఖీ చేసి, బాగాలేనివి పక్కన పెట్టాను
+Kept the place clean and safe	పని ప్రదేశాన్ని శుభ్రంగా, సురక్షితంగా ఉంచాను
+Set and ran [Number] machines	[సంఖ్య] యంత్రాలను సెట్ చేసి, నడిపాను
+Held sizes within [Tolerance]	కొలతలను [టాలరెన్స్] లోపు ఉంచాను
+Did daily oiling and cleaning	ప్రతిరోజూ ఆయిల్ వేసి, శుభ్రం చేశాను
+Trained [Number trained] helpers	[ఎంత మందికి నేర్పారు] మంది హెల్పర్లకు నేర్పించాను
+Built and fitted [Machines or parts]	[యంత్రాలు లేదా భాగాలు] తయారుచేసి, అమర్చాను
+Lined up pumps and motors	పంపులు, మోటార్ల అలైన్‌మెంట్ చేశాను
+Took part in yearly shutdowns	వార్షిక షట్‌డౌన్‌లలో పాల్గొన్నాను
+Repaired breakdowns with little lost time	ఎక్కువ సమయం వృథా కాకుండా బ్రేక్‌డౌన్‌లు సరిచేశాను
+Picked and packed [Number] orders a day	రోజుకు [సంఖ్య] ఆర్డర్లు తీసి, ప్యాక్ చేశాను
+Loaded trucks without damage	దెబ్బతినకుండా లారీల్లో సరుకు ఎక్కించాను
+Counted stock every [How often]	స్టాక్ లెక్కించాను: [ఎంత తరచుగా]
+Kept paths clear	దారులు అడ్డం లేకుండా ఉంచాను
+Looked after [Number] items	[సంఖ్య] వస్తువులను చూసుకున్నాను
+Gave out material against slips only	స్లిప్ ఉంటేనే సామగ్రి ఇచ్చాను
+Warned buyers before stock ran out	స్టాక్ అయిపోకముందే కొనుగోలు బృందానికి చెప్పాను
+Closed the yearly count with small differences	వార్షిక లెక్కింపును చాలా తక్కువ తేడాతో ముగించాను
+Bought goods worth [Value] a year	ఏడాదికి [విలువ] విలువైన సరుకు కొన్నాను
+Lowered prices by [Percent]% with yearly contracts	వార్షిక ఒప్పందాలతో ధరలు [శాతం]% తగ్గించాను
+Found second suppliers for key items	ముఖ్య వస్తువులకు రెండో సరఫరాదారులను కనుగొన్నాను
+Followed orders until delivery	డెలివరీ వరకు ఆర్డర్లను ఫాలో-అప్ చేశాను
+Led planning, stock and transport for [Region]	[పని ప్రాంతం] కోసం ప్రణాళిక, స్టాక్, రవాణా నడిపించాను
+Cut stock by [Percent]% with no empty shelves	షెల్ఫులు ఖాళీ కాకుండా స్టాక్‌ను [శాతం]% తగ్గించాను
+Moved to a new system in [Months] months	[ఎన్ని నెలలు] నెలల్లో కొత్త సిస్టమ్‌కు మారాను
+Led a team of [Number]	[సంఖ్య] మంది బృందాన్ని నడిపించాను
+Stitched [Number] pieces a day	రోజుకు [సంఖ్య] పీసులు కుట్టాను
+Worked on [Kinds of garments]	పని చేసిన దుస్తులు: [దుస్తుల రకాలు]
+Kept faults under [Percent]%	లోపాలను [శాతం]% లోపు ఉంచాను
+Helped other tables to meet a ship date	షిప్పింగ్ తేదీ అందుకోవడానికి ఇతర టేబుళ్లకు సహాయం చేశాను
+Held a short safety talk every morning	ప్రతి ఉదయం చిన్న భద్రతా చర్చ నిర్వహించాను
+Lowered accidents from [Before] to [After]	ప్రమాదాలను [ముందు] నుండి [తర్వాత] కు తగ్గించాను
+Checked machines, wires and ladders	యంత్రాలు, వైర్లు, నిచ్చెనలు తనిఖీ చేశాను
+Ran fire drills every [How often]	ఫైర్ డ్రిల్స్ నిర్వహించాను: [ఎంత తరచుగా]
+Kept a home of [Rooms] rooms clean and in order	[గదుల సంఖ్య] గదుల ఇంటిని శుభ్రంగా, క్రమంగా ఉంచాను
+Washed, ironed and arranged clothes	బట్టలు ఉతికి, ఇస్త్రీ చేసి, సర్దాను
+Cooked simple meals the family liked	కుటుంబానికి నచ్చిన సాధారణ భోజనం వండాను
+Looked after the house while they travelled	వారు ప్రయాణంలో ఉన్నప్పుడు ఇల్లు చూసుకున్నాను
+Cared for [Number] children	[సంఖ్య] మంది పిల్లలను చూసుకున్నాను
+Kept meal, nap and play times	భోజనం, నిద్ర, ఆటల సమయాలు పాటించాను
+Helped with school work	స్కూల్ పనిలో సహాయం చేశాను
+Told parents about the day	రోజు ఎలా గడిచిందో తల్లిదండ్రులకు చెప్పాను
+Looked after [Size of garden]	తోటను చూసుకున్నాను: [తోట పరిమాణం]
+Grew flowers and vegetables by season	కాలానికి తగ్గట్లు పూలు, కూరగాయలు పెంచాను
+Made compost from leaves	ఆకులతో ఎరువు తయారుచేశాను
+Kept tools sharp and paths clean	పనిముట్లు పదునుగా, దారులు శుభ్రంగా ఉంచాను
+Managed [Acres] acres of [Crops]	[ఎన్ని ఎకరాలు] ఎకరాల్లో [పంటలు] సాగు చూసుకున్నాను
+Raised yield by [Percent]% with drip lines	డ్రిప్ పద్ధతితో దిగుబడి [శాతం]% పెంచాను
+Led [Number] workers in season	సీజన్‌లో [సంఖ్య] మంది కూలీలను నడిపించాను
+Sold direct to [Buyers]	నేరుగా అమ్మాను, కొనుగోలుదారులు: [కొనుగోలుదారుల పేర్లు]
+Advised [Number] farmers in [Area]	[ప్రాంతం] లో [సంఖ్య] మంది రైతులకు సలహా ఇచ్చాను
+Ran field days on [Topic]	[అంశం] పై క్షేత్ర దినోత్సవాలు నిర్వహించాను
+Took soil samples and explained results	నేల నమూనాలు తీసి, ఫలితాలు వివరించాను
+Helped farmers use schemes	పథకాలు వాడుకోవడంలో రైతులకు సహాయం చేశాను
+Trained [Number] members a day	రోజుకు [సంఖ్య] మంది సభ్యులకు శిక్షణ ఇచ్చాను
+Made plans by age and goal	వయసు, లక్ష్యాన్ని బట్టి ప్రణాళికలు చేశాను
+Kept members safe on machines	యంత్రాలపై సభ్యులు సురక్షితంగా ఉండేలా చూశాను
+Raised renewals by [Percent]%	సభ్యత్వ రెన్యూవల్స్ [శాతం]% పెంచాను
+Answered [Number] calls	[సంఖ్య] అత్యవసర కాల్స్‌కు స్పందించాను
+Rescued people in [Kind of incident]	[సంఘటన రకం] లో ప్రజలను రక్షించాను
+Checked hoses and engines daily	ప్రతిరోజూ హోస్ పైపులు, ఇంజిన్లు తనిఖీ చేశాను
+Taught fire safety in schools	పాఠశాలల్లో అగ్ని భద్రత నేర్పించాను
+Flew [Hours] hours, of which [Command hours] in command	[గంటలు] గంటల ఫ్లయింగ్, అందులో కమాండ్‌లో [కమాండ్ గంటలు] గంటలు
+Passed all checks without repeats	అన్ని తనిఖీలు మొదటిసారే పాస్ అయ్యాను
+Worked closely with cabin and ground crew	క్యాబిన్, గ్రౌండ్ సిబ్బందితో కలిసి పని చేశాను
+Wrote clear reports	స్పష్టమైన నివేదికలు రాశాను
+Finished [Months] months on [Ship]	[ఓడ] పై [ఎన్ని నెలలు] నెలలు పూర్తి చేశాను
+Kept watch with the officer	అధికారితో కలిసి వాచ్ డ్యూటీ చేశాను
+Took part in fire and boat drills	ఫైర్, బోట్ డ్రిల్స్‌లో పాల్గొన్నాను
+Did deck care and paint work	డెక్ సంరక్షణ, పెయింట్ పని చేశాను
+Led a study of [Topic]	[అంశం] పై అధ్యయనానికి నాయకత్వం వహించాను
+Won a grant of [Amount]	[మొత్తం] గ్రాంట్ గెలిచాను
+Guided [Students] research students	పరిశోధక విద్యార్థులకు మార్గదర్శనం చేశాను: [విద్యార్థుల పేర్లు లేదా సంఖ్య]
+Led [Number] projects worth [Value]	[సంఖ్య] ప్రాజెక్టులకు నాయకత్వం వహించాను, విలువ [విలువ]
+Finished [Percent]% on time	[శాతం]% సమయానికి పూర్తి చేశాను
+Ran a weekly meeting of twenty minutes that people liked	అందరికీ నచ్చిన ఇరవై నిమిషాల వారపు సమావేశం నడిపాను
+Led teams in [Number of places] places	[ఎన్ని ప్రదేశాలు] ప్రదేశాల్లో బృందాలను నడిపించాను
+Led a business of [Turnover] and [Number] people	[వార్షిక టర్నోవర్] వ్యాపారాన్ని, [సంఖ్య] మందిని నడిపించాను
+Grew sales by [Percent]% in [Period]	[ఎంత కాలంలో] లో వ్యాపార అమ్మకాలు [శాతం]% పెంచాను
+Opened [New places]	కొత్తగా ప్రారంభించాను: [కొత్త ప్రదేశాలు]
+Built a team that ran well without calls	ఫోన్ చేయకుండానే బాగా నడిచే బృందాన్ని తయారుచేశాను
+Ran a yearly budget of [Amount]	[మొత్తం] వార్షిక బడ్జెట్ నడిపాను
+Launched [Product] in [Markets]	[మార్కెట్ల పేర్లు] లో [ఉత్పత్తి] విడుదల చేశాను
+Raised brand awareness by [Percent]%	బ్రాండ్ గుర్తింపును [శాతం]% పెంచాను
+Closed the month in [Days] days	నెల లెక్కలను [రోజులు] రోజుల్లో ముగించాను
+Agreed bank limits of [Amount]	[మొత్తం] బ్యాంకు పరిమితులు ఒప్పించాను
+Built a cash plan that avoided [Problem]	నగదు ప్రణాళిక చేసి నివారించిన సమస్య: [సమస్య]
+Ran a restaurant of [Seats] seats	[ఎన్ని సీట్లు] సీట్ల రెస్టారెంట్ నడిపాను
+Held food cost at [Percent of sales]%	ఆహార ఖర్చును [అమ్మకాల్లో శాతం]% దాటకుండా చూశాను
+Hired and trained [Number]	[సంఖ్య] మందిని నియమించి, శిక్షణ ఇచ్చాను
+Raised reviews from [Before] to [After]	సమీక్షల రేటింగ్‌ను [ముందు] నుండి [తర్వాత] కు పెంచాను
+Led a plant of [Number] people	[సంఖ్య] మంది ఉన్న ప్లాంట్‌ను నడిపించాను
+Raised output by [Percent]%	ఉత్పత్తిని [శాతం]% పెంచాను
+Ran [Days without accident] days without a serious accident	పెద్ద ప్రమాదం లేకుండా [ప్రమాదం లేని రోజులు] రోజులు నడిపాను
+Kept delivery at [On time percent]% on time	[సమయానికి పూర్తయిన శాతం]% డెలివరీలు సమయానికి జరిగేలా చూశాను
+Led the company from [Before] to [After]	కంపెనీని [ముందు] నుండి [తర్వాత] కు తీసుకెళ్లాను
+Raised [Amount] from investors	పెట్టుబడిదారుల నుండి [మొత్తం] సమీకరించాను
+Sat on the boards of [Boards]	సభ్యత్వం ఉన్న బోర్డులు: [బోర్డుల పేర్లు]
+Built a leadership team of [Number]	[సంఖ్య] మంది నాయకత్వ బృందాన్ని తయారుచేశాను
+Started and ran [Business] for [Years] years	[వ్యాపారం పేరు] ప్రారంభించి, [ఎన్ని] సంవత్సరాలు నడిపాను
+Served [Number] customers	[సంఖ్య] మంది కస్టమర్లకు సేవ చేశాను
+Kept books, stock and staff	లెక్కలు, స్టాక్, సిబ్బందిని చూసుకున్నాను
+Now looking for [What next]	ఇప్పుడు వెతుకుతున్నది: [తర్వాత ఏమిటి]
+Led [Number] people to [Percent]% of target	[సంఖ్య] మందితో లక్ష్యంలో [శాతం]% సాధించాను
+Coached each person every week	ప్రతి వారం ఒక్కొక్కరికీ మార్గదర్శనం చేశాను
+Lowered the number who left	మానేసేవారి సంఖ్య తగ్గించాను
+Stepped in on hard calls	కష్టమైన కాల్స్ నేనే తీసుకున్నాను
+[Your name]	[మీ పేరు]
+[Phone]	[మొబైల్ నంబర్]
+[Email]	[ఈమెయిల్]
+[Start] – Now	[ప్రారంభం] – ఇప్పటి వరకు
+[Start] – [End]	[ప్రారంభం] – [ముగింపు]
+[Earlier job]	[గత ఉద్యోగం]
+[Company], [City]	[కంపెనీ], [ఊరు]
+[What you did there]	[అక్కడ ఏం పని చేశారు]
+[What went well]	[ఏది బాగా జరిగింది]
+[College or board]	[కళాశాల లేదా బోర్డు]
+[Year]	[సంవత్సరం]
+[School and board]	[పాఠశాల, బోర్డు]
+[Certificate or licence]	[సర్టిఫికెట్ లేదా లైసెన్స్]
+[Given by]	[ఎవరు ఇచ్చారు]
+Good	బాగా వచ్చు
+Very good	చాలా బాగా వచ్చు
+[How well]	[ఎంత బాగా వచ్చు]
+[The most important thing you did]	[మీరు చేసిన అతి ముఖ్యమైన పని]
+[Something you made better, with a number]	[ఏం మెరుగుపరిచారు, అంకెతో సహా]
+[Who you worked with or led]	[ఎవరితో పని చేశారు లేదా ఎవరిని నడిపించారు]
+[College and university]	[కళాశాల, విశ్వవిద్యాలయం]
+[Marks or grade]	[మార్కులు లేదా గ్రేడ్]
+[For whom, or a link]	[ఎవరి కోసం, లేదా లింక్]
+Built [what it does]	తయారుచేసింది: [అది ఏం చేస్తుంది]
+Used [tools or methods]	వాడినవి: [టూల్స్ లేదా పద్ధతులు]
+The result: [what changed]	ఫలితం: [ఏం మారింది]
+[Second project]	[రెండవ ప్రాజెక్టు]
+[What you did, in one line]	[ఏం చేశారు, ఒక వాక్యంలో]
+[Certificate]	[సర్టిఫికెట్ పేరు]
+[Second certificate]	[రెండవ సర్టిఫికెట్]
+[Days or months]	[రోజులు లేదా నెలలు]
+[What it covered]	[ఏం నేర్పారు]
+[Award or prize]	[అవార్డు లేదా బహుమతి]
+[What it was for]	[దేనికి వచ్చింది]
+[What you did]	[ఏం చేశారు]
+[With whom]	[ఎవరితో]
+[When]	[ఎప్పుడు]
+[Whom it helped]	[ఎవరికి మేలు జరిగింది]
+[Title of the paper or book]	[పత్రం లేదా పుస్తకం పేరు]
+[Journal or publisher]	[పత్రిక లేదా ప్రచురణకర్త]
+[Authors]	[రచయితలు]
+Reading, Cricket, [Interest]	చదవడం, క్రికెట్, [ఇంకొక ఆసక్తి]
+Date of birth	పుట్టిన తేదీ
+Nationality	జాతీయత
+Indian	భారతీయులు
+Father’s name	తండ్రి పేరు
+[Name]	[పేరు]
+Address	చిరునామా
+[Full address]	[పూర్తి చిరునామా]
+[Position, company]	[హోదా, కంపెనీ]
+[Phone], [email]	[మొబైల్ నంబర్], [ఈమెయిల్]
+[Anything the notice asks for]	[నోటిఫికేషన్‌లో అడిగిన ఇతర వివరాలు]
+Passport valid until	పాస్‌పోర్ట్ చెల్లుబాటు తేదీ
+Visa	వీసా
+[Visa status]	[వీసా స్థితి]
+Driving licence	డ్రైవింగ్ లైసెన్స్
+[Country and class]	[దేశం, తరగతి]
+Can join	ఎప్పుడు చేరగలరు
+Date and time of birth	పుట్టిన తేదీ, సమయం
+[Date, time]	[తేదీ, సమయం]
+Place of birth	పుట్టిన ఊరు
+Height	ఎత్తు
+[Height]	[ఎత్తు]
+Religion and community	మతం, సామాజిక వర్గం
+[If you wish to say]	[రాయాలనుకుంటే]
+Education	చదువు
+[Studies]	[చదువు వివరాలు]
+Work	ఉద్యోగం
+[Job, company]	[ఉద్యోగం, కంపెనీ]
+Father: [Name, work]\nMother: [Name, work]\nBrothers and sisters: [Details]	తండ్రి: [పేరు, పని]\nతల్లి: [పేరు, పని]\nతోబుట్టువులు: [వివరాలు]
+[Whom to contact]	[ఎవరిని సంప్రదించాలి]
+[Relation]	[బంధుత్వం]
+[Phone]\n[Address]	[మొబైల్ నంబర్]\n[చిరునామా]
+Family	కుటుంబం
+Contact	సంప్రదించండి
+[Years] years of experience in [Field]. Known for [Strength] and for finishing what I start.	[రంగం] లో [ఎన్ని] సంవత్సరాల అనుభవం. ముఖ్య బలం: [బలం]. మొదలుపెట్టిన పనిని తప్పక పూర్తి చేస్తాను.
+[Something you made better, and by how much]	[ఏం మెరుగుపరిచారు, ఎంత]
+Any job: quiet	ఏ ఉద్యోగానికైనా: నిరాడంబరం
+Any job: modern	ఏ ఉద్యోగానికైనా: ఆధునికం
+Any job: bold	ఏ ఉద్యోగానికైనా: ఆకర్షణీయం
+Resume	రెజ్యూమె
+[A tool or method you used]	[ఏ టూల్ లేదా పద్ధతి వాడారు]

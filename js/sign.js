@@ -223,7 +223,7 @@ const SignFlow = {
     ctx.drawImage(bmp, 0, 0);
     bmp.close?.();
     this.dropWhite(canvas);
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const blob = await canvasBlob(canvas, 'image/png');
     this.setSignature(blob);
     const host = $('#sig-img-preview');
     if (host) host.innerHTML = `<img src="${this.sigUrl}" alt="Signature preview">`;
@@ -295,7 +295,7 @@ const SignFlow = {
     out.width = maxX - minX + 1;
     out.height = maxY - minY + 1;
     out.getContext('2d').drawImage(source, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
-    return new Promise(r => out.toBlob(r, 'image/png'));
+    return canvasBlob(out, 'image/png');
   },
 
   setSignature(blob) {

@@ -87,7 +87,7 @@ const PdfCompress = {
         onProgress?.({ stage: 'Re-encoding page', page: i, pages: pdf.numPages, progress: i / pdf.numPages });
         const { canvas, width, height } = await PdfView.renderPage(pdf, i, { dpi });
         const surface = grayscale ? toGrayCanvas(canvas) : canvas;
-        const jpeg = await new Promise(r => surface.toBlob(r, 'image/jpeg', quality));
+        const jpeg = await canvasBlob(surface, 'image/jpeg', quality);
         const img = await out.embedJpg(await jpeg.arrayBuffer());
 
         const page = out.addPage([width, height]);
@@ -189,7 +189,7 @@ Object.assign(PdfCompress, {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(canvas, 0, 0, c.width, c.height);
-      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', rung.quality));
+      const blob = await canvasBlob(c, 'image/jpeg', rung.quality);
       sizes.push(blob ? blob.size : 0);
       // Free the backing store rather than waiting for GC — these are large.
       c.width = c.height = 0;

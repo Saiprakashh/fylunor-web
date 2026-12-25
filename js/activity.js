@@ -58,7 +58,8 @@ const Activity = {
     trash: 'Moved to trash', restore: 'Restored from trash',
     rename: 'Renamed', move: 'Moved', tag: 'Tags changed',
     favourite: 'Favourited', unfavourite: 'Unfavourited',
-    edit: 'Edited', erase: 'Erased permanently', 'empty-trash': 'Emptied the trash'
+    edit: 'Edited', erase: 'Erased permanently', 'empty-trash': 'Emptied the trash',
+    recipe: 'Recipe run'
   },
 
   /**

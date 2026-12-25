@@ -152,6 +152,8 @@ const Vault = {
       // Encrypted bytes are meaningless to Drive, and uploading someone's
       // sealed private documents is not a default to choose for them.
       backup: 'disabled', driveId: null,
+      // Which copy in Drive was this one, so that Sync never brings it back unsealed.
+      wasDrive: rec.driveId || rec.wasDrive || null,
       updatedAt: rec.updatedAt
     });
   },
@@ -164,7 +166,7 @@ const Vault = {
     const sealed = await Storage.bytes(id);
     const plain = await this.open(new Uint8Array(sealed));
     await Storage.putBlob(id, new Blob([plain]));
-    return Storage.patch(id, { vault: false, backup: 'pending', updatedAt: rec.updatedAt });
+    return Storage.patch(id, { vault: false, backup: 'pending', driveId: rec.driveId || rec.wasDrive || null, wasDrive: null, updatedAt: rec.updatedAt });
   },
 
   /** Plaintext bytes for a vault file, without changing what is stored. */

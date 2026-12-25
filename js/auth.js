@@ -119,7 +119,28 @@ const Auth = {
          though its id is never typed anywhere. */
       await plugin.initialize({ google: { webClientId: FYLUNOR_CONFIG.googleClientId } });
 
-      const res = await plugin.login({ provider: 'google', options: { scopes, forceRefreshToken: true } });
+      /* `style: 'bottom'` picks Google's One Tap bottom sheet over the older
+         full-screen "Choose an account" dialog. Both are drawn by Play
+         Services and neither can be themed by us — this is the only say we
+         have in how sign-in looks, and the sheet is the current treatment.
+         `forcePrompt` keeps the chooser showing rather than silently
+         auto-selecting the last account, which on a shared device would sign
+         someone into the wrong workspace.
+
+         The sheet has one failure the old dialog does not: with no Google
+         account on the device it returns no credential instead of offering
+         "Add another account". So a failure falls back to the standard UI
+         rather than leaving the user with a button that does nothing. */
+      const attempt = opts =>
+        plugin.login({ provider: 'google', options: { scopes, forceRefreshToken: true, ...opts } });
+
+      let res;
+      try {
+        res = await attempt({ style: 'bottom', forcePrompt: true });
+      } catch (sheetErr) {
+        console.warn('Google bottom sheet unavailable, falling back to the standard chooser', sheetErr);
+        res = await attempt({});
+      }
       const result = res?.result ?? res;
       const token = result?.accessToken?.token || null;
 
@@ -195,16 +216,29 @@ const Auth = {
 
   /** A valid access token, re-requesting silently when the old one expired. */
   async accessToken() {
+    /* An email account has nothing to do with Google. It used to fall through
+       to Google's sign-in once the app had been closed and opened again. */
+    if (State.user?.mode === 'email') {
+      if (!this.hasValidToken) this.token = this.kept();
+      return this.hasValidToken ? this.token.access_token : null;
+    }
     if (!this.isLive) return null;
     if (this.hasValidToken) return this.token.access_token;
 
     /* An access token lasts about an hour, so this path runs far more often
        than sign-in does. Without a native branch, Drive backup in the shell
        would work until the first expiry and then fail for good. */
-    if (this.isNativeShell) return this.nativeRefresh();
+    /* The first token of a sitting is also the first chance to ask about Pro:
+       at launch there is none, and getting one could put a chooser on screen. */
+    if (this.isNativeShell) {
+      const token = await this.nativeRefresh();
+      if (token) Billing.once();
+      return token;
+    }
 
     await this.loadGis();
     this.token = await this.requestToken({ silent: true });
+    Billing.once();
     return this.token.access_token;
   },
 
@@ -241,6 +275,27 @@ const Auth = {
     }
   },
 
+  /* ---------- an email account's own token ----------
+   *
+   * Kept on the device, or closing the app would sign somebody out of the server
+   * while the screen still showed them signed in. It opens no file and no Drive,
+   * it can be ended from the server, and signing out removes it. */
+  KEPT: 'fylunor.session.v1',
+  keep(token) { this.token = token; try { localStorage.setItem(this.KEPT, JSON.stringify(token)); } catch { /* private mode: held until closed */ } },
+  kept() { try { return JSON.parse(localStorage.getItem(this.KEPT)); } catch { return null; } },
+
+  /** A token that can be had without putting anything on screen, or null. */
+  async quietToken() {
+    if (this.hasValidToken || State.user?.mode === 'email') return this.accessToken();
+    return null;
+  },
+
+  /** Ask Google to forget that this account ever allowed Fylunor. Best effort:
+   *  the account itself is already deleted by the time this is asked. */
+  async giveBack(token) {
+    try { await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', body: new URLSearchParams({ token }) }); } catch { /* offline, or already gone */ }
+  },
+
   /* ---------- demo ---------- */
   demoSignIn() {
     const session = { mode: 'demo', name: 'Nani', fullName: 'Nani', email: 'demo@fylunor.local', picture: null };
@@ -262,7 +317,11 @@ const Auth = {
     if (this.isNativeShell && this.socialLogin) {
       try { await this.socialLogin.logout({ provider: 'google' }); } catch { /* already out */ }
     }
+    /* An email session is a row on the server. Not awaited: no connection must
+       not keep somebody in an account they asked to leave. */
+    Account.signOut((this.token || this.kept())?.access_token);
     this.token = null;
+    try { localStorage.removeItem(this.KEPT); } catch { /* nothing kept */ }
     State.signOut();
   }
 };

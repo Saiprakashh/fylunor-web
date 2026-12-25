@@ -111,7 +111,7 @@ const Portal = {
     const bmp = await createImageBitmap(blob);
     try {
       const w = Math.min(bmp.width, 160), h = Math.min(bmp.height, 160);
-      const oc = new OffscreenCanvas(w, h);
+      const oc = Pic.canvas(w, h);
       const ctx = oc.getContext('2d');
       ctx.drawImage(bmp, 0, 0, w, h);
       const d = ctx.getImageData(0, 0, w, h).data;
@@ -323,7 +323,7 @@ const Portal = {
       if (!req.width && wanted.has('rotate')) { /* rotation handled by swapping below */ }
 
       const rotate = wanted.has('rotate');
-      const oc = new OffscreenCanvas(rotate ? dh : dw, rotate ? dw : dh);
+      const oc = Pic.canvas(rotate ? dh : dw, rotate ? dw : dh);
       const ctx = oc.getContext('2d');
       if (rotate) { ctx.translate(oc.width / 2, oc.height / 2); ctx.rotate(Math.PI / 2); ctx.translate(-dw / 2, -dh / 2); }
       ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, dw, dh);
@@ -337,16 +337,16 @@ const Portal = {
         }
         ctx.putImageData(d, 0, 0);
       }
-      return oc.convertToBlob({ type: req.format === 'png' ? 'image/png' : 'image/jpeg', quality: 0.92 });
+      return canvasBlob(oc, req.format === 'png' ? 'image/png' : 'image/jpeg', 0.92);
     } finally { bmp.close?.(); }
   },
 
   async encodeImage(blob, format, quality) {
     const bmp = await createImageBitmap(blob);
     try {
-      const oc = new OffscreenCanvas(bmp.width, bmp.height);
+      const oc = Pic.canvas(bmp.width, bmp.height);
       oc.getContext('2d').drawImage(bmp, 0, 0);
-      return oc.convertToBlob({ type: format === 'png' ? 'image/png' : 'image/jpeg', quality });
+      return canvasBlob(oc, format === 'png' ? 'image/png' : 'image/jpeg', quality);
     } finally { bmp.close?.(); }
   },
 
@@ -362,9 +362,9 @@ const Portal = {
     try {
       for (const scale of [1, 0.85, 0.7, 0.55, 0.4]) {
         for (const q of [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3]) {
-          const oc = new OffscreenCanvas(Math.round(bmp.width * scale), Math.round(bmp.height * scale));
+          const oc = Pic.canvas(Math.round(bmp.width * scale), Math.round(bmp.height * scale));
           oc.getContext('2d').drawImage(bmp, 0, 0, oc.width, oc.height);
-          const out = await oc.convertToBlob({ type: 'image/jpeg', quality: q });
+          const out = await canvasBlob(oc, 'image/jpeg', q);
           if (out.size <= req.maxBytes) return out;
         }
         // Fixed dimensions are a requirement in their own right; never trade

@@ -1,103 +1,84 @@
 /* Fylunor — screen renderers */
 
 /* =========================================================
-   Onboarding illustrations (same geometry language as the mark)
-   ========================================================= */
-const OB_ART = {
-  workspace: `<svg viewBox="0 0 260 200" fill="none">
-    <rect x="18" y="34" width="94" height="122" rx="12" fill="var(--surface-2)" stroke="var(--line)"/>
-    <path d="M34 58h58M34 74h58M34 90h40" stroke="var(--line-strong)" stroke-width="5" stroke-linecap="round"/>
-    <rect x="124" y="20" width="118" height="72" rx="12" fill="url(#fy-grad-back)" opacity=".22" stroke="var(--line)"/>
-    <path d="M138 40h44M138 56h60M138 70h32" stroke="url(#fy-line)" stroke-width="5" stroke-linecap="round"/>
-    <rect x="124" y="104" width="55" height="52" rx="12" fill="var(--surface-2)" stroke="var(--line)"/>
-    <path d="M136 138l10-12 9 10 7-7 10 9" stroke="url(#fy-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="188" y="104" width="54" height="52" rx="12" fill="url(#fy-grad-front)" opacity=".28" stroke="var(--line)"/>
-    <path d="M200 120h30M200 132h30M200 144h18" stroke="var(--line-strong)" stroke-width="4" stroke-linecap="round"/>
-    <rect x="18" y="168" width="224" height="8" rx="4" fill="url(#fy-line)" opacity=".5"/>
-  </svg>`,
-
-  pdftools: `<svg viewBox="0 0 260 200" fill="none">
-    <rect x="30" y="24" width="120" height="152" rx="14" fill="var(--surface-2)" stroke="var(--line)"/>
-    <path d="M48 54h84M48 72h84M48 90h60M48 108h72M48 126h48" stroke="var(--line-strong)" stroke-width="5" stroke-linecap="round"/>
-    <rect x="140" y="66" width="98" height="76" rx="16" fill="var(--bg-3)" stroke="url(#fy-line)" stroke-width="1.5"/>
-    <path d="M158 92h58M158 108h40" stroke="url(#fy-line)" stroke-width="5" stroke-linecap="round"/>
-    <path d="M189 22l5.4 14.6L209 42l-14.6 5.4L189 62l-5.4-14.6L169 42l14.6-5.4z" fill="url(#fy-grad-back)"/>
-    <path d="M224 138l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="url(#fy-grad-front)"/>
-  </svg>`,
-
-  scan: `<svg viewBox="0 0 260 200" fill="none">
-    <rect x="70" y="18" width="120" height="164" rx="14" fill="var(--surface-2)" stroke="var(--line)"/>
-    <path d="M90 46h80M90 64h80M90 82h52" stroke="var(--line-strong)" stroke-width="5" stroke-linecap="round"/>
-    <path d="M90 116h80M90 134h60" stroke="var(--line-strong)" stroke-width="5" stroke-linecap="round"/>
-    <rect x="52" y="90" width="156" height="20" rx="10" fill="url(#fy-line)" opacity=".85"/>
-    <path d="M40 46V32a12 12 0 0 1 12-12h16M192 20h16a12 12 0 0 1 12 12v14M220 154v14a12 12 0 0 1-12 12h-16M68 180H52a12 12 0 0 1-12-12v-14"
-          stroke="url(#fy-line)" stroke-width="5" stroke-linecap="round"/>
-  </svg>`,
-
-  drive: `<svg viewBox="0 0 260 200" fill="none">
-    <rect x="26" y="96" width="86" height="82" rx="14" fill="var(--surface-2)" stroke="var(--line)"/>
-    <path d="M44 122h50M44 140h50M44 158h30" stroke="var(--line-strong)" stroke-width="5" stroke-linecap="round"/>
-    <path d="M170 66l-24 42 12 21 24-42zM170 66h26l24 42h-26zM158 129h50l-12 21h-50z" fill="url(#fy-grad-back)" opacity=".85"/>
-    <path d="M118 78c22-30 60-32 74-6" stroke="url(#fy-line)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12"/>
-    <path d="M186 66l8 8-11 3z" fill="url(#fy-line)"/>
-    <path d="M96 40h44a10 10 0 0 1 10 10v6" stroke="var(--line-strong)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
-    <circle cx="69" cy="60" r="26" fill="var(--bg-3)" stroke="url(#fy-line)" stroke-width="1.5"/>
-    <path d="M58 61l8 8 15-16" stroke="url(#fy-line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`,
-
-  privacy: `<svg viewBox="0 0 260 200" fill="none">
-    <path d="M130 18l58 22v50c0 36-24 62-58 74-34-12-58-38-58-74V40z" fill="url(#fy-grad-back)" opacity=".18" stroke="url(#fy-line)" stroke-width="1.6"/>
-    <rect x="104" y="86" width="52" height="42" rx="10" fill="var(--surface-solid)" stroke="var(--line-strong)"/>
-    <path d="M116 86V74a14 14 0 0 1 28 0v12" stroke="url(#fy-line)" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="130" cy="106" r="5" fill="url(#fy-line)"/>
-    <path d="M28 150h44M188 150h44" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
-    <path d="M40 172h32M196 172h24" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
-  </svg>`,
-
-  empty: `<svg viewBox="0 0 200 150" fill="none">
-    <rect x="24" y="34" width="70" height="92" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
-    <path d="M38 56h42M38 72h42M38 88h26" stroke="var(--line-strong)" stroke-width="4.5" stroke-linecap="round"/>
-    <rect x="106" y="20" width="70" height="92" rx="10" fill="url(#fy-grad-back)" opacity=".2" stroke="var(--line)"/>
-    <path d="M141 50v32M125 66h32" stroke="url(#fy-line)" stroke-width="6" stroke-linecap="round"/>
-  </svg>`
-};
-
-/* =========================================================
    ONBOARDING
    ========================================================= */
 const Onboarding = {
   index: 0,
 
   render() {
-    $('#ob-rail').innerHTML = ONBOARDING.map(s => `
-      <article class="ob-slide page">
-        <div class="ob-art">${OB_ART[s.art]}</div>
-        <div>
-          <h1>${esc(s.title)}</h1>
-          <p>${esc(s.body)}</p>
-          <ul class="ob-list">${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-        </div>
+    const n = ONBOARDING.length;
+    const gold = s => esc(s).replace('{', '<b>').replace('}', '</b>');
+    $('#ob-scenes').innerHTML = ONBOARDING.map((s, i) => `
+      <div class="ob-scene" style="--i:${i}"><div class="ob-art">
+        <img src="assets/intro/${s.art}.webp" alt="" width="880" height="880" draggable="false">
+        ${s.tags.map(([ic, words, at]) => `<span class="ob-tag" style="${at}">${icon(ic)}${esc(words)}</span>`).join('')}
+      </div></div>`).join('');
+    // The full list is there for a screen reader, which cannot see the picture.
+    $('#ob-words').innerHTML = ONBOARDING.map((s, i) => `
+      <article class="ob-slide" style="--i:${i}">
+        <h1>${gold(s.title)}</h1><p>${esc(s.body)}</p>
+        <ul class="sr-only">${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
       </article>`).join('');
-
-    $('#ob-dots').innerHTML = ONBOARDING.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
+    $('#ob-stops').innerHTML = ONBOARDING.map((s, i) => `<button type="button" class="ob-stop" style="--n:${i}" data-ob="${i}" aria-label="${i + 1} of ${n}: ${esc(s.title.replace(/[{}]/g, ''))}"></button>`).join('');
     this.go(0);
   },
 
   go(i) {
-    this.index = Math.max(0, Math.min(ONBOARDING.length - 1, i));
-    $('#ob-rail').style.transform = `translateX(-${this.index * 100}%)`;
-    $$('#ob-dots i').forEach((d, n) => d.classList.toggle('on', n === this.index));
-    $('#ob-back').style.visibility = this.index === 0 ? 'hidden' : 'visible';
-    $('#ob-next').textContent = this.index === ONBOARDING.length - 1 ? 'Continue to Fylunor' : 'Next';
-    $('#ob-skip').style.visibility = this.index === ONBOARDING.length - 1 ? 'hidden' : 'visible';
+    const last = ONBOARDING.length - 1;
+    this.index = Math.max(0, Math.min(last, i));
+    this.at(this.index);
+    // Only the screen in view can be read or reached.
+    $$('#ob-words .ob-slide').forEach((s, n) => { s.inert = n !== this.index; });
+    $$('#ob-scenes .ob-scene').forEach((s, n) => s.classList.toggle('on', n === this.index));
+    $$('#ob-stops button').forEach((d, n) => d.setAttribute('aria-current', n === this.index));
+    $('#ob-back').hidden = this.index === 0;
+    $('#ob-next').innerHTML = this.index === last ? 'Continue to Fylunor' : `Next ${icon('i-chev')}`;
+    $('#ob-skip').style.visibility = this.index === last ? 'hidden' : 'visible';
   },
+
+  at(x) { $('#screen-onboarding').style.setProperty('--at', x); },
 
   next() {
     if (this.index === ONBOARDING.length - 1) return App.finishOnboarding();
     this.go(this.index + 1);
   },
 
-  back() { this.go(this.index - 1); }
+  back() { this.go(this.index - 1); },
+
+  /* The screen stays under the finger. Letting go past a fifth of the way, or
+     with a flick, moves on; anything less goes back to where it was. A swipe
+     never leaves the last screen: only the button does that. */
+  listen() {
+    const track = $('#screen-onboarding'), last = ONBOARDING.length - 1;
+    let from = null, held = false;
+    track.addEventListener('touchstart', e => { from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp } : null; held = false; }, { passive: true });
+    track.addEventListener('touchmove', e => {
+      if (!from) return;
+      const dx = e.touches[0].clientX - from.x, dy = e.touches[0].clientY - from.y;
+      if (!held) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { from = null; return; }
+        held = true; track.classList.add('is-held');
+      }
+      let x = this.index - dx / track.clientWidth;
+      if (x < 0) x *= .3; else if (x > last) x = last + (x - last) * .3;      // it gives a little, then stops
+      this.at(x);
+    }, { passive: true });
+    const end = e => {
+      track.classList.remove('is-held');
+      if (!from || !held) { from = null; return; }
+      const dx = e.type === 'touchcancel' ? 0 : e.changedTouches[0].clientX - from.x, quick = e.timeStamp - from.t < 260 && Math.abs(dx) > 30;
+      from = null; held = false;
+      this.go(this.index + (quick || Math.abs(dx) > track.clientWidth / 5 ? -Math.sign(dx) : 0));
+    };
+    track.addEventListener('touchend', end); track.addEventListener('touchcancel', end);
+    $('#ob-stops').addEventListener('click', e => { const b = e.target.closest('[data-ob]'); if (b) this.go(+b.dataset.ob); });
+    document.addEventListener('keydown', e => {
+      if (App.screen !== 'onboarding' || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.key === 'ArrowRight' && this.index < last) this.next(); else if (e.key === 'ArrowLeft') this.back();
+    });
+  }
 };
 
 /* =========================================================
@@ -134,7 +115,8 @@ const Dashboard = {
   },
 
   renderStatus() {
-    const bits = [backupChip(State.data.backup)];
+    /* No backup chip: the backup card on this same screen says it in full. */
+    const bits = [];
     if (State.isPro) bits.push(`<span class="chip" data-tone="pro">${icon('i-sparkle')} Pro</span>`);
     if (State.isGuest) bits.push(`<span class="chip">Guest mode</span>`);
     if (State.user?.mode === 'demo') bits.push(`<button class="chip" data-tone="warn" data-act="setup-google"><span class="dot"></span>Demo sign-in</button>`);
@@ -148,102 +130,151 @@ const Dashboard = {
       : '';
   },
 
-  fileMatchNote(f) { return f.where ? `Matched in ${f.where}` : ''; },
+  fileMatchNote(f) { return f.where ? `Matched ${/^page /.test(f.where) ? 'on' : 'in'} ${f.where}` : ''; },
 
+  /* §9. Four actions, each a picture with a line of supporting text — a bare
+     icon and a one-word label do not tell a new user what "Convert" will do to
+     their file. Drawn once: nothing here depends on state, and rebuilding it on
+     every refresh replayed the entrance and reloaded the pictures. */
   renderPrimaryActions() {
-    $('#primary-actions').innerHTML = PRIMARY_ACTIONS.map(a => `
-      <button class="pa" data-variant="${a.variant}" data-act="primary" data-id="${a.id}">
-        <span class="pa-ico">${icon(a.icon)}</span><span>${a.label}</span>
-      </button>`).join('');
+    const host = $('#primary-actions');
+    if (host.childElementCount) return;
+    const blurb = {
+      create: 'Start a new document',
+      scan: 'Paper to PDF',
+      import: 'Bring files in',
+      convert: 'Change format'
+    };
+    host.innerHTML = PRIMARY_ACTIONS.map(a => {
+      const words = `
+          <span class="qa-title">${esc(a.label)}</span>
+          <span class="qa-sub">${esc(blurb[a.id] || '')}</span>`;
+      return a.id === 'create' ? `
+        <button class="qa qa-hero" data-act="primary" data-id="create">
+          <span class="qa-words">${words}
+            <span class="qa-go">New file ${icon('i-chev')}</span>
+          </span>
+          ${this.art('create')}
+        </button>` : `
+        <button class="qa" data-act="primary" data-id="${a.id}">
+          ${this.art(a.id)}${words}
+        </button>`;
+    }).join('');
   },
 
-  /* ---- home body ---- */
+  /* Decorative: the words beside it always say the same thing. */
+  art(name) {
+    return `<span class="qa-art"><img src="assets/home/${name}.webp" alt="" width="360" height="360" draggable="false"></span>`;
+  },
+
   renderHomeBody() {
     const host = $('#home-body');
-    if (!State.files.length) { host.innerHTML = this.emptyState(); return; }
+    /* §39. Skeletons shaped like the real cards, not a spinner — and crucially
+       NOT the empty state, which would be a false statement about someone's
+       files rather than merely an ugly one. */
+    if (State.loading) { host.innerHTML = this.skeletonBento(); return; }
 
+    /* Rendered ABOVE the empty-state return, not below it. A sweep that erased
+       the last files leaves a workspace with nothing in it, and that is exactly
+       the case where someone most needs telling what went — but the empty state
+       returns early and would have skipped every section under it. */
+    const purged = this.purgedNotice();
+    if (!State.files.length) {
+      host.innerHTML = `${purged}<div class="bento home-bento">${this.emptyState()}${this.backupCard()}</div>`;
+      return;
+    }
+
+    /* Recent work first, then anything that needs attention, then the state of
+       the workspace. There used to be a "Recent files" card as well, listing the
+       same files a second time. */
     host.innerHTML = `
-      <div class="dash-columns">
-        <div>
-          ${this.projectsSection()}
-          ${this.continueSection()}
-          ${this.toolsSection()}
-        </div>
-        <div>
-          ${this.recommendationsSection()}
-          ${this.planSection()}
-        </div>
+      ${purged}
+      ${this.continueShelf()}
+      <div class="bento home-bento">
+        ${this.expiryCard()}
+        ${this.backupCard()}
+        ${this.storageCard()}
+        ${this.projectCard()}
+        ${this.toolsCard()}
+      </div>
+      ${this.recommendationsSection()}
+      ${this.planSection()}`;
+  },
+
+  /* Matches the real bento's shapes so nothing jumps when content arrives. */
+  skeletonBento() {
+    return `
+      <div class="skeleton-bento" aria-busy="true" aria-label="Loading your files">
+        <div class="skeleton skeleton-card wide"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card wide"></div>
       </div>`;
   },
 
   emptyState() {
-    const g = greetingFor(State.firstName);
     return `
-      <div class="empty">
-        <div class="art">${OB_ART.empty}</div>
-        <div>
-          <h2>${esc(g.text)}</h2>
-          <p style="margin-top:6px">Let's create your first file.</p>
+      <section class="pic-card">
+        <div class="pic-words">
+          <h2 class="pic-title">No files yet</h2>
+          <p class="pic-sub">Whatever you create, scan or import will show up here.</p>
+          <button class="btn btn-ghost btn-sm" data-act="tour" style="margin-top:var(--s2)">Take a quick tour</button>
         </div>
-        <div class="empty-actions">
-          <button class="empty-act" data-act="primary" data-id="scan">
-            <span class="glyph">${icon('i-scan')}</span>
-            <span><span class="t">Scan a document</span><br><span class="d">Camera to searchable PDF</span></span>
-          </button>
-          <button class="empty-act" data-act="primary" data-id="create">
-            <span class="glyph">${icon('i-doc')}</span>
-            <span><span class="t">Create a document</span><br><span class="d">Start blank or from a template</span></span>
-          </button>
-          <button class="empty-act" data-act="primary" data-id="import">
-            <span class="glyph">${icon('i-import')}</span>
-            <span><span class="t">Import an existing file</span><br><span class="d">Device, Drive or share menu</span></span>
-          </button>
-        </div>
-        <button class="btn btn-quiet btn-sm" data-act="tour">Take a quick tour of the dashboard</button>
-      </div>`;
+        ${this.art('import')}
+      </section>`;
   },
 
-  fileCard(f, selectable = false) {
-    const bk = { synced: ['ok', 'Backed up'], pending: ['warn', 'Not backed up'], failed: ['danger', 'Failed'] }[f.backup] || ['', ''];
-    const preview = f.thumb
-      ? `<img src="${f.thumb}" alt="" class="thumb-img">`
-      : `<div class="lines"><i></i><i></i><i></i><i></i></div>`;
-    const tags = f.tags || [];
-    // Selection belongs to the Files tab. The dashboard renders the same card
-    // and must never pick up selection behaviour, so callers opt in.
-    const sel = selectable && this.selecting;
+  fileCard(f) {
+    // While selecting, the whole row toggles instead of opening, and the star
+    // steps aside: two different meanings for one tap would be a trap.
+    const sel = this.selecting;
     const picked = sel && this.selection.has(f.id);
+    const tags = f.tags || [];
+    const folder = !this.openFolder && f.folderId ? State.folderById(f.folderId) : null;
 
-    /* While selecting, the whole card toggles instead of opening, and the star
-       steps aside — two different meanings for one tap would be a trap. */
-    return `
-      <article class="card file-card${picked ? ' is-picked' : ''}"
+    /* Backup is said only when it adds something. With backup switched off every
+       single row used to carry "Not backed up"; Home already says so once. */
+    const bk = f.backup === 'failed' ? '<span class="bad">Backup failed</span>'
+      : f.backup === 'synced' ? `${icon('i-cloud')}<span class="sr-only">Backed up</span>`
+      : State.data.backup !== 'disabled' ? '<span>Not backed up</span>' : '';
+
+    const card = `
+      <article class="file-card${picked ? ' is-picked' : ''}"
                data-act="${sel ? 'sel-toggle' : 'file'}" data-id="${f.id}"
-               ${sel ? `role="checkbox" aria-checked="${picked}"` : ''}>
-        <div class="file-thumb">
-          ${preview}
-          <span class="type" data-t="${f.type}">${f.type}</span>
-          ${sel
-            ? `<span class="tick${picked ? ' on' : ''}" aria-hidden="true">${picked ? icon('i-check') : ''}</span>`
-            : `<button class="star${f.favourite ? ' on' : ''}" data-act="favourite" data-id="${f.id}"
-                  aria-pressed="${f.favourite ? 'true' : 'false'}"
-                  aria-label="${f.favourite ? 'Remove' : 'Add'} ${esc(f.name)} ${f.favourite ? 'from' : 'to'} favourites">
-                ${icon(f.favourite ? 'i-star-on' : 'i-star')}
-              </button>`}
-        </div>
+               ${sel ? `role="checkbox" aria-checked="${picked}"` : 'draggable="true"'}>
+        ${fileThumb(f, sel ? `<span class="tick${picked ? ' on' : ''}" aria-hidden="true">${picked ? icon('i-check') : ''}</span>` : '')}
         <div class="file-meta">
           <div class="name">${esc(f.name)}</div>
-          <div class="sub">${icon('i-clock')} ${esc(f.edited)}${f.size ? ` · ${humanSize(f.size)}` : ''}</div>
+          <div class="sub"><span>${esc([f.type, f.edited, f.size ? humanSize(f.size) : ''].filter(Boolean).join(' · '))}</span>${bk}${
+            folder ? `<span class="in">${icon('i-files')}${esc(folder.name)}</span>` : ''}</div>
           ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="tag is-static">${esc(t)}</span>`).join('')}</div>` : ''}
-          ${f.where ? `<div class="sub" style="color:var(--accent)">Matched in ${esc(f.where)}</div>` : ''}
+          ${f.where ? `<div class="sub" style="color:var(--accent)">${esc(this.fileMatchNote(f))}</div>` : ''}
         </div>
-        <div class="file-foot">
-          <span class="chip" data-tone="${bk[0]}"><span class="dot"></span>${bk[1]}</span>
-          <button class="icon-btn" style="width:30px;height:30px" data-act="file-menu" data-id="${f.id}" aria-label="File actions">
-            ${icon('i-chev')}
+        ${sel ? '' : `
+        <div class="file-end">
+          <button class="star${f.favourite ? ' on' : ''}" data-act="favourite" data-id="${f.id}"
+              aria-pressed="${f.favourite ? 'true' : 'false'}"
+              aria-label="${f.favourite ? 'Remove' : 'Add'} ${esc(f.name)} ${f.favourite ? 'from' : 'to'} favourites">
+            ${icon(f.favourite ? 'i-star-on' : 'i-star')}
           </button>
-        </div>
+          <button class="icon-btn" data-act="file-menu" data-id="${f.id}" aria-label="Actions for ${esc(f.name)}">${icon('i-more')}</button>
+        </div>`}
       </article>`;
+
+    /* In selection mode the whole row is a checkbox, so it does not swipe.
+       Two actions, not three: favourite and trash are the two worth a shortcut;
+       everything else stays one tap away in the file menu. */
+    if (sel) return card;
+    return `
+      <div class="swipe-row" data-swipe-id="${f.id}">
+        <div class="swipe-acts">
+          <button class="swipe-act" data-act="file-do" data-do="favourite" data-id="${f.id}"
+                  aria-label="${f.favourite ? 'Remove' : 'Add'} ${esc(f.name)} ${f.favourite ? 'from' : 'to'} favourites">${icon('i-star')}</button>
+          <button class="swipe-act" data-act="file-do" data-do="delete" data-id="${f.id}"
+                  aria-label="Move ${esc(f.name)} to the trash">${icon('i-erase')}</button>
+        </div>
+        ${card}
+      </div>`;
   },
 
   /* Nothing puts a project on the home screen except the user making one. An
@@ -276,20 +307,199 @@ const Dashboard = {
       </section>`;
   },
 
-  continueSection() {
-    const list = State.files.slice(0, 5);
+  /* §10. The 2×2 hero: what you were last doing, with enough per-file detail to
+     decide without opening anything. Per-file controls stay in the file's own
+     menu rather than crowding the card. */
+  /* The file itself is what people recognise, so the preview is most of the card. */
+  continueShelf() {
+    const files = State.files.slice(0, 8);
+    if (!files.length) return '';
     return `
-      <section class="section" style="margin-top:var(--s7)">
-        <div class="section-head">
-          <h2>Continue working</h2>
+      <section aria-labelledby="bc-continue">
+        <div class="home-head">
+          <h2 id="bc-continue">Continue working</h2>
           <button class="link" data-act="tab" data-tab="files">See all</button>
         </div>
-        <div class="hscroll continue-grid">${list.map(f => this.fileCard(f)).join('')}</div>
+        <div class="shelf">
+          ${files.map(f => `
+            <button class="shelf-card" data-act="file" data-id="${f.id}">
+              ${fileThumb(f, f.thumb ? `<span class="type">${esc(f.type)}</span>` : '')}
+              <span class="shelf-name">${esc(f.name)}</span>
+              <span class="shelf-meta"><span>${esc(f.edited)}</span>${f.backup === 'synced'
+                ? `${icon('i-cloud')}<span class="sr-only">Backed up</span>` : ''}</span>
+            </button>`).join('')}
+        </div>
+      </section>`;
+  },
+
+  /* §11. The status line is this card's whole job, so it is the first thing
+     read and the only thing coloured. */
+  /* §47. Present only when there is something to say. A card reading "nothing
+     expires soon" every day for a year teaches people to stop reading the card,
+     which is the one thing it cannot afford — the day it does matter it needs to
+     be the first thing noticed, not familiar furniture. */
+  expiryCard() {
+    const x = State.expiry;
+    if (!x || (!x.expired && !x.soon)) return '';
+
+    const tone = x.expired ? 'danger' : 'warn';
+    const label = x.expired
+      ? `${x.expired} expired`
+      : `${x.soon} expiring`;
+
+    const n = x.next;
+    const name = n?.file?.name || (n?.gone ? 'A document that is no longer here' : '');
+    const line = n
+      ? `${esc(name)} — ${n.state === 'expired' ? 'expired' : 'expires'} ${esc(Expiry.phrase(n.days))}`
+      : '';
+
+    return `
+      <button class="glass bento-card b-2x1" data-act="expiry-open">
+        <span class="bento-head">
+          <span class="b-icon">${icon('i-clock')}</span>
+          <span class="chip-status" data-state="${tone}"><span class="dot"></span>${label}</span>
+        </span>
+        <span class="b-title">Expiry dates</span>
+        <span class="b-sub">${line}</span>
+        <span class="b-foot">${x.expired && x.soon
+          ? `${x.soon} more coming up`
+          : `${x.total} document${x.total === 1 ? '' : 's'} tracked`}</span>
+      </button>`;
+  },
+
+  backupCard() {
+    const st = State.data.backup || 'disabled';
+    const off = st === 'disabled';
+    const label = { synced: 'Backed up', syncing: 'Syncing', waiting: 'Waiting for Wi-Fi',
+                    failed: 'Backup failed', disabled: 'Backup off' }[st] || 'Backup off';
+    const tone = { synced: 'ok', syncing: '', waiting: 'warn', failed: 'danger', disabled: '' }[st] || '';
+    const pending = State.files.filter(f => f.backup !== 'synced').length;
+
+    /* The one place Home talks about backup. It used to be said by a chip, a
+       storage warning, this card, a suggestion and a nudge at the foot.
+
+       🔴 The storage line must stay on the EMPTY screen too: a workspace the
+       device has wiped and a brand-new one look identical, and the person who
+       most needs this sentence is the one staring at "No files yet" where their
+       documents used to be. No countdown, no scare — the device has made no
+       promise, and that is exactly what it says. */
+    const sub = off
+      ? (State.data.storagePersist === 'refused' && !Keeper.on
+        ? 'Your files are only on this device, and it may clear them to free up space.'
+        : 'Your files are only on this device.')
+      : pending ? `${pending} file${pending === 1 ? '' : 's'} waiting`
+        : st === 'synced' ? 'Everything is on Drive' : 'Your files stay on this device';
+
+    return `
+      <button class="pic-card" data-act="${off ? 'bk-settings' : 'backup-info'}">
+        <span class="pic-words">
+          <span class="chip-status" data-state="${tone}"><span class="dot"></span>${label}</span>
+          <span class="pic-title">Google Drive backup</span>
+          <span class="pic-sub">${sub}</span>
+          ${off ? `<span class="pic-go">Turn on backup ${icon('i-chev')}</span>`
+            : `<span class="pic-foot">${State.data.lastBackupAt
+              ? `Last backup ${esc(relativeTime(State.data.lastBackupAt))}` : 'No backup yet'}</span>`}
+        </span>
+        ${this.art('backup')}
+      </button>`;
+  },
+
+  /* §12. Storage from what is actually stored, rather than a device quota the
+     app cannot honestly attribute to itself. */
+  storageCard() {
+    const bytes = State.files.reduce((n, f) => n + (f.size || 0), 0);
+    const kinds = {};
+    for (const f of State.files) kinds[f.kind] = (kinds[f.kind] || 0) + (f.size || 0);
+    const all = Object.entries(kinds).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    const mix = all.slice(0, 3).map(([k, n]) => [KIND_LABEL[k] || k, n]);
+    const rest = all.slice(3).reduce((n, [, b]) => n + b, 0);
+    if (rest) mix.push(['Other', rest]);
+    return `
+      <!-- Opens the same Storage sheet as Profile's Details button rather than
+           going straight to the deep clean: the clean is Pro, and a card
+           showing a free figure should not answer a tap with a price. The
+           sheet is free to read, and offers Deep clean from inside it. -->
+      <button class="pic-card" data-act="storage-info">
+        <span class="pic-words">
+          <span class="pic-title">Storage</span>
+          <span class="pic-value">${bytes ? esc(humanSize(bytes)) : '0 B'}
+            <small>in ${State.files.length} file${State.files.length === 1 ? '' : 's'}</small></span>
+          ${mix.length ? `
+          <span class="mix" aria-hidden="true">${mix.map(([, n], i) => `<i class="k${i}" style="flex-grow:${n}"></i>`).join('')}</span>
+          <span class="mix-key">${mix.map(([l], i) => `<span class="k${i}">${esc(l)}</span>`).join('')}</span>` : ''}
+        </span>
+        ${this.art('storage')}
+      </button>`;
+  },
+
+  /* §14. Present only once a project exists — the dashboard earns its content
+     rather than advertising a feature with an empty card. */
+  projectCard() {
+    const p = (State.projectCards || [])[0];
+    if (!p) return '';
+    return `
+      <button class="glass bento-card b-2x1" data-act="pj-open" data-id="${esc(p.project.id)}">
+        <span class="bento-head">
+          <span class="b-icon">${icon('i-board')}</span>
+          ${p.percent !== null ? `<span class="b-value">${p.percent}%</span>` : ''}
+        </span>
+        <span class="b-title">${esc(p.project.name)}</span>
+        <span class="b-sub">${p.percent !== null
+          ? `${p.ready} of ${p.required} documents ready` : `${p.files.length} files`}</span>
+        ${p.percent !== null
+          ? `<span class="progress-rail"><span style="width:${p.percent}%"></span></span>` : ''}
+      </button>`;
+  },
+
+  /* §19. Favourites and the popular few — not every tool in the app. */
+  toolsCard() {
+    const pinned = State.data.pinnedTools.map(id => State.toolById(id)).filter(Boolean).slice(0, 6);
+    const list = pinned.length ? pinned
+      : POPULAR_TOOL_IDS.map(id => State.toolById(id)).filter(Boolean).slice(0, 6);
+    if (!list.length) return '';
+    return `
+      <section class="glass bento-card b-2x1" aria-labelledby="bc-tools">
+        <div class="bento-head">
+          <h2 class="b-title" id="bc-tools">Quick tools</h2>
+          <button class="link" data-act="tab" data-tab="tools">View all</button>
+        </div>
+        <div class="tool-mini-grid">
+          ${list.map(t => `
+            <button class="tool-mini" data-act="tool" data-id="${t.id}">
+              <span class="b-icon">${icon(t.icon)}</span>
+              <span>${esc(t.label)}</span>
+            </button>`).join('')}
+        </div>
+      </section>`;
+  },
+
+  /**
+   * What the trash retention sweep erased, if anything, and not yet read.
+   *
+   * Its own section rather than a suggestion: the rest of that list is things
+   * someone might choose to do, and this is a report of something already done
+   * to their files without being asked. It stays until they open it and say
+   * they have read it.
+   */
+  purgedNotice() {
+    const p = State.data.lastPurge;
+    if (!p?.count) return '';
+    return `
+      <section class="section">
+        <button class="rec" data-tone="warn" data-act="purged-open">
+          <span class="glyph">${icon('i-erase')}</span>
+          <span class="rec-body">
+            <span class="t">${p.count} file${p.count === 1 ? '' : 's'} erased from the trash</span>
+            <span class="d">Past ${TRASH_DAYS} days in the trash · tap to see which</span>
+          </span>
+          <span class="go">${icon('i-chev')}</span>
+        </button>
       </section>`;
   },
 
   recommendationsSection() {
-    const recs = State.recommendations();
+    /* The backup card above already says how many files are waiting. */
+    const recs = State.recommendations().filter(r => r.id !== 'r-backup');
     if (!recs.length) return '';
     return `
       <section class="section">
@@ -334,16 +544,7 @@ const Dashboard = {
      Vault and workflows are not built, so they are not shown: a tile that only
      raises a toast is a fake button. */
   planSection() {
-    const backupNudge = State.data.backup === 'disabled' ? `
-      <button class="rec" data-tone="warn" data-act="perm" data-id="drive" style="margin-top:var(--s3)">
-        <span class="glyph">${icon('i-cloud')}</span>
-        <span class="rec-body"><span class="t">Turn on Drive backup</span><span class="d">Your files exist only on this device</span></span>
-        <span class="go">${icon('i-chev')}</span>
-      </button>` : '';
-
-    if (State.isPro) {
-      return backupNudge ? `<section class="section">${backupNudge}</section>` : '';
-    }
+    if (State.isPro) return '';
 
     return `
       <section class="section">
@@ -353,7 +554,6 @@ const Dashboard = {
           <p>Lift the limits on bulk actions and text extraction, save your own templates, and drop the banner.</p>
           <button class="btn btn-primary btn-sm" data-act="upgrade">See what's included</button>
         </div>
-        ${backupNudge}
         ${Ads.slot()}
       </section>`;
   },
@@ -369,10 +569,13 @@ const Dashboard = {
   /* The list the selection acts on — always exactly what is on screen, so
      "Select all" can never reach a file the user cannot see. */
   visibleFiles() {
-    if (this.searchResults) return this.searchResults.hits;
+    if (this.searchResults) return this.found();
     if (this.filesFilter === 'trash') return [];
     return State.filesFor(this.filesFilter, this.openFolder, this.tagFilter);
   },
+
+  /** What a search found, as those files are now: one renamed or deleted since is shown so. */
+  found() { const by = new Map(State.files.map(f => [f.id, f])); return this.searchResults.hits.filter(h => by.has(h.id)).map(h => ({ ...by.get(h.id), where: h.where })); },
 
   /* Select and Find duplicates act on files, so they are not filters and do not
      sit in the filter row. Hidden while selecting — the selection bar owns the
@@ -381,25 +584,40 @@ const Dashboard = {
     if (this.selecting || this.filesFilter === 'trash' || !State.files.length) return '';
     return `
       <button class="btn btn-ghost btn-sm" data-act="sel-start">${icon('i-check')} Select</button>
-      <button class="btn btn-ghost btn-sm" data-act="find-dupes">${icon('i-compare')} Find duplicates</button>`;
+      <button class="btn btn-ghost btn-sm" data-act="find-dupes">${icon('i-compare')} Duplicates</button>`;
   },
 
   renderFilesTab() {
     const sr = this.searchResults;
+    const all = State.files;
     $('#files-actions').innerHTML = this.filesActions();
+    $('#files-total').textContent = all.length
+      ? `${all.length} file${all.length === 1 ? '' : 's'} · ${humanSize(all.reduce((n, f) => n + (f.size || 0), 0))}` : '';
 
     /* Search results and the trash are both whole-workspace views, so neither
-       shows the folder strip or the type filters — they would be lying about
-       what is being listed. */
+       shows the kinds, the folder strip or the filters — they would be lying
+       about what is being listed. */
+    const wide = sr || this.filesFilter === 'trash';
+    $('#files-kinds').innerHTML = wide || !all.length ? '' : this.kindTiles();
     if (sr) return this.renderSearchResults(sr);
-    if (this.filesFilter === 'trash') return this.renderTrash();
+    if (wide) return this.renderTrash();
 
     const folder = this.openFolder ? State.folderById(this.openFolder) : null;
+    const now = FILE_FILTERS.find(f => f.id === this.filesFilter) || FILE_FILTERS[0];
 
-    $('#files-filters').innerHTML = FILE_FILTERS.map(f => {
-      const count = f.id === 'trash' ? State.trash.length : null;
-      if (f.id === 'trash' && !count) return '';          // no empty trash tab
-      return `<button class="${f.id === this.filesFilter ? 'on' : ''}" data-act="files-filter" data-id="${f.id}">
+    $('#files-filters').hidden = !all.length && !State.trash.length;
+    $('#files-filters').innerHTML = FILE_FILTERS.filter(f => !f.kind).map(f => {
+      const on = f.id === now.id;
+      const count = !f.quiet ? null
+        : f.id === 'trash' ? State.trash.length : State.filesFor(f.id).length;
+      if (f.quiet && !count && !on) return '';
+      if (!on && f.id !== 'trash' && !all.length) return '';
+      // With backup off this is simply every file.
+      if (!on && f.id === 'pending' && State.data.backup === 'disabled') return '';
+      /* aria-pressed as well as the class: the mint fill is the only thing that
+         said which filter was on, so a screen reader read identical buttons
+         with no way to tell which list you were looking at. */
+      return `<button class="${on ? 'on' : ''}" data-act="files-filter" data-id="${f.id}" aria-pressed="${on}">
         ${f.id === 'trash' ? icon('i-erase') : ''}${f.label}${count ? ` (${count})` : ''}</button>`;
     }).join('');
 
@@ -407,14 +625,42 @@ const Dashboard = {
     // would silently change what the actions apply to, so they step aside.
     $('#files-folders').innerHTML = this.selecting
       ? ''
-      : (folder ? this.folderHeader(folder) : this.folderStrip()) + this.tagStrip();
+      : (folder ? this.folderHeader(folder) : all.length || State.folders.length ? this.folderStrip() : '') + this.tagStrip();
 
-    const list = State.filesFor(this.filesFilter, this.openFolder, this.tagFilter);
+    const list = State.filesFor(now.id, this.openFolder, this.tagFilter);
+    this.filesTitle(all.length || folder ? (folder && now.id === 'all' ? 'In this folder' : now.label) : '', list.length);
     $('#files-grid').innerHTML = list.length
-      ? list.map(f => this.fileCard(f, true)).join('')
-      : `<p class="tiny" style="padding:var(--s6) 0">${esc(this.emptyReason(folder))}</p>`;
+      ? list.map(f => this.fileCard(f)).join('')
+      : this.filesNone(folder, now);
 
     this.renderSelectionBar();
+  },
+
+  filesTitle(text, n) {
+    $('#files-title').innerHTML = text ? `${esc(text)}${n ? ` <small>${n}</small>` : ''}` : '';
+    $('#files-title').parentElement.hidden = !text;
+  },
+
+  /* Tapping the chosen kind again goes back to everything. */
+  kindTiles() {
+    return FILE_FILTERS.filter(f => f.kind).map(f => {
+      const on = f.id === this.filesFilter;
+      const n = State.filesFor(f.id, this.openFolder, this.tagFilter).length;
+      return `
+        <button class="kind${on ? ' on' : ''}" data-act="files-filter" data-id="${on ? 'all' : f.id}" aria-pressed="${on}">
+          ${kindArt(f.id)}<b>${f.label}</b><small>${n || 'None'}</small>
+        </button>`;
+    }).join('');
+  },
+
+  filesNone(folder, now) {
+    const first = !State.files.length && !folder;
+    return `
+      <div class="files-none">
+        ${now.kind ? kindArt(now.id) : '<span class="k-art"><img src="assets/home/import.webp" alt="" width="360" height="360"></span>'}
+        <p>${esc(first ? 'No files yet. Whatever you create, scan or import is kept here.' : this.emptyReason(folder, now))}</p>
+        ${first ? `<button class="btn btn-primary btn-sm" data-act="primary" data-id="create">${icon('i-plus')} Create a file</button>` : ''}
+      </div>`;
   },
 
   /* ---- batch selection ---- */
@@ -433,6 +679,7 @@ const Dashboard = {
   renderSelectionBar() {
     const bar = $('#selbar');
     document.documentElement.classList.toggle('sel-mode', this.selecting);
+    Ads.sync();
     if (!this.selecting) { bar.hidden = true; bar.innerHTML = ''; return; }
 
     const n = this.selection.size;
@@ -462,6 +709,7 @@ const Dashboard = {
           ['sel-favourite', makeFavourite ? 'i-star-on' : 'i-star', makeFavourite ? 'Favourite' : 'Unfavourite'],
           ['sel-batch', 'i-tools', 'Process'],
           ['sel-bundle', 'i-merge', 'Bundle'],
+          ['sel-archive', 'i-files', 'Archive'],
           ['sel-project', 'i-board', 'Project'],
           ['sel-tag', 'i-tag', 'Tag'],
           ['sel-move', 'i-files', 'Move'],
@@ -476,11 +724,12 @@ const Dashboard = {
 
   /* Say which of the active constraints emptied the list, rather than one
      "nothing here" for every cause. */
-  emptyReason(folder) {
+  emptyReason(folder, now) {
     if (this.tagFilter) return `No ${this.filesFilter === 'all' ? '' : 'matching '}files tagged “${this.tagFilter}”${folder ? ' in this folder' : ''}.`;
     if (this.filesFilter === 'favourite') return 'No favourites yet. Tap the star on a file to add one.';
-    if (folder) return 'This folder is empty. Use a file’s menu to move it here.';
-    if (this.filesFilter !== 'all') return 'Nothing matches this filter.';
+    if (now.kind) return folder ? `${now.none.replace(' yet.', '')} in this folder.` : now.none;
+    if (folder && now.id === 'all') return 'This folder is empty. Use a file’s menu to move it here.';
+    if (now.id !== 'all') return 'Nothing matches this filter.';
     return 'Nothing here yet.';
   },
 
@@ -503,21 +752,26 @@ const Dashboard = {
   },
 
   renderSearchResults(sr) {
-    $('#files-filters').innerHTML =
-      `<button class="on" data-act="clear-search">Results for “${esc(sr.query)}” ✕</button>`;
+    $('#files-filters').hidden = true;                    // the box above says what was looked for, and clears it
     $('#files-folders').innerHTML = '';
-    $('#files-grid').innerHTML = sr.hits.length
-      ? sr.hits.map(f => this.fileCard(f, true)).join('')
-      : `<p class="tiny" style="padding:var(--s6) 0">Nothing matched that search.</p>`;
+    const hits = this.found();
+    $('#files-grid').innerHTML = hits.length
+      ? hits.map(f => this.fileCard(f)).join('')
+      : `<div class="files-none"><p>${sr.busy ? 'Looking inside your files…' : 'Nothing matched. Try fewer letters, or another word from the file.'}</p></div>`;
+    this.filesTitle(sr.busy && hits.length ? 'Results so far' : 'Search results', hits.length);
     this.renderSelectionBar();
   },
 
   /* Folders are flat: a file is in one folder or in none. */
+  /* With no folders yet this is one line, not a dashed box of its own. */
   folderStrip() {
     const folders = State.folders;
-    const loose = State.filesIn(null).length;
     return `
-      <div class="folder-strip">
+      <div class="files-head">
+        <h2>Folders</h2>
+        <button class="btn btn-ghost btn-sm" data-act="folder-new">${icon('i-plus')} New folder</button>
+      </div>
+      ${folders.length ? `<div class="folder-strip">
         ${folders.map(d => `
           <button class="folder-card" data-act="folder-open" data-id="${d.id}">
             <span class="folder-glyph">${icon('i-files')}</span>
@@ -526,12 +780,7 @@ const Dashboard = {
               <span class="d">${d.count} file${d.count === 1 ? '' : 's'}</span>
             </span>
           </button>`).join('')}
-        <button class="folder-card is-new" data-act="folder-new">
-          <span class="folder-glyph">${icon('i-plus')}</span>
-          <span class="folder-body"><span class="t">New folder</span></span>
-        </button>
-      </div>
-      ${folders.length ? `<p class="tiny" style="margin:var(--s3) 0 0">Showing all ${State.files.length} files${loose < State.files.length ? `, including those inside folders` : ''}.</p>` : ''}`;
+      </div>` : ''}`;
   },
 
   folderHeader(folder) {
@@ -549,9 +798,10 @@ const Dashboard = {
   /* ---- trash ---- */
   renderTrash() {
     const list = State.trash;
+    $('#files-filters').hidden = false;
     $('#files-filters').innerHTML = `
-      <button data-act="files-filter" data-id="all">${icon('i-chev')}Back to files</button>
-      <button class="on" data-act="files-filter" data-id="trash">${icon('i-erase')}Trash (${list.length})</button>`;
+      <button data-act="files-filter" data-id="all" aria-pressed="false">${icon('i-chev')}Back to files</button>
+      <button class="on" data-act="files-filter" data-id="trash" aria-pressed="true">${icon('i-erase')}Trash (${list.length})</button>`;
 
     $('#files-folders').innerHTML = list.length ? `
       <div class="folder-head">
@@ -565,19 +815,17 @@ const Dashboard = {
     $('#files-grid').innerHTML = list.length
       ? list.map(f => this.trashCard(f)).join('')
       : `<p class="tiny" style="padding:var(--s6) 0">The trash is empty.</p>`;
+    this.filesTitle('', 0);
     this.renderSelectionBar();
   },
 
   trashCard(f) {
     return `
-      <article class="card file-card is-trashed">
-        <div class="file-thumb">
-          ${f.thumb ? `<img src="${f.thumb}" alt="" class="thumb-img">` : `<div class="lines"><i></i><i></i><i></i><i></i></div>`}
-          <span class="type" data-t="${f.type}">${f.type}</span>
-        </div>
+      <article class="file-card is-trashed">
+        ${fileThumb(f)}
         <div class="file-meta">
           <div class="name">${esc(f.name)}</div>
-          <div class="sub">${icon('i-erase')} Deleted ${esc(f.deleted)}</div>
+          <div class="sub">${esc(f.type)} · Deleted ${esc(f.deleted)}</div>
         </div>
         <div class="file-foot" style="gap:var(--s2)">
           <button class="btn btn-ghost btn-sm" data-act="trash-restore" data-id="${f.id}">Restore</button>
@@ -587,218 +835,267 @@ const Dashboard = {
   },
 
   /* ---- tools tab ---- */
+  /* Ninety tools in one grid of equal squares are all equally hard to find. So each
+     group opens with pictures of what people come for, and the smaller jobs are
+     rows under them. The strip on top goes straight to a group. */
   renderToolsTab() {
     const cats = TOOL_CATEGORIES.filter(c => !State.data.hiddenCategories.includes(c.id));
-    $('#tools-full').innerHTML = cats.map(c => `
-      <section class="section" id="cat-${c.id}" style="margin-top:0;margin-bottom:var(--s7)">
-        <div class="section-head"><h2>${c.label}</h2></div>
-        <div class="tool-grid">
-          ${c.tools.map(t => `
-            <button class="tool${State.data.pinnedTools.includes(t.id) ? ' is-pinned' : ''}" data-act="tool" data-id="${t.id}">
-              <span class="glyph">${icon(t.icon)}</span><span>${esc(t.label)}</span>
-            </button>`).join('')}
-        </div>
-      </section>`).join('');
-  },
-
-  /* ---- profile tab ---- */
-  renderProfileTab() {
-    const u = State.user;
-    const p = State.data.prefs;
-    const name = State.firstName || 'Guest';
-    const last = State.data.lastBackupAt
-      ? `Last backup ${relativeDay(State.data.lastBackupAt)} at ${formatTime(State.data.lastBackupAt)}.`
-      : 'No backup yet.';
-
-    $('#profile-body').innerHTML = `
-      <div class="card" style="padding:var(--s5);display:flex;gap:var(--s4);align-items:center">
-        <div class="avatar" style="width:56px;height:56px;font-size:21px">${esc(name.charAt(0).toUpperCase())}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:650">${esc(name)}</div>
-          <div class="tiny">${u?.email ? esc(u.email) : 'Signed in as guest — files stay on this device'}</div>
-        </div>
-        ${State.isPro ? `<span class="chip" data-tone="pro">${icon('i-sparkle')} Pro</span>` : ''}
+    $('#tools-total').textContent = `${cats.reduce((n, c) => n + c.tools.length, 0)} tools. Everything runs on this device.`;
+    const attrs = (t, c) => `data-act="tool" data-id="${t.id}" data-find="${esc(` ${t.label} ${c.label} ${t.find || ''}`.toLowerCase())}"`;
+    const pin = t => State.data.pinnedTools.includes(t.id) ? ' is-pinned' : '';
+    const img = (src, cls = '') => `<img${cls} src="assets/${src}.webp" alt="" width="320" height="320" loading="lazy" decoding="async" draggable="false">`;
+    const art = ([a, b]) => b ? img(a, ' class="from"') + img(b, ' class="to"') : img(a);
+    const lead = t => ROW_ART[t.id] ? `<span class="tl-art">${img(ROW_ART[t.id])}</span>` : `<span class="b-icon">${icon(t.icon)}</span>`;
+    const tile = (t, c, size) => {
+      const [, b] = TOOL_ART[t.id], say = size === 'wide' && TOOL_SAY[t.id];
+      return `<button class="tl-pic is-${size}${b ? ' is-pair' : ''}${pin(t)}" ${attrs(t, c)}>
+        <span class="tl-art${t.id === 'scan-table' ? ' is-long' : ''}">${art(TOOL_ART[t.id])}</span>
+        <span class="tl-words"><span class="tl-name">${esc(t.label)}</span>${say ? `<span class="tl-say">${esc(say)}</span>` : ''}</span></button>`;
+    };
+    $('#tools-full').innerHTML = `
+      <i id="tl-top"></i><div class="tl-under"></div>
+      <div class="tl-jump no-swipe" id="tl-jump" role="navigation" aria-label="Groups of tools">
+        ${cats.map((c, i) => `<button type="button" class="tl-chip${i ? '' : ' on'}" data-act="tools-jump" data-id="${c.id}">${esc(c.short)}</button>`).join('')}
       </div>
-
-      <section class="section">
-        <div class="section-head"><h2>Backup</h2></div>
-        <div class="card" style="padding:var(--s4) var(--s5)">
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Google Drive backup</div><div class="d">${esc(last)}</div></div>
-            ${backupChip(State.data.backup)}
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Back up now</div><div class="d">${State.pendingBackup()} file${State.pendingBackup() === 1 ? '' : 's'} waiting</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="backup-now">Run</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Restore from Drive</div><div class="d">Compares both copies first — nothing is overwritten silently</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="bk-restore">Check</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Backup settings</div><div class="d">Automatic backup, conditions and excluded folders</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="bk-settings">Open</button>
-          </div>
-          ${Auth.isLive ? '' : `
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Google sign-in not configured</div><div class="d">Running in demo mode — add an OAuth client ID</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="setup-google">How</button>
-          </div>`}
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head"><h2>Appearance</h2></div>
-        <div class="card" style="padding:var(--s4) var(--s5)">
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Theme</div><div class="d">Light or dark</div></div>
-            <div class="seg">
-              <button class="${p.theme === 'dark' ? 'on' : ''}" data-act="pref" data-k="theme" data-v="dark"
-                      aria-pressed="${p.theme === 'dark'}">Dark</button>
-              <button class="${p.theme === 'light' ? 'on' : ''}" data-act="pref" data-k="theme" data-v="light"
-                      aria-pressed="${p.theme === 'light'}">Light</button>
-            </div>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Spacing</div><div class="d">How much room between things</div></div>
-            <div class="seg">
-              <button class="${p.density === 'comfortable' ? 'on' : ''}" data-act="pref" data-k="density" data-v="comfortable"
-                      aria-pressed="${p.density === 'comfortable'}">Comfort</button>
-              <button class="${p.density === 'compact' ? 'on' : ''}" data-act="pref" data-k="density" data-v="compact"
-                      aria-pressed="${p.density === 'compact'}">Compact</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head"><h2>Accessibility</h2></div>
-        <div class="card" style="padding:var(--s4) var(--s5)">
-          <div class="opt-row">
-            <div style="flex:1">
-              <div class="t">Text size</div>
-              <div class="d">Scales the whole app, on top of your device setting</div>
-            </div>
-            <div class="seg">
-              ${[['normal', 'A'], ['large', 'A+'], ['larger', 'A++']].map(([v, label]) => `
-                <button class="${p.textSize === v ? 'on' : ''}" data-act="pref" data-k="textSize" data-v="${v}"
-                        aria-pressed="${p.textSize === v}" aria-label="Text size ${v}">${label}</button>`).join('')}
-            </div>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1">
-              <div class="t">High contrast</div>
-              <div class="d">Full-strength text and visible borders everywhere</div>
-            </div>
-            <button class="switch${p.contrast === 'high' ? ' on' : ''}" data-act="toggle-contrast"
-                    role="switch" aria-checked="${p.contrast === 'high'}" aria-label="High contrast"><i></i></button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1">
-              <div class="t">Reduced motion</div>
-              <div class="d">Minimise animation throughout the app</div>
-            </div>
-            <button class="switch${p.motion === 'reduced' ? ' on' : ''}" data-act="toggle-motion"
-                    role="switch" aria-checked="${p.motion === 'reduced'}" aria-label="Reduced motion"><i></i></button>
-          </div>
-          <p class="tiny" style="padding-top:var(--s3)">
-            Fylunor follows your device's font size and reduce-motion settings on its own.
-            These override them for this app only.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head"><h2>App</h2></div>
-        <div class="card" style="padding:var(--s4) var(--s5)">
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Storage used</div><div class="d" id="storage-line">Measuring…</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="storage-info">Details</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1">
-              <div class="t">Vault</div>
-              <div class="d">${!Vault.supported
-                ? 'Needs a secure connection (https or localhost)'
-                : !Vault.isConfigured
-                  ? 'Encrypt sensitive files with a passphrase'
-                  : `${State.data.vaultCount || 0} file${State.data.vaultCount === 1 ? '' : 's'} · ${Vault.isLocked ? 'locked' : 'unlocked'}`}</div>
-            </div>
-            <button class="btn btn-ghost btn-sm" data-act="vault">${icon('i-lock')} Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Workflows</div><div class="d">Save a sequence of steps and run it over a file</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="workflows">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Brand Kit</div><div class="d">Business details, logo and colour for invoices and resumes</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="brand-list">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Activity & Undo</div><div class="d">What has happened to your files, and a way back</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="activity">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Checklists</div><div class="d">What a submission needs, and what is still missing</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="checklists">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Projects</div><div class="d">Group the files, checklists and deadlines for one submission</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="projects">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Auto filing</div><div class="d">File documents as they arrive — move, rename, tag or star</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="auto-filing">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Customise quick access</div><div class="d">Pin tools, reorder actions, hide categories</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="customise">Open</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Show onboarding again</div><div class="d">Replay the five intro screens</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="replay-onboarding">Replay</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head"><h2>Account</h2></div>
-        <div class="card" style="padding:var(--s4) var(--s5)">
-          <div class="opt-row">
-            <div style="flex:1">
-              <div class="t">Plan</div>
-              <div class="d">${State.isPro
-                ? 'Fylunor Pro — no ads, no limits'
-                : `Free — one banner outside the editors, up to ${FREE_LIMITS.batchFiles} files per bulk action`}</div>
-            </div>
-            <button class="btn btn-ghost btn-sm" data-act="pro-settings">${State.isPro ? 'Manage' : 'Compare'}</button>
-          </div>
-          <div class="opt-row">
-            <div style="flex:1"><div class="t">Sign out</div><div class="d">Local files stay on this device</div></div>
-            <button class="btn btn-ghost btn-sm" data-act="signout">Sign out</button>
-          </div>
-        </div>
-        <p class="tiny" style="margin-top:var(--s4);text-align:center">Fylunor ${esc(FYLUNOR_CONFIG.version)}</p>
-      </section>`;
-
-    this.renderStorageLine();
+      <div class="tl-groups">
+        ${cats.map(c => {
+          const pics = c.tools.filter(t => TOOL_ART[t.id]), rows = c.tools.filter(t => !TOOL_ART[t.id]);
+          // Three to a line. What is left over goes first and is larger, so no line has a hole in it.
+          const last = pics.find(t => t.id === 'scan-table'), main = pics.filter(t => t !== last), over = main.length % 3;
+          return `
+          <section class="tl-group" id="cat-${c.id}" aria-labelledby="cat-h-${c.id}">
+            <div class="tl-head"><h2 id="cat-h-${c.id}">${esc(c.label)}</h2><span class="cat-count">${c.tools.length}</span></div>
+            <p class="tl-sub">${esc(c.say)}</p>
+            ${pics.length ? `<div class="tl-pics">${main.map((t, i) => tile(t, c, i >= over ? 'third' : over === 1 ? 'wide' : 'half')).join('')}${last ? tile(last, c, 'wide') : ''}</div>` : ''}
+            ${rows.length ? `<div class="tl-rows">${rows.map(t => `<button class="tl-row${pin(t)}" ${attrs(t, c)}>${lead(t)}<span class="tl-name">${esc(t.label)}</span></button>`).join('')}</div>` : ''}
+          </section>`; }).join('')}
+      </div>
+      <i id="tl-end"></i>
+      <p class="tools-none" id="tools-none" hidden>No tool has that name. Try another word, like “join”, “sign” or “Excel”.</p>`;
+    const find = $('#tools-find'); find.oninput = () => this.findTool(find.value); if (find.value) this.findTool(find.value);
+    this.watchTools();
+  },
+  /** The strip follows the group being read. */
+  watchTools() {
+    this.toolEye?.disconnect(); this.toolPin = null; const seen = new Set(), box = $('#tools-full'), end = $('#tl-end');
+    this.litChip = () => {
+      if (this.toolPin || !box.offsetParent) return;    // the one that was tapped, until the page is moved by hand
+      const chips = $$('#tl-jump .tl-chip');
+      // The last groups are too short to reach the top, so the foot of the page counts as the last one.
+      this.lightChip(scrollY > 40 && end.getBoundingClientRect().top < innerHeight ? chips.at(-1) : chips.find(b => seen.has(b.dataset.id)));
+    };
+    this.toolEye = new IntersectionObserver(list => {
+      for (const x of list) seen[x.isIntersecting ? 'add' : 'delete'](x.target.id.slice(4));
+      this.litChip();
+    }, { rootMargin: '-22% 0px -58% 0px' });
+    $$('#tools-full .tl-group').forEach(s => this.toolEye.observe(s));
+    this.toolTop?.disconnect();
+    this.toolTop = new IntersectionObserver(list => {
+      for (const x of list) if (x.target === end) this.litChip(); else box.classList.toggle('is-stuck', !x.isIntersecting && x.boundingClientRect.top < 60);
+    });
+    this.toolTop.observe($('#tl-top')); this.toolTop.observe(end);
+    box.ontouchmove = box.onwheel = e => { if (!e.target.closest('.tl-jump')) this.toolPin = null; };
+  },
+  lightChip(on) {
+    if (!on || on.classList.contains('on')) return;
+    for (const b of $$('#tl-jump .tl-chip')) { b.classList.toggle('on', b === on); if (b === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
+    // Once the page has come to rest: two smooth scrolls at once, and the strip stops half way.
+    clearTimeout(this.chipWait); this.chipWait = setTimeout(() => this.seeChip(), 140);
+  },
+  seeChip() {
+    const bar = $('#tl-jump'), on = $('#tl-jump .on'); if (!on || !bar.clientWidth) return;
+    bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: Gesture.reduced() ? 'auto' : 'smooth' });
+  },
+  jumpTool(id) { this.toolPin = id; this.lightChip($(`#tl-jump [data-id="${id}"]`)); $(`#cat-${id}`)?.scrollIntoView({ behavior: Gesture.reduced() ? 'auto' : 'smooth', block: 'start' }); },
+  /** Every word typed has to be somewhere in the tool's name, its group or its other names. */
+  findTool(q) {
+    $('#tools-full').classList.toggle('is-finding', Boolean(q.trim()));
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
+    for (const s of $$('#tools-full .tl-group')) {
+      let n = 0;
+      for (const box of s.querySelectorAll('.tl-pics, .tl-rows')) { let m = 0; for (const b of box.children) { b.hidden = !words.every(w => b.dataset.find.includes(` ${w}`)); m += !b.hidden; } box.hidden = !m; n += m; }
+      s.hidden = !n; s.querySelector('.cat-count').textContent = n; any ||= n > 0;
+    }
+    $('#tools-none').hidden = any; if (!words.length) this.seeChip();
   },
 
-  /* Real numbers from the browser, not an estimate we invented. The quota is
-     the browser's, so it is reported as "of about X" rather than as a promise. */
-  async renderStorageLine() {
-    const line = $('#storage-line');
-    if (!line) return;
-    const files = State.files.length + State.trash.length;
-    const own = [...State.files, ...State.trash].reduce((n, f) => n + (f.size || 0), 0);
-    let quota = '';
-    try {
-      const est = await navigator.storage?.estimate?.();
-      if (est?.quota) quota = ` of about ${humanSize(est.quota)} available`;
-    } catch { /* not supported — the file total still stands */ }
-    if (!$('#storage-line')) return;                    // tab re-rendered meanwhile
-    $('#storage-line').textContent =
-      `${humanSize(own) === '—' ? '0 B' : humanSize(own)} across ${files} file${files === 1 ? '' : 's'}${quota}`;
+  /* ---- profile tab ----
+     Each part is written only when it has changed, so choosing a theme does not
+     reload the pictures, and the button that was tapped keeps the focus. */
+  renderProfileTab() {
+    const host = $('#profile-body');
+    if (!host.firstElementChild) {
+      host.innerHTML = '<div class="pf-side"><section id="pf-who"></section><section id="pf-backup"></section><section id="pf-places" class="pf-places"></section></div>' +
+        '<div class="pf-side"><section id="pf-look"></section><section id="pf-read"></section><section id="pf-help"></section><section id="pf-plan"></section></div>';
+    }
+    const put = (id, html) => {
+      const el = $(`#pf-${id}`);
+      if (el.written === html) return;
+      const at = el.contains(document.activeElement) ? document.activeElement.dataset : null;
+      el.innerHTML = el.written = html;
+      if (at?.act) [...el.querySelectorAll('[data-act]')].find(b => b.dataset.act === at.act && b.dataset.k === at.k && b.dataset.v === at.v)?.focus({ preventScroll: true });
+    };
+    const art = name => `<span class="tl-art"><img src="assets/${name}.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>`;
+    const row = (act, lead, t, d, more = '') => `
+      <button class="pf-row" data-act="${act}"${more}>
+        ${lead.startsWith('i-') ? `<span class="b-icon">${icon(lead)}</span>` : art(lead)}
+        <span class="pf-words"><span class="pf-t">${t}</span><span class="pf-d">${d}</span></span>${icon('i-chev')}
+      </button>`;
+    const flip = (act, lead, t, d, on) => `
+      <button class="pf-row" data-act="${act}" role="switch" aria-checked="${on}">
+        <span class="b-icon">${icon(lead)}</span>
+        <span class="pf-words"><span class="pf-t">${t}</span><span class="pf-d">${d}</span></span>
+        <span class="switch${on ? ' on' : ''}"><i></i></span>
+      </button>`;
+    const pick = (k, v, inner, label) => `
+      <button class="${p[k] === v ? 'on' : ''}" data-act="pref" data-k="${k}" data-v="${v}" aria-pressed="${p[k] === v}">
+        ${inner}<span>${label}</span><span class="pf-tick">${icon('i-check')}</span></button>`;
+    const n = (x, word) => `${x} ${word}${x === 1 ? '' : 's'}`;
+
+    const u = State.user, p = State.data.prefs, guest = State.isGuest || !u;
+    const name = State.firstName || 'Guest';
+    const held = [...State.files, ...State.trash].reduce((sum, f) => sum + (f.size || 0), 0);
+    const size = held ? humanSize(held) : '0 B';
+
+    put('who', `
+      <div class="pf-id">
+        <div class="pf-who">
+          <div class="avatar"><span aria-hidden="true">${esc(name.charAt(0).toUpperCase())}</span>${u?.picture
+            ? `<img class="avatar-photo" src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+          <div style="flex:1;min-width:0">
+            <div class="pf-name">${esc(name)}</div>
+            <div class="pf-mail">${guest ? 'Your files are only on this device' : esc(u.email || 'Signed in').replace('@', '<wbr>@')}</div>
+          </div>
+        </div>
+        ${guest ? `<button class="btn btn-google" data-act="google">${$('#btn-google svg').outerHTML} Sign in with Google</button>` : ''}
+        <div class="pf-facts">
+          <button data-act="tab" data-tab="files"><b>${State.files.length}</b><span>File${State.files.length === 1 ? '' : 's'}</span></button>
+          <button data-act="tab" data-tab="files"><b>${State.folders.length}</b><span>Folder${State.folders.length === 1 ? '' : 's'}</span></button>
+          <button data-act="storage-info"><b>${size}</b><span>Space used</span></button>
+        </div>
+      </div>`);
+
+    /* ---- backup ---- */
+    const st = BACKUP_STATUS[State.data.backup] || BACKUP_STATUS.disabled;
+    const off = st === BACKUP_STATUS.disabled;
+    const waiting = State.files.filter(f => f.backup !== 'synced').length;
+    const last = State.data.lastBackupAt ? `Last backup ${relativeDay(State.data.lastBackupAt)} at ${formatTime(State.data.lastBackupAt)}` : 'No backup yet';
+    put('backup', `
+      <h2 class="pf-h">Backup</h2>
+      <div class="pf-safe">
+        <div class="pf-top">
+          <div class="pic-words">
+            <span class="chip-status" data-state="${st.tone === 'info' ? '' : st.tone}"><span class="dot"></span>${st.label}</span>
+            <span class="pic-title">Google Drive backup</span>
+            <span class="pic-sub">${guest ? 'Sign in above, and your files can be kept safe in your own Google Drive.'
+              : off ? 'Your files are only on this device.'
+                : waiting ? `${n(waiting, 'file')} waiting. ${last}.` : `Everything is on Drive. ${last}.`}</span>
+          </div>
+          ${art('home/backup')}
+        </div>
+        ${guest ? '' : `<div class="pf-do">
+          <button class="btn btn-primary" data-act="${off ? 'bk-settings' : 'backup-now'}">${icon('i-cloud')} ${off ? 'Turn on backup' : 'Back up now'}</button>
+          <button class="btn btn-ghost" data-act="bk-restore">Restore</button>
+          <button class="btn btn-ghost" data-act="bk-settings">Settings</button>
+        </div>`}
+      </div>
+      ${Auth.isLive ? '' : `<div class="pf-list" style="margin-top:var(--s3)">${row('setup-google', 'i-warn', 'Google sign-in is not set up', 'Demo mode. It needs an OAuth client ID')}</div>`}`);
+
+    /* ---- places ---- */
+    const vault = !Vault.supported ? 'Needs a secure connection (https or localhost)'
+      : !Vault.isConfigured ? 'Lock private files with a passphrase'
+        : `${n(State.data.vaultCount || 0, 'file')}, ${Vault.isLocked ? 'locked' : 'unlocked'}`;
+    const places = [
+      ['projects', 'intro/organise', 'Projects', 'Files for one job'],
+      ['checklists', 'kinds/form', 'Checklists', 'See what is missing', 'checklists'],
+      ['workflows', 'tools/board', 'Workflows', 'Steps saved once'],
+      ['brand-list', 'tools/template', 'Brand Kit', 'Your logo and details', 'brand-kit'],
+      ['auto-filing', 'home/storage', 'Auto filing', 'New files, sorted'],
+      ['activity', 'tools/replace', 'Activity', 'See and undo']
+    ];
+    put('places', `
+      <h2 class="pf-h">Your workspace</h2>
+      <div class="tl-pics">
+        <button class="tl-pic is-wide" data-act="vault">${art('tools/protect')}
+          <span class="tl-words"><span class="tl-name">Vault</span><span class="tl-say">${vault}</span></span></button>
+        ${places.map(([act, pic, t, say, pro]) => `
+        <button class="tl-pic is-third" data-act="${act}">${art(pic)}
+          <span class="tl-words"><span class="tl-name">${t}</span><span class="tl-say" data-count="${act}" data-say="${say}">${say}</span>${
+            pro && !State.can(pro) ? '<span class="pf-pro">PRO</span>' : ''}</span></button>`).join('')}
+      </div>
+      <div class="pf-list">
+        ${typeof Watched !== 'undefined' && Watched.supported ? row('wf-open', 'home/import', 'Watched folders', 'Bring in new files from a folder when you open Fylunor') : ''}
+        ${row('customise', 'tools/nup', 'Customise quick access', 'Pin tools, move actions, hide groups')}
+      </div>`);
+    this.countPlaces();
+
+    /* ---- look, and reading: one is taste, the other is need ---- */
+    const mini = light => `<span class="pf-mini${light ? ' is-light' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+    put('look', `
+      <h2 class="pf-h">Appearance</h2>
+      <div class="pf-pick">${pick('theme', 'dark', mini(false), 'Dark')}${pick('theme', 'light', mini(true), 'Light')}</div>
+      <div class="pf-list"><div class="pf-row is-wrap">
+        <span class="b-icon">${icon('i-rows')}</span>
+        <span class="pf-words"><span class="pf-t">Spacing</span><span class="pf-d">Room between things</span></span>
+        <div class="seg">${[['comfortable', 'Comfort'], ['compact', 'Compact']].map(([v, l]) =>
+          `<button class="${p.density === v ? 'on' : ''}" data-act="pref" data-k="density" data-v="${v}" aria-pressed="${p.density === v}">${l}</button>`).join('')}</div>
+      </div></div>`);
+    put('read', `
+      <h2 class="pf-h">Accessibility</h2>
+      <div class="pf-pick" role="group" aria-label="Text size">${[['normal', 15, 'Normal'], ['large', 19, 'Large'], ['larger', 23, 'Largest']].map(([v, px, l]) =>
+        pick('textSize', v, `<span class="pf-aa" style="font-size:${px}px" aria-hidden="true">Aa</span>`, l)).join('')}</div>
+      <div class="pf-list">
+        ${flip('toggle-contrast', 'i-sun', 'High contrast', 'Stronger text and clear borders', p.contrast === 'high')}
+        ${flip('toggle-motion', 'i-move', 'Reduced motion', 'Less movement in the app', p.motion === 'reduced')}
+      </div>
+      <p class="pf-note">Fylunor already follows your device's text size and motion settings. These change this app only.</p>`);
+
+    /* ---- help ---- */
+    const done = GUIDE_STEPS.filter(g => Guide.isDone(g)).length;
+    put('help', `
+      <h2 class="pf-h">Help</h2>
+      <div class="pf-list">
+        ${row('guide-open', 'i-book', 'Guide and how-to', `${done} of ${GUIDE_STEPS.length} first steps done<span class="pf-bar"><i style="width:${done / GUIDE_STEPS.length * 100}%"></i></span>`)}
+        ${row('tour-replay', 'i-select', 'Show me around', 'A short walk through the app')}
+        ${row('replay-onboarding', 'i-turn-l', 'Welcome screens', 'See the first screens again')}
+      </div>`);
+
+    /* ---- plan and account ---- */
+    put('plan', `
+      <h2 class="pf-h">Plan and account</h2>
+      <button class="pf-plan" data-act="pro-settings">
+        <span class="pf-gem">${icon('i-sparkle')}</span>
+        <span class="pic-words">
+          <span class="pic-title">${State.isPro ? 'Fylunor Pro' : 'You are on the Free plan'}</span>
+          <span class="pic-sub">${State.isPro ? 'No ads and no limits' : `One ad banner, and up to ${FREE_LIMITS.batchFiles} files at a time`}</span>
+          <span class="pic-go">${State.isPro ? 'Manage' : 'See what Pro adds'} ${icon('i-chev')}</span>
+        </span>
+      </button>
+      <div class="pf-list">
+        ${Ads.privacyOptions && !State.isPro ? row('ad-privacy', 'i-settings', 'Ad choices', 'Change what you agreed to for ads') : ''}
+        ${row('legal', 'i-shield', 'Privacy Policy', 'What stays on this device, and what does not', ' data-legal="privacy"')}
+        ${row('legal', 'i-doc', 'Terms of Service', 'You own everything you make', ' data-legal="terms"')}
+        ${row('signout', 'i-user', guest ? 'Leave guest mode' : 'Sign out', 'Your files stay on this device')}
+        ${['google', 'email'].includes(u?.mode) ? row('account-delete', 'i-trash', 'Delete account', 'Your files stay on this device') : ''}
+      </div>
+      <p class="pf-end">Fylunor ${esc(FYLUNOR_CONFIG.version)}</p>`);
+  },
+
+  /* What each place really holds. A place with nothing in it says what it is for. */
+  async countPlaces() {
+    const ask = {
+      projects: async () => [(await Projects.list({ includeArchived: false })).length, 'project'],
+      checklists: async () => [(await Checklists.list()).length, 'checklist'],
+      workflows: async () => [(await Storage.listWorkflows()).length, 'saved', 'saved'],
+      'brand-list': async () => [(await Brand.list()).length, 'brand'],
+      'auto-filing': async () => [(await Filing.list()).length, 'rule']
+    };
+    for (const [act, get] of Object.entries(ask)) {
+      let say = '';
+      try { const [n, one, many] = await get(); if (n) say = `${n} ${n === 1 ? one : many || one + 's'}`; } catch { /* it keeps its own words */ }
+      const el = $(`#pf-places [data-count="${act}"]`);
+      if (el) el.textContent = say || el.dataset.say;
+    }
   }
 };
 
@@ -806,15 +1103,32 @@ const Dashboard = {
    SHEETS
    ========================================================= */
 const Sheets = {
+  /** Each kind of file, its picture, and how much of the space it takes. */
+  kindBars(files) {
+    const by = {};
+    for (const f of files) { const k = by[f.kind] ||= { n: 0, s: 0 }; k.n++; k.s += f.size || 0; }
+    const list = Object.entries(by).sort((a, b) => b[1].s - a[1].s), most = Math.max(1, ...list.map(([, k]) => k.s));
+    return `<div class="st-kinds">${list.map(([k, v]) => `
+      <div class="st-kind">${kindArt(k)}<div class="st-words"><div class="t">${esc(kindName(k))}<span>${v.s ? humanSize(v.s) : '0 B'}</span></div>
+        <div class="st-bar"><i style="width:${Math.max(2, v.s / most * 100).toFixed(1)}%"></i></div><div class="d">${v.n} file${v.n === 1 ? '' : 's'}</div></div></div>`).join('')}</div>`;
+  },
+
+  /** A picture tile, the same as on the Tools screen. size: '' | 'half' | 'wide' */
+  tile(act, id, label, art, size = '', say = '', i = 0) {
+    return `<button class="tl-pic${size ? ` is-${size}` : ''} create-tile" style="animation-delay:${Math.min(i, 9) * 22}ms" data-act="${act}" data-id="${id}">
+      <span class="tl-art"><img src="assets/${art}.webp" alt="" draggable="false"></span>
+      <span class="tl-words"><span class="tl-name">${esc(label)}</span>${say ? `<span class="tl-say">${esc(say)}</span>` : ''}</span></button>`;
+  },
+
+  /* The most used first and largest, then the kinds, then the two that are
+     filled in rather than written, then everything ready-made. */
   create() {
+    Face.now = null;
     Sheet.open(`
       <h2 id="sheet-title">Create</h2>
-      <p class="sheet-sub">Start something new, or pick up a template.</p>
-      <div class="create-grid">
-        ${CREATE_OPTIONS.map((o, i) => `
-          <button class="create-item" style="animation-delay:${i * 22}ms" data-act="create-item" data-id="${o.id}">
-            <span class="glyph">${icon(o.icon)}</span><span>${esc(o.label)}</span>
-          </button>`).join('')}
+      <p class="sheet-sub">What would you like to make?</p>
+      <div class="tl-pics create-bento">
+        ${CREATE_OPTIONS.map((o, i) => this.tile('create-item', o.id, o.label, o.art, o.size, o.say, i)).join('')}
       </div>`);
   },
 
@@ -908,47 +1222,6 @@ const Sheets = {
   },
 
 
-  async templates() {
-    let mine = [];
-    try { mine = await Storage.listTemplates(); } catch { /* storage unavailable */ }
-
-    const groups = [...new Set(TEMPLATE_LIBRARY.map(t => t.group))];
-    const row = (act, id, ic, label, detail, extra = '') => `
-      <button class="rec" data-act="${act}" data-id="${esc(id)}">
-        <span class="glyph">${icon(ic)}</span>
-        <span class="rec-body"><span class="t">${esc(label)}</span><span class="d">${esc(detail)}</span></span>
-        ${extra || `<span class="go">${icon('i-chev')}</span>`}
-      </button>`;
-
-    Sheet.open(`
-      <h2 id="sheet-title">Templates</h2>
-      <p class="sheet-sub">Each one opens straight into the editor with real starting content.</p>
-
-      ${mine.length ? `
-        <div class="section" style="margin-top:var(--s5)">
-          <div class="section-head"><h2 style="font-size:var(--fs-h3)">Your templates</h2></div>
-          ${mine.map(t => `
-            <div class="tpl-row">
-              ${row('template-use', 'own:' + t.id, t.kind === 'sheet' ? 'i-sheet' : 'i-doc', t.name,
-                    t.detail || `Saved ${relativeTime(t.updatedAt || t.createdAt)}`, '<span></span>')}
-              <button class="icon-btn" data-act="tpl-menu" data-id="${esc(t.id)}"
-                      aria-label="Options for template ${esc(t.name)}">${icon('i-settings')}</button>
-            </div>`).join('')}
-          <button class="btn btn-ghost btn-sm" style="margin-top:var(--s3)" data-act="tpl-list">Manage your templates</button>
-        </div>` : ''}
-
-      ${groups.map(g => `
-        <div class="section" style="margin-top:var(--s5)">
-          <div class="section-head"><h2 style="font-size:var(--fs-h3)">${esc(g)}</h2></div>
-          ${TEMPLATE_LIBRARY.filter(t => t.group === g)
-            .map(t => row('template-use', t.id, t.icon, t.label, t.detail)).join('')}
-        </div>`).join('')}
-
-      <p class="tiny" style="margin-top:var(--s5)">
-        To add your own, open a document or spreadsheet's menu and choose Save as template${mine.length ? '' : ', or import one'}.</p>
-      ${mine.length ? '' : '<button class="btn btn-ghost" style="margin-top:var(--s3)" data-act="tpl-import">Import a template file</button>'}`);
-  },
-
   /* Tag editor for one file. Every tag already in use is offered as a toggle,
      so the same label is reused rather than retyped into a near-duplicate. */
   tags(rec) {
@@ -989,42 +1262,32 @@ const Sheets = {
   permission(key) {
     const p = PERMISSIONS[key];
     if (!p) return;
+    Face.now = p.art || p.icon;
+    const row = (is, t, d) => `<div class="st-row"><span class="b-icon">${icon(is)}</span><div class="st-words"><div class="t">${t}</div><div class="d">${esc(d)}</div></div></div>`;
     Sheet.open(`
-      <div class="perm">
-        <div class="perm-top">
-          <span class="glyph">${icon(p.icon)}</span>
-          <h2 id="sheet-title">${esc(p.title)}</h2>
-        </div>
-        <div class="perm-rows">
-          <div class="perm-row"><span class="glyph">${icon('i-check')}</span><div><div class="t">Why it's needed</div><div class="d">${esc(p.why)}</div></div></div>
-          <div class="perm-row"><span class="glyph">${icon('i-shield')}</span><div><div class="t">What Fylunor accesses</div><div class="d">${esc(p.access)}</div></div></div>
-          <div class="perm-row"><span class="glyph">${icon('i-warn')}</span><div><div class="t">If you decline</div><div class="d">${esc(p.decline)}</div></div></div>
-          <div class="perm-row"><span class="glyph">${icon('i-settings')}</span><div><div class="t">Changing it later</div><div class="d">${esc(p.later)}</div></div></div>
-        </div>
-        <div class="perm-actions">
-          <button class="btn btn-primary" data-act="perm-allow" data-id="${key}">Allow</button>
-          <button class="btn btn-quiet" data-act="perm-deny">Not now</button>
-        </div>
+      <h2 id="sheet-title">${esc(p.title)}</h2>
+      <p class="sheet-sub">Your phone asks next. You can say no.</p>
+      <div class="st-list">
+        ${row('i-check', "Why it's needed", p.why)}
+        ${row('i-shield', 'What Fylunor accesses', p.access)}
+        ${row('i-warn', 'If you decline', p.decline)}
+        ${row('i-settings', 'Changing it later', p.later)}
+      </div>
+      <div class="perm-actions">
+        <button class="btn btn-primary" data-act="perm-allow" data-id="${key}">Allow</button>
+        <button class="btn btn-quiet" data-act="perm-deny">Not now</button>
       </div>`);
   },
 
   importFrom() {
-    const sources = [
-      { id: 'device', label: 'This device', icon: 'i-files' },
-      { id: 'camera', label: 'Camera', icon: 'i-camera' },
-      { id: 'downloads', label: 'Downloads', icon: 'i-import' },
-      { id: 'drive', label: 'Google Drive', icon: 'i-drive' },
-      { id: 'share', label: 'Share menu', icon: 'i-convert' },
-      { id: 'clipboard', label: 'Clipboard', icon: 'i-organise' }
-    ];
+    Face.now = null;
     Sheet.open(`
-      <h2 id="sheet-title">Import from</h2>
-      <p class="sheet-sub">Fylunor asks for access only when you pick a source.</p>
-      <div class="create-grid">
-        ${sources.map(s => `
-          <button class="create-item" data-act="import-src" data-id="${s.id}">
-            <span class="glyph">${icon(s.icon)}</span><span>${esc(s.label)}</span>
-          </button>`).join('')}
+      <h2 id="sheet-title">Import</h2>
+      <p class="sheet-sub">Fylunor asks for access only when you pick one.</p>
+      <div class="tl-pics">
+        ${[['device', 'From this device', 'home/import', 'wide', 'Any document, picture or PDF'],
+           ['camera', 'Camera', 'home/scan'], ['drive', 'Google Drive', 'home/backup'], ['clipboard', 'What you copied', 'tools/text']]
+          .map(([id, l, a, s, d], i) => this.tile('import-src', id, l, a, s, d, i)).join('')}
       </div>`);
   },
 
@@ -1039,7 +1302,7 @@ const Sheets = {
         <div class="tool-grid">
           ${cats.flatMap(c => c.tools).map(t => `
             <button class="tool${State.data.pinnedTools.includes(t.id) ? ' is-pinned' : ''}" data-act="pin" data-id="${t.id}">
-              <span class="glyph">${icon(t.icon)}</span><span>${esc(t.label)}</span>
+              ${Face.html(Face.ofTool(t.id))}<span>${esc(t.label)}</span>
             </button>`).join('')}
         </div>
       </div>
@@ -1059,6 +1322,103 @@ const Sheets = {
       <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
   },
 
+  /* Shown after importing a format Fylunor reads but does not edit in place.
+     A toast cannot carry "your formatting was not kept", and that is exactly
+     the thing someone needs to know before they start editing. */
+  imported(converted, total) {
+    const one = converted.length === 1 && total <= 2 && converted[0].id;
+    Sheet.open(`
+      <h2 id="sheet-title">${one ? 'Ready to edit' : `Imported ${total} file${total === 1 ? '' : 's'}`}</h2>
+      <p class="sheet-sub">${one ? 'A copy was made that you can change.' : converted.some(c => c.id)
+        ? `${converted.length} needed converting to open here.` : 'Kept in your files exactly as it arrived.'}</p>
+
+      <div class="section" style="margin-top:var(--s4)">
+        ${converted.map(c => `
+          <div class="rec" style="cursor:default;align-items:flex-start">
+            <span class="glyph">${icon('i-import')}</span>
+            <span class="rec-body">
+              <span class="t">${esc(c.name)}</span>
+              <span class="d">${esc(c.note)}</span>
+            </span>
+          </div>`).join('')}
+      </div>
+
+      ${converted.some(c => c.id) ? `<p class="tiny" style="margin-top:var(--s4)">Your original file was kept exactly as it
+        was, beside the converted copy. Editing the copy never changes it.</p>` : ''}
+
+      ${converted.length === 1 && converted[0].id
+        ? `<button class="btn btn-primary" style="margin-top:var(--s5)" data-act="file" data-id="${converted[0].id}">Open it</button>
+           <button class="btn btn-ghost" style="margin-top:var(--s2)" data-act="close-sheet">Later</button>`
+        : '<button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>'}`);
+  },
+
+  /* §4: an unsupported original is preserved, explained, and offered onward —
+     never silently opened into an editor that would show binary as text. */
+  async preservedOriginal(rec) {
+    const ext = (rec.name.split('.').pop() || '').toUpperCase();
+    const copy = rec.props?.convertedTo ? await Storage.get(rec.props.convertedTo) : null, more = !rec.vault && !(copy && rec.props?.locked) && OpenFile.more(rec);
+
+    Sheet.open(`
+      <h2 id="sheet-title">${esc(rec.name)}</h2>
+      <p class="sheet-sub">Kept exactly as it arrived.</p>
+
+      <p class="tiny" style="margin-top:var(--s4)">${copy
+        ? `This is your original ${esc(ext)} file. Fylunor never changes it. The copy made from it is the one to edit.`
+        : esc(rec.props?.why || `Fylunor cannot edit this ${ext} file. It is stored untouched, and you can download or share it.`)}</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${copy ? `<button class="btn btn-primary" data-act="file" data-id="${copy.id}">Open the editable copy</button>`
+          : Formats.canRead(rec.name) && !rec.vault && !rec.props?.locked ? `<button class="btn btn-primary" data-act="kept-open" data-id="${rec.id}">Make a copy to edit</button>` : ''}
+        ${more ? `<button class="btn ${copy ? 'btn-ghost' : 'btn-primary'}" data-act="kept-more" data-id="${rec.id}">${icon(more[1])}${more[0]}</button>` : ''}
+        <button class="btn btn-ghost" data-act="file-do" data-do="download" data-id="${rec.id}">Download the original</button>
+        <button class="btn btn-ghost" data-act="file-do" data-do="share" data-id="${rec.id}">Share the original</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Close</button>
+      </div>`);
+  },
+
+  /**
+   * What the trash retention sweep erased.
+   *
+   * Names, not a number. "3 files were erased" tells someone that something
+   * happened; it does not tell them whether the one they meant to keep was
+   * among them, which is the only question they actually have.
+   *
+   * It does not offer a fix, because there is not one — the bytes are gone.
+   * Saying so plainly is the whole job here.
+   */
+  purged() {
+    const p = State.data.lastPurge;
+    if (!p?.count) return;
+
+    const listed = p.files || [];
+    const unlisted = p.count - listed.length;
+
+    Sheet.open(`
+      <h2 id="sheet-title">${p.count} file${p.count === 1 ? '' : 's'} erased from the trash</h2>
+      <p class="sheet-sub">${esc(relativeDay(p.at))} · ${
+        p.count === 1 ? 'it had' : 'they had'} been in the trash longer than ${TRASH_DAYS} days.</p>
+
+      <div class="section" style="margin-top:var(--s4);max-height:44vh;overflow:auto">
+        ${listed.map(f => `
+          <div class="eside-row">
+            <span class="k" style="min-width:0">${icon('i-erase')}</span>
+            <span class="v">${esc(f.name)}</span>
+            <span class="k" style="min-width:0">${esc(KIND_LABEL[f.kind] || f.kind || '')}</span>
+          </div>`).join('')}
+        ${unlisted > 0 ? `<p class="tiny muted" style="margin-top:var(--s2)">and ${unlisted} more</p>` : ''}
+      </div>
+
+      <p class="tiny" style="margin-top:var(--s4)"><b>These cannot be brought back.</b> Deleting a
+        file moves it to the trash, and the trash empties itself after ${TRASH_DAYS} days — that is
+        what happened here. Nothing you still have has been touched.</p>
+      <p class="tiny muted" style="margin-top:var(--s3)">Each one is in Activity as well, so this is
+        not the only record of it.</p>
+
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="purged-ok">I have read this</button>
+      </div>`);
+  },
+
   backupInfo() {
     const s = State.data.backup;
     const last = State.data.lastBackupAt
@@ -1067,48 +1427,39 @@ const Sheets = {
     Sheet.open(`
       <h2 id="sheet-title">Backup status</h2>
       <p class="sheet-sub">${esc(last)}</p>
+      <!-- 🔴 A legend, NOT a menu. Each row used to carry a "Preview" button
+           that wrote the chosen state straight into State — including a faked
+           lastBackupAt — so tapping "Backed up" made the app tell you your
+           files were safe when nothing had been uploaded, and tapping "Backup
+           off" silently switched backup off. A status display must never be
+           able to change the status it reports. -->
       <div class="card" style="margin-top:var(--s5);padding:var(--s4) var(--s5)">
         ${Object.entries(BACKUP_STATUS).map(([k, v]) => `
           <div class="opt-row">
-            <span class="chip" data-tone="${v.tone}"><span class="dot"></span>${v.label}</span>
-            <div style="flex:1"></div>
-            ${k === s ? `<span class="tiny" style="color:var(--accent)">Current</span>` : `<button class="btn btn-quiet btn-sm" data-act="set-backup" data-id="${k}">Preview</button>`}
+            <div style="flex:1;display:grid;gap:4px">
+              <span class="chip" data-tone="${v.tone}" style="justify-self:start"><span class="dot"></span>${v.label}</span>
+              <span class="d">${esc(v.means)}</span>
+            </div>
+            ${k === s ? `<span class="tiny" style="color:var(--accent);align-self:start;margin-top:7px">Current</span>` : ''}
           </div>`).join('')}
       </div>
       <p class="tiny" style="margin-top:var(--s4)">Backup writes to a Fylunor folder in your own Google Drive. Sensitive folders can be excluded.</p>
-      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-ghost" data-act="vf-open">${icon('i-check')} Check your backup</button>
+        <button class="btn btn-ghost" data-act="sync-open">${icon('i-cloud')} Sync across your devices</button>
+        <button class="btn btn-primary" data-act="close-sheet">Done</button>
+      </div>`);
   },
 
+  /* The words are in js/legal.js. */
   legal(kind) {
-    const copy = {
-      terms:   ['Terms of Service', 'The full terms will ship with the first release. In short: you keep ownership of everything you create in Fylunor.'],
-      /* Two claims, kept apart on purpose.
-         Documents: never sent to us, full stop.
-         Everything else: named exactly, because it is no longer nothing. The
-         entitlement server is live, so signing in with Google sends a token off
-         the device — that happens today, before anyone has subscribed, and a
-         policy that omitted it would be true only in the narrow sense.
-         What it does NOT say is that anything is stored on sign-in, because
-         nothing is: a read writes no row. Storage begins at purchase.
-         See docs/BILLING.md. */
-      privacy: ['Privacy Policy',
-        'Your documents stay on your device unless you turn on backup, and backup writes only to ' +
-        'your own Google Drive — never to a Fylunor server. Scanning, OCR and every PDF tool run ' +
-        'on your device, so Fylunor holds no copy of your files.\n\n' +
-        'One thing does leave the device. When you sign in with Google, Fylunor asks its ' +
-        'subscription server whether you have Pro. That check sends your Google sign-in token, and ' +
-        'the server uses it only to ask Google which account it belongs to. Nothing about you is ' +
-        'recorded unless you subscribe. If you do, it keeps three things: your Google account ' +
-        'identifier, your email address, and your subscription status. It has nowhere to put a ' +
-        'document even by accident.'],
-      backup:  ['Backup and privacy', 'Fylunor never stores your documents on a Fylunor server. Choose exactly which folders sync, and exclude anything sensitive.']
-    }[kind];
-    if (!copy) return;
+    const doc = LEGAL[kind];
+    if (!doc) return;
     Sheet.open(`
-      <h2 id="sheet-title">${copy[0]}</h2>
-      <p class="sheet-sub" style="line-height:1.6;margin-top:var(--s3);white-space:pre-line">${copy[1]}</p><!-- pre-line, not normal: the privacy text is two paragraphs and the break
-           between them collapsed to a space, running it into one block. pre-line
-           honours the newlines while still collapsing ordinary wrapping space. -->
+      <h2 id="sheet-title">${doc.title}</h2>
+      <p class="sheet-sub">${esc(doc.lead)}</p>
+      ${doc.parts.length ? `<ol class="legal">${doc.parts.map(([t, lines]) => `
+        <li><h3>${esc(t)}</h3>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</li>`).join('')}</ol>` : ''}
       <button class="btn btn-primary" style="margin-top:var(--s6)" data-act="close-sheet">Close</button>`);
   },
 

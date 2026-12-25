@@ -27,6 +27,7 @@ const BACKUP_DEFAULTS = {
   wifiOnly: false,
   chargingOnly: false,
   everyMinutes: 60,
+  saved: true,                // templates and quick text go along, see saved.js
   excludeFolders: []          // folder ids whose files never leave the device
 };
 
@@ -134,7 +135,7 @@ const Backup = {
     if (!cond.ok) return { ran: false, reason: cond.blocked.join(', ') };
 
     const waiting = await this.pending();
-    if (!waiting.length) {
+    if (!waiting.length && !await Saved.waiting()) {
       // Nothing to send, but the interval should still restart — otherwise a
       // quiet workspace re-checks on every single tick.
       State.set({ lastBackupAt: Date.now() });
@@ -186,6 +187,7 @@ const Backup = {
    */
   async restorePlan() {
     const remote = await Drive.list();
+    const saved = await Saved.plan();
     const local = await Storage.listAll();
     const byDriveId = new Map(local.filter(f => f.driveId).map(f => [f.driveId, f]));
 
@@ -194,12 +196,13 @@ const Backup = {
       const mtime = new Date(r.modifiedTime).getTime();
       const l = byDriveId.get(r.id);
       if (!l) { fresh.push({ remote: r, mtime }); continue; }
-      // A second of slack: Drive's timestamp is set when the upload lands, which
-      // is always a little after the local save it came from.
-      if (mtime > (l.updatedAt || 0) + 1000) conflicts.push({ remote: r, local: l, mtime });
+      /* Drive has something other than what the two last agreed on. For a file
+         an older Fylunor backed up nothing was written down, so dates decide,
+         with a second of slack for the time an upload takes to land. */
+      if (Drive.moved(r, l.base) ?? mtime > (l.updatedAt || 0) + 1000) conflicts.push({ remote: r, local: l, mtime });
       else unchanged.push({ remote: r, local: l, mtime });
     }
-    return { fresh, conflicts, unchanged, remoteCount: remote.length };
+    return { fresh, conflicts, unchanged, saved, remoteCount: remote.length };
   },
 
   /** Pull down everything that only exists in Drive. */
@@ -207,18 +210,7 @@ const Backup = {
     let restored = 0;
     for (const [i, item] of plan.fresh.entries()) {
       onProgress?.(i, plan.fresh.length, item.remote.name);
-      const blob = await Drive.download(item.remote.id);
-      const rec = await Storage.save({
-        name: item.remote.name,
-        kind: kindFromName(item.remote.name),
-        driveId: item.remote.id,
-        createdAt: item.mtime
-      }, blob);
-      /* save() downgrades 'synced' to 'pending' on purpose — new content
-         normally means the Drive copy is now stale. A restore is the one case
-         where that is backwards: these bytes came FROM Drive, so marking them
-         pending would queue an immediate re-upload of what we just downloaded. */
-      await Storage.patch(rec.id, { backup: 'synced', backupError: null });
+      await Drive.bring(item.remote, await Drive.download(item.remote.id), plan.saved?.files || {});
       restored++;
     }
     return restored;
@@ -231,11 +223,9 @@ const Backup = {
    * copy this replaces lands in that file's version history and the choice is
    * reversible.
    */
-  async takeRemote(conflict) {
-    const blob = await Drive.download(conflict.remote.id);
-    await Storage.save({ ...conflict.local, id: conflict.local.id }, blob);
-    // Same reason as restoreNew: these bytes are the Drive copy, not a change to it.
-    await Storage.patch(conflict.local.id, { backup: 'synced', backupError: null });
+  async takeRemote(conflict, files = {}) {
+    const f = await Drive.look(conflict.remote.id) || conflict.remote;
+    await Drive.take(await Storage.get(conflict.local.id) || conflict.local, f, await Drive.download(f.id), files);
     return true;
   },
 
@@ -243,8 +233,7 @@ const Backup = {
   async keepLocal(conflict) {
     const blob = await Storage.blob(conflict.local.id, MIME[conflict.local.kind]);
     if (!blob) throw new Error('the local file has no contents');
-    const driveId = await Drive.upload(conflict.local, blob);
-    await Storage.patch(conflict.local.id, { driveId, backup: 'synced', backupError: null });
+    await Drive.agree(conflict.local.id, await Drive.upload(conflict.local, blob), { was: conflict.local.updatedAt });
     return true;
   }
 };

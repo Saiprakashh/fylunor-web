@@ -1,0 +1,2344 @@
+[Branch]	[ब्रांच]
+[Subject]	[विषय]
+[Trade]	[ट्रेड]
+[Course]	[कोर्स]
+[Days]	[दिन]
+[Class]	[कक्षा]
+[Scholarship]	[छात्रवृत्ति का नाम]
+[University]	[विश्वविद्यालय]
+[Job]	[काम का नाम]
+[Project]	[प्रोजेक्ट का नाम]
+[Old field]	[पुराना क्षेत्र]
+[New field]	[नया क्षेत्र]
+[Country]	[देश]
+[Present job]	[अभी का पद]
+[Next job]	[अगला पद]
+[Work]	[कौन सा काम]
+[Business]	[कारोबार का नाम]
+[Date]	[तारीख]
+[Your job]	[आपका काम]
+[Position]	[पद]
+[Industry]	[उद्योग]
+[Field]	[क्षेत्र]
+[Speciality]	[विशेषज्ञता]
+[Number]	[संख्या]
+[Post]	[पद का नाम]
+[Cause]	[सेवा का उद्देश्य]
+[Speed]	[गति]
+[Sport]	[खेल]
+[Instrument]	[वाद्य]
+[Language]	[भाषा]
+[Kind of licence]	[लाइसेंस का प्रकार]
+[Languages]	[भाषाएँ]
+[Local language]	[स्थानीय भाषा]
+[Aircraft]	[विमान]
+[Programming or design tool]	[प्रोग्रामिंग या डिज़ाइन टूल]
+[Main skill]	[मुख्य कौशल]
+[Second skill]	[दूसरा कौशल]
+[Software]	[सॉफ़्टवेयर]
+[Test score]	[परीक्षा का स्कोर]
+[Language or tool]	[भाषा या टूल]
+[Skill that carries over]	[जो कौशल यहाँ भी काम आएगा]
+[New skill]	[नया कौशल]
+[Skill 1]	[कौशल 1]
+[Skill 2]	[कौशल 2]
+[Skill 3]	[कौशल 3]
+[Skill 4]	[कौशल 4]
+[Skill 5]	[कौशल 5]
+[Skill 6]	[कौशल 6]
+[Skill 7]	[कौशल 7]
+[Skill 8]	[कौशल 8]
+[Detail]	[विवरण]
+[Tool]	[टूल]
+[Group]	[समूह]
+[Skill]	[कौशल]
+[Second group]	[दूसरा समूह]
+[Method]	[विधि]
+[Procedure]	[प्रक्रिया]
+[College]	[कॉलेज]
+[Place of training]	[प्रशिक्षण की जगह]
+[Year of study]	[पढ़ाई का साल]
+[Start]	[शुरू]
+[End]	[अंत]
+[Activity]	[गतिविधि]
+[Topic]	[विषय का नाम]
+[Years]	[कितने]
+[Strength]	[खूबी]
+[Length of break]	[कितना समय]
+[City]	[शहर]
+[Month and year]	[महीना और साल]
+[First job]	[पहला पद]
+[Company]	[कंपनी]
+[Tool or support that helps]	[जिस टूल या सहायता से काम आसान होता है]
+[Places]	[जगहें]
+[Kind of business]	[कारोबार का प्रकार]
+[Subjects]	[विषयों के नाम]
+[Question]	[शोध का सवाल]
+[Classes]	[कक्षाएँ]
+[Department]	[विभाग]
+[Link]	[लिंक]
+[Boards]	[बोर्डों के नाम]
+[One or two lines about yourself.]	[अपने बारे में एक-दो पंक्तियाँ]
+[Size]	[कितने लोग]
+[Area]	[इलाका]
+[Kind of project]	[प्रोजेक्ट का प्रकार]
+[Low or high voltage]	[लो या हाई वोल्टेज]
+[Ward]	[वार्ड]
+[Village or area]	[गाँव या इलाका]
+[Pets or farm animals]	[पालतू या पशुधन]
+[Cuisine]	[किस तरह का खाना]
+[Kind of welding]	[वेल्डिंग का प्रकार]
+[Field of law]	[कानून का क्षेत्र]
+[Machine]	[मशीन]
+[Ages]	[उम्र]
+[Hours]	[घंटे]
+[Starting point]	[पहले कितना था]
+[Whose diary]	[किनकी डायरी]
+[Amount saved]	[कितनी बचत]
+[Period]	[कितने समय में]
+[Field of hiring]	[भर्ती का क्षेत्र]
+[Percent]	[प्रतिशत]
+[How often]	[कितनी बार]
+[Size of store]	[स्टोर का आकार]
+[Product]	[उत्पाद]
+[Value]	[कीमत]
+[Market]	[बाज़ार]
+[Whom]	[किनके साथ]
+[Feature or product]	[फ़ीचर या उत्पाद]
+[Kind of clients]	[ग्राहकों का प्रकार]
+[App name]	[ऐप का नाम]
+[What you found]	[क्या पता चला]
+[What changed]	[क्या बदला]
+[What]	[किस चीज़ का]
+[Before]	[पहले]
+[After]	[बाद में]
+[Feature]	[फ़ीचर]
+[Measure]	[नाप या आँकड़ा]
+[Exam or contest]	[परीक्षा या प्रतियोगिता]
+[How much earlier or on time]	[कितना पहले या समय पर]
+[Part or machine]	[पुर्ज़ा या मशीन]
+[System]	[सिस्टम]
+[Part]	[पुर्ज़ा]
+[Kind of buildings]	[इमारतों का प्रकार]
+[Projects]	[प्रोजेक्टों के नाम]
+[Procedures]	[प्रक्रियाओं के नाम]
+[Standard]	[मानक]
+[Kinds of surgery]	[ऑपरेशन के प्रकार]
+[Club]	[क्लब]
+[Contest]	[प्रतियोगिता]
+[Exam]	[परीक्षा]
+[Number of staff]	[कर्मचारियों की संख्या]
+[New programme]	[नया कार्यक्रम]
+[Percent of sales]	[बिक्री का प्रतिशत]
+[Guests]	[अतिथियों की संख्या]
+[Rooms]	[कमरों की संख्या]
+[Products]	[चीज़ों के नाम]
+[Test]	[टेस्ट]
+[Number of brides]	[दुल्हनों की संख्या]
+[Kind of vehicle]	[वाहन का प्रकार]
+[Size of truck]	[ट्रक का आकार]
+[States]	[राज्यों के नाम]
+[Rating]	[रेटिंग]
+[Number of items]	[चीज़ों की संख्या]
+[Route]	[रूट]
+[Number of posts]	[पोस्ट की संख्या]
+[Topics]	[विषयों की सूची]
+[Did what]	[क्या किया]
+[Beat]	[रिपोर्टिंग का क्षेत्र]
+[Story]	[खबर]
+[Amount]	[रकम]
+[Keywords]	[कीवर्ड]
+[Place]	[जगह]
+[Event]	[कार्यक्रम का नाम]
+[Minutes]	[कितने मिनट]
+[Show or game]	[शो या गेम]
+[Artist or film]	[कलाकार या फ़िल्म]
+[Number of students]	[विद्यार्थियों की संख्या]
+[Role]	[भूमिका]
+[Play or film]	[नाटक या फ़िल्म]
+[Names]	[नाम]
+[Dance or martial art]	[नृत्य या मार्शल आर्ट]
+[Number of videos]	[वीडियो की संख्या]
+[Views]	[कितने व्यू]
+[Brands]	[ब्रांडों के नाम]
+[Courts]	[अदालतों के नाम]
+[Number settled]	[कितने सुलझाए]
+[Training]	[प्रशिक्षण]
+[Grade]	[ग्रेड]
+[Distance]	[दूरी]
+[Time]	[समय]
+[Incident]	[घटना]
+[Number trained]	[कितनों को सिखाया]
+[Medal or praise]	[पदक या प्रशंसा]
+[Schemes]	[योजनाओं के नाम]
+[Women, youth or seniors]	[महिलाओं, युवाओं या बुज़ुर्गों]
+[Marks]	[अंक]
+[Office]	[दफ़्तर]
+[Shift]	[शिफ़्ट]
+[Tolerance]	[टॉलरेंस]
+[Machines or parts]	[मशीनें या पुर्ज़े]
+[Region]	[कार्य क्षेत्र]
+[Months]	[कितने महीने]
+[Kinds of garments]	[कपड़ों के प्रकार]
+[Size of garden]	[बगीचे का आकार]
+[Acres]	[कितने एकड़]
+[Crops]	[फ़सलें]
+[Buyers]	[खरीदारों के नाम]
+[Kind of incident]	[घटना का प्रकार]
+[Command hours]	[कमांड के घंटे]
+[Ship]	[जहाज़]
+[Students]	[विद्यार्थियों के नाम या संख्या]
+[Number of places]	[कितनी जगहें]
+[Turnover]	[सालाना कारोबार]
+[New places]	[नई जगहें]
+[Markets]	[बाज़ारों के नाम]
+[Problem]	[समस्या]
+[Seats]	[कितनी सीटें]
+[Days without accident]	[बिना दुर्घटना के दिन]
+[On time percent]	[समय पर काम का प्रतिशत]
+[What next]	[आगे क्या]
+Office and admin	दफ़्तर और प्रशासन
+Office assistant	ऑफ़िस सहायक
+B.Com.	बी.कॉम.
+Office	दफ़्तर
+Receptionist	रिसेप्शनिस्ट
+B.A.	बी.ए.
+Clinic or office	क्लिनिक या दफ़्तर
+Data entry operator	डेटा एंट्री ऑपरेटर
+Company	कंपनी
+Personal assistant	निजी सहायक
+Managing director's office	प्रबंध निदेशक का दफ़्तर
+Office manager	ऑफ़िस मैनेजर
+BBA	बी.बी.ए.
+HR executive	एचआर एग्ज़ीक्यूटिव
+MBA (HR)	एम.बी.ए. (एचआर)
+Recruiter	भर्ती अधिकारी
+Recruitment agency	भर्ती एजेंसी
+Customer support executive	ग्राहक सहायता एग्ज़ीक्यूटिव
+Call centre	कॉल सेंटर
+Operations executive	ऑपरेशंस एग्ज़ीक्यूटिव
+Executive secretary	कार्यकारी सचिव
+Diploma in secretarial practice	सचिवीय कार्य में डिप्लोमा
+Head office	मुख्य कार्यालय
+Sales and shops	बिक्री और दुकान
+Sales executive	सेल्स एग्ज़ीक्यूटिव
+Shop assistant	दुकान सहायक
+Class 12	कक्षा 12
+Shop	दुकान
+Cashier	कैशियर
+Supermarket	सुपरमार्केट
+Store manager	स्टोर मैनेजर
+Retail chain	रिटेल चेन
+Medical representative	मेडिकल प्रतिनिधि
+B.Sc.	बी.एससी.
+Pharma company	दवा कंपनी
+Telecaller	टेलीकॉलर
+Real estate agent	रियल एस्टेट एजेंट
+Property agency	प्रॉपर्टी एजेंसी
+Business development manager	बिज़नेस डेवलपमेंट मैनेजर
+MBA	एम.बी.ए.
+Fashion store adviser	फ़ैशन स्टोर सलाहकार
+Diploma in fashion	फ़ैशन में डिप्लोमा
+Clothing store	कपड़ों की दुकान
+Door to door sales person	घर-घर बिक्री प्रतिनिधि
+Class 10	कक्षा 10
+Money and accounts	पैसा और लेखा
+Accountant	लेखाकार
+Accounts assistant	लेखा सहायक
+Firm	फ़र्म
+Bank clerk	बैंक क्लर्क
+Bank	बैंक
+Bank relationship manager	बैंक रिलेशनशिप मैनेजर
+MBA (Finance)	एम.बी.ए. (फ़ाइनेंस)
+Financial analyst	वित्तीय विश्लेषक
+Chartered accountant	चार्टर्ड अकाउंटेंट
+CA	सी.ए.
+Audit firm	ऑडिट फ़र्म
+Tax assistant	टैक्स सहायक
+Tax office	टैक्स कार्यालय
+Insurance adviser	बीमा सलाहकार
+Insurance company	बीमा कंपनी
+Payroll officer	पेरोल अधिकारी
+Auditor	ऑडिटर
+M.Com.	एम.कॉम.
+Microfinance officer	माइक्रोफ़ाइनेंस अधिकारी
+Finance company	फ़ाइनेंस कंपनी
+Computers	कंप्यूटर
+Software developer	सॉफ़्टवेयर डेवलपर
+B.Tech. (Computer Science)	बी.टेक. (कंप्यूटर साइंस)
+Software company	सॉफ़्टवेयर कंपनी
+Web developer	वेब डेवलपर
+B.Sc. (Computer Science)	बी.एससी. (कंप्यूटर साइंस)
+Web agency	वेब एजेंसी
+Mobile app developer	मोबाइल ऐप डेवलपर
+B.Tech.	बी.टेक.
+Data analyst	डेटा विश्लेषक
+B.Sc. (Statistics)	बी.एससी. (सांख्यिकी)
+Data scientist	डेटा साइंटिस्ट
+M.Sc. (Data Science)	एम.एससी. (डेटा साइंस)
+Network engineer	नेटवर्क इंजीनियर
+B.Tech. (Electronics)	बी.टेक. (इलेक्ट्रॉनिक्स)
+Service company	सर्विस कंपनी
+IT support technician	आईटी सपोर्ट तकनीशियन
+Diploma in computers	कंप्यूटर में डिप्लोमा
+Cyber security analyst	साइबर सुरक्षा विश्लेषक
+UI UX designer	यूआई यूएक्स डिज़ाइनर
+B.Des.	बी.डेस.
+Design studio	डिज़ाइन स्टूडियो
+Software tester	सॉफ़्टवेयर टेस्टर
+B.Sc. (Computers)	बी.एससी. (कंप्यूटर)
+DevOps engineer	डेवऑप्स इंजीनियर
+Database administrator	डेटाबेस एडमिनिस्ट्रेटर
+Product manager	प्रोडक्ट मैनेजर
+Technology company	टेक्नोलॉजी कंपनी
+Computer teacher	कंप्यूटर शिक्षक
+BCA	बी.सी.ए.
+School	स्कूल
+Engineering	इंजीनियरिंग
+Civil engineer	सिविल इंजीनियर
+B.Tech. (Civil)	बी.टेक. (सिविल)
+Construction company	निर्माण कंपनी
+Site supervisor	साइट सुपरवाइज़र
+Diploma (Civil)	डिप्लोमा (सिविल)
+Mechanical engineer	मैकेनिकल इंजीनियर
+B.Tech. (Mechanical)	बी.टेक. (मैकेनिकल)
+Manufacturing company	विनिर्माण कंपनी
+Electrical engineer	इलेक्ट्रिकल इंजीनियर
+B.Tech. (Electrical)	बी.टेक. (इलेक्ट्रिकल)
+Power company	बिजली कंपनी
+Electronics engineer	इलेक्ट्रॉनिक्स इंजीनियर
+Electronics company	इलेक्ट्रॉनिक्स कंपनी
+Chemical engineer	केमिकल इंजीनियर
+B.Tech. (Chemical)	बी.टेक. (केमिकल)
+Chemical plant	केमिकल प्लांट
+Quality engineer	क्वालिटी इंजीनियर
+Production engineer	प्रोडक्शन इंजीनियर
+B.Tech. (Production)	बी.टेक. (प्रोडक्शन)
+Factory	कारखाना
+Automobile engineer	ऑटोमोबाइल इंजीनियर
+B.Tech. (Automobile)	बी.टेक. (ऑटोमोबाइल)
+Vehicle company	वाहन कंपनी
+Architect	आर्किटेक्ट
+B.Arch.	बी.आर्क.
+Architecture studio	आर्किटेक्चर स्टूडियो
+Draughtsman	ड्राफ़्ट्समैन
+ITI (Draughtsman)	आईटीआई (ड्राफ़्ट्समैन)
+Engineering office	इंजीनियरिंग कार्यालय
+Solar technician	सोलर तकनीशियन
+ITI (Electrician)	आईटीआई (इलेक्ट्रीशियन)
+Solar company	सोलर कंपनी
+Health	स्वास्थ्य
+Nurse	नर्स
+B.Sc. (Nursing)	बी.एससी. (नर्सिंग)
+Hospital	अस्पताल
+Staff nurse, ICU	स्टाफ़ नर्स, आईसीयू
+GNM	जी.एन.एम.
+Doctor	डॉक्टर
+MBBS	एम.बी.बी.एस.
+Dentist	दंत चिकित्सक
+BDS	बी.डी.एस.
+Dental clinic	दंत क्लिनिक
+Pharmacist	फ़ार्मासिस्ट
+B.Pharm.	बी.फ़ार्म.
+Pharmacy	फ़ार्मेसी
+Lab technician	लैब तकनीशियन
+DMLT	डी.एम.एल.टी.
+Laboratory	प्रयोगशाला
+Physiotherapist	फ़िज़ियोथेरेपिस्ट
+BPT	बी.पी.टी.
+Clinic	क्लिनिक
+X-ray technician	एक्स-रे तकनीशियन
+Diploma in radiology	रेडियोलॉजी में डिप्लोमा
+Diagnostic centre	जाँच केंद्र
+Community health worker	सामुदायिक स्वास्थ्य कार्यकर्ता
+Health centre	स्वास्थ्य केंद्र
+Hospital administrator	अस्पताल प्रशासक
+MBA (Hospital)	एम.बी.ए. (हॉस्पिटल)
+Dietitian	आहार विशेषज्ञ
+M.Sc. (Nutrition)	एम.एससी. (पोषण)
+Veterinary doctor	पशु चिकित्सक
+B.V.Sc.	बी.वी.एससी.
+Animal hospital	पशु अस्पताल
+Pharmacy assistant	फ़ार्मेसी सहायक
+D.Pharm.	डी.फ़ार्म.
+Medical shop	दवा की दुकान
+Care assistant	देखभाल सहायक
+Home care agency	होम केयर एजेंसी
+Teaching	शिक्षण
+Primary teacher	प्राथमिक शिक्षक
+B.Ed.	बी.एड.
+High school teacher	हाई स्कूल शिक्षक
+M.Sc., B.Ed.	एम.एससी., बी.एड.
+Nursery teacher	नर्सरी शिक्षक
+Diploma in early childhood	प्रारंभिक बाल शिक्षा में डिप्लोमा
+Play school	प्ले स्कूल
+College lecturer	कॉलेज व्याख्याता
+M.A., NET	एम.ए., नेट
+College	कॉलेज
+Home tutor	होम ट्यूटर
+Private tuition	निजी ट्यूशन
+Special educator	विशेष शिक्षक
+B.Ed. (Special)	बी.एड. (विशेष शिक्षा)
+Sports coach	खेल कोच
+B.P.Ed.	बी.पी.एड.
+School or academy	स्कूल या अकादमी
+Music teacher	संगीत शिक्षक
+B.A. (Music)	बी.ए. (संगीत)
+Yoga instructor	योग प्रशिक्षक
+Yoga certificate course	योग प्रमाण पत्र कोर्स
+Studio	स्टूडियो
+School principal	स्कूल प्रधानाचार्य
+M.Ed.	एम.एड.
+Librarian	लाइब्रेरियन
+B.Lib.	बी.लिब.
+Library	पुस्तकालय
+Hotel, food and travel	होटल, खान-पान और यात्रा
+Cook	रसोइया
+Restaurant	रेस्टोरेंट
+Chef	शेफ़
+Hotel management	होटल मैनेजमेंट
+Hotel	होटल
+Waiter	वेटर
+Barista	बरिस्ता
+Café	कैफ़े
+Hotel front desk executive	होटल फ़्रंट डेस्क एग्ज़ीक्यूटिव
+Housekeeping supervisor	हाउसकीपिंग सुपरवाइज़र
+Travel agent	ट्रैवल एजेंट
+Diploma in tourism	पर्यटन में डिप्लोमा
+Travel agency	ट्रैवल एजेंसी
+Tour guide	टूर गाइड
+B.A. (History)	बी.ए. (इतिहास)
+Tour company	टूर कंपनी
+Cabin crew	केबिन क्रू
+Airline	एयरलाइन
+Airport ground staff	एयरपोर्ट ग्राउंड स्टाफ़
+Event manager	इवेंट मैनेजर
+Event company	इवेंट कंपनी
+Kitchen helper	रसोई सहायक
+Class 8	कक्षा 8
+Baker	बेकर
+Bakery course	बेकरी कोर्स
+Bakery	बेकरी
+Trades and repair	कारीगरी और मरम्मत
+Electrician	इलेक्ट्रीशियन
+Contractor	ठेकेदार
+Plumber	प्लंबर
+ITI (Plumber)	आईटीआई (प्लंबर)
+Carpenter	बढ़ई
+ITI (Carpenter)	आईटीआई (बढ़ई)
+Workshop	वर्कशॉप
+Welder	वेल्डर
+ITI (Welder)	आईटीआई (वेल्डर)
+Fabrication shop	फ़ैब्रिकेशन की दुकान
+Mechanic	मैकेनिक
+ITI (Motor mechanic)	आईटीआई (मोटर मैकेनिक)
+Garage	गैराज
+AC technician	एसी तकनीशियन
+ITI (Refrigeration)	आईटीआई (रेफ़्रिजरेशन)
+Painter	पेंटर
+Mobile phone repairer	मोबाइल फ़ोन मरम्मत तकनीशियन
+Mobile repair course	मोबाइल मरम्मत कोर्स
+Repair shop	मरम्मत की दुकान
+Tailor	दर्ज़ी
+Tailoring course	सिलाई कोर्स
+Tailoring shop	सिलाई की दुकान
+Beautician	ब्यूटीशियन
+Beautician course	ब्यूटीशियन कोर्स
+Salon	सैलून
+Hair stylist	हेयर स्टाइलिस्ट
+Hair styling course	हेयर स्टाइलिंग कोर्स
+Driving and delivery	ड्राइविंग और डिलीवरी
+Driver	ड्राइवर
+Company or family	कंपनी या परिवार
+Truck driver	ट्रक ड्राइवर
+Transport company	ट्रांसपोर्ट कंपनी
+Delivery partner	डिलीवरी पार्टनर
+Delivery company	डिलीवरी कंपनी
+Auto or cab driver	ऑटो या कैब ड्राइवर
+Own vehicle	अपना वाहन
+Bus driver	बस ड्राइवर
+School or transport company	स्कूल या ट्रांसपोर्ट कंपनी
+Logistics coordinator	लॉजिस्टिक्स समन्वयक
+Creative and media	रचनात्मक काम और मीडिया
+Graphic designer	ग्राफ़िक डिज़ाइनर
+Photographer	फ़ोटोग्राफ़र
+Diploma in photography	फ़ोटोग्राफ़ी में डिप्लोमा
+Video editor	वीडियो एडिटर
+B.A. (Media)	बी.ए. (मीडिया)
+Production house	प्रोडक्शन हाउस
+Content writer	कंटेंट लेखक
+B.A. (English)	बी.ए. (अंग्रेज़ी)
+Agency	एजेंसी
+Journalist	पत्रकार
+M.A. (Journalism)	एम.ए. (पत्रकारिता)
+Newspaper or channel	अखबार या चैनल
+Social media manager	सोशल मीडिया मैनेजर
+Digital marketing executive	डिजिटल मार्केटिंग एग्ज़ीक्यूटिव
+MBA (Marketing)	एम.बी.ए. (मार्केटिंग)
+Interior designer	इंटीरियर डिज़ाइनर
+B.Des. (Interior)	बी.डेस. (इंटीरियर)
+Fashion designer	फ़ैशन डिज़ाइनर
+B.Des. (Fashion)	बी.डेस. (फ़ैशन)
+Label	फ़ैशन लेबल
+Animator	एनिमेटर
+B.Sc. (Animation)	बी.एससी. (एनिमेशन)
+Musician	संगीतकार
+B.Mus.	बी.म्यूज़.
+Freelance	फ़्रीलांस
+Actor	अभिनय कलाकार
+Acting course	अभिनय कोर्स
+Theatre group	थिएटर समूह
+Content creator	कंटेंट क्रिएटर
+Own channel	अपना चैनल
+Law and public service	कानून और जन सेवा
+Lawyer	वकील
+LL.B.	एल.एल.बी.
+Law office	वकील का दफ़्तर
+Legal assistant	कानूनी सहायक
+Law firm	लॉ फ़र्म
+Police constable applicant	पुलिस कांस्टेबल पद के लिए आवेदन
+Training or volunteer force	प्रशिक्षण या स्वयंसेवी बल
+Security guard	सुरक्षा गार्ड
+Security agency	सुरक्षा एजेंसी
+Ex-serviceman	भूतपूर्व सैनिक
+Army education certificate	सेना शिक्षा प्रमाण पत्र
+Indian Army	भारतीय सेना
+Social worker	सामाजिक कार्यकर्ता
+MSW	एम.एस.डब्ल्यू.
+NGO	एनजीओ
+Government job applicant	सरकारी नौकरी के लिए आवेदन
+Previous work	पहले का काम
+Village volunteer	ग्राम स्वयंसेवक
+Village office	ग्राम कार्यालय
+Factory and stores	कारखाना और भंडार
+Factory worker	कारखाना कर्मचारी
+Machine operator	मशीन ऑपरेटर
+ITI	आईटीआई
+Fitter	फ़िटर
+ITI (Fitter)	आईटीआई (फ़िटर)
+Warehouse worker	गोदाम कर्मचारी
+Warehouse	गोदाम
+Storekeeper	स्टोरकीपर
+Factory or hotel	कारखाना या होटल
+Purchase executive	खरीद अधिकारी
+Supply chain manager	सप्लाई चेन मैनेजर
+MBA (Operations)	एम.बी.ए. (ऑपरेशंस)
+Garment worker	गारमेंट कर्मचारी
+Garment unit	गारमेंट यूनिट
+Safety officer	सुरक्षा अधिकारी
+Diploma in industrial safety	औद्योगिक सुरक्षा में डिप्लोमा
+Factory or site	कारखाना या साइट
+Home, farm and other work	घर, खेत और अन्य काम
+Housekeeper	घरेलू सहायक
+Private home	निजी घर
+Nanny	बच्चों की देखभाल करने वाली सहायक
+Gardener	माली
+Garden or society	बगीचा या सोसाइटी
+Farm manager	फ़ार्म मैनेजर
+B.Sc. (Agriculture)	बी.एससी. (कृषि)
+Farm	फ़ार्म
+Agriculture officer	कृषि अधिकारी
+Department or company	विभाग या कंपनी
+Gym trainer	जिम ट्रेनर
+Fitness certificate	फ़िटनेस प्रमाण पत्र
+Gym	जिम
+Fire fighter	अग्निशमन कर्मी
+Fire safety course	अग्नि सुरक्षा कोर्स
+Fire service	अग्निशमन सेवा
+Pilot	पायलट
+Commercial pilot licence	कमर्शियल पायलट लाइसेंस
+Airline or academy	एयरलाइन या अकादमी
+Merchant navy cadet	मर्चेंट नेवी कैडेट
+Diploma in nautical science	नॉटिकल साइंस में डिप्लोमा
+Shipping company	शिपिंग कंपनी
+Scientist	वैज्ञानिक
+Ph.D.	पीएच.डी.
+Institute	संस्थान
+Managers	प्रबंधक
+Project manager	प्रोजेक्ट मैनेजर
+MBA, PMP	एम.बी.ए., पी.एम.पी.
+General manager	महाप्रबंधक
+Marketing manager	मार्केटिंग मैनेजर
+Finance manager	वित्त प्रबंधक
+CA or MBA (Finance)	सी.ए. या एम.बी.ए. (फ़ाइनेंस)
+Restaurant manager	रेस्टोरेंट मैनेजर
+Plant manager	प्लांट मैनेजर
+B.Tech., MBA	बी.टेक., एम.बी.ए.
+Company director	कंपनी निदेशक
+Business owner	कारोबार के मालिक
+Own business	अपना कारोबार
+Team leader	टीम लीडर
+Call centre or office	कॉल सेंटर या दफ़्तर
+First job and studies	पहली नौकरी और पढ़ाई
+Fresher, engineering	फ़्रेशर, इंजीनियरिंग
+B.Tech. graduate, [Branch]	बी.टेक. स्नातक, [ब्रांच]
+Fresher, commerce	फ़्रेशर, कॉमर्स
+B.Com. graduate	बी.कॉम. स्नातक
+Fresher, science	फ़्रेशर, साइंस
+B.Sc. graduate, [Subject]	बी.एससी. स्नातक, [विषय]
+Fresher, arts	फ़्रेशर, आर्ट्स
+B.A. graduate	बी.ए. स्नातक
+Fresher, ITI trade	फ़्रेशर, आईटीआई ट्रेड
+ITI, [Trade]	आईटीआई, [ट्रेड]
+Fresher, diploma	फ़्रेशर, डिप्लोमा
+Diploma holder, [Branch]	डिप्लोमा, [ब्रांच]
+First job after Class 10	कक्षा 10 के बाद पहली नौकरी
+Looking for a first job	पहली नौकरी की तलाश
+First job after Class 12	कक्षा 12 के बाद पहली नौकरी
+Internship	इंटर्नशिप
+[Course] student	विद्यार्थी, [कोर्स]
+Campus placement	कैंपस प्लेसमेंट
+Final year, [Course]	अंतिम वर्ष, [कोर्स]
+Part-time student job	विद्यार्थी के लिए पार्ट-टाइम काम
+Student, free on [Days]	विद्यार्थी, खाली दिन: [दिन]
+School student	स्कूल विद्यार्थी
+Class [Class] student	विद्यार्थी, कक्षा [कक्षा]
+Scholarship application	छात्रवृत्ति के लिए आवेदन
+Applicant for [Scholarship]	आवेदन: [छात्रवृत्ति का नाम]
+Study abroad	विदेश में पढ़ाई
+Applicant, [Course] at [University]	आवेदन: [कोर्स], [विश्वविद्यालय]
+MBA application	एमबीए के लिए आवेदन
+[Job], applying for an MBA	[काम का नाम], एमबीए के लिए आवेदन
+Apprenticeship	अप्रेंटिसशिप
+Applicant, [Trade] apprentice	अप्रेंटिस पद के लिए आवेदन, [ट्रेड]
+Final-year project first	फ़ाइनल ईयर प्रोजेक्ट सबसे पहले
+[Course] student who built [Project]	विद्यार्थी, [कोर्स]। बनाया हुआ प्रोजेक्ट: [प्रोजेक्ट का नाम]
+Situations	अलग-अलग स्थितियाँ
+Changing careers	काम का क्षेत्र बदलना
+From [Old field] to [New field]	[पुराना क्षेत्र] से [नया क्षेत्र] की ओर
+Back after a break	अंतराल के बाद वापसी
+[Job], returning to work	[काम का नाम], काम पर वापसी
+Returning parent	बच्चों की परवरिश के बाद वापसी
+Coming home from abroad	विदेश से घर वापसी
+[Job] with experience in [Country]	[काम का नाम], [देश] में काम का अनुभव
+After a company closed	कंपनी बंद होने के बाद
+Promotion in the same company	उसी कंपनी में पदोन्नति
+[Present job], applying for [Next job]	[अभी का पद], [अगला पद] पद के लिए आवेदन
+Freelancer	फ़्रीलांसर
+Freelance [Work]	फ़्रीलांस, [कौन सा काम]
+Several short jobs	कई छोटी नौकरियाँ
+Many years in one company	एक ही कंपनी में कई साल
+Second career after retirement	सेवानिवृत्ति के बाद दूसरा काम
+Retired [Job], open to new work	सेवानिवृत्त [काम का नाम], नए काम के लिए तैयार
+From own business to a job	अपने कारोबार से नौकरी तक
+Former owner of [Business]	पहले अपना कारोबार: [कारोबार का नाम]
+Contract and shift work	ठेके और शिफ़्ट का काम
+[Job], free from [Date]	[काम का नाम], इस तारीख से उपलब्ध: [तारीख]
+Person with a disability	दिव्यांगजन के लिए
+Kinds of resume	रिज़्यूमे के प्रकार
+One page, everything	एक पन्ने में सब कुछ
+Two pages, in detail	दो पन्ने, विस्तार से
+Newest job first	नया काम सबसे पहले
+Skills first	कौशल सबसे पहले
+Skills and jobs together	कौशल और काम साथ-साथ
+Executive	वरिष्ठ अधिकारी
+[Position], [Industry]	[पद], [उद्योग]
+Academic CV	अकादमिक सीवी
+[Position], Department of [Subject]	[पद], विभाग: [विषय]
+Research CV	शोध सीवी
+Researcher in [Field]	शोधकर्ता, [क्षेत्र]
+Teaching CV	शिक्षक सीवी
+Teacher of [Subject]	शिक्षक, [विषय]
+Medical CV	मेडिकल सीवी
+[Speciality], registration [Number]	[विशेषज्ञता], पंजीकरण नंबर [संख्या]
+Detailed CV for public service	सरकारी सेवा के लिए विस्तृत सीवी
+Applicant for [Post]	आवेदन, पद: [पद का नाम]
+Gulf job CV	खाड़ी देशों की नौकरी के लिए सीवी
+[Job], ready to travel	[काम का नाम], विदेश जाने के लिए तैयार
+European CV	यूरोपीय सीवी
+US resume, Letter paper	अमेरिकी रिज़्यूमे, लेटर पेपर
+UK CV	ब्रिटेन का सीवी
+For online forms	ऑनलाइन फ़ॉर्म के लिए
+Portfolio resume	पोर्टफ़ोलियो रिज़्यूमे
+Speaker or board profile	वक्ता या बोर्ड सदस्य का परिचय
+Volunteer resume	स्वयंसेवा का रिज़्यूमे
+Volunteer, [Cause]	स्वयंसेवक, [सेवा का उद्देश्य]
+Biodata	बायोडाटा
+Biodata for a job	नौकरी के लिए बायोडाटा
+Biodata with photo	फ़ोटो वाला बायोडाटा
+Marriage biodata	विवाह के लिए बायोडाटा
+Filing	फ़ाइलिंग
+MS Word	MS Word
+MS Excel	MS Excel
+Typing at [Speed] words a minute	[गति] शब्द प्रति मिनट टाइपिंग
+Phone calls	फ़ोन पर बातचीत
+Scheduling	समय-सारणी बनाना
+Record keeping	रिकॉर्ड रखना
+Front desk	फ़्रंट डेस्क
+Phone manners	फ़ोन पर शिष्टाचार
+Appointment booking	अपॉइंटमेंट बुकिंग
+MS Office	MS Office
+Visitor records	आगंतुक रिकॉर्ड
+English and Hindi	अंग्रेज़ी और हिंदी
+Data checking	डेटा की जाँच
+Tally basics	टैली की बुनियादी जानकारी
+Google Sheets	Google Sheets
+Confidentiality	गोपनीयता
+Diary management	डायरी प्रबंधन
+Travel booking	यात्रा बुकिंग
+Minutes of meetings	बैठक का कार्यवृत्त
+Email drafting	ईमेल लिखना
+Vendor management	विक्रेता प्रबंधन
+Budgeting	बजट बनाना
+Team leading	टीम का नेतृत्व
+Facilities	सुविधा प्रबंधन
+Policy writing	नीतियाँ लिखना
+Problem solving	समस्या हल करना
+Recruitment	भर्ती
+Onboarding	नए कर्मचारियों का स्वागत और प्रशिक्षण
+Payroll inputs	पेरोल की जानकारी
+Labour law basics	श्रम कानून की बुनियादी जानकारी
+Employee records	कर्मचारी रिकॉर्ड
+Interviewing	साक्षात्कार लेना
+HR software	एचआर सॉफ़्टवेयर
+Job portals	जॉब पोर्टल
+Screening calls	स्क्रीनिंग कॉल
+LinkedIn search	LinkedIn पर खोज
+Interview scheduling	साक्षात्कार तय करना
+Salary discussion	वेतन पर बातचीत
+Follow-up	फ़ॉलो-अप
+Phone support	फ़ोन पर सहायता
+Email and chat support	ईमेल और चैट सहायता
+CRM software	CRM सॉफ़्टवेयर
+Active listening	ध्यान से सुनना
+English	अंग्रेज़ी
+Hindi	हिंदी
+Typing	टाइपिंग
+Process follow-up	प्रक्रिया पर नज़र
+Reports	रिपोर्ट
+Coordination	समन्वय
+Vendor contact	विक्रेताओं से संपर्क
+Quality checks	गुणवत्ता जाँच
+Shorthand	शॉर्टहैंड
+Letter drafting	पत्र लिखना
+Board papers	बोर्ड के कागज़ात
+Travel planning	यात्रा की योजना
+Field sales	फ़ील्ड सेल्स
+Lead follow-up	लीड फ़ॉलो-अप
+Negotiation	मोल-भाव
+Product demos	उत्पाद दिखाना
+CRM	CRM
+Target planning	लक्ष्य की योजना
+Customer relations	ग्राहक संबंध
+Customer service	ग्राहक सेवा
+Billing machine	बिलिंग मशीन
+Stock filling	स्टॉक भरना
+Cash handling	नकद संभालना
+Display	सामान की सजावट
+UPI payments	UPI भुगतान
+Billing software	बिलिंग सॉफ़्टवेयर
+Card and UPI payments	कार्ड और UPI भुगतान
+Honesty	ईमानदारी
+Speed	तेज़ी
+Team management	टीम प्रबंधन
+Stock control	स्टॉक नियंत्रण
+Sales targets	बिक्री के लक्ष्य
+Visual display	आकर्षक सजावट
+Rosters	ड्यूटी चार्ट
+Loss prevention	नुकसान की रोकथाम
+Training	प्रशिक्षण
+Product detailing	उत्पाद की जानकारी देना
+Doctor visits	डॉक्टरों से मुलाकात
+Territory planning	इलाके की योजना
+Sales reports	बिक्री रिपोर्ट
+Presentation	प्रस्तुति
+Script handling	स्क्रिप्ट के अनुसार बातचीत
+Lead entry	लीड दर्ज करना
+Property visits	प्रॉपर्टी दिखाना
+Documents	दस्तावेज़
+Lead generation	नए ग्राहक ढूँढ़ना
+Local market	स्थानीय बाज़ार
+Home loans basics	होम लोन की बुनियादी जानकारी
+Market research	बाज़ार शोध
+Pitching	प्रस्ताव समझाना
+Proposals	प्रस्ताव
+Key accounts	प्रमुख ग्राहक
+Forecasting	पूर्वानुमान
+Styling	स्टाइलिंग
+Size advice	साइज़ की सलाह
+Trends	ट्रेंड
+Billing	बिलिंग
+Local language	स्थानीय भाषा
+Product demo	उत्पाद का प्रदर्शन
+Cash collection	नकद वसूली
+Route planning	रूट की योजना
+Tally	टैली
+GST returns	GST रिटर्न
+Bank reconciliation	बैंक मिलान
+TDS	TDS
+Ledgers	लेज़र
+Payroll	पेरोल
+Voucher entry	वाउचर एंट्री
+Bank work	बैंक का काम
+Cash counter	कैश काउंटर
+Banking software	बैंकिंग सॉफ़्टवेयर
+KYC	KYC
+Accuracy	सटीकता
+Loans	ऋण
+Deposits	जमा योजनाएँ
+Cross-selling	क्रॉस-सेलिंग
+Compliance	नियमों का पालन
+Financial analysis	वित्तीय विश्लेषण
+Financial models	वित्तीय मॉडल
+Power BI	Power BI
+Valuation	मूल्यांकन
+Statutory audit	वैधानिक ऑडिट
+Income tax	आयकर
+GST	GST
+Ind AS	Ind AS
+Internal controls	आंतरिक नियंत्रण
+Client advice	ग्राहकों को सलाह
+Income tax returns	आयकर रिटर्न
+Client papers	ग्राहकों के कागज़ात
+Life and health plans	जीवन और स्वास्थ्य बीमा
+Needs analysis	ज़रूरत का विश्लेषण
+Client meetings	ग्राहकों से मुलाकात
+Claims help	क्लेम में मदद
+Payroll software	पेरोल सॉफ़्टवेयर
+PF and ESI	PF और ESI
+Attendance records	उपस्थिति रिकॉर्ड
+Internal audit	आंतरिक ऑडिट
+Sampling	नमूना जाँच
+Report writing	रिपोर्ट लिखना
+Risk	जोखिम
+Standards	मानक
+Group loans	समूह ऋण
+Field visits	फ़ील्ड का दौरा
+Collection	वसूली
+Two-wheeler licence	दोपहिया लाइसेंस
+JavaScript	JavaScript
+Python	Python
+Java	Java
+SQL	SQL
+Git	Git
+REST APIs	REST APIs
+Testing	टेस्टिंग
+Linux	Linux
+HTML	HTML
+CSS	CSS
+React	React
+WordPress	WordPress
+Responsive design	रेस्पॉन्सिव डिज़ाइन
+Kotlin	Kotlin
+Swift	Swift
+React Native	React Native
+APIs	APIs
+App release	ऐप रिलीज़
+Tableau	Tableau
+Statistics	सांख्यिकी
+Data cleaning	डेटा की सफ़ाई
+Machine learning	मशीन लर्निंग
+Pandas	Pandas
+Experiments	प्रयोग
+Routing	राउटिंग
+Switching	स्विचिंग
+Firewalls	फ़ायरवॉल
+LAN and WAN	LAN और WAN
+Troubleshooting	खराबी ढूँढ़ना और ठीक करना
+CCNA topics	CCNA विषय
+Monitoring	निगरानी
+Windows	Windows
+Hardware	हार्डवेयर
+Printers	प्रिंटर
+Networks	नेटवर्क
+Ticket software	टिकट सॉफ़्टवेयर
+Remote help	दूर से मदद
+Active Directory	Active Directory
+Log analysis	लॉग विश्लेषण
+SIEM	SIEM
+Vulnerability checks	कमज़ोरियों की जाँच
+Incident response	घटना पर तुरंत कार्रवाई
+Awareness training	जागरूकता प्रशिक्षण
+Figma	Figma
+User research	उपयोगकर्ता शोध
+Wireframes	वायरफ़्रेम
+Prototypes	प्रोटोटाइप
+Usability tests	उपयोगिता परीक्षण
+Design systems	डिज़ाइन सिस्टम
+Manual testing	मैनुअल टेस्टिंग
+Selenium	Selenium
+Test cases	टेस्ट केस
+Bug reports	बग रिपोर्ट
+Agile	एजाइल
+AWS	AWS
+Docker	Docker
+Kubernetes	Kubernetes
+CI and CD	CI और CD
+Terraform	Terraform
+Oracle	Oracle
+MySQL	MySQL
+SQL tuning	SQL ट्यूनिंग
+Backup and recovery	बैकअप और रिकवरी
+Security	सुरक्षा
+Scripts	स्क्रिप्ट
+Roadmaps	रोडमैप
+User interviews	उपयोगकर्ताओं से बातचीत
+Data	डेटा
+Prioritising	प्राथमिकता तय करना
+Writing	लेखन
+Launch planning	लॉन्च की योजना
+Scratch	Scratch
+Python basics	Python की बुनियादी जानकारी
+Lesson planning	पाठ योजना
+Lab care	लैब की देखरेख
+Online safety	ऑनलाइन सुरक्षा
+AutoCAD	AutoCAD
+Site supervision	साइट की देखरेख
+Quantity estimation	मात्रा का अनुमान
+Concrete	कंक्रीट
+Safety	सुरक्षा नियम
+Project planning	प्रोजेक्ट की योजना
+Labour management	मज़दूरों का प्रबंधन
+Drawings	ड्रॉइंग
+Material control	सामग्री नियंत्रण
+Daily reports	दैनिक रिपोर्ट
+Measurement	नाप-जोख
+SolidWorks	SolidWorks
+Maintenance	रखरखाव
+Lean	लीन
+Quality tools	गुणवत्ता के साधन
+Machines	मशीनें
+Costing	लागत निकालना
+Power systems	पावर सिस्टम
+AutoCAD Electrical	AutoCAD Electrical
+PLC	PLC
+Panels	पैनल
+PCB design	PCB डिज़ाइन
+Embedded C	Embedded C
+Microcontrollers	माइक्रोकंट्रोलर
+Soldering	सोल्डरिंग
+Datasheets	डेटाशीट
+Process control	प्रक्रिया नियंत्रण
+Plant safety	प्लांट की सुरक्षा
+Heat and mass balance	हीट और मास बैलेंस
+Quality	गुणवत्ता
+ISO 9001	ISO 9001
+Inspection	निरीक्षण
+Root cause analysis	मूल कारण का विश्लेषण
+SPC	SPC
+Audits	ऑडिट
+Gauges	गेज
+Line balancing	लाइन बैलेंसिंग
+Planning	योजना बनाना
+Time study	समय अध्ययन
+5S	5S
+Vehicle systems	वाहन के सिस्टम
+Diagnostics	डायग्नोस्टिक्स
+CATIA	CATIA
+Service	सर्विसिंग
+EV basics	ईवी की बुनियादी जानकारी
+Revit	Revit
+SketchUp	SketchUp
+Building rules	भवन नियम
+Site visits	साइट का दौरा
+Models	मॉडल बनाना
+Civil drawings	सिविल ड्रॉइंग
+Mechanical drawings	मैकेनिकल ड्रॉइंग
+Scaling	स्केलिंग
+Printing	प्रिंटिंग
+Site measuring	साइट की नाप
+Panel fitting	पैनल लगाना
+Inverters	इन्वर्टर
+Wiring	वायरिंग
+Earthing	अर्थिंग
+Roof safety	छत पर सुरक्षा
+Patient care	मरीज़ों की देखभाल
+Injections and IV	इंजेक्शन और आईवी
+Vital signs	वाइटल जाँच
+Ward records	वार्ड रिकॉर्ड
+Infection control	संक्रमण नियंत्रण
+Emergency care	आपातकालीन देखभाल
+Ventilator care	वेंटिलेटर देखभाल
+Emergency drugs	आपातकालीन दवाएँ
+Charting	चार्ट भरना
+Team work	टीम में काम
+Diagnosis	रोग की पहचान
+Patient communication	मरीज़ों से बातचीत
+Case notes	केस नोट्स
+Minor procedures	छोटी चिकित्सा प्रक्रियाएँ
+Public health	जन स्वास्थ्य
+Fillings	दाँत भरना
+Root canal	रूट कैनाल
+Extractions	दाँत निकालना
+Crowns	क्राउन
+X-ray	एक्स-रे
+Patient advice	मरीज़ों को सलाह
+Dispensing	दवा देना
+Drug interactions	दवाओं का आपसी असर
+Schedule drugs register	शेड्यूल दवाओं का रजिस्टर
+Blood collection	खून का नमूना लेना
+Biochemistry	बायोकेमिस्ट्री
+Haematology	हीमैटोलॉजी
+Microscopy	माइक्रोस्कोपी
+Quality control	गुणवत्ता नियंत्रण
+Lab software	लैब सॉफ़्टवेयर
+Exercise therapy	व्यायाम चिकित्सा
+Manual therapy	मैनुअल थेरेपी
+Rehabilitation	पुनर्वास
+Assessment	आकलन
+Sports injuries	खेल की चोटें
+Home plans	घर के लिए व्यायाम योजना
+CT basics	सीटी की बुनियादी जानकारी
+Radiation safety	रेडिएशन सुरक्षा
+Positioning	सही स्थिति में लिटाना
+Image quality	तस्वीर की गुणवत्ता
+Records	रिकॉर्ड
+Home visits	घर-घर जाना
+Mother and child care	माँ और बच्चे की देखभाल
+Vaccination drives	टीकाकरण अभियान
+First aid	प्राथमिक उपचार
+Hospital operations	अस्पताल का संचालन
+Quality standards	गुणवत्ता मानक
+Vendors	विक्रेता
+Patient feedback	मरीज़ों की राय
+Diet plans	आहार योजना
+Diabetes care	मधुमेह देखभाल
+Weight care	वज़न की देखभाल
+Local foods	स्थानीय खाना
+Counselling	परामर्श
+Meal planning	भोजन की योजना
+Surgery	सर्जरी
+Vaccination	टीकाकरण
+Farm visits	फ़ार्म का दौरा
+Animal handling	पशुओं को संभालना
+Medicine names	दवाओं के नाम
+Expiry checks	एक्सपायरी जाँच
+Personal care	व्यक्तिगत देखभाल
+Mobility help	चलने-फिरने में मदद
+Meals	भोजन
+Medicine reminders	दवा की याद दिलाना
+Patience	धैर्य
+Classroom management	कक्षा संभालना
+Reading and maths	पढ़ना और गणित
+Activities	गतिविधियाँ
+Parent meetings	अभिभावकों से बैठक
+Child safety	बच्चों की सुरक्षा
+Subject knowledge	विषय का ज्ञान
+Exam preparation	परीक्षा की तैयारी
+Lab work	प्रयोगशाला का काम
+Smart board	स्मार्ट बोर्ड
+Mentoring	मार्गदर्शन
+Play learning	खेल-खेल में सिखाना
+Songs and stories	गीत और कहानियाँ
+Child care	बच्चों की देखभाल
+Art and craft	कला और शिल्प
+Lecturing	व्याख्यान देना
+Research	शोध
+Curriculum	पाठ्यक्रम
+Student guidance	विद्यार्थियों का मार्गदर्शन
+Seminars	सेमिनार
+Academic writing	अकादमिक लेखन
+Maths	गणित
+Science	विज्ञान
+Exam practice	परीक्षा का अभ्यास
+Progress notes	प्रगति के नोट्स
+Individual plans	हर बच्चे की अलग योजना
+Behaviour support	व्यवहार में सहायता
+Speech support	बोलने में सहायता
+Parent guidance	अभिभावकों का मार्गदर्शन
+Fitness training	फ़िटनेस प्रशिक्षण
+Match planning	मैच की योजना
+Injury prevention	चोट से बचाव
+Team spirit	टीम भावना
+Voice	गायन
+Music theory	संगीत सिद्धांत
+Choir	समूह गायन
+Stage shows	मंच कार्यक्रम
+Asanas	आसन
+Breathing	प्राणायाम
+Meditation	ध्यान
+Class planning	कक्षा की योजना
+Online classes	ऑनलाइन कक्षाएँ
+School leadership	स्कूल नेतृत्व
+Staff training	कर्मचारियों का प्रशिक्षण
+Admissions	प्रवेश
+Budget	बजट
+Parent relations	अभिभावकों से संबंध
+Cataloguing	सूचीकरण
+Library software	लाइब्रेरी सॉफ़्टवेयर
+Reading programmes	पठन कार्यक्रम
+Archives	अभिलेख
+Digital library	डिजिटल लाइब्रेरी
+Indian food	भारतीय खाना
+Chinese food	चाइनीज़ खाना
+Tandoor	तंदूर
+Food safety	खाद्य सुरक्षा
+Stock	स्टॉक
+Menu planning	मेन्यू बनाना
+Food cost	खाने की लागत
+Plating	प्लेटिंग
+Banquets	बैंक्वेट
+Table service	टेबल सर्विस
+Order taking	ऑर्डर लेना
+Menu knowledge	मेन्यू की जानकारी
+Espresso	एस्प्रेसो
+Milk steaming	दूध स्टीम करना
+Latte art	लाटे आर्ट
+Cleaning	सफ़ाई
+Check-in and check-out	चेक-इन और चेक-आउट
+Hotel software	होटल सॉफ़्टवेयर
+Bookings	बुकिंग
+Guest care	अतिथि सत्कार
+Room checks	कमरों की जाँच
+Linen	चादर और तौलिए
+Cleaning products	सफ़ाई का सामान
+Ticket booking	टिकट बुकिंग
+Tour planning	टूर की योजना
+Visa help	वीज़ा में मदद
+Amadeus	Amadeus
+Customer care	ग्राहकों की देखभाल
+Local history	स्थानीय इतिहास
+Group handling	समूह संभालना
+Safety drills	सुरक्षा अभ्यास
+Guest service	अतिथि सेवा
+Check-in	चेक-इन
+Boarding	बोर्डिंग
+Baggage	सामान प्रबंधन
+Announcements	घोषणाएँ
+Calm under pressure	दबाव में शांत रहना
+Event planning	कार्यक्रम की योजना
+Decor	सजावट
+Guest lists	अतिथि सूची
+Stage timing	मंच का समय
+Cutting	काटना
+Washing	धुलाई
+Stock carrying	सामान उठाना
+Bread	ब्रेड
+Cakes	केक
+Icing	आइसिंग
+Oven control	ओवन नियंत्रण
+Recipes	रेसिपी
+House wiring	घर की वायरिंग
+Fault finding	खराबी ढूँढ़ना
+Motors	मोटर
+Pipe fitting	पाइप फ़िटिंग
+Bathrooms	बाथरूम
+Leak repair	रिसाव की मरम्मत
+Motors and tanks	मोटर और टंकी
+Tools	औज़ार
+Furniture	फ़र्नीचर
+Doors and windows	दरवाज़े और खिड़कियाँ
+Modular kitchens	मॉड्यूलर किचन
+Measuring	नापना
+Polishing	पॉलिश करना
+Power tools	बिजली के औज़ार
+Arc welding	आर्क वेल्डिंग
+MIG and TIG	MIG और TIG
+Gas cutting	गैस कटिंग
+Grinding	ग्राइंडिंग
+Engine repair	इंजन की मरम्मत
+Brakes	ब्रेक
+Electricals	वाहन की बिजली
+Test drive	टेस्ट ड्राइव
+Split and window AC	स्प्लिट और विंडो एसी
+Gas filling	गैस भरना
+Copper work	तांबे का काम
+Refrigerators	फ़्रिज
+Interior and exterior	अंदर और बाहर की पेंटिंग
+Putty	पुट्टी
+Texture	टेक्सचर
+Spray	स्प्रे
+Colour matching	रंग मिलाना
+Screens	स्क्रीन
+Batteries	बैटरी
+Software	सॉफ़्टवेयर
+Water damage	पानी से हुई खराबी
+Stitching	सिलाई
+Alterations	कपड़े ठीक करना
+Embroidery	कढ़ाई
+Designs	डिज़ाइन
+Facials	फ़ेशियल
+Waxing	वैक्सिंग
+Threading	थ्रेडिंग
+Bridal make-up	दुल्हन का मेकअप
+Hair styling	हेयर स्टाइलिंग
+Hygiene	स्वच्छता
+Colouring	बाल रंगना
+Straightening	बाल सीधे करना
+Beard	दाढ़ी
+Product advice	उत्पाद की सलाह
+[Kind of licence] licence	[लाइसेंस का प्रकार] लाइसेंस
+City and highway	शहर और हाईवे
+Vehicle care	वाहन की देखभाल
+Punctual	समय का पालन
+Heavy vehicle licence	भारी वाहन लाइसेंस
+Long routes	लंबे रूट
+Loading	लोडिंग
+Papers	कागज़ात
+Small repairs	छोटी मरम्मत
+Safe driving	सुरक्षित ड्राइविंग
+Maps	नक्शे
+Cash and UPI	नकद और UPI
+Phone apps	फ़ोन के ऐप
+Commercial licence	कमर्शियल लाइसेंस
+City routes	शहर के रास्ते
+UPI	UPI
+English basics	साधारण अंग्रेज़ी
+Passenger safety	यात्रियों की सुरक्षा
+Fixed routes	तय रूट
+Vehicle checks	वाहन की जाँच
+Vendor follow-up	विक्रेता फ़ॉलो-अप
+E-way bills	ई-वे बिल
+Tracking	ट्रैकिंग
+Photoshop	Photoshop
+Illustrator	Illustrator
+InDesign	InDesign
+Logos	लोगो
+Social posts	सोशल मीडिया पोस्ट
+Print	प्रिंट
+Typography	टाइपोग्राफ़ी
+Portraits	पोर्ट्रेट
+Weddings	शादियाँ
+Product photos	उत्पाद की फ़ोटो
+Lighting	लाइटिंग
+Lightroom	Lightroom
+Drone	ड्रोन
+Premiere Pro	Premiere Pro
+After Effects	After Effects
+Colour	रंग सुधार
+Sound	ध्वनि
+Reels	रील
+Storytelling	कहानी कहना
+Articles	लेख
+Website text	वेबसाइट का कंटेंट
+SEO	SEO
+Editing	संपादन
+Reporting	रिपोर्टिंग
+Interviews	साक्षात्कार
+Fact checking	तथ्यों की जाँच
+Video	वीडियो
+Local contacts	स्थानीय संपर्क
+Instagram	Instagram
+YouTube	YouTube
+Facebook	Facebook
+Canva	Canva
+Analytics	एनालिटिक्स
+Ads	विज्ञापन
+Community care	कम्युनिटी संभालना
+Google Ads	Google Ads
+Meta ads	Meta विज्ञापन
+Email	ईमेल
+Landing pages	लैंडिंग पेज
+3D views	3D दृश्य
+Materials	सामग्री
+Sketching	स्केचिंग
+Pattern making	पैटर्न बनाना
+Draping	ड्रेपिंग
+Fabric	कपड़े की जानकारी
+Blender	Blender
+Maya	Maya
+Storyboards	स्टोरीबोर्ड
+Rigging	रिगिंग
+Character animation	पात्रों का एनिमेशन
+Reading music	संगीत लिपि पढ़ना
+Recording	रिकॉर्डिंग
+Live shows	लाइव शो
+Arranging	संगीत संयोजन
+Stage acting	मंच अभिनय
+Camera acting	कैमरे के सामने अभिनय
+Dance	नृत्य
+Improvisation	तुरंत अभिनय
+Script writing	स्क्रिप्ट लिखना
+Thumbnails	थंबनेल
+Brand deals	ब्रांड के साथ करार
+Drafting	मसौदा लिखना
+Court work	अदालत का काम
+Legal research	कानूनी शोध
+Contracts	अनुबंध
+Case diary	केस डायरी
+Physical fitness	शारीरिक फ़िटनेस
+Discipline	अनुशासन
+Driving	ड्राइविंग
+Gate control	गेट की ज़िम्मेदारी
+Patrol	गश्त
+CCTV	CCTV
+Visitor register	आगंतुक रजिस्टर
+Fire safety	अग्नि सुरक्षा
+Emergency calls	आपातकालीन कॉल
+Leadership	नेतृत्व
+Logistics	लॉजिस्टिक्स
+Field work	फ़ील्ड का काम
+Community meetings	सामुदायिक बैठकें
+Government schemes	सरकारी योजनाएँ
+General knowledge	सामान्य ज्ञान
+Computer basics	कंप्यूटर की बुनियादी जानकारी
+Surveys	सर्वे
+Forms	फ़ॉर्म भरना
+Machine operation	मशीन चलाना
+Packing	पैकिंग
+CNC	CNC
+Lathe	लेथ
+Setting	सेटिंग
+Measuring tools	नापने के औज़ार
+Assembly	असेंबली
+Drilling	ड्रिलिंग
+Alignment	अलाइनमेंट
+Pumps	पंप
+Picking	पिकिंग
+Scanner	स्कैनर
+Stock counting	स्टॉक गिनती
+Stock register	स्टॉक रजिस्टर
+Purchase orders	खरीद आदेश
+FIFO	FIFO
+Bin cards	बिन कार्ड
+Supplier search	सप्लायर ढूँढ़ना
+Inventory	इन्वेंटरी
+SAP	SAP
+Single needle	सिंगल नीडल
+Overlock	ओवरलॉक
+Finishing	फ़िनिशिंग
+Targets	लक्ष्य
+Risk checks	जोखिम की जाँच
+Safety training	सुरक्षा प्रशिक्षण
+Fire drills	फ़ायर ड्रिल
+Accident reports	दुर्घटना रिपोर्ट
+PPE	PPE
+Laws	कानून
+Laundry	कपड़े धोना
+Ironing	इस्त्री करना
+Cooking	खाना बनाना
+Shopping	खरीदारी
+Feeding	खाना खिलाना
+Play	खेल-कूद
+Homework help	होमवर्क में मदद
+Planting	पौधे लगाना
+Pruning	छँटाई
+Watering	पानी देना
+Lawns	लॉन
+Pots	गमले
+Compost	खाद बनाना
+Crop planning	फ़सल की योजना
+Irrigation	सिंचाई
+Labour	मज़दूर
+Machinery	कृषि मशीनें
+Soil health	मिट्टी की सेहत
+Sales	बिक्री
+Farmer training	किसानों का प्रशिक्षण
+Soil tests	मिट्टी की जाँच
+Pest control	कीट नियंत्रण
+Schemes	योजनाएँ
+Strength training	ताकत बढ़ाने का प्रशिक्षण
+Weight loss plans	वज़न घटाने की योजना
+Assessments	फ़िटनेस आकलन
+Nutrition basics	पोषण की बुनियादी जानकारी
+Motivation	प्रेरित करना
+Fire fighting	आग बुझाना
+Rescue	बचाव कार्य
+Pumps and hoses	पंप और होज़
+Drills	अभ्यास ड्रिल
+[Aircraft] rating	[विमान] रेटिंग
+Navigation	नेविगेशन
+Weather	मौसम
+Crew work	चालक दल के साथ काम
+Checklists	जाँच सूची
+Watch keeping	वॉच ड्यूटी
+Navigation basics	नेविगेशन की बुनियादी जानकारी
+Ropes and deck work	रस्सी और डेक का काम
+Data analysis	डेटा विश्लेषण
+Grants	अनुदान
+Laboratory methods	प्रयोगशाला की विधियाँ
+MS Project	MS Project
+Stakeholders	संबंधित पक्षों से तालमेल
+Strategy	रणनीति
+Profit and loss	लाभ और हानि
+Team building	टीम बनाना
+Operations	संचालन
+Brand	ब्रांड
+Campaigns	अभियान
+Digital	डिजिटल
+Agencies	एजेंसियाँ
+Cash flow	नकदी प्रवाह
+Audit	लेखा परीक्षा
+Tax	कर
+Controls	नियंत्रण
+Hiring	नियुक्ति
+Licences	लाइसेंस
+Production	उत्पादन
+Union relations	यूनियन से संबंध
+Governance	कॉर्पोरेट गवर्नेंस
+Investors	निवेशक
+Mergers	विलय
+Public speaking	सभा में बोलना
+Buying	खरीद
+Accounts	लेखा
+GST basics	GST की बुनियादी जानकारी
+Coaching	कोचिंग
+Feedback	राय देना और लेना
+Quick learner	जल्दी सीखना
+Accounts basics	लेखा की बुनियादी जानकारी
+Laboratory work	लैब का काम
+Data notes	डेटा नोट्स
+Speaking	बोलना
+[Trade] work	[ट्रेड] का काम
+Hand tools	हाथ के औज़ार
+Reading drawings	ड्रॉइंग पढ़ना
+Workshop practice	वर्कशॉप का अभ्यास
+Physical work	शारीरिक मेहनत
+Communication	बातचीत का कौशल
+On time	समय पर पहुँचना
+Languages	भाषाएँ
+Reading	पढ़ना
+Drawing	चित्रकारी
+Time planning	समय की योजना
+English ([Test score])	अंग्रेज़ी ([परीक्षा का स्कोर])
+Analysis	विश्लेषण
+Finance basics	वित्त की बुनियादी जानकारी
+Basic tools	बुनियादी औज़ार
+Listening	सुनना
+Design	डिज़ाइनिंग
+Organising	व्यवस्थित काम
+Safety standards	सुरक्षा मानक
+Reliable	भरोसेमंद
+Training others	दूसरों को सिखाना
+Client care	ग्राहकों का ध्यान
+Pricing	कीमत तय करना
+Deadlines	समय सीमा का पालन
+Invoicing	इनवॉइस बनाना
+Fast learner	तेज़ी से सीखना
+Flexible	बदलाव के लिए तैयार
+Company systems	कंपनी के सिस्टम
+Trust	भरोसा
+Advice	सलाह
+Judgement	सही निर्णय
+Shift work	शिफ़्ट में काम
+Own tools	अपने औज़ार
+Main skill	मुख्य कौशल
+Second skill	दूसरा कौशल
+Growth	विकास
+Finance	वित्त
+Research methods	शोध की विधियाँ
+Driving licence [Class]	ड्राइविंग लाइसेंस [कक्षा]
+Ideas	नए विचार
+New engineer from [College] who likes to build things and see them work. Looking for a first job in [Field].	[कॉलेज] से नई-नई इंजीनियरिंग की पढ़ाई पूरी। चीज़ें बनाने और उन्हें चलते देखने का शौक। [क्षेत्र] में पहली नौकरी की तलाश।
+Commerce graduate with good Tally and Excel, careful with numbers and ready to learn.	कॉमर्स स्नातक। टैली और एक्सेल का अच्छा ज्ञान, आँकड़ों में सावधानी और सीखने की इच्छा।
+Science graduate used to careful work, clear notes and patient testing.	साइंस स्नातक। सावधानी से काम, साफ़ नोट्स और धैर्य से जाँच की आदत।
+Arts graduate who writes well, listens well and works well with people.	आर्ट्स स्नातक। अच्छा लेखन, ध्यान से सुनना और लोगों के साथ मिलकर काम।
+Trained in [Trade] with workshop practice, safe habits and willing hands.	[ट्रेड] में प्रशिक्षण, वर्कशॉप का अभ्यास, सुरक्षित काम की आदत और मेहनत की इच्छा।
+Diploma holder with practical training at [Place of training], ready for shift work.	डिप्लोमा पूरा, [प्रशिक्षण की जगह] में व्यावहारिक प्रशिक्षण। शिफ़्ट में काम के लिए तैयार।
+Honest, on time and quick to learn. Ready to start at once.	ईमानदार, समय का पाबंद और जल्दी सीखने की आदत। तुरंत काम शुरू करने के लिए तैयार।
+Class 12 pass with basic computer skills and a friendly manner.	कक्षा 12 पास, कंप्यूटर की बुनियादी जानकारी और मिलनसार स्वभाव।
+Student in [Year of study] looking for an internship in [Field], from [Start] to [End].	पढ़ाई जारी: [पढ़ाई का साल]। [क्षेत्र] में इंटर्नशिप की तलाश, [शुरू] से [अंत] तक।
+Final year student with [Number] projects, good marks and a clear aim.	अंतिम वर्ष की पढ़ाई जारी। [संख्या] प्रोजेक्ट, अच्छे अंक और साफ़ लक्ष्य।
+Student looking for part-time work in the evening and at weekends.	शाम को और छुट्टी के दिनों में पार्ट-टाइम काम की तलाश।
+School student with interest in [Subject] and [Activity].	स्कूल की पढ़ाई जारी। [विषय] और [गतिविधि] में रुचि।
+Hard-working student who has done well with little, and wants to study [Course].	कम साधनों में भी मेहनत से अच्छे नतीजे। अब आगे यह पढ़ने की इच्छा है: [कोर्स]।
+Graduate in [Subject] who wants to study [Topic] in depth.	[विषय] में स्नातक। [विषय का नाम] को गहराई से पढ़ने की इच्छा।
+[Years] years of work in [Field], leading small teams and growing fast.	[क्षेत्र] में [कितने] साल का काम, छोटी टीमों का नेतृत्व और तेज़ तरक्की।
+Ready to learn [Trade] from skilled people, on time every day.	कुशल लोगों से [ट्रेड] सीखने के लिए तैयार। हर दिन समय पर।
+The best proof of what I can do is what I have already made.	मेरे काम का सबसे अच्छा सबूत वही है जो मैंने अब तक बनाया है।
+[Years] years in [Old field] taught me to [Strength]. I now bring that to [New field].	[पुराना क्षेत्र] में [कितने] साल के काम से मिली खूबी: [खूबी]। अब यही खूबी [नया क्षेत्र] में लगानी है।
+Back at work after [Length of break], with fresh training in [Course] and the same care as before.	[कितना समय] के अंतराल के बाद काम पर वापसी। हाल का प्रशिक्षण: [कोर्स]। काम में पहले जैसी ही लगन।
+[Years] years of experience before a family break. Ready for full-time or part-time work.	परिवार के लिए लिए गए अंतराल से पहले [कितने] साल का अनुभव। फ़ुल-टाइम या पार्ट-टाइम काम के लिए तैयार।
+Worked [Years] years in [Country] to high standards. Now settled in [City].	[देश] में [कितने] साल ऊँचे मानकों पर काम। अब [शहर] में स्थायी निवास।
+Steady worker whose last company closed in [Month and year]. Free to join at once.	भरोसेमंद काम का रिकॉर्ड। पिछली कंपनी बंद होने का समय: [महीना और साल]। तुरंत जुड़ने के लिए तैयार।
+[Years] years in this company, from [First job] to [Present job]. I know the work, the people and what comes next.	इस कंपनी में [कितने] साल, [पहला पद] से [अभी का पद] तक का सफ़र। काम, लोगों और आगे की ज़रूरतों की पूरी समझ।
+Independent [Work] with [Number] clients in [Field].	स्वतंत्र रूप से [कौन सा काम]। [क्षेत्र] में [संख्या] ग्राहकों के साथ काम।
+Worked in [Number] places in [Years] years and learned from each.	[कितने] साल में [संख्या] जगहों पर काम और हर जगह कुछ नया सीखा।
+[Years] years with [Company], in [Number] different positions.	[कंपनी] में [कितने] साल, [संख्या] अलग-अलग पदों पर।
+A lifetime of work in [Field] and plenty of energy. Looking for advisory or part-time work.	[क्षेत्र] में पूरे जीवन का अनुभव और अब भी भरपूर ऊर्जा। सलाहकार या पार्ट-टाइम काम की तलाश।
+Ran my own business for [Years] years: sales, staff, money and customers.	[कितने] साल अपना कारोबार चलाया: बिक्री, कर्मचारी, पैसा और ग्राहक, सब की ज़िम्मेदारी।
+Ready for contract, shift or night work.	ठेके, शिफ़्ट या रात के काम के लिए तैयार।
+Skilled [Job]. I work well with [Tool or support that helps].	[काम का नाम] का कुशल अनुभव। इस सहायता के साथ काम आसान: [जिस टूल या सहायता से काम आसान होता है]।
+[Years] years in [Field]. Best at [Strength].	[क्षेत्र] में [कितने] साल। सबसे बड़ी खूबी: [खूबी]।
+[Years] years in [Field], with work in [Places].	[क्षेत्र] में [कितने] साल का काम। काम की जगहें: [जगहें]।
+The most common kind: work, newest first.	सबसे आम तरीका: काम, नया सबसे पहले।
+For when what you can do says more than where you did it.	जब यह ज़्यादा मायने रखे कि आप क्या कर सकते हैं, न कि कहाँ किया।
+Both, half and half.	दोनों, आधा-आधा।
+[Years] years of leading [Kind of business] through growth and change.	[कितने] साल तक [कारोबार का प्रकार] का नेतृत्व, विकास और बदलाव के दौर में।
+Research in [Field], teaching in [Subjects].	[क्षेत्र] में शोध। पढ़ाने के विषय: [विषयों के नाम]।
+I study [Question].	मेरे शोध का सवाल: [शोध का सवाल]
+[Years] years with classes [Classes].	पढ़ाने का [कितने] साल का अनुभव। कक्षाएँ: [कक्षाएँ]।
+[Years] years in [Department].	[विभाग] में [कितने] साल का अनुभव।
+Full record of education and work, as the notice asks.	सूचना के अनुसार शिक्षा और काम का पूरा विवरण।
+[Years] years of experience, [Number] of them in [Country]. Passport ready.	[कितने] साल का अनुभव, जिसमें [देश] में [संख्या] साल। पासपोर्ट तैयार।
+Experienced [Job], ready to move to [Country].	अनुभवी [काम का नाम]। [देश] जाकर काम करने के लिए तैयार।
+[Years] years in [Field]. No photo, no age: only the work.	[क्षेत्र] में [कितने] साल। न फ़ोटो, न उम्र: केवल काम।
+A short profile, then work, then education.	पहले छोटा परिचय, फिर काम, फिर शिक्षा।
+One column, plain headings, nothing that a computer could misread.	एक कॉलम, सीधे शीर्षक, और ऐसा कुछ नहीं जो कंप्यूटर गलत पढ़े।
+See the work first: [Link].	पहले काम देखें: [लिंक]
+Speaks on [Topic] and serves on [Boards].	[विषय का नाम] पर वक्ता। सदस्यता: [बोर्डों के नाम]।
+[Years] years of giving time to [Cause].	[सेवा का उद्देश्य] के लिए [कितने] साल से समय का दान।
+Organised office assistant with [Years] years of keeping papers, post and visitors in order.	[कितने] साल से कागज़ात, डाक और आगंतुकों का व्यवस्थित काम।
+Friendly receptionist who keeps the front desk calm on a busy day.	व्यस्त दिन में भी फ़्रंट डेस्क को शांत और मिलनसार रखने की कला।
+Careful data entry operator who types fast and checks twice.	तेज़ टाइपिंग और दो बार जाँच के साथ सावधान डेटा एंट्री।
+Discreet personal assistant who plans ahead and follows up.	पहले से योजना, समय पर फ़ॉलो-अप और पूरी गोपनीयता।
+Office manager who runs a [Size]-person office smoothly and within budget.	[कितने लोग] लोगों के दफ़्तर का सुचारु संचालन, बजट के अंदर।
+People-focused HR executive with experience from hiring to exit.	भर्ती से विदाई तक का एचआर अनुभव, लोगों को सबसे पहले रखकर।
+Recruiter who finds the right person and keeps everyone informed.	सही व्यक्ति की खोज और सभी को समय पर जानकारी।
+Patient support executive who solves the problem on the first call when possible.	कोशिश यही कि समस्या पहली ही कॉल पर हल हो जाए।
+Operations executive who keeps daily work on time and easy to follow.	रोज़ का काम समय पर और समझने में आसान रखने का अनुभव।
+Experienced secretary with fast typing and a calm manner.	तेज़ टाइपिंग और शांत स्वभाव के साथ सचिवीय काम का अनुभव।
+Sales executive who listens first and closes honestly.	पहले ग्राहक की बात सुनना, फिर ईमानदारी से सौदा करना।
+Friendly shop assistant who knows the stock and helps without pushing.	सामान की पूरी जानकारी और बिना दबाव के मदद।
+Accurate cashier with a clean record of balanced tills.	हर बार बराबर मिलान वाला साफ़ कैश रिकॉर्ड।
+Store manager who grows sales by looking after both staff and customers.	कर्मचारियों और ग्राहकों, दोनों का ध्यान रखकर बिक्री बढ़ाने का अनुभव।
+Medical representative with good product knowledge and strong doctor contacts.	उत्पादों की अच्छी जानकारी और डॉक्टरों से मज़बूत संपर्क।
+Clear and polite telecaller who does not give up after the first no.	साफ़ और विनम्र बातचीत। पहली "ना" पर हार नहीं।
+Property agent who knows [Area] street by street.	[इलाका] की हर गली की जानकारी।
+Business development manager who opens doors and builds long partnerships.	नए दरवाज़े खोलने और लंबी साझेदारी बनाने का अनुभव।
+Style-minded adviser who helps people find what suits them.	हर व्यक्ति पर क्या जँचेगा, इसकी अच्छी समझ।
+Confident field seller, at ease with strangers and long days.	अनजान लोगों से आत्मविश्वास से बात और लंबे दिन की आदत।
+Accountant who keeps clean books and closes the month on time.	साफ़ बही-खाते और हर महीने का हिसाब समय पर बंद।
+Neat accounts assistant with good Excel and Tally.	साफ़-सुथरा काम, एक्सेल और टैली का अच्छा ज्ञान।
+Bank clerk trusted with cash and patient with customers.	नकद में भरोसेमंद और ग्राहकों के साथ धैर्य।
+Relationship manager who grows deposits by giving honest advice.	सच्ची सलाह देकर जमा राशि बढ़ाने का अनुभव।
+Analyst who turns numbers into a clear next step.	आँकड़ों से अगला साफ़ कदम निकालना।
+Chartered accountant with experience in audit, tax and reporting.	ऑडिट, टैक्स और रिपोर्टिंग का अनुभव।
+Tax assistant who gets returns ready early.	रिटर्न समय से पहले तैयार रखने की आदत।
+Insurance adviser who explains the small print before the big promise.	बड़े वादे से पहले छोटी शर्तें समझाना।
+Payroll officer who pays [Number] people right, every month.	हर महीने [संख्या] लोगों का सही वेतन, सही समय पर।
+Auditor with a sharp eye and a polite way of asking.	पैनी नज़र और पूछने का विनम्र तरीका।
+Field officer who knows village families and collects with respect.	गाँव के परिवारों से पहचान और सम्मान के साथ वसूली।
+Developer who writes clear code and tests it before anybody asks.	साफ़ कोड, और किसी के कहने से पहले उसकी जाँच।
+Web developer who builds fast pages that work on every phone.	तेज़ वेब पेज जो हर फ़ोन पर चलें।
+App developer with [Number] apps in the store.	स्टोर में [संख्या] ऐप।
+Data analyst who answers the question behind the question.	सवाल के पीछे के सवाल का जवाब ढूँढ़ना।
+Data scientist who picks the simplest model that works.	जो सबसे सरल मॉडल काम करे, वही चुनना।
+Network engineer who keeps [Number] places connected.	[संख्या] जगहों को जोड़े रखने वाले नेटवर्क की देखरेख।
+Support technician who fixes the computer and calms the person.	कंप्यूटर ठीक करना और परेशान व्यक्ति को भरोसा देना।
+Security analyst who watches, asks and acts early.	निगरानी, सही सवाल और जल्दी कार्रवाई।
+Designer who watches people use things before drawing them.	डिज़ाइन से पहले यह देखना कि लोग चीज़ें कैसे इस्तेमाल करते हैं।
+Tester who finds the bug and the way to repeat it.	गलती भी ढूँढ़ना और उसे दोहराने का तरीका भी।
+DevOps engineer who makes releases boring.	हर रिलीज़ बिना हड़बड़ी के, आराम से।
+Database administrator who has tested every backup.	हर बैकअप की जाँच की हुई।
+Product manager who says no clearly and yes with a date.	"ना" साफ़ शब्दों में और "हाँ" तारीख के साथ।
+Computer teacher who gets every child to the keyboard.	हर बच्चे को कीबोर्ड तक पहुँचाने की कोशिश।
+Civil engineer with site experience in [Kind of project].	[प्रोजेक्ट का प्रकार] में साइट का अनुभव।
+Site supervisor who starts early and checks twice.	काम जल्दी शुरू और हर चीज़ की दो बार जाँच।
+Mechanical engineer at home on the shop floor and in CAD.	शॉप फ़्लोर और CAD, दोनों पर सहज।
+Electrical engineer with experience in [Low or high voltage] systems.	[लो या हाई वोल्टेज] सिस्टम का अनुभव।
+Electronics engineer who can take a board from sketch to shelf.	बोर्ड को स्केच से तैयार उत्पाद तक ले जाने का अनुभव।
+Chemical engineer who puts safety before output and gets both.	पहले सुरक्षा, फिर उत्पादन, और दोनों में अच्छे नतीजे।
+Quality engineer who fixes causes, not only parts.	केवल पुर्ज़े नहीं, गड़बड़ी की जड़ ठीक करना।
+Production engineer who balances people, machines and time.	लोगों, मशीनों और समय का सही तालमेल।
+Automobile engineer with a love of engines and data.	इंजन और डेटा, दोनों से लगाव।
+Architect who designs for the people who will live there.	डिज़ाइन उन लोगों के लिए जो वहाँ रहेंगे।
+Draughtsman whose drawings can be built from.	ऐसी ड्रॉइंग जिनसे सीधे निर्माण हो सके।
+Solar technician who installs safely and explains simply.	सुरक्षित तरीके से लगाना और सरल भाषा में समझाना।
+Registered nurse with [Years] years in [Ward].	पंजीकृत नर्स, [वार्ड] में [कितने] साल।
+ICU nurse who stays steady when it matters.	कठिन समय में भी स्थिर और सजग।
+Doctor who listens before writing.	दवा लिखने से पहले मरीज़ की बात सुनना।
+Gentle dentist, good with children and nervous adults.	कोमल हाथ। बच्चों और घबराए हुए मरीज़ों के साथ धैर्य।
+Pharmacist who checks the dose and the person.	खुराक की भी जाँच और व्यक्ति की भी।
+Lab technician with clean technique and exact records.	साफ़ तकनीक और सटीक रिकॉर्ड।
+Physiotherapist who sets small goals and reaches them.	छोटे लक्ष्य रखना और उन तक पहुँचाना।
+X-ray technician with care for safety and comfort.	मरीज़ की सुरक्षा और आराम, दोनों का ध्यान।
+Health worker known and trusted in [Village or area].	[गाँव या इलाका] में जाना-पहचाना और भरोसे का नाम।
+Administrator who makes the hospital easier for patients and staff.	अस्पताल को मरीज़ों और कर्मचारियों, दोनों के लिए आसान बनाना।
+Dietitian who plans meals people will really eat.	ऐसा भोजन बताना जो लोग सचमुच खाएँ।
+Vet with experience in [Pets or farm animals].	[पालतू या पशुधन] के इलाज का अनुभव।
+Pharmacy assistant who reads the label twice.	हर लेबल दो बार पढ़ने की आदत।
+Kind and patient care assistant for older people.	बुज़ुर्गों की देखभाल, स्नेह और धैर्य के साथ।
+Primary teacher who makes every child feel seen.	हर बच्चे को यह एहसास दिलाना कि उस पर ध्यान है।
+[Subject] teacher with good results and an open door.	[विषय] में अच्छे नतीजे और विद्यार्थियों के लिए हमेशा समय।
+Cheerful nursery teacher who loves small questions.	हँसमुख स्वभाव और बच्चों के छोटे-छोटे सवालों से प्यार।
+Lecturer who links the book to the world outside.	किताब को बाहर की दुनिया से जोड़कर पढ़ाना।
+Home tutor who explains until it is clear.	जब तक बात साफ़ न हो, तब तक समझाना।
+Special educator who finds each child's own way to learn.	हर बच्चे के सीखने का अपना तरीका ढूँढ़ना।
+Coach who trains the person and then the player.	पहले इंसान को तैयार करना, फिर खिलाड़ी को।
+Music teacher for voice and [Instrument].	गायन और [वाद्य] का शिक्षण।
+Yoga instructor for beginners, seniors and office groups.	नए सीखने वालों, बुज़ुर्गों और दफ़्तरों के लिए योग।
+Principal who knows the students by name.	विद्यार्थियों को नाम से जानना।
+Librarian who gets people the right book fast.	सही किताब, सही पाठक तक, जल्दी।
+Cook with a steady hand and a clean kitchen.	सधा हुआ हाथ और साफ़ रसोई।
+Chef with [Years] years in [Cuisine].	[किस तरह का खाना] में [कितने] साल का अनुभव।
+Quick, polite waiter who remembers faces.	फुर्तीली, विनम्र सेवा और चेहरे याद रखने की आदत।
+Barista who makes the second cup as good as the first.	दूसरा कप भी पहले जितना अच्छा।
+Front desk executive who solves it with a smile.	हर समस्या का हल, मुस्कान के साथ।
+Housekeeping supervisor who sees the corner others miss.	वह कोना भी साफ़ जो दूसरों से छूट जाए।
+Travel agent who plans trips as if going along.	हर यात्रा की योजना ऐसी, जैसे खुद जाना हो।
+Tour guide with stories people repeat at home.	ऐसी कहानियाँ जो लोग घर जाकर दोहराएँ।
+Cabin crew member: safety first, warmth always.	सबसे पहले सुरक्षा, हर समय अपनापन।
+Ground staff member who keeps people and bags moving.	यात्रियों और सामान की आवाजाही बिना रुकावट।
+Event manager with a plan and a second plan.	एक योजना, और साथ में दूसरी योजना भी तैयार।
+Hard-working kitchen helper, always on time.	मेहनती और हमेशा समय पर।
+Baker who starts at four and sells out by ten.	सुबह चार बजे काम शुरू, दस बजे तक सब बिक चुका।
+Electrician who works safely and leaves no loose wire.	सुरक्षित काम, एक भी खुला तार नहीं।
+Plumber who stops the leak and cleans up after.	रिसाव बंद करना और बाद में सफ़ाई भी।
+Carpenter with an eye for a straight line.	सीधी रेखा और साफ़ जोड़ की पहचान।
+Welder certified in [Kind of welding].	[वेल्डिंग का प्रकार] में प्रमाणित वेल्डर।
+Mechanic who tells you what is needed and what can wait.	साफ़ बताना कि क्या अभी ज़रूरी है और क्या रुक सकता है।
+AC technician for homes, shops and offices.	घरों, दुकानों और दफ़्तरों के एसी का काम।
+Painter who prepares the wall before opening the tin.	डिब्बा खोलने से पहले दीवार की पूरी तैयारी।
+Phone repairer with steady hands.	सधे हुए हाथों से फ़ोन की मरम्मत।
+Tailor for men's and women's clothes, neat inside as well as outside.	पुरुषों और महिलाओं के कपड़े, अंदर से भी उतने ही साफ़ जितने बाहर से।
+Beautician who keeps clean tools and happy guests.	साफ़ औज़ार और खुश ग्राहक।
+Hair stylist who listens before cutting.	काटने से पहले ग्राहक की बात सुनना।
+Careful driver with [Years] years and no serious accident.	[कितने] साल की सावधान ड्राइविंग, कोई बड़ी दुर्घटना नहीं।
+Long-distance truck driver who delivers loads whole and on time.	लंबी दूरी, पूरा माल, सही समय।
+Delivery partner who knows every short cut in [Area].	[इलाका] के हर छोटे रास्ते की जानकारी।
+Cab driver with a clean car and a polite word.	साफ़ गाड़ी और विनम्र व्यवहार।
+Bus driver trusted with [Number] lives each day.	हर दिन [संख्या] यात्रियों की सुरक्षित यात्रा की ज़िम्मेदारी।
+Logistics coordinator who always knows where the truck is.	हर समय पता कि ट्रक कहाँ है।
+Graphic designer who makes the message the loudest thing on the page.	पन्ने पर सबसे पहले संदेश दिखाई दे, ऐसा डिज़ाइन।
+Photographer for weddings, products and people.	शादियों, उत्पादों और लोगों की फ़ोटोग्राफ़ी।
+Video editor who cuts what does not help the story.	जो कहानी में काम न आए, उसे हटाना।
+Writer who uses the shorter word.	हमेशा छोटा और आसान शब्द चुनना।
+Reporter who checks once more before printing.	छपने से पहले एक बार और जाँच।
+Social media manager who talks with people, not at them.	लोगों से बातचीत, भाषण नहीं।
+Digital marketer who measures before spending more.	ज़्यादा खर्च करने से पहले नतीजे नापना।
+Interior designer for homes and small offices.	घरों और छोटे दफ़्तरों का इंटीरियर।
+Fashion designer who loves cloth and craft.	कपड़े और हस्तकला से प्यार।
+Animator who gives drawings a heartbeat.	चित्रों में जान डालना।
+[Instrument] player for stage and studio.	मंच और स्टूडियो के लिए [वाद्य] वादन।
+Actor for stage, film and voice.	मंच, फ़िल्म और आवाज़ के लिए अभिनय।
+Creator who makes [Topic] easy for [Number] followers.	[संख्या] फ़ॉलोअर के लिए [विषय का नाम] को आसान बनाना।
+Advocate with practice in [Field of law].	[कानून का क्षेत्र] में वकालत का अनुभव।
+Legal assistant who never misses a date.	कोई तारीख कभी न चूकना।
+Fit and disciplined candidate for police service.	पुलिस सेवा के लिए फ़िट और अनुशासित।
+Alert security guard for offices, homes and events.	दफ़्तरों, घरों और कार्यक्रमों की सजग सुरक्षा।
+Ex-serviceman with [Years] years of service, ready for civil work.	[कितने] साल की सेवा के बाद नागरिक काम के लिए तैयार।
+Social worker who stays after the camera leaves.	कैमरा चले जाने के बाद भी लोगों के साथ रहना।
+Graduate preparing for public service, steady and well read.	जन सेवा की तैयारी, स्थिर मन और अच्छा अध्ययन।
+Volunteer who takes schemes to the doorstep.	योजनाओं को दरवाज़े तक पहुँचाना।
+Reliable factory worker, used to shifts and targets.	भरोसेमंद काम, शिफ़्ट और लक्ष्य की आदत।
+Machine operator for [Machine].	[मशीन] चलाने का अनुभव।
+Fitter who can read a drawing and trust a gauge.	ड्रॉइंग पढ़ने और गेज से सही नाप लेने का अनुभव।
+Quick and careful warehouse worker.	गोदाम में तेज़ और सावधान काम।
+Storekeeper whose book matches the shelf.	रजिस्टर और शेल्फ़ का हिसाब हमेशा बराबर।
+Purchase executive who compares three prices and one promise.	तीन कीमतों और एक वादे की तुलना के बाद खरीद।
+Supply chain manager who plans for the bad week.	मुश्किल हफ़्ते के लिए पहले से योजना।
+Fast and neat machine stitcher.	मशीन पर तेज़ और साफ़ सिलाई।
+Safety officer who is seen on the floor, not only on paper.	सुरक्षा केवल कागज़ पर नहीं, काम की जगह पर भी।
+Trusted housekeeper with good references.	भरोसे का काम और अच्छे संदर्भ।
+Loving nanny for children from [Ages].	बच्चों की स्नेह भरी देखभाल। उम्र: [उम्र]।
+Gardener who knows what grows in this heat.	इस गर्मी में क्या उगेगा, इसकी अच्छी जानकारी।
+Farm manager who reads soil, sky and market.	मिट्टी, मौसम और बाज़ार, तीनों की समझ।
+Agriculture officer who works in the field with farmers.	खेत में किसानों के साथ काम।
+Gym trainer who corrects your form before adding weight.	वज़न बढ़ाने से पहले सही तरीका सिखाना।
+Fire fighter, fit and trained for rescue.	फ़िट और बचाव कार्य में प्रशिक्षित।
+Pilot with [Hours] hours on [Aircraft].	[विमान] पर [घंटे] घंटे की उड़ान।
+Cadet ready for sea and long contracts.	समुद्र और लंबे अनुबंध के लिए तैयार।
+Research scientist in [Field].	[क्षेत्र] में वैज्ञानिक शोध।
+Project manager who gives bad news early and good plans always.	बुरी खबर जल्दी बताना और अच्छी योजना हमेशा तैयार रखना।
+General manager with full charge of people, plan and profit.	लोगों, योजना और मुनाफ़े की पूरी ज़िम्मेदारी।
+Marketing manager who joins the idea to the sale.	विचार को बिक्री से जोड़ना।
+Finance manager who is a partner to the business.	कारोबार का सच्चा वित्तीय साथी।
+Restaurant manager who is on the floor at eight on Saturday.	शनिवार की रात आठ बजे भी मेहमानों के बीच।
+Plant manager with [Years] years in [Industry].	[उद्योग] में [कितने] साल का अनुभव।
+Director with a record of growth and good governance.	विकास और अच्छे संचालन का रिकॉर्ड।
+Owner who built [Business] from [Starting point].	[पहले कितना था] से शुरू करके [कारोबार का नाम] को खड़ा किया।
+Team leader promoted from the floor.	काम करते-करते टीम लीडर तक की तरक्की।
+Handled post, bills and files for a team of [Number]	[संख्या] लोगों की टीम की डाक, बिल और फ़ाइलें संभालीं
+Prepared letters and simple reports in Word and Excel	Word और Excel में पत्र और साधारण रिपोर्ट बनाईं
+Ordered office supplies and kept a stock list	दफ़्तर का सामान मँगवाया और स्टॉक की सूची रखी
+Greeted visitors and passed calls to the right person	आगंतुकों का स्वागत किया और कॉल सही व्यक्ति तक पहुँचाए
+Welcomed about [Number] visitors a day	हर दिन करीब [संख्या] आगंतुकों का स्वागत किया
+Booked and moved appointments without clashes	बिना टकराव के अपॉइंटमेंट तय किए और बदले
+Kept the visitor register and issued passes	आगंतुक रजिस्टर रखा और पास जारी किए
+Answered questions by phone, email and chat	फ़ोन, ईमेल और चैट पर सवालों के जवाब दिए
+Entered [Number] records a day with few mistakes	हर दिन [संख्या] रिकॉर्ड दर्ज किए, बहुत कम गलतियों के साथ
+Checked entries against paper forms and fixed gaps	एंट्री का कागज़ी फ़ॉर्म से मिलान किया और कमियाँ ठीक कीं
+Sorted and backed up files every week	हर हफ़्ते फ़ाइलें व्यवस्थित कीं और उनका बैकअप लिया
+Made simple Excel sheets that saved the team time	आसान Excel शीट बनाईं जिनसे टीम का समय बचा
+Managed the daily calendar and calls of [Whose diary]	[किनकी डायरी] का रोज़ का कैलेंडर और कॉल संभाले
+Booked travel, hotels and visas	यात्रा, होटल और वीज़ा का इंतज़ाम किया
+Wrote minutes and followed up on what was agreed	बैठक का कार्यवृत्त लिखा और तय हुए कामों पर नज़र रखी
+Prepared papers before every meeting	हर बैठक से पहले कागज़ात तैयार किए
+Ran daily work for an office of [Size] people	[कितने लोग] लोगों के दफ़्तर का रोज़ का काम चलाया
+Agreed yearly contracts with suppliers and saved [Amount saved]	सप्लायरों से सालाना अनुबंध किए और बचत की: [कितनी बचत]
+Set up a simple system for leave, stock and repairs	छुट्टी, स्टॉक और मरम्मत के लिए आसान सिस्टम बनाया
+Led and trained [Number] support staff	[संख्या] सहायक कर्मचारियों का नेतृत्व और प्रशिक्षण किया
+Filled [Number] positions in [Period]	[कितने समय में] में [संख्या] पदों पर भर्ती पूरी की
+Ran joining day and kept staff records complete	जॉइनिंग का दिन संभाला और कर्मचारी रिकॉर्ड पूरे रखे
+Prepared monthly attendance and payroll inputs	हर महीने की उपस्थिति और पेरोल की जानकारी तैयार की
+Handled staff questions fairly and in private	कर्मचारियों के सवाल निष्पक्ष होकर और निजी रखकर सुलझाए
+Searched and screened [Number] candidates a week	हर हफ़्ते [संख्या] उम्मीदवारों को खोजा और परखा
+Matched people to jobs in [Field of hiring]	[भर्ती का क्षेत्र] में लोगों को सही नौकरी से मिलाया
+Arranged interviews and shared feedback the same day	साक्षात्कार तय किए और राय उसी दिन बताई
+Built a list of trusted candidates for quick hiring	जल्दी भर्ती के लिए भरोसेमंद उम्मीदवारों की सूची बनाई
+Answered [Number] calls and chats a day	हर दिन [संख्या] कॉल और चैट के जवाब दिए
+Solved most questions without passing them on	ज़्यादातर सवाल खुद ही हल किए
+Wrote clear notes for every case	हर केस के साफ़ नोट्स लिखे
+Helped [Number] new colleagues learn the work	[संख्या] नए साथियों को काम सिखाया
+Followed daily orders from start to finish	रोज़ के ऑर्डर पर शुरू से अंत तक नज़र रखी
+Prepared reports for the manager every morning	हर सुबह मैनेजर के लिए रिपोर्ट तैयार की
+Spoke to suppliers and drivers to solve delays	देरी दूर करने के लिए सप्लायरों और ड्राइवरों से बात की
+Found and removed [Number] steps that were not needed	[संख्या] गैर-ज़रूरी चरण ढूँढ़कर हटाए
+Typed and proofread letters, notes and board papers	पत्र, नोट और बोर्ड के कागज़ात टाइप किए और जाँचे
+Kept files so that any paper was found in minutes	फ़ाइलें ऐसे रखीं कि कोई भी कागज़ मिनटों में मिल जाए
+Planned meetings for [Number] senior people	[संख्या] वरिष्ठ लोगों की बैठकों की योजना बनाई
+Handled private information with care	निजी जानकारी सावधानी से संभाली
+Met [Number] customers a week in [Area]	[इलाका] में हर हफ़्ते [संख्या] ग्राहकों से मुलाकात की
+Reached [Percent]% of the yearly target	सालाना लक्ष्य का [प्रतिशत]% पूरा किया
+Brought in [Number] new accounts	[संख्या] नए ग्राहक खाते जोड़े
+Kept customers coming back with regular visits	नियमित मुलाकातों से पुराने ग्राहक बनाए रखे
+Served about [Number] customers a day	हर दिन करीब [संख्या] ग्राहकों की सेवा की
+Kept shelves full, clean and priced	शेल्फ़ भरी, साफ़ और कीमत लगी हुई रखीं
+Handled cash, card and UPI payments	नकद, कार्ड और UPI भुगतान संभाले
+Helped with stock counting every [How often]	स्टॉक गिनती में मदद की: [कितनी बार]
+Billed about [Number] customers a shift	हर शिफ़्ट में करीब [संख्या] ग्राहकों के बिल बनाए
+Closed the till to the rupee at the end of the day	दिन के अंत में कैश का एक-एक रुपया मिलाया
+Spotted wrong prices and told the floor team	गलत कीमतें पकड़ीं और फ़्लोर टीम को बताया
+Stayed polite with long queues	लंबी कतार में भी विनम्र व्यवहार रखा
+Led a team of [Number] in a store of [Size of store]	[संख्या] लोगों की टीम का नेतृत्व किया, स्टोर: [स्टोर का आकार]
+Raised sales by [Percent]% in [Period]	[कितने समय में] में बिक्री [प्रतिशत]% बढ़ाई
+Cut stock loss with weekly checks	हर हफ़्ते की जाँच से स्टॉक का नुकसान घटाया
+Trained [Number] staff who were later promoted	[संख्या] कर्मचारियों को सिखाया जिनकी बाद में पदोन्नति हुई
+Visited [Number] doctors and chemists a day	हर दिन [संख्या] डॉक्टरों और दवा दुकानों से मिलकर जानकारी दी
+Launched [Product] in [Area]	[इलाका] में [उत्पाद] को लॉन्च किया
+Kept samples and visit reports up to date	सैंपल और मुलाकात की रिपोर्ट समय पर पूरी रखी
+Reached [Percent]% of the target	लक्ष्य का [प्रतिशत]% पूरा किया
+Made [Number] calls a day	हर दिन [संख्या] कॉल किए
+Turned about [Percent]% of leads into visits	करीब [प्रतिशत]% लीड को मुलाकात में बदला
+Noted every call so that others could follow	हर कॉल का नोट रखा ताकि दूसरे आगे का काम कर सकें
+Listened to complaints and passed them on	शिकायतें सुनीं और सही जगह पहुँचाईं
+Showed [Number] homes a month to buyers and tenants	हर महीने खरीदारों और किरायेदारों को [संख्या] घर दिखाए
+Closed [Number] sales and rentals in [Period]	[कितने समय में] में [संख्या] बिक्री और किराये के सौदे पूरे किए
+Checked papers with the lawyer before every deal	हर सौदे से पहले वकील के साथ कागज़ात जाँचे
+Listed homes with good photos and honest details	अच्छी फ़ोटो और सच्ची जानकारी के साथ घरों की सूची बनाई
+Opened [Number] new accounts worth [Value]	[संख्या] नए खाते जोड़े, कुल कीमत [कीमत]
+Wrote proposals and presented to senior buyers	प्रस्ताव लिखे और बड़े खरीदारों के सामने रखे
+Built partnerships in [Market]	[बाज़ार] में साझेदारियाँ बनाईं
+Led a team of [Number] sales staff	[संख्या] बिक्री कर्मचारियों की टीम का नेतृत्व किया
+Helped customers choose, match and size clothes	कपड़े चुनने, मिलाने और साइज़ में ग्राहकों की मदद की
+Built window displays every [How often]	दुकान की खिड़की सजाई: [कितनी बार]
+Kept a list of regular customers and their taste	नियमित ग्राहकों और उनकी पसंद की सूची रखी
+Handled returns fairly	सामान वापसी के मामले निष्पक्ष होकर सुलझाए
+Visited [Number] homes and shops a day	हर दिन [संख्या] घरों और दुकानों तक पहुँचकर उत्पाद दिखाए
+Showed how the product works on the spot	मौके पर ही उत्पाद चलाकर दिखाया
+Collected payments and gave receipts	भुगतान लिए और रसीद दी
+Mapped streets so that no house was missed	गलियों का नक्शा बनाया ताकि कोई घर न छूटे
+Kept daily books in Tally for [Number] companies	[संख्या] कंपनियों का रोज़ का हिसाब टैली में रखा
+Prepared data for GST and TDS returns	GST और TDS रिटर्न का डेटा तैयार किया
+Matched bank and ledger every month	हर महीने बैंक और लेज़र का मिलान किया
+Helped auditors with papers and answers	ऑडिटरों को कागज़ात और जवाब दिए
+Entered bills, receipts and vouchers every day	हर दिन बिल, रसीद और वाउचर दर्ज किए
+Made and sent [Number] bills a month	हर महीने [संख्या] बिल बनाए और भेजे
+Followed up on late payments	देर से आने वाले भुगतान पर नज़र रखी
+Kept papers ready for audit	ऑडिट के लिए कागज़ात तैयार रखे
+Served [Number] customers a day at the counter	काउंटर पर हर दिन [संख्या] ग्राहकों की सेवा की
+Opened accounts and checked KYC papers	खाते खोले और KYC कागज़ात जाँचे
+Balanced cash at the end of every day	हर दिन के अंत में नकद का मिलान किया
+Explained cards, UPI and deposits in simple words	कार्ड, UPI और जमा योजनाएँ आसान शब्दों में समझाईं
+Looked after [Number] customers	[संख्या] ग्राहकों की ज़िम्मेदारी संभाली
+Grew deposits by [Percent]% in [Period]	[कितने समय में] में जमा राशि [प्रतिशत]% बढ़ाई
+Processed home and business loans	घर और कारोबार के ऋण की प्रक्रिया पूरी की
+Kept every file within the rules	हर फ़ाइल नियमों के अनुसार रखी
+Built models for budget and forecast	बजट और पूर्वानुमान के मॉडल बनाए
+Explained monthly results to [Whom]	हर महीने के नतीजे समझाए: [किनके साथ]
+Found savings of [Amount saved]	बचत के मौके ढूँढ़े, कुल: [कितनी बचत]
+Prepared papers for [Number] investment decisions	[संख्या] निवेश निर्णयों के कागज़ात तैयार किए
+Led audits of [Number] companies	[संख्या] कंपनियों के ऑडिट का नेतृत्व किया
+Advised clients on tax and rules	टैक्स और नियमों पर ग्राहकों को सलाह दी
+Reviewed controls and suggested changes that were adopted	नियंत्रणों की समीक्षा की और सुझाव दिए जो अपनाए गए
+Guided [Number] article trainees	[संख्या] आर्टिकल प्रशिक्षुओं का मार्गदर्शन किया
+Prepared [Number] returns for people and shops	लोगों और दुकानों के [संख्या] रिटर्न तैयार किए
+Collected and checked client papers	ग्राहकों के कागज़ात जुटाए और जाँचे
+Answered notices with the senior	वरिष्ठ साथी के साथ नोटिस के जवाब दिए
+Kept a calendar of all last dates	सभी आखिरी तारीखों का कैलेंडर रखा
+Advised [Number] families on cover they could afford	[संख्या] परिवारों को उनके बजट के अनुसार बीमा की सलाह दी
+Helped with [Number] claims until they were paid	[संख्या] क्लेम में भुगतान मिलने तक मदद की
+Met new clients through visits and events	मुलाकातों और कार्यक्रमों से नए ग्राहक जोड़े
+Kept policies renewed on time	पॉलिसी का नवीनीकरण समय पर करवाया
+Ran monthly pay for [Number] staff	[संख्या] कर्मचारियों का मासिक वेतन तैयार किया
+Checked attendance, leave and overtime	उपस्थिति, छुट्टी और ओवरटाइम की जाँच की
+Prepared PF, ESI and TDS data	PF, ESI और TDS का डेटा तैयार किया
+Answered pay questions the same day	वेतन के सवालों के जवाब उसी दिन दिए
+Planned and carried out [Number] audits	[संख्या] ऑडिट की योजना बनाई और उन्हें पूरा किया
+Wrote reports with clear findings and actions	साफ़ नतीजों और कदमों वाली रिपोर्ट लिखीं
+Followed up until actions were closed	हर कदम पूरा होने तक नज़र रखी
+Worked with teams across [Number] places	[संख्या] जगहों की टीमों के साथ काम किया
+Formed and guided [Number] groups	[संख्या] समूह बनाए और उनका मार्गदर्शन किया
+Checked homes and papers before a loan	ऋण से पहले घर और कागज़ात जाँचे
+Collected payments in [Area] on fixed days	[इलाका] में तय दिनों पर भुगतान वसूले
+Taught members to keep a small savings book	सदस्यों को बचत की छोटी किताब रखना सिखाया
+Built [Feature or product] used by [Number] people	[फ़ीचर या उत्पाद] बनाया, जिसे [संख्या] लोग इस्तेमाल करते हैं
+Fixed old code and cut errors by [Percent]%	पुराना कोड ठीक किया और गलतियाँ [प्रतिशत]% घटाईं
+Wrote tests and reviewed code for the team	टीम के लिए टेस्ट लिखे और कोड की समीक्षा की
+Worked with design and support to plan each release	हर रिलीज़ की योजना डिज़ाइन और सपोर्ट टीम के साथ बनाई
+Built [Number] websites for [Kind of clients]	[संख्या] वेबसाइट बनाईं, ग्राहक: [ग्राहकों का प्रकार]
+Made pages load in under [Number] seconds	पेज [संख्या] सेकंड से कम में खुलने लायक बनाए
+Fixed layout problems on small screens	छोटी स्क्रीन पर लेआउट की गड़बड़ियाँ ठीक कीं
+Kept sites updated and backed up	वेबसाइटों को अपडेट किया और उनका बैकअप रखा
+Built and released [App name]	[ऐप का नाम] को बनाया और रिलीज़ किया
+Improved start time by [Percent]%	ऐप खुलने का समय [प्रतिशत]% सुधारा
+Read user reviews and fixed what hurt most	उपयोगकर्ताओं की राय पढ़ी और सबसे बड़ी परेशानियाँ ठीक कीं
+Added payments, maps and notifications	भुगतान, नक्शे और नोटिफ़िकेशन जोड़े
+Built dashboards used by [Whom] every week	डैशबोर्ड बनाए जो हर हफ़्ते काम आते हैं, उपयोगकर्ता: [किनके साथ]
+Cleaned and joined data from [Number] sources	[संख्या] स्रोतों का डेटा साफ़ करके जोड़ा
+Found that [What you found], which changed [What changed]	पता लगाया: [क्या पता चला]। इससे बदला: [क्या बदला]
+Taught colleagues to read the numbers themselves	साथियों को खुद आँकड़े पढ़ना सिखाया
+Built a model that predicts [What]	[किस चीज़ का] का अनुमान लगाने वाला मॉडल बनाया
+Ran experiments and measured the real effect	प्रयोग किए और असली असर नापा
+Moved models into daily use with engineers	इंजीनियरों के साथ मॉडल को रोज़ के काम में लगाया
+Explained results to people who do not use statistics	नतीजे उन लोगों को भी समझाए जो सांख्यिकी नहीं जानते
+Set up and cared for networks in [Number] offices	[संख्या] दफ़्तरों में नेटवर्क लगाए और संभाले
+Found and fixed faults, often before users noticed	खराबी ढूँढ़कर ठीक की, अक्सर किसी के ध्यान देने से पहले
+Kept drawings and passwords in order	नक्शे और पासवर्ड व्यवस्थित रखे
+Took part in a [Hours]-hour support roster	[घंटे] घंटे की सपोर्ट ड्यूटी में हिस्सा लिया
+Solved [Number] requests a week	हर हफ़्ते [संख्या] अनुरोध हल किए
+Set up computers and accounts for new staff	नए कर्मचारियों के कंप्यूटर और खाते तैयार किए
+Wrote short how-to notes that cut repeat calls	छोटे निर्देश लिखे जिनसे बार-बार आने वाले कॉल घटे
+Kept a list of all machines and licences	सभी मशीनों और लाइसेंस की सूची रखी
+Watched alerts and handled [Number] incidents	अलर्ट पर नज़र रखी और [संख्या] घटनाएँ संभालीं
+Checked systems and followed up until gaps were closed	सिस्टम जाँचे और कमियाँ दूर होने तक नज़र रखी
+Ran staff training on phishing	फ़िशिंग से बचाव पर कर्मचारियों को प्रशिक्षण दिया
+Wrote steps for the first hour of an incident	किसी घटना के पहले घंटे के लिए कदम लिखे
+Designed [Product] from first sketch to release	[उत्पाद] को पहले स्केच से रिलीज़ तक डिज़ाइन किया
+Tested with [Number] people and changed what confused them	[संख्या] लोगों के साथ जाँचा और जो उलझाता था, उसे बदला
+Built a set of parts the whole team uses	डिज़ाइन के ऐसे हिस्से बनाए जो पूरी टीम इस्तेमाल करती है
+Worked with developers until it looked right	सही दिखने तक डेवलपरों के साथ काम किया
+Wrote and ran [Number] test cases for each release	हर रिलीज़ के लिए [संख्या] टेस्ट केस लिखे और चलाए
+Automated the checks done every day	रोज़ की जाँच को ऑटोमेट किया
+Reported bugs with clear steps and pictures	साफ़ चरणों और तस्वीरों के साथ बग बताए
+Stopped [Number] serious faults before release	रिलीज़ से पहले [संख्या] गंभीर गड़बड़ियाँ रोकीं
+Cut release time from [Before] to [After]	रिलीज़ का समय [पहले] से [बाद में] तक घटाया
+Built pipelines that test and ship by themselves	अपने आप जाँचने और रिलीज़ करने वाली पाइपलाइन बनाईं
+Lowered cloud cost by [Percent]%	क्लाउड का खर्च [प्रतिशत]% घटाया
+Set alerts that wake people only when it matters	ऐसे अलर्ट लगाए जो केवल ज़रूरत पर जगाएँ
+Looked after [Number] databases	[संख्या] डेटाबेस संभाले
+Made slow reports [Number] times faster	धीमी रिपोर्ट [संख्या] गुना तेज़ कीं
+Tested recovery every [How often]	रिकवरी की जाँच की: [कितनी बार]
+Planned upgrades with no lost data	बिना डेटा खोए अपग्रेड की योजना बनाई
+Led [Product] with a team of [Number]	[संख्या] लोगों की टीम के साथ [उत्पाद] का नेतृत्व किया
+Spoke to [Number] users before each big decision	हर बड़े फ़ैसले से पहले [संख्या] उपयोगकर्ताओं से बात की
+Launched [Feature], which raised [Measure] by [Percent]%	[फ़ीचर] लॉन्च किया, जिससे [नाप या आँकड़ा] में [प्रतिशत]% बढ़त हुई
+Wrote short plans everybody could follow	छोटी योजनाएँ लिखीं जो सब समझ सकें
+Taught classes [Classes] for [Number] hours a week	हर हफ़्ते [संख्या] घंटे पढ़ाया, कक्षाएँ: [कक्षाएँ]
+Kept a lab of [Number] computers running	[संख्या] कंप्यूटरों की लैब चालू रखी
+Prepared students for [Exam or contest]	विद्यार्थियों को [परीक्षा या प्रतियोगिता] के लिए तैयार किया
+Ran a coding club after school	स्कूल के बाद कोडिंग क्लब चलाया
+Supervised work on [Project] worth [Value]	[प्रोजेक्ट का नाम] के काम की देखरेख की, कीमत [कीमत]
+Checked levels, steel and concrete on site	साइट पर लेवल, सरिया और कंक्रीट जाँचे
+Prepared bills of quantities	मात्रा सूची (BOQ) तैयार की
+Finished [How much earlier or on time] with no serious accident	बिना किसी बड़ी दुर्घटना के काम पूरा किया: [कितना पहले या समय पर]
+Led [Number] workers on site	साइट पर [संख्या] मज़दूरों का नेतृत्व किया
+Read drawings and set out the work	ड्रॉइंग पढ़कर काम की निशानदेही की
+Kept a daily report of labour and material	मज़दूरों और सामग्री की रोज़ की रिपोर्ट रखी
+Stopped unsafe work at once	असुरक्षित काम तुरंत रुकवाया
+Designed [Part or machine] that is now in use	[पुर्ज़ा या मशीन] डिज़ाइन किया, जो अब इस्तेमाल में है
+Cut machine stops by [Percent]%	मशीन रुकने की घटनाएँ [प्रतिशत]% घटाईं
+Wrote a maintenance plan for [Number] machines	[संख्या] मशीनों की रखरखाव योजना लिखी
+Worked with suppliers on cost and quality	लागत और गुणवत्ता पर सप्लायरों के साथ काम किया
+Designed and tested panels for [Project]	[प्रोजेक्ट का नाम] के पैनल डिज़ाइन किए और जाँचे
+Kept [Number] machines supplied without a break	[संख्या] मशीनों की बिजली बिना रुके चालू रखी
+Checked earthing and safety devices	अर्थिंग और सुरक्षा उपकरण जाँचे
+Lowered the power bill by [Percent]%	बिजली का बिल [प्रतिशत]% घटाया
+Designed boards for [Product]	[उत्पाद] के लिए बोर्ड डिज़ाइन किए
+Wrote firmware and tested it on the bench	फ़र्मवेयर लिखा और बेंच पर जाँचा
+Found the cause of field failures	फ़ील्ड में आई खराबी का कारण ढूँढ़ा
+Prepared papers for approval tests	मंज़ूरी की जाँच के कागज़ात तैयार किए
+Ran a shift of [Number] operators	[संख्या] ऑपरेटरों की शिफ़्ट चलाई
+Raised yield by [Percent]%	उत्पादन की उपज [प्रतिशत]% बढ़ाई
+Updated safety steps after each check	हर जाँच के बाद सुरक्षा के कदम अपडेट किए
+Kept records for inspectors	निरीक्षकों के लिए रिकॉर्ड रखे
+Cut rejects from [Before] to [After]	खराब माल [पहले] से [बाद में] तक घटाया
+Led audits inside and at suppliers	अपने यहाँ और सप्लायरों के यहाँ ऑडिट किए
+Trained operators to check their own work	ऑपरेटरों को अपना काम खुद जाँचना सिखाया
+Answered customer complaints with proof	ग्राहकों की शिकायतों के जवाब सबूत के साथ दिए
+Planned daily output of [Number] units	हर दिन [संख्या] इकाइयों के उत्पादन की योजना बनाई
+Removed waiting time between two stations	दो स्टेशनों के बीच रुकने का समय खत्म किया
+Set up a new line for [Product]	[उत्पाद] के लिए नई लाइन लगाई
+Kept targets visible for every shift	हर शिफ़्ट के लिए लक्ष्य सबके सामने रखे
+Tested [System] on road and bench	[सिस्टम] की सड़क और बेंच पर जाँच की
+Read fault data and suggested changes	खराबी का डेटा पढ़ा और बदलाव सुझाए
+Worked with suppliers on [Part]	[पुर्ज़ा] पर सप्लायरों के साथ काम किया
+Wrote a service guide for workshops	वर्कशॉप के लिए सर्विस गाइड लिखी
+Designed [Number] homes and [Kind of buildings]	[संख्या] घर और [इमारतों का प्रकार] डिज़ाइन किए
+Prepared drawings for approval	मंज़ूरी के लिए ड्रॉइंग तैयार कीं
+Visited sites weekly and solved clashes	हर हफ़्ते साइट देखी और उलझनें सुलझाईं
+Kept projects within the client's budget	प्रोजेक्ट ग्राहक के बजट में रखे
+Made [Number] drawings for [Projects]	[प्रोजेक्टों के नाम] के लिए [संख्या] ड्रॉइंग बनाईं
+Changed drawings the same day after site notes	साइट के नोट मिलते ही उसी दिन ड्रॉइंग बदलीं
+Kept a clear number and date on every sheet	हर शीट पर साफ़ नंबर और तारीख रखी
+Measured sites and drew what was there	साइट नापी और जो था वही ड्रॉइंग में उतारा
+Installed [Number] rooftop systems	छतों पर [संख्या] सोलर सिस्टम लगाए
+Tested output and handed over with papers	बिजली उत्पादन जाँचा और कागज़ात के साथ सौंपा
+Found and fixed faults in older systems	पुराने सिस्टम की खराबी ढूँढ़कर ठीक की
+Showed families how to clean and read the meter	परिवारों को सफ़ाई और मीटर पढ़ना सिखाया
+Cared for [Number] patients a shift	हर शिफ़्ट में [संख्या] मरीज़ों की देखभाल की
+Gave medicines and kept exact charts	दवाएँ दीं और सही-सही चार्ट भरे
+Helped doctors in [Procedures]	[प्रक्रियाओं के नाम] में डॉक्टरों की मदद की
+Taught families how to care at home	परिवारों को घर पर देखभाल करना सिखाया
+Looked after [Number] critical patients a shift	हर शिफ़्ट में [संख्या] गंभीर मरीज़ों की देखभाल की
+Noticed changes early and called the doctor	बदलाव जल्दी पहचाने और डॉक्टर को बुलाया
+Kept emergency trolley checked and full	इमरजेंसी ट्रॉली हमेशा जाँची और भरी रखी
+Guided new nurses in the unit	यूनिट में नई नर्सों का मार्गदर्शन किया
+Saw [Number] patients a day in [Department]	[विभाग] में हर दिन [संख्या] मरीज़ देखे
+Worked in emergency on night duty	रात की ड्यूटी में इमरजेंसी संभाली
+Kept complete case notes	पूरे केस नोट्स रखे
+Took part in [Number] health camps	[संख्या] स्वास्थ्य शिविरों में हिस्सा लिया
+Treated [Number] patients a week	हर हफ़्ते [संख्या] मरीज़ों का इलाज किया
+Explained choices and cost before starting	इलाज से पहले विकल्प और खर्च समझाए
+Kept tools and rooms to hygiene rules	औज़ार और कमरे स्वच्छता नियमों के अनुसार रखे
+Ran a school check-up day	स्कूल में दंत जाँच का दिन चलाया
+Filled [Number] prescriptions a day	हर दिन [संख्या] पर्चियों की दवाएँ दीं
+Caught wrong doses and called the doctor	गलत खुराक पकड़ी और डॉक्टर को फ़ोन किया
+Kept stock fresh and free of expired drugs	स्टॉक ताज़ा रखा, कोई दवा एक्सपायर नहीं
+Explained medicines in the local language	दवाओं के बारे में स्थानीय भाषा में समझाया
+Collected and tested [Number] samples a day	हर दिन [संख्या] नमूने लिए और जाँचे
+Ran control samples before each batch	हर बैच से पहले कंट्रोल नमूने चलाए
+Repeated any result that looked wrong	जो नतीजा गलत लगा, उसे दोबारा जाँचा
+Cared for machines and kept logs	मशीनों की देखभाल की और लॉग रखा
+Treated [Number] patients a day	हर दिन [संख्या] मरीज़ों का इलाज किया
+Wrote plans for after surgery and stroke	ऑपरेशन और स्ट्रोक के बाद की योजना लिखी
+Taught exercises families could continue	ऐसे व्यायाम सिखाए जो परिवार घर पर जारी रख सके
+Kept notes of progress at each visit	हर मुलाकात पर प्रगति के नोट रखे
+Took [Number] X-rays a day	हर दिन [संख्या] एक्स-रे लिए
+Kept repeat pictures low with careful positioning	सही स्थिति से दोबारा एक्स-रे की ज़रूरत कम रखी
+Followed radiation rules for staff and patients	कर्मचारियों और मरीज़ों के लिए रेडिएशन नियमों का पालन किया
+Sent pictures to doctors without delay	तस्वीरें बिना देरी डॉक्टरों तक भेजीं
+Visited [Number] families every month	हर महीने [संख्या] परिवारों से मुलाकात की
+Brought children to vaccination on time	बच्चों को समय पर टीके लगवाए
+Told mothers about food and check-ups	माताओं को खान-पान और जाँच के बारे में बताया
+Kept registers complete for the centre	केंद्र के रजिस्टर पूरे रखे
+Ran daily work of [Number] departments	[संख्या] विभागों का रोज़ का काम चलाया
+Cut waiting time from [Before] to [After]	इंतज़ार का समय [पहले] से [बाद में] तक घटाया
+Prepared the hospital for [Standard] check	[मानक] की जाँच के लिए अस्पताल तैयार किया
+Solved complaints within a day	शिकायतें एक दिन के अंदर हल कीं
+Made plans for [Number] patients a week	हर हफ़्ते [संख्या] मरीज़ों के लिए योजना बनाई
+Checked kitchen meals for ward patients	वार्ड के मरीज़ों का भोजन जाँचा
+Gave talks on sugar and salt	चीनी और नमक पर जानकारी दी
+Followed up and changed plans by result	नतीजे देखकर योजना बदली
+Treated [Number] animals a day	हर दिन [संख्या] पशुओं का इलाज किया
+Did [Kinds of surgery]	ये ऑपरेशन किए: [ऑपरेशन के प्रकार]
+Ran vaccination camps in villages	गाँवों में टीकाकरण शिविर लगाए
+Taught owners about feed and cleaning	मालिकों को चारे और सफ़ाई के बारे में सिखाया
+Helped fill prescriptions under the pharmacist	फ़ार्मासिस्ट की देखरेख में दवाएँ देने में मदद की
+Checked expiry dates every week	हर हफ़्ते एक्सपायरी तारीखें जाँचीं
+Arranged stock so that it is found fast	स्टॉक ऐसे लगाया कि दवा जल्दी मिल जाए
+Billed and handled cash and UPI	बिल बनाए, नकद और UPI संभाला
+Helped [Number] people wash, dress and eat	[संख्या] लोगों को नहाने, कपड़े पहनने और खाने में मदद की
+Kept a daily note for the family	परिवार के लिए रोज़ का नोट रखा
+Watched for changes and told the nurse	बदलावों पर नज़र रखी और नर्स को बताया
+Kept company, read and went for walks	साथ दिया, पढ़कर सुनाया और सैर करवाई
+Taught a class of [Number] children in class [Class]	[संख्या] बच्चों की कक्षा को पढ़ाया, कक्षा: [कक्षा]
+Planned lessons with play, songs and stories	खेल, गीत और कहानियों वाली पाठ योजना बनाई
+Helped slow readers catch up	धीमे पढ़ने वाले बच्चों को बराबर लाने में मदद की
+Met parents every [How often]	अभिभावकों के साथ बैठक की: [कितनी बार]
+Taught [Subject] to classes [Classes]	[विषय] पढ़ाया, कक्षाएँ: [कक्षाएँ]
+[Percent]% of students passed the board exam	बोर्ड परीक्षा में [प्रतिशत]% विद्यार्थी पास हुए
+Set and marked papers fairly	प्रश्नपत्र बनाए और निष्पक्ष होकर जाँचे
+Ran the [Club] club	[क्लब] क्लब चलाया
+Cared for [Number] children aged [Ages]	[संख्या] बच्चों की देखभाल की, उम्र: [उम्र]
+Planned a day of play, food and rest	खेल, भोजन और आराम वाले दिन की योजना बनाई
+Told parents about each child's day	अभिभावकों को बताया कि हर बच्चे का दिन कैसा रहा
+Kept toys and rooms clean and safe	खिलौने और कमरे साफ़ और सुरक्षित रखे
+Taught [Subjects] to [Number] students	[संख्या] विद्यार्थियों को पढ़ाया, विषय: [विषयों के नाम]
+Guided [Number] projects	[संख्या] प्रोजेक्टों का मार्गदर्शन किया
+Published [Number] papers	[संख्या] शोध पत्र प्रकाशित किए
+Organised a seminar on [Topic]	[विषय का नाम] पर सेमिनार आयोजित किया
+Taught [Number] students of classes [Classes]	[संख्या] विद्यार्थियों को पढ़ाया, कक्षाएँ: [कक्षाएँ]
+Raised marks from [Before] to [After]	अंक [पहले] से [बाद में] तक बढ़ाए
+Made short tests every week	हर हफ़्ते छोटे टेस्ट लिए
+Told parents what went well and what to practise	अभिभावकों को बताया कि क्या अच्छा रहा और किसका अभ्यास चाहिए
+Wrote and followed plans for [Number] children	[संख्या] बच्चों के लिए योजना लिखी और उस पर काम किया
+Worked beside class teachers	कक्षा शिक्षकों के साथ मिलकर काम किया
+Made simple picture tools	चित्रों वाले आसान साधन बनाए
+Shared small wins with families	छोटी-छोटी सफलताएँ परिवारों को बताईं
+Coached [Number] players aged [Ages]	[संख्या] खिलाड़ियों को प्रशिक्षण दिया, उम्र: [उम्र]
+Took the team to [Contest]	टीम को [प्रतियोगिता] तक पहुँचाया
+Planned fitness for each season	हर सीज़न के लिए फ़िटनेस योजना बनाई
+Taught fair play and discipline	खेल भावना और अनुशासन सिखाया
+Taught [Number] students in groups and alone	[संख्या] विद्यार्थियों को समूह में और अकेले सिखाया
+Prepared the choir for school functions	स्कूल के कार्यक्रमों के लिए गायन समूह तैयार किया
+Got students ready for [Exam]	[परीक्षा] के लिए विद्यार्थियों को तैयार किया
+Kept instruments tuned	वाद्यों को सुर में रखा
+Led [Number] classes a week	हर हफ़्ते [संख्या] कक्षाएँ लीं
+Changed poses for bad knees and backs	घुटने और कमर के दर्द के अनुसार आसन बदले
+Ran office sessions for [Company]	[कंपनी] के दफ़्तर में सत्र लिए
+Grew a regular group of [Number]	[संख्या] लोगों का नियमित समूह बनाया
+Led a school of [Number] students and [Number of staff] staff	[संख्या] विद्यार्थियों और [कर्मचारियों की संख्या] कर्मचारियों वाले स्कूल का नेतृत्व किया
+Raised results from [Before] to [After]	परीक्षा के नतीजे [पहले] से [बाद में] तक बढ़ाए
+Started [New programme]	[नया कार्यक्रम] शुरू किया
+Kept the school open to parents	अभिभावकों के लिए स्कूल के दरवाज़े खुले रखे
+Looked after [Number] books and journals	[संख्या] किताबों और पत्रिकाओं की देखभाल की
+Moved the card list to a computer	कार्ड सूची को कंप्यूटर पर लाया गया
+Ran a reading hour for children	बच्चों के लिए पढ़ने का घंटा चलाया
+Helped students find sources	विद्यार्थियों को सही स्रोत ढूँढ़ने में मदद की
+Cooked for [Number] guests a day	हर दिन [संख्या] मेहमानों के लिए खाना बनाया
+Kept taste the same on busy nights	व्यस्त रातों में भी स्वाद एक जैसा रखा
+Planned daily buying with little waste	कम बर्बादी के साथ रोज़ की खरीदारी की योजना बनाई
+Followed cleaning rules strictly	सफ़ाई के नियमों का सख्ती से पालन किया
+Led a kitchen of [Number]	[संख्या] लोगों की रसोई का नेतृत्व किया
+Wrote a new menu that raised sales by [Percent]%	नया मेन्यू बनाया जिससे बिक्री [प्रतिशत]% बढ़ी
+Kept food cost at [Percent of sales]%	खाने की लागत [बिक्री का प्रतिशत]% पर रखी
+Served banquets for up to [Guests] guests	[अतिथियों की संख्या] मेहमानों तक के बैंक्वेट परोसे
+Served [Number] tables a shift	हर शिफ़्ट में [संख्या] टेबल संभालीं
+Explained dishes and took allergies seriously	व्यंजन समझाए और एलर्जी को गंभीरता से लिया
+Handled bills and cash	बिल और नकद संभाले
+Helped new staff learn the floor	नए कर्मचारियों को काम सीखने में मदद की
+Made [Number] drinks a day	हर दिन [संख्या] पेय बनाए
+Opened and closed the café	कैफ़े खोलने और बंद करने की ज़िम्मेदारी संभाली
+Knew the usual order of regular guests	नियमित ग्राहकों की पसंद याद रखी
+Kept machines clean and set	मशीनें साफ़ और सही सेटिंग पर रखीं
+Checked in [Number] guests a day	हर दिन [संख्या] अतिथियों का चेक-इन किया
+Handled bookings from phone and web	फ़ोन और वेब से आई बुकिंग संभालीं
+Turned complaints into thank you notes	शिकायतों को धन्यवाद में बदला
+Worked with housekeeping to get rooms ready	कमरे तैयार करवाने के लिए हाउसकीपिंग के साथ काम किया
+Led [Number] room staff	कमरों के [संख्या] कर्मचारियों का नेतृत्व किया
+Checked [Rooms] rooms a day	हर दिन [कमरों की संख्या] कमरे जाँचे
+Cut linen loss with a simple count	आसान गिनती से चादर-तौलिए का नुकसान घटाया
+Trained staff on safe use of cleaners	सफ़ाई के सामान के सुरक्षित उपयोग का प्रशिक्षण दिया
+Planned [Number] trips a month in India and abroad	हर महीने देश-विदेश की [संख्या] यात्राओं की योजना बनाई
+Booked air, rail, bus and hotels	हवाई जहाज़, रेल, बस और होटल बुक किए
+Helped with visa papers	वीज़ा के कागज़ात में मदद की
+Stayed on call when plans changed	योजना बदलने पर हर समय फ़ोन पर मदद की
+Guided [Number] groups in [City]	[शहर] में [संख्या] समूहों को घुमाया
+Planned routes for families and seniors	परिवारों और बुज़ुर्गों के लिए रास्ते तय किए
+Handled delays and lost items calmly	देरी और खोए सामान को शांति से संभाला
+Received good reviews from guests	मेहमानों से अच्छी समीक्षाएँ मिलीं
+Served on [Number] flights a month	हर महीने [संख्या] उड़ानों में सेवा दी
+Kept safety checks before each flight	हर उड़ान से पहले सुरक्षा जाँच की
+Helped children, seniors and sick guests	बच्चों, बुज़ुर्गों और बीमार यात्रियों की मदद की
+Handled difficult moments quietly	मुश्किल पलों को शांति से संभाला
+Checked in [Number] passengers a shift	हर शिफ़्ट में [संख्या] यात्रियों का चेक-इन किया
+Helped people with wheelchairs and children	व्हीलचेयर और बच्चों वाले यात्रियों की मदद की
+Solved baggage and seat problems	सामान और सीट की समस्याएँ हल कीं
+Worked with security for on-time boarding	समय पर बोर्डिंग के लिए सुरक्षा टीम के साथ काम किया
+Ran [Number] events for up to [Guests] guests	[अतिथियों की संख्या] मेहमानों तक के [संख्या] कार्यक्रम किए
+Agreed prices with vendors and stayed in budget	विक्रेताओं से कीमत तय की और बजट में काम पूरा किया
+Made a minute-by-minute plan for each day	हर दिन के लिए मिनट-दर-मिनट योजना बनाई
+Solved problems before guests noticed	मेहमानों के ध्यान देने से पहले समस्याएँ हल कीं
+Cut and cleaned vegetables and meat for the cooks	रसोइयों के लिए सब्ज़ी और मांस काटा और साफ़ किया
+Washed dishes and kept floors dry	बर्तन धोए और फ़र्श सूखा रखा
+Put stock away in date order	सामान तारीख के क्रम में रखा
+Helped in busy hours without being asked	व्यस्त समय में बिना कहे मदद की
+Baked [Number] kilos of bread and cakes a day	हर दिन [संख्या] किलो ब्रेड और केक बनाए
+Made birthday and wedding cakes to order	ऑर्डर पर जन्मदिन और शादी के केक बनाए
+Kept recipes exact	रेसिपी की नाप-तौल सटीक रखी
+Tried new items that stayed on the shelf	नई चीज़ें बनाईं जो बिक्री में बनी रहीं
+Wired [Number] homes and shops	[संख्या] घरों और दुकानों की वायरिंग की
+Found faults and fixed them on the first visit	पहली ही बार में खराबी ढूँढ़कर ठीक की
+Fitted panels, fans, lights and motors	पैनल, पंखे, लाइट और मोटर लगाए
+Followed safety steps every time	हर बार सुरक्षा के कदमों का पालन किया
+Fitted water and drain lines in [Number] homes	[संख्या] घरों में पानी और निकासी की लाइन लगाईं
+Repaired leaks without breaking more than needed	ज़रूरत से ज़्यादा तोड़-फोड़ किए बिना रिसाव ठीक किया
+Installed taps, geysers and pumps	नल, गीज़र और पंप लगाए
+Gave the customer a fair price before starting	काम से पहले ग्राहक को उचित कीमत बताई
+Made and fitted furniture for [Number] homes	[संख्या] घरों के लिए फ़र्नीचर बनाया और लगाया
+Read drawings and cut with little waste	ड्रॉइंग पढ़ी और कम बर्बादी के साथ कटाई की
+Fitted modular kitchens and wardrobes	मॉड्यूलर किचन और अलमारियाँ लगाईं
+Finished on the day promised	वादे के दिन काम पूरा किया
+Welded [Products] to drawing	ड्रॉइंग के अनुसार वेल्डिंग की: [चीज़ों के नाम]
+Passed [Test] weld checks	वेल्ड की जाँच पास की: [टेस्ट]
+Kept machines and cables in good order	मशीनें और केबल अच्छी हालत में रखे
+Always wore and checked safety gear	सुरक्षा का सामान हमेशा जाँचा और पहना
+Serviced [Number] vehicles a month	हर महीने [संख्या] गाड़ियों की सर्विसिंग की
+Found faults with scanner and by ear	स्कैनर से और आवाज़ सुनकर खराबी पकड़ी
+Repaired engines, clutches and brakes	इंजन, क्लच और ब्रेक की मरम्मत की
+Explained the bill to every customer	हर ग्राहक को बिल समझाया
+Installed and serviced [Number] units a season	हर सीज़न में [संख्या] एसी लगाए और उनकी सर्विसिंग की
+Found gas leaks and repaired them properly	गैस का रिसाव ढूँढ़कर सही तरीके से ठीक किया
+Kept yearly service customers	सालाना सर्विस वाले ग्राहक बनाए रखे
+Carried the right parts and tools	सही पुर्ज़े और औज़ार साथ रखे
+Painted [Number] homes and offices	[संख्या] घरों और दफ़्तरों की पेंटिंग की
+Prepared walls with putty and primer	पुट्टी और प्राइमर से दीवारें तैयार कीं
+Covered floors and furniture	फ़र्श और फ़र्नीचर ढककर रखा
+Finished inside the estimate	अनुमानित खर्च के अंदर काम पूरा किया
+Repaired [Number] phones a week	हर हफ़्ते [संख्या] फ़ोन ठीक किए
+Changed screens, ports and batteries	स्क्रीन, पोर्ट और बैटरी बदलीं
+Saved photos before every repair	हर मरम्मत से पहले फ़ोटो सुरक्षित कीं
+Gave honest advice when repair was not worth it	जब मरम्मत फ़ायदेमंद न हो तो सच्ची सलाह दी
+Stitched [Number] pieces a week	हर हफ़्ते [संख्या] कपड़े सिले
+Made blouses, suits and uniforms to size	नाप के ब्लाउज़, सूट और यूनिफ़ॉर्म बनाए
+Altered ready-made clothes	रेडीमेड कपड़े ठीक किए
+Delivered before the function, not after	समारोह से पहले ही कपड़े तैयार करके दिए
+Served [Number] guests a day	हर दिन [संख्या] ग्राहकों की सेवा की
+Did bridal make-up for [Number of brides] brides	[दुल्हनों की संख्या] दुल्हनों का मेकअप किया
+Suggested care by skin type	त्वचा के प्रकार के अनुसार देखभाल सुझाई
+Kept tools clean between guests	हर ग्राहक के बाद औज़ार साफ़ किए
+Cut and styled [Number] guests a day	हर दिन [संख्या] ग्राहकों के बाल काटे और सँवारे
+Did colour and care treatments	बाल रंगने और देखभाल का काम किया
+Built a list of regular guests	नियमित ग्राहकों की सूची बनाई
+Helped train juniors	जूनियर साथियों को सिखाने में मदद की
+Drove [Kind of vehicle] in [City] every day	[शहर] में हर दिन [वाहन का प्रकार] चलाई
+Kept a trip and fuel book	यात्रा और ईंधन का रजिस्टर रखा
+Checked oil, tyres and brakes each morning	हर सुबह तेल, टायर और ब्रेक जाँचे
+Took families and guests safely and on time	परिवारों और मेहमानों को सुरक्षित और समय पर पहुँचाया
+Drove [Size of truck] on routes across [States]	[राज्यों के नाम] के रूट पर [ट्रक का आकार] चलाया
+Checked load, ropes and papers before leaving	निकलने से पहले माल, रस्सियाँ और कागज़ात जाँचे
+Did small repairs on the road	रास्ते में छोटी मरम्मत खुद की
+Kept rest hours and speed limits	आराम के घंटों और गति सीमा का पालन किया
+Delivered [Number] orders a day	हर दिन [संख्या] ऑर्डर पहुँचाए
+Kept a rating of [Rating]	रेटिंग [रेटिंग] बनाए रखी
+Handled cash and returned it the same day	नकद संभाला और उसी दिन जमा किया
+Rode safely in rain and traffic	बारिश और ट्रैफ़िक में भी सुरक्षित सवारी की
+Completed [Number] trips with a rating of [Rating]	[संख्या] यात्राएँ पूरी कीं, रेटिंग [रेटिंग]
+Kept the car clean and serviced	कार साफ़ रखी और समय पर सर्विसिंग करवाई
+Helped older riders with doors and bags	बुज़ुर्ग यात्रियों को दरवाज़े और सामान में मदद की
+Returned [Number of items] lost items	[चीज़ों की संख्या] खोई चीज़ें लौटाईं
+Drove route [Route] twice a day	दिन में दो बार यह रूट चलाया: [रूट]
+Did a full check before the first trip	पहली यात्रा से पहले पूरी जाँच की
+Waited until every child was inside the gate	जब तक हर बच्चा गेट के अंदर न पहुँचे, तब तक इंतज़ार किया
+Kept time with the timetable	समय-सारणी का पालन किया
+Planned [Number] loads a day	हर दिन [संख्या] लोड की योजना बनाई
+Followed trucks and told customers early about delays	ट्रकों पर नज़र रखी और देरी की खबर ग्राहकों को पहले दी
+Checked bills and delivery proofs	बिल और डिलीवरी के सबूत जाँचे
+Lowered empty trips by [Percent]%	खाली फेरे [प्रतिशत]% घटाए
+Designed logos, posters and packs for [Number] clients	[संख्या] ग्राहकों के लिए लोगो, पोस्टर और पैकिंग डिज़ाइन की
+Made [Number of posts] social posts a month	हर महीने [पोस्ट की संख्या] सोशल मीडिया पोस्ट बनाईं
+Prepared files that printed right the first time	ऐसी फ़ाइलें तैयार कीं जो पहली बार में सही छपीं
+Worked to short deadlines	कम समय में काम पूरा किया
+Shot [Number] weddings and events	[संख्या] शादियों और कार्यक्रमों की फ़ोटो खींचीं
+Edited and delivered within [Days] days	[दिन] दिन के अंदर एडिट करके दीं
+Set up lights for product pictures	उत्पाद की तस्वीरों के लिए लाइट लगाईं
+Put shy people at ease	शर्मीले लोगों को सहज महसूस करवाया
+Edited [Number] videos for [Kind of clients]	[संख्या] वीडियो एडिट किए, ग्राहक: [ग्राहकों का प्रकार]
+Made short clips from long talks	लंबी बातचीत से छोटी क्लिप बनाईं
+Matched colour and sound across cameras	अलग-अलग कैमरों के रंग और आवाज़ मिलाए
+Raised watch time by [Percent]%	वीडियो देखने का समय [प्रतिशत]% बढ़ाया
+Wrote [Number] articles on [Topics]	[विषयों की सूची] पर [संख्या] लेख लिखे
+Rewrote website pages so that more people [Did what]	वेबसाइट के पन्ने दोबारा लिखे, नतीजा: [क्या किया]
+Checked facts and gave sources	तथ्य जाँचे और स्रोत बताए
+Kept the brand's voice	ब्रांड की भाषा बनाए रखी
+Covered [Beat] in [Area]	[इलाका] में [रिपोर्टिंग का क्षेत्र] की रिपोर्टिंग की
+Broke the story on [Story]	[खबर] की खबर सबसे पहले दी
+Wrote [Number] reports a week	हर हफ़्ते [संख्या] रिपोर्ट लिखीं
+Used records and data to back each claim	हर दावे के लिए रिकॉर्ड और डेटा का सहारा लिया
+Grew followers from [Before] to [After]	फ़ॉलोअर [पहले] से [बाद में] तक बढ़ाए
+Planned a month of posts ahead	एक महीने की पोस्ट पहले से तैयार कीं
+Answered comments within the day	टिप्पणियों के जवाब उसी दिन दिए
+Ran ads with a budget of [Amount]	[रकम] के बजट से विज्ञापन चलाए
+Brought in [Number] leads a month	हर महीने [संख्या] लीड दिलाईं
+Cut the cost of a lead by [Percent]%	हर लीड का खर्च [प्रतिशत]% घटाया
+Improved search place for [Keywords]	खोज में स्थान सुधारा, कीवर्ड: [कीवर्ड]
+Tested pages and kept what worked	पेज जाँचे और जो सफल रहा उसे रखा
+Designed [Number] homes from plan to handover	[संख्या] घर, योजना से सौंपने तक, डिज़ाइन किए
+Showed 3D views before work began	काम शुरू होने से पहले 3D दृश्य दिखाए
+Chose materials within budget	बजट के अंदर सामग्री चुनी
+Led carpenters and electricians on site	साइट पर बढ़ई और इलेक्ट्रीशियन का नेतृत्व किया
+Designed a collection of [Number] pieces	[संख्या] कपड़ों का कलेक्शन डिज़ाइन किया
+Worked with weavers from [Place]	[जगह] के बुनकरों के साथ काम किया
+Kept samples within cost	सैंपल लागत के अंदर रखे
+Showed at [Event]	[कार्यक्रम का नाम] में काम प्रदर्शित किया
+Animated [Minutes] minutes for [Show or game]	[शो या गेम] के लिए [कितने मिनट] मिनट का एनिमेशन बनाया
+Drew storyboards with the director	निर्देशक के साथ स्टोरीबोर्ड बनाए
+Rigged characters for the team	टीम के लिए पात्रों की रिगिंग की
+Took notes well and finished on time	सुझाव अच्छे से लिए और काम समय पर पूरा किया
+Played [Number] shows in [Places]	[जगहें] में [संख्या] शो किए
+Recorded for [Artist or film]	[कलाकार या फ़िल्म] के लिए रिकॉर्डिंग की
+Arranged songs for a group of [Size]	[कितने लोग] लोगों के समूह के लिए गीत संयोजित किए
+Taught [Number of students] students	[विद्यार्थियों की संख्या] विद्यार्थियों को सिखाया
+Played [Role] in [Play or film]	[नाटक या फ़िल्म] में [भूमिका] की भूमिका निभाई
+Worked with directors [Names]	इन निर्देशकों के साथ काम किया: [नाम]
+Recorded voice for [Work]	आवाज़ रिकॉर्ड की: [कौन सा काम]
+Trained in [Dance or martial art]	[नृत्य या मार्शल आर्ट] का प्रशिक्षण लिया
+Published [Number of videos] videos on [Topic]	[विषय का नाम] पर [वीडियो की संख्या] वीडियो प्रकाशित किए
+Reached [Views] views a month	हर महीने [कितने व्यू] व्यू तक पहुँच बनाई
+Worked with [Brands]	इन ब्रांडों के साथ काम किया: [ब्रांडों के नाम]
+Answered viewers and used their ideas	दर्शकों को जवाब दिए और उनके सुझाव अपनाए
+Appeared in [Number] matters before [Courts]	[अदालतों के नाम] में [संख्या] मामलों में पैरवी की
+Drafted petitions, replies and contracts	याचिकाएँ, जवाब और अनुबंध तैयार किए
+Advised clients clearly on risk and cost	ग्राहकों को जोखिम और खर्च साफ़-साफ़ बताया
+Settled [Number settled] matters out of court	[कितने सुलझाए] मामले अदालत के बाहर सुलझाए
+Kept the diary for [Number] matters	[संख्या] मामलों की डायरी रखी
+Found cases and prepared short notes	संबंधित फ़ैसले ढूँढ़े और छोटे नोट बनाए
+Filed papers in court on time	अदालत में कागज़ात समय पर दाखिल किए
+Kept client papers in order	ग्राहकों के कागज़ात व्यवस्थित रखे
+Completed [Training] with [Grade]	[प्रशिक्षण] पूरा किया, ग्रेड: [ग्रेड]
+Ran [Distance] in [Time]	[दूरी] की दौड़ [समय] में पूरी की
+Helped with crowds at [Event]	[कार्यक्रम का नाम] में भीड़ संभालने में मदद की
+Served as NCC cadet for [Years] years	[कितने] साल एनसीसी कैडेट के रूप में सेवा की
+Guarded [Place] on day and night shifts	दिन और रात की शिफ़्ट में [जगह] की सुरक्षा की
+Checked visitors, vehicles and passes	आगंतुक, वाहन और पास जाँचे
+Watched cameras and wrote reports	कैमरों पर नज़र रखी और रिपोर्ट लिखीं
+Acted fast during [Incident]	[घटना] के दौरान तुरंत कार्रवाई की
+Led a team of [Number] in [Role]	[भूमिका] के रूप में [संख्या] लोगों की टीम का नेतृत्व किया
+Looked after stores and vehicles	भंडार और वाहनों की देखभाल की
+Trained [Number trained] new soldiers	[कितनों को सिखाया] नए सैनिकों को प्रशिक्षण दिया
+Received [Medal or praise]	सम्मान मिला: [पदक या प्रशंसा]
+Worked with [Number] families in [Area]	[इलाका] में [संख्या] परिवारों के साथ काम किया
+Helped people get [Schemes]	लोगों को योजनाओं का लाभ दिलाया: [योजनाओं के नाम]
+Ran groups for [Women, youth or seniors]	[महिलाओं, युवाओं या बुज़ुर्गों] के लिए समूह चलाए
+Wrote reports for donors	दानदाताओं के लिए रिपोर्ट लिखीं
+Passed [Exam] with [Marks]	[परीक्षा] पास की, अंक: [अंक]
+Worked as [Role] on contract at [Office]	[दफ़्तर] में अनुबंध पर [भूमिका] के रूप में काम किया
+Helped people fill forms	लोगों को फ़ॉर्म भरने में मदद की
+Kept registers neat and complete	रजिस्टर साफ़ और पूरे रखे
+Looked after [Number] homes	[संख्या] घरों की ज़िम्मेदारी संभाली
+Helped with pension, ration and health forms	पेंशन, राशन और स्वास्थ्य के फ़ॉर्म में मदद की
+Filled surveys on the phone	फ़ोन पर सर्वे भरे
+Told the office about problems early	समस्याओं की खबर दफ़्तर को जल्दी दी
+Ran [Machine] on [Shift] shift	[शिफ़्ट] शिफ़्ट में [मशीन] चलाई
+Reached the daily target of [Number] pieces	हर दिन [संख्या] पीस का लक्ष्य पूरा किया
+Checked pieces and set aside bad ones	पीस जाँचे और खराब पीस अलग रखे
+Kept the place clean and safe	काम की जगह साफ़ और सुरक्षित रखी
+Set and ran [Number] machines	[संख्या] मशीनें सेट कीं और चलाईं
+Held sizes within [Tolerance]	नाप [टॉलरेंस] के अंदर रखी
+Did daily oiling and cleaning	हर दिन तेल डाला और सफ़ाई की
+Trained [Number trained] helpers	[कितनों को सिखाया] हेल्परों को सिखाया
+Built and fitted [Machines or parts]	[मशीनें या पुर्ज़े] बनाए और लगाए
+Lined up pumps and motors	पंप और मोटर का अलाइनमेंट किया
+Took part in yearly shutdowns	सालाना शटडाउन में हिस्सा लिया
+Repaired breakdowns with little lost time	कम समय गँवाए मशीनें ठीक कीं
+Picked and packed [Number] orders a day	हर दिन [संख्या] ऑर्डर निकाले और पैक किए
+Loaded trucks without damage	बिना नुकसान ट्रकों में माल भरा
+Counted stock every [How often]	स्टॉक गिना: [कितनी बार]
+Kept paths clear	आने-जाने के रास्ते खाली रखे
+Looked after [Number] items	[संख्या] चीज़ों का हिसाब रखा
+Gave out material against slips only	केवल पर्ची पर ही सामान दिया
+Warned buyers before stock ran out	स्टॉक खत्म होने से पहले खरीद टीम को बताया
+Closed the yearly count with small differences	सालाना गिनती में बहुत कम अंतर रहा
+Bought goods worth [Value] a year	हर साल [कीमत] का सामान खरीदा
+Lowered prices by [Percent]% with yearly contracts	सालाना अनुबंध से कीमतें [प्रतिशत]% घटाईं
+Found second suppliers for key items	ज़रूरी चीज़ों के लिए दूसरे सप्लायर ढूँढ़े
+Followed orders until delivery	डिलीवरी तक ऑर्डर पर नज़र रखी
+Led planning, stock and transport for [Region]	[कार्य क्षेत्र] के लिए योजना, स्टॉक और परिवहन का नेतृत्व किया
+Cut stock by [Percent]% with no empty shelves	शेल्फ़ खाली हुए बिना स्टॉक [प्रतिशत]% घटाया
+Moved to a new system in [Months] months	[कितने महीने] महीने में नया सिस्टम अपनाया
+Led a team of [Number]	[संख्या] लोगों की टीम का नेतृत्व किया
+Stitched [Number] pieces a day	हर दिन [संख्या] पीस सिले
+Worked on [Kinds of garments]	इन कपड़ों पर काम किया: [कपड़ों के प्रकार]
+Kept faults under [Percent]%	गलतियाँ [प्रतिशत]% से कम रखीं
+Helped other tables to meet a ship date	माल भेजने की तारीख के लिए दूसरी टेबलों की मदद की
+Held a short safety talk every morning	हर सुबह सुरक्षा पर छोटी बातचीत की
+Lowered accidents from [Before] to [After]	दुर्घटनाएँ [पहले] से [बाद में] तक घटाईं
+Checked machines, wires and ladders	मशीनें, तार और सीढ़ियाँ जाँचीं
+Ran fire drills every [How often]	फ़ायर ड्रिल करवाई: [कितनी बार]
+Kept a home of [Rooms] rooms clean and in order	[कमरों की संख्या] कमरों का घर साफ़ और व्यवस्थित रखा
+Washed, ironed and arranged clothes	कपड़े धोए, इस्त्री किए और सजाकर रखे
+Cooked simple meals the family liked	परिवार की पसंद का सादा खाना बनाया
+Looked after the house while they travelled	परिवार की यात्रा के दौरान घर की देखभाल की
+Cared for [Number] children	[संख्या] बच्चों की देखभाल की
+Kept meal, nap and play times	खाने, सोने और खेलने का समय तय रखा
+Helped with school work	स्कूल के काम में मदद की
+Told parents about the day	दिन कैसा रहा, यह माता-पिता को बताया
+Looked after [Size of garden]	बगीचे की देखभाल की: [बगीचे का आकार]
+Grew flowers and vegetables by season	मौसम के अनुसार फूल और सब्ज़ियाँ उगाईं
+Made compost from leaves	पत्तियों से खाद बनाई
+Kept tools sharp and paths clean	औज़ार तेज़ और रास्ते साफ़ रखे
+Managed [Acres] acres of [Crops]	[कितने एकड़] एकड़ में [फ़सलें] की खेती संभाली
+Raised yield by [Percent]% with drip lines	ड्रिप सिंचाई से उपज [प्रतिशत]% बढ़ाई
+Led [Number] workers in season	सीज़न में [संख्या] मज़दूरों का नेतृत्व किया
+Sold direct to [Buyers]	सीधे बिक्री की, खरीदार: [खरीदारों के नाम]
+Advised [Number] farmers in [Area]	[इलाका] में [संख्या] किसानों को सलाह दी
+Ran field days on [Topic]	[विषय का नाम] पर खेत दिवस आयोजित किए
+Took soil samples and explained results	मिट्टी के नमूने लिए और नतीजे समझाए
+Helped farmers use schemes	किसानों को योजनाओं का लाभ लेने में मदद की
+Trained [Number] members a day	हर दिन [संख्या] सदस्यों को प्रशिक्षण दिया
+Made plans by age and goal	उम्र और लक्ष्य के अनुसार योजना बनाई
+Kept members safe on machines	मशीनों पर सदस्यों की सुरक्षा का ध्यान रखा
+Raised renewals by [Percent]%	सदस्यता नवीनीकरण [प्रतिशत]% बढ़ाया
+Answered [Number] calls	[संख्या] आपातकालीन कॉल पर मौके पर मदद की
+Rescued people in [Kind of incident]	[घटना का प्रकार] में लोगों को बचाया
+Checked hoses and engines daily	हर दिन होज़ और इंजन जाँचे
+Taught fire safety in schools	स्कूलों में अग्नि सुरक्षा सिखाई
+Flew [Hours] hours, of which [Command hours] in command	[घंटे] घंटे की उड़ान, जिसमें कमांड में [कमांड के घंटे] घंटे
+Passed all checks without repeats	सभी जाँच पहली बार में पास कीं
+Worked closely with cabin and ground crew	केबिन और ग्राउंड क्रू के साथ मिलकर काम किया
+Wrote clear reports	साफ़ रिपोर्ट लिखीं
+Finished [Months] months on [Ship]	[जहाज़] पर [कितने महीने] महीने पूरे किए
+Kept watch with the officer	अधिकारी के साथ वॉच ड्यूटी की
+Took part in fire and boat drills	फ़ायर और बोट ड्रिल में हिस्सा लिया
+Did deck care and paint work	डेक की देखभाल और पेंट का काम किया
+Led a study of [Topic]	[विषय का नाम] पर अध्ययन का नेतृत्व किया
+Won a grant of [Amount]	[रकम] का अनुदान जीता
+Guided [Students] research students	शोध विद्यार्थियों का मार्गदर्शन किया: [विद्यार्थियों के नाम या संख्या]
+Led [Number] projects worth [Value]	[संख्या] प्रोजेक्टों का नेतृत्व किया, कीमत [कीमत]
+Finished [Percent]% on time	[प्रतिशत]% काम समय पर पूरे किए
+Ran a weekly meeting of twenty minutes that people liked	हर हफ़्ते बीस मिनट की बैठक की जो लोगों को पसंद आई
+Led teams in [Number of places] places	[कितनी जगहें] जगहों पर टीमों का नेतृत्व किया
+Led a business of [Turnover] and [Number] people	[सालाना कारोबार] के कारोबार और [संख्या] लोगों का नेतृत्व किया
+Grew sales by [Percent]% in [Period]	[कितने समय में] में कारोबार की बिक्री [प्रतिशत]% बढ़ाई
+Opened [New places]	नई जगहें खोलीं: [नई जगहें]
+Built a team that ran well without calls	ऐसी टीम बनाई जो बिना पूछे अच्छा काम करे
+Ran a yearly budget of [Amount]	[रकम] का सालाना बजट चलाया
+Launched [Product] in [Markets]	[बाज़ारों के नाम] में [उत्पाद] लॉन्च किया
+Raised brand awareness by [Percent]%	ब्रांड की पहचान [प्रतिशत]% बढ़ाई
+Closed the month in [Days] days	महीने का हिसाब [दिन] दिन में बंद किया
+Agreed bank limits of [Amount]	[रकम] की बैंक सीमा तय करवाई
+Built a cash plan that avoided [Problem]	नकदी की योजना बनाई जिससे यह समस्या टली: [समस्या]
+Ran a restaurant of [Seats] seats	[कितनी सीटें] सीटों का रेस्टोरेंट चलाया
+Held food cost at [Percent of sales]%	खाने की लागत को [बिक्री का प्रतिशत]% पर थामे रखा
+Hired and trained [Number]	[संख्या] लोगों को नियुक्त किया और सिखाया
+Raised reviews from [Before] to [After]	समीक्षाओं की रेटिंग [पहले] से [बाद में] तक बढ़ाई
+Led a plant of [Number] people	[संख्या] लोगों के प्लांट का नेतृत्व किया
+Raised output by [Percent]%	उत्पादन [प्रतिशत]% बढ़ाया
+Ran [Days without accident] days without a serious accident	बिना बड़ी दुर्घटना के [बिना दुर्घटना के दिन] दिन पूरे किए
+Kept delivery at [On time percent]% on time	[समय पर काम का प्रतिशत]% डिलीवरी समय पर रखी
+Led the company from [Before] to [After]	कंपनी को [पहले] से [बाद में] तक पहुँचाया
+Raised [Amount] from investors	निवेशकों से [रकम] जुटाए
+Sat on the boards of [Boards]	इन बोर्डों की सदस्यता: [बोर्डों के नाम]
+Built a leadership team of [Number]	[संख्या] लोगों की नेतृत्व टीम बनाई
+Started and ran [Business] for [Years] years	[कारोबार का नाम] शुरू किया और [कितने] साल चलाया
+Served [Number] customers	[संख्या] ग्राहकों की सेवा की
+Kept books, stock and staff	हिसाब, स्टॉक और कर्मचारी संभाले
+Now looking for [What next]	अब इसकी तलाश है: [आगे क्या]
+Led [Number] people to [Percent]% of target	[संख्या] लोगों की टीम के साथ लक्ष्य का [प्रतिशत]% पूरा किया
+Coached each person every week	हर हफ़्ते हर साथी का मार्गदर्शन किया
+Lowered the number who left	नौकरी छोड़ने वालों की संख्या घटाई
+Stepped in on hard calls	मुश्किल कॉल खुद संभाले
+[Your name]	[आपका नाम]
+[Phone]	[मोबाइल नंबर]
+[Email]	[ईमेल]
+[Start] – Now	[शुरू] – अब तक
+[Start] – [End]	[शुरू] – [अंत]
+[Earlier job]	[पहले का काम]
+[Company], [City]	[कंपनी], [शहर]
+[What you did there]	[वहाँ क्या काम किया]
+[What went well]	[क्या अच्छा रहा]
+[College or board]	[कॉलेज या बोर्ड]
+[Year]	[साल]
+[School and board]	[स्कूल और बोर्ड]
+[Certificate or licence]	[सर्टिफ़िकेट या लाइसेंस]
+[Given by]	[किसने दिया]
+Good	अच्छी
+Very good	बहुत अच्छी
+[How well]	[कितनी आती है]
+[The most important thing you did]	[सबसे ज़रूरी काम जो आपने किया]
+[Something you made better, with a number]	[क्या बेहतर किया, आँकड़े के साथ]
+[Who you worked with or led]	[किनके साथ काम किया या किनका नेतृत्व किया]
+[College and university]	[कॉलेज और विश्वविद्यालय]
+[Marks or grade]	[अंक या ग्रेड]
+[For whom, or a link]	[किसके लिए, या लिंक]
+Built [what it does]	क्या बनाया: [यह क्या करता है]
+Used [tools or methods]	इस्तेमाल किया: [टूल या तरीके]
+The result: [what changed]	नतीजा: [क्या बदला]
+[Second project]	[दूसरा प्रोजेक्ट]
+[What you did, in one line]	[क्या किया, एक पंक्ति में]
+[Certificate]	[सर्टिफ़िकेट का नाम]
+[Second certificate]	[दूसरा सर्टिफ़िकेट]
+[Days or months]	[दिन या महीने]
+[What it covered]	[क्या सिखाया गया]
+[Award or prize]	[पुरस्कार या इनाम]
+[What it was for]	[किस बात के लिए मिला]
+[What you did]	[क्या किया]
+[With whom]	[किनके साथ]
+[When]	[कब]
+[Whom it helped]	[किनको मदद मिली]
+[Title of the paper or book]	[शोध पत्र या किताब का नाम]
+[Journal or publisher]	[पत्रिका या प्रकाशक]
+[Authors]	[लेखक]
+Reading, Cricket, [Interest]	पढ़ना, क्रिकेट, [कोई और रुचि]
+Date of birth	जन्म तिथि
+Nationality	राष्ट्रीयता
+Indian	भारतीय
+Father’s name	पिता का नाम
+[Name]	[नाम]
+Address	पता
+[Full address]	[पूरा पता]
+[Position, company]	[पद, कंपनी]
+[Phone], [email]	[मोबाइल नंबर], [ईमेल]
+[Anything the notice asks for]	[सूचना में जो कुछ और माँगा गया हो]
+Passport valid until	पासपोर्ट कब तक मान्य
+Visa	वीज़ा
+[Visa status]	[वीज़ा की स्थिति]
+Driving licence	ड्राइविंग लाइसेंस
+[Country and class]	[देश और श्रेणी]
+Can join	कितने दिन में जुड़ सकते हैं
+Date and time of birth	जन्म तिथि और समय
+[Date, time]	[तारीख, समय]
+Place of birth	जन्म स्थान
+Height	कद
+[Height]	[कद]
+Religion and community	धर्म और समुदाय
+[If you wish to say]	[लिखना चाहें तो]
+Education	शिक्षा
+[Studies]	[पढ़ाई]
+Work	काम
+[Job, company]	[काम, कंपनी]
+Father: [Name, work]\nMother: [Name, work]\nBrothers and sisters: [Details]	पिता: [नाम, काम]\nमाता: [नाम, काम]\nभाई-बहन: [विवरण]
+[Whom to contact]	[किनसे संपर्क करें]
+[Relation]	[रिश्ता]
+[Phone]\n[Address]	[मोबाइल नंबर]\n[पता]
+Family	परिवार
+Contact	संपर्क
+[Years] years of experience in [Field]. Known for [Strength] and for finishing what I start.	[क्षेत्र] में [कितने] साल का अनुभव। सबसे बड़ी खूबी: [खूबी]। हाथ में लिया काम हमेशा पूरा करना।
+[Something you made better, and by how much]	[क्या बेहतर किया, और कितना]
+Any job: quiet	कोई भी काम: सादा
+Any job: modern	कोई भी काम: आधुनिक
+Any job: bold	कोई भी काम: आकर्षक
+Resume	रिज़्यूमे
+[A tool or method you used]	[कौन सा टूल या तरीका इस्तेमाल किया]
