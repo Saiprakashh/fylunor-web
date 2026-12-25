@@ -52,6 +52,8 @@
 .tl-art img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform var(--t-med) var(--ease-out); }
 .tl-words { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; max-width: 100%; margin-top: 6px; }
 .tl-name { font-size: var(--fs-sm); font-weight: 680; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
+/* On the narrowest phones a long word keeps in one piece, a little smaller. */
+@media (max-width: 359px) { .tl-pic.is-third .tl-name { font-size: min(var(--fs-sm), 3.9vw); } :root:not([data-text="larger"]) .tl-row .tl-name { font-size: min(var(--fs-sm), 4.05vw); } }
 .tl-say { font-size: var(--fs-sm); line-height: 1.4; color: var(--text-2); margin-top: 3px; }
 
 /* Picture beside the words: half the height of a picture above them. */
@@ -82,6 +84,7 @@
 .tl-rows > .tl-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* Picture or icon, the names line up. */
 .tl-row .tl-art { flex: none; width: 36px; }
+@media (max-width: 359px) { .tl-row .tl-art { width: 31px; } }
 .tl-row .b-icon { width: 32px; height: 32px; margin: 0 2px; }
 .tl-row .b-icon svg { width: 17px; height: 17px; }
 .tl-row .tl-name { min-width: 0; font-weight: 640; }
