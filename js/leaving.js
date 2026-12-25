@@ -91,7 +91,16 @@ const Leaving = {
   deleteAccount() {
     const me = State.user, email = me?.mode === 'email';
     if (!State.hasAccount) return;
-    const pays = State.isPro && Billing.source() === 'razorpay', until = pays && Billing.endsOn();
+    /* Only Google can stop a payment Google takes. Deleting first would leave
+       somebody paying for an account that is gone. The server says so too. */
+    if (State.isPro && Billing.source() === 'play' && State.data.planRenews !== false) return Sheet.open(`
+      <h2 id="sheet-title">Cancel Pro first</h2>
+      <p class="sheet-sub">Google Play takes the payment for your Pro, so only Google Play can stop it. Cancel it there, then come back and delete your account.</p>
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        <button class="btn btn-primary" data-act="play-manage">Open Google Play</button>
+        <button class="btn btn-quiet" data-act="close-sheet">Not now</button>
+      </div>`, { is: 'i-warn', tone: 'danger' });
+    const pays = State.isPro && ['razorpay', 'play'].includes(Billing.source()), until = pays && Billing.endsOn();
     Sheet.open(`
       <h2 id="sheet-title">Delete your account?</h2>
       <p class="sheet-sub">${esc(me.email || '')}. This cannot be undone.</p>
@@ -99,7 +108,7 @@ const Leaving = {
         <div class="section-head"><h2 style="font-size:var(--fs-h3)">Deleted</h2></div>
         ${email ? this.row('i-trash', 'Your name, email and password', 'You are signed out on every device')
           : this.row('i-trash', 'What our server keeps about you', 'And Fylunor can no longer reach your Google account')}
-        ${pays ? this.row('i-trash', 'Fylunor Pro', `Payments stop. Pro ends today${until ? `, not on ${until}` : ''}, and no money is returned`) : ''}
+        ${pays ? this.row('i-trash', 'Fylunor Pro', `${Billing.source() === 'play' ? '' : 'Payments stop. '}Pro ends today${until ? `, not on ${until}` : ''}, and no money is returned`) : ''}
       </div>
       <div class="section" style="margin-top:var(--s4)">
         <div class="section-head"><h2 style="font-size:var(--fs-h3)">Stays</h2></div>

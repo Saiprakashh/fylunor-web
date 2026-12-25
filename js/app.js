@@ -1096,6 +1096,9 @@ const ACTIONS = {
 
   'buy'(el) { ProFlow.buy(el.dataset.plan); },
   'pro-recheck'() { ProFlow.recheck(); },
+  'shop-again'() { return Shop.fill(); },
+  'shop-signin'() { Sheet.close(); App.show('login'); },
+  'play-manage'() { return PlayStore.manage(); },
 
   /* Auto filing */
   'auto-filing'() { FilingFlow.open(); },

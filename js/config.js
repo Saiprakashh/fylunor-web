@@ -37,14 +37,10 @@ const FYLUNOR_CONFIG = {
    * serving test ads in production earns nothing, and serving live ads to
    * yourself while testing gets the account suspended.
    */
-  /* Billing. `verifyUrl` stays null until something exists that can check a
-     Play receipt; while it is null no purchase can be accepted. See
-     docs/BILLING.md for what has to be true before this changes. */
   billing: {
     /* The entitlement server — projects/fylunor-server, deployed on Railway
-       beside Finance Tracker. It can answer who is Pro, but cannot yet make
-       anyone Pro: Google Play is not configured on it, so every purchase is
-       refused with a 503 saying so. See docs/BILLING.md. */
+       on its own. The app shows no Google Play price until the server says it
+       can check a purchase with Google. See docs/BILLING.md. */
     entitlementUrl: 'https://fylunor-entitlements-production.up.railway.app'
   },
 

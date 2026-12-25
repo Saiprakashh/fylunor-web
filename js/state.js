@@ -7,6 +7,7 @@ const DEFAULT_STATE = {
   session: null,            // null | { mode:'google'|'guest', name, email, picture }
   plan: 'free',             // 'free' | 'pro'
   planSource: null,         // 'testing' | 'play' | 'razorpay' — how it came to be Pro (see billing.js)
+  planProduct: null,        // which plan it is, for Google Play's own page
   planEnds: null,           // when the paid period ends, in milliseconds
   planRenews: null,         // false once it is cancelled, or for a plan paid once
   backup: 'disabled',       // synced | syncing | waiting | failed | disabled

@@ -523,3 +523,9 @@ a.bento-card:active { transform: scale(.98); }
 .proj-bento .b-title { font-size: var(--fs-sm); }
 .proj-bento .b-sub { font-size: var(--fs-xs); color: var(--text-3); }
 .proj-bento .b-value { font-size: clamp(1.6rem, 8vw, 2.1rem); }
+
+/* ---- buying Pro (js/shop.js) ---- */
+.shop-wait { margin-top: var(--s5); text-align: center; }
+.shop-small { margin-top: var(--s3); }
+.shop-no { margin-top: var(--s5); padding: var(--s4); border-radius: var(--r-card-md); border: 1px solid var(--line); display: grid; gap: var(--s3); justify-items: start; }
+.shop-link { min-height: 44px; padding: 0 var(--s3) 0 0; color: var(--accent); font-weight: var(--w-label); text-decoration: underline; text-underline-offset: 3px; }

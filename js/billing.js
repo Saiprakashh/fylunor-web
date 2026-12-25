@@ -1,18 +1,13 @@
 /* Fylunor — billing.
  *
- * ONE STORE, BOTH PLATFORMS: Razorpay, on the web and inside the Android app.
+ * TWO SHOPS. The Android app sells through Google Play, because Google's rules
+ * for apps in its store say so, in India too: another payment company may stand
+ * BESIDE Google's billing there, never in place of it (checked 25 December
+ * 2026). The web sells through Razorpay. The panel, and everything about Google
+ * Play, is in js/shop.js. This file holds what both share, and Razorpay's part.
  *
- * Play Billing was implemented and then deliberately removed. The reasoning,
- * recorded so it is not quietly reversed by someone assuming an oversight:
- * India's Competition Commission barred Google in 2022 from requiring Play's
- * billing system, and from imposing anti-steering terms, on developers serving
- * Indian users. Fylunor's market is India. Play takes 15%, Razorpay about 2%,
- * and on a Rs 149 subscription that gap is most of the margin.
- *
- * THE EXEMPTION IS JURISDICTIONAL, NOT UNIVERSAL. If Fylunor is ever sold to
- * users outside India through Play, this has to be revisited rather than
- * inherited — selling digital goods in a Play-distributed app by other means is
- * a policy violation elsewhere, and the penalty is removal, not a warning.
+ * Razorpay must never open inside the Android app: `webStore` is false there,
+ * and everything that loads its window asks that first.
  *
  * Every plan change records its provenance, because the app used to know *that*
  * it was Pro and not *why* — a local testing switch set the same flag a real
@@ -20,16 +15,14 @@
  *
  *   'testing'  — the local switch. Free, local to this device, never a purchase.
  *   'razorpay' — a subscription the entitlement server confirmed with Razorpay.
- *   'play'     — a legacy Play subscription. No longer sold, still honoured:
- *                the server can still report one, and refusing to recognise an
- *                entitlement somebody paid for would be theft by tidiness.
+ *   'play'     — a subscription the server confirmed with Google Play.
+ *   'given'    — an account the server has listed as Pro. Never a purchase.
  *
  * The provenance comes from what the SERVER reports, never from which code path
  * happened to run.
  *
- * THE CLIENT NEVER DECIDES AN ENTITLEMENT. It asks the server to start a
- * subscription, hands the id to Razorpay's widget, and then asks the server
- * whether the account is Pro. The grant arrives by webhook. An entitlement the
+ * THE CLIENT NEVER DECIDES AN ENTITLEMENT. It shows a payment window, and then
+ * the server asks the shop whether the payment is real. An entitlement the
  * client grants itself is a suggestion, not a fact.
  *
  * Anything missing is refused by name — the same way Drive, AdMob and the Vault
@@ -37,9 +30,9 @@
  * nothing.
  */
 
-/* Provenances that mean somebody actually paid — as opposed to the local
-   testing switch, which the server must never overwrite. */
-const PURCHASED_SOURCES = ['play', 'razorpay'];
+/* Provenances the server granted, and so may take back — as opposed to the
+   local testing switch, which it must never overwrite. */
+const PURCHASED_SOURCES = ['play', 'razorpay', 'given'];
 
 const BILLING_PRODUCTS = {
   monthly: 'fylunor.pro.monthly',
@@ -51,10 +44,14 @@ const Billing = {
   _settle: null,
   _checkoutJs: null,
 
-  /** Where we are running. Kept for diagnostics and copy, not for gating. */
   get platform() {
     return (window.Capacitor?.isNativePlatform?.()) ? 'android' : 'web';
   },
+
+  /** In the Android app, where only Google Play may take the money. */
+  get onPlay() { return this.platform === 'android'; },
+
+  get base() { return String(FYLUNOR_CONFIG.billing?.entitlementUrl || '').replace(/\/$/, ''); },
 
   /**
    * Everything that would have to be true to sell something, each with the
@@ -71,12 +68,7 @@ const Billing = {
 
   get available() { return this.blockers().length === 0; },
 
-  /* ---------- the store (Razorpay) ----------
-   *
-   * 🔴 NOT ALLOWED ON GOOGLE PLAY AS IT IS. Checked on 25 December 2026: in
-   * India, Google lets another payment company stand BESIDE its own billing,
-   * after joining its programme and reporting every payment. It does not let an
-   * app leave Google's billing out. See docs/STORE.md, "Before publishing".
+  /* ---------- Razorpay, on the web ----------
    *
    * The client's part is deliberately small: ask the server to start a
    * subscription, hand the id to Razorpay's widget, then wait for the server to
@@ -84,11 +76,12 @@ const Billing = {
    */
 
   get webStore() {
-    return Boolean(FYLUNOR_CONFIG.billing?.entitlementUrl);
+    return !this.onPlay && Boolean(FYLUNOR_CONFIG.billing?.entitlementUrl);
   },
 
   /** Load Razorpay's widget, once, and only when someone actually buys. */
   loadCheckout() {
+    if (!this.webStore) return Promise.reject(new Error('Buying on the web is not configured.'));
     if (window.Razorpay) return Promise.resolve(window.Razorpay);
     if (this._checkoutJs) return this._checkoutJs;
 
@@ -219,7 +212,7 @@ const Billing = {
    * to exercise Pro without buying it. A 'play' plan tracks the server exactly,
    * including downgrades; a 'testing' one is left alone.
    */
-  async refresh({ quiet = false } = {}) {
+  async refresh({ quiet = false, fresh = false } = {}) {
     const base = FYLUNOR_CONFIG.billing?.entitlementUrl;
     if (!base) return { checked: false, reason: 'no entitlement server configured' };
 
@@ -229,7 +222,7 @@ const Billing = {
 
     let ent;
     try {
-      const res = await fetch(`${base.replace(/\/$/, '')}/v1/entitlement`, {
+      const res = await fetch(`${base.replace(/\/$/, '')}/v1/entitlement${fresh ? '?fresh=1' : ''}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) return { checked: false, reason: `the entitlement server returned ${res.status}` };
@@ -243,7 +236,8 @@ const Billing = {
 
     // Same rule as a fresh purchase — see apply().
     this.apply(ent);
-    return { checked: true, plan: State.data.plan, expiresAt: ent.expiresAt ?? null };
+    await PlayStore.catchUp(ent, token);
+    return { checked: true, plan: State.data.plan, expiresAt: State.data.planEnds, account: ent.account || '' };
   },
 
   /**
@@ -256,7 +250,7 @@ const Billing = {
   apply(ent) {
     if (ent?.plan === 'pro') {
       this.setPlan('pro', PURCHASED_SOURCES.includes(ent.source) ? ent.source : 'play');
-      State.set({ planEnds: ent.expiresAt || null, planRenews: ent.autoRenewing !== false });
+      State.set({ planEnds: ent.expiresAt || null, planRenews: ent.autoRenewing !== false, planProduct: ent.productId || null });
     } else if (PURCHASED_SOURCES.includes(this.source())) {
       this.setPlan('free');
     }
@@ -269,6 +263,7 @@ const Billing = {
    * renews is left to the server: being offline must not end it.
    */
   launch() {
+    PlayStore.listen();
     if (PURCHASED_SOURCES.includes(this.source()) && State.data.planRenews === false
         && State.data.planEnds && State.data.planEnds < Date.now()) this.setPlan('free');
     this.refresh({ quiet: true }).then(r => { if (r.checked && App.screen === 'app') App.refresh(); })
@@ -306,17 +301,16 @@ const Billing = {
     if (plan === 'pro' && source !== 'testing' && !PURCHASED_SOURCES.includes(source)) {
       throw new Error('a Pro plan needs a provenance');
     }
-    State.set({ plan, planSource: plan === 'pro' ? source : null, planEnds: null, planRenews: null });
+    State.set({ plan, planSource: plan === 'pro' ? source : null, planEnds: null, planRenews: null, planProduct: null });
     return State.data.plan;
   },
 
   /** One line for the Pro screen, honest about which of the two this is. */
   describe() {
     if (!State.isPro) return 'Free plan';
-    // Where to cancel differs by store, so saying which one is not cosmetic.
-    if (this.source() === 'play') return 'Fylunor Pro — active Google Play subscription';
     const on = this.endsOn();
-    if (this.source() === 'razorpay') return State.data.planRenews === false
+    if (this.source() === 'given') return 'Fylunor Pro is on for this account. Nothing is charged.';
+    if (['play', 'razorpay'].includes(this.source())) return State.data.planRenews === false
       ? `Fylunor Pro${on ? ` until ${on}` : ''}. It will not renew, and nothing more is charged.`
       : `Fylunor Pro is active.${on ? ` The next payment is on ${on}.` : ''}`;
     return 'Fylunor Pro — switched on for testing on this device. Not a purchase, and nothing has been charged.';

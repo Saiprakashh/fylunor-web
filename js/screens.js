@@ -1496,6 +1496,7 @@ const Sheets = {
     Sheet.open(`
       <h2 id="sheet-title">${hit ? esc(hit.label) : 'Fylunor Pro'}</h2>
       <p class="sheet-sub">${hit ? esc(hit.detail) : 'Everything in Free, without the limits.'}</p>
+      ${State.isPro ? '' : Shop.slot()}
 
       <div class="section" style="margin-top:var(--s5)">
         <div class="section-head">
@@ -1525,12 +1526,8 @@ const Sheets = {
       <button class="btn btn-ghost" style="margin-top:var(--s4)" data-act="pro-expiry">What happens if Pro ends</button>
 
       <div style="display:grid;gap:var(--s2);margin-top:var(--s4)">
-        <button class="btn btn-primary" data-act="toggle-plan">Turn Pro on</button>
         <button class="btn btn-quiet" data-act="close-sheet">Not now</button>
-      </div>
-      <p class="tiny" style="margin-top:var(--s4);text-align:center">
-        There is nothing to buy yet — payment is not built. This switch is local
-        to this device and costs nothing.
-      </p>`);
+      </div>`);
+    return Shop.fill();
   }
 };

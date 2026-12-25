@@ -40,7 +40,7 @@ const LEGAL = {
       ['Your account', [
         'You can use Fylunor as a guest, with Google, or with an email and password.',
         'Keep your password safe, and tell us if you think someone else has used your account.',
-        `To delete your account, open Profile and choose Delete account. Without the app, use ${LEGAL_DELETE}. It stops any subscription, takes effect at once and cannot be undone.`
+        `To delete your account, open Profile and choose Delete account. Without the app, use ${LEGAL_DELETE}. It takes effect at once and cannot be undone. It stops a subscription from our website. One from Google Play must be cancelled in Google Play first.`
       ]],
       ['Free and Pro', [
         'The app can be downloaded without paying. Some features work without paying, some have limits, and some need Fylunor Pro. The app shows which is which.',
@@ -48,10 +48,12 @@ const LEGAL = {
       ]],
       ['Paying for Pro', [
         'Pro is a subscription, by the month or by the year. The price is shown before you pay.',
-        'The monthly plan is charged again each month to the same payment method, until you cancel, for up to 12 payments. The yearly plan is one payment for one year, and it does not renew by itself. If there is a free trial, the date of the first charge is shown before you start.',
-        'Payments are handled by a payment company such as Razorpay, under its own terms. We never see your full card number.',
-        `To cancel, open Profile, then Fylunor Pro, and choose Cancel Pro, before the next payment date. You can also stop the automatic payment in your UPI app or with your bank, or write to ${LEGAL_CONTACT} from the email on your account. If you subscribed through Google Play, cancel it there.`,
-        'Refunds are not offered. Cancelling stops future charges. It does not return money for the current period, and Pro stays on until that period ends. Deleting your account ends Pro at once.',
+        'In the Android app, Google Play takes the payment, under Google Play’s own terms. It is charged again every month or every year, until you cancel in Google Play. If there is a trial, the first payment is taken when the trial ends.',
+        'On our website, a payment company such as Razorpay takes the payment, under its own terms. The monthly plan is charged again each month to the same payment method, until you cancel, for up to 12 payments. The yearly plan is one payment for one year, and it does not renew by itself. If there is a trial, the date of the first charge is shown before you start.',
+        'We never see your full card number.',
+        'To cancel a subscription from the Android app, open Google Play, then Payments and subscriptions, and cancel it there. Removing the app does not cancel it.',
+        `To cancel one from our website, open Profile, then Fylunor Pro, and choose Cancel Pro, before the next payment date. You can also stop the automatic payment in your UPI app or with your bank, or write to ${LEGAL_CONTACT} from the email on your account.`,
+        'Refunds are not offered. Cancelling stops future charges. It does not return money for the current period, and Pro stays on until that period ends. Deleting your account ends Pro at once. For a payment taken by Google Play, Google’s own rules apply as well.',
         'If you were charged by mistake, for example twice, or after you cancelled, write to us and we will look into it and correct it.',
         'If the price changes, we will tell you before it applies to you, so that you can cancel first.'
       ]],
@@ -119,7 +121,8 @@ const LEGAL = {
         'We email you a code to confirm your address, to change your password or to delete your account. An email company, Brevo, delivers it for us, so it handles your address.'
       ]],
       ['If you subscribe', [
-        'Our server keeps your account identifier, your email address, and your subscription: which plan, its status, its dates and its payment reference. The payment company handles your card or UPI details. We do not keep them.'
+        'Our server keeps your account identifier, your email address, and your subscription: which plan, its status, its dates and its payment reference. Google Play, or on our website the payment company, handles your card or UPI details. We do not keep them.',
+        'When you buy in the Android app, we give Google Play a scrambled form of your account number, so that nobody else can use your subscription.'
       ]],
       ['Ads, in the Android app without Pro', [
         'The banner comes from Google AdMob. To show it and count it, Google collects your device’s advertising ID, your IP address and the rough location it suggests, and how you interact with the ad. It is given nothing about your documents.',
@@ -134,7 +137,7 @@ const LEGAL = {
       ]],
       ['Children', ['Fylunor is made for general use, and is not directed at children.']],
       ['Seeing or deleting what we keep', [
-        `To delete it, open Profile and choose Delete account, or use ${LEGAL_DELETE} without the app. Everything our server keeps about you is deleted at once. The payment company keeps its own payment records for as long as the law asks.`,
+        `To delete it, open Profile and choose Delete account, or use ${LEGAL_DELETE} without the app. Everything our server keeps about you is deleted at once. Google Play or the payment company keeps its own payment records for as long as the law asks.`,
         `To see or correct it, write to ${LEGAL_CONTACT} from the email on your account.`
       ]],
       ['Questions and complaints', [

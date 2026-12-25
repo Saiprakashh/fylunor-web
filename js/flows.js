@@ -4641,18 +4641,15 @@ const ProFlow = {
     // So the date and the cancel button are right even after cancelling elsewhere.
     if (PURCHASED_SOURCES.includes(Billing.source())) await Promise.race([Billing.refresh({ quiet: true }).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
     const pro = State.isPro;
-    /* The server decides what may be offered. Asked every time this screen
-       opens rather than cached across runs, because a launch offer is exactly
-       the kind of thing that ends between one visit and the next. */
-    const offers = pro ? { trialDays: 0, promo: null } : await Billing.offers();
-
     Sheet.open(`
-      <h2 id="sheet-title">${pro ? 'Fylunor Pro' : 'Fylunor Free'}</h2>
+      <h2 id="sheet-title" data-pro-sheet>${pro ? 'Fylunor Pro' : 'Fylunor Free'}</h2>
       <p class="sheet-sub">${esc(Billing.describe())}</p>
       ${Billing.canCancel ? '<button class="btn btn-ghost" style="margin-top:var(--s4)" data-act="pro-cancel">Cancel Pro</button>' : ''}
-      <p class="tiny" style="margin-top:var(--s2)">${pro
+      ${pro && Billing.source() === 'play' ? '<button class="btn btn-ghost" style="margin-top:var(--s4)" data-act="play-manage">Change or cancel in Google Play</button>' : ''}
+      ${pro ? '' : Shop.slot()}
+      <p class="tiny" style="margin-top:var(--s5)">${pro
         ? 'Everything below is switched on. Here is where each part lives.'
-        : 'Everything below works — the Pro column is what changes if you upgrade.'}</p>
+        : 'What each plan gives you.'}</p>
 
       <div class="section" style="margin-top:var(--s4)">
         ${rows.map(([id, f]) => `
@@ -4671,74 +4668,34 @@ const ProFlow = {
           </div>`).join('')}
       </div>
 
-      ${pro || !Billing.webStore ? '' : `
-        <div class="pricing-grid">
-          ${offers.promo ? `
-            <button class="glass pricing-card is-best" data-act="buy" data-plan="promo">
-              <span class="pc-badge">Launch price</span>
-              <span class="pc-period">Annual</span>
-              <span class="pc-price">${rupees(offers.promo.amount)}<span class="pc-per">/year</span></span>
-              <span class="pc-note">Normally ${PRICING.yearly.label}${
-                offers.promo.endsAt ? ` &middot; until ${esc(offers.promo.endsAt)}` : ''}</span>
-              <span class="pc-save">Save ${promoSaving(offers.promo.amount)}%</span>
-            </button>
-          ` : `
-            <button class="glass pricing-card is-best" data-act="buy" data-plan="yearly">
-              <span class="pc-badge">Best value</span>
-              <span class="pc-period">Annual</span>
-              <span class="pc-price">${PRICING.yearly.label}<span class="pc-per">/year</span></span>
-              <span class="pc-note">${PRICING_YEARLY_PER_MONTH_LABEL} a month, billed yearly</span>
-              <span class="pc-save">Save ${PRICING_SAVING}%</span>
-            </button>
-          `}
-          <button class="glass pricing-card" data-act="buy" data-plan="monthly">
-            <span class="pc-period">Monthly</span>
-            <span class="pc-price">${PRICING.monthly.label}<span class="pc-per">/month</span></span>
-            <span class="pc-note">Cancel any time</span>
-          </button>
-        </div>
-
-        ${offers.trialDays ? `
-          <p class="tiny" style="margin-top:var(--s3);text-align:center">
-            Free for the first ${offers.trialDays} days. Your card is authorised when you
-            start, and the first charge is on ${esc(Billing.firstChargeOn(offers.trialDays))} —
-            cancel before then and nothing is taken.</p>` : ''}`}
-
       <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
         <button class="btn btn-ghost" data-act="pro-expiry">What happens if Pro ends</button>
-        ${pro || Billing.webStore ? ''
-          : '<button class="btn btn-primary" data-act="upgrade">Compare and turn Pro on</button>'}
         ${pro && Billing.isTesting()
           ? '<button class="btn btn-quiet" data-act="toggle-plan">Switch back to Free</button>' : ''}
         <button class="btn btn-quiet" data-act="close-sheet">Close</button>
       </div>
 
-      <p class="tiny" style="margin-top:var(--s4);text-align:center">
-        ${pro
-          ? (Billing.isTesting()
-              ? 'This switch is local to this device. Nothing has been charged.'
-              : Billing.source() === 'play' ? 'Cancel it in Google Play, under Payments and subscriptions.'
-                : 'Pro follows your account, so it works on every device you sign in on.')
-          : (Billing.webStore
-              ? 'The price is shown before you pay. A subscription follows your account, so it works on every device you sign in on.'
-              : 'Payment is not available here yet. The switch is local to this device.')}
-      </p>`);
+      ${pro ? `<p class="tiny" style="margin-top:var(--s4);text-align:center">${Billing.isTesting()
+        ? 'This switch is local to this device. Nothing has been charged.'
+        : 'Pro follows your account, so it works on every device you sign in on.'}</p>` : ''}`);
+    return Shop.fill();
   },
 
-  /**
-   * Buy on the web. Razorpay shows the price and takes the payment; the server
-   * decides the entitlement. Deliberately no price on the button — a number
-   * typed here could disagree with the one actually charged.
-   */
+  /** The shop takes the payment; the server decides whether Pro is on. */
   async buy(plan) {
+    if (!State.hasAccount) return Shop.account();
+    if (this._buying) return;
+    this._buying = true;
+    document.querySelectorAll('[data-act="buy"]').forEach(b => { b.disabled = true; });
     try {
+      if (Billing.onPlay) return this.bought(await PlayStore.buy(plan));
       /* Read before the purchase, so the wording afterwards matches the deal
          that was actually taken rather than whatever the server says once the
          offer has moved on. */
       const { trialDays } = await Billing.offers();
 
       const r = await Billing.purchaseWeb(plan);
-      App.refresh();
+      App.refresh(); Ads.sync();
       if (r.confirmed) {
         Sheet.open(`
           <h2 id="sheet-title">${trialDays ? 'Your trial has started' : 'Fylunor Pro is on'}</h2>
@@ -4762,7 +4719,22 @@ const ProFlow = {
     } catch (err) {
       if (/cancelled/i.test(err.message || '')) return;   // not a failure
       toast(err.message || 'The purchase did not complete');
+    } finally {
+      this._buying = false;
+      document.querySelectorAll('[data-act="buy"]').forEach(b => { b.disabled = false; });
     }
+  },
+
+  /** What Google Play's answer means for the person who just paid. */
+  bought(r) {
+    App.refresh(); Ads.sync();
+    Sheet.open(`
+      <h2 id="sheet-title">${r.confirmed ? 'Fylunor Pro is on' : r.unpaid ? 'Waiting for your payment' : 'Payment received'}</h2>
+      <p class="sheet-sub">${r.confirmed ? 'Thank you. Everything is unlocked on any device you sign in to.' : esc(r.message)}</p>
+      <div style="display:grid;gap:var(--s2);margin-top:var(--s5)">
+        ${r.confirmed ? '' : '<button class="btn btn-ghost" data-act="pro-recheck">Check again</button>'}
+        <button class="btn ${r.confirmed ? 'btn-primary' : 'btn-quiet'}" data-act="close-sheet">${r.confirmed ? 'Done' : 'Close'}</button>
+      </div>`);
   },
 
   async recheck() {
@@ -4824,11 +4796,10 @@ const ProFlow = {
   },
 
   async toggle() {
-    if (!State.isPro) {
-      Billing.setPlan('pro', 'testing');
-      Sheet.close(); App.refresh(); Ads.sync();
-      return toast('Pro on for testing — nothing was charged');
-    }
+    /* This can only turn Pro OFF, for a device where it was switched on while
+       the app was being built. It used to turn it on as well, in front of
+       everybody, without a payment. */
+    if (!Billing.isTesting()) return this.settings();
 
     /* Say the one thing that is genuinely lossy, and say what to do about it,
        BEFORE the switch rather than after a version has quietly dropped off. */
