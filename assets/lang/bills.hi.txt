@@ -1,0 +1,640 @@
+Shops	दुकानें
+Grocery shop	किराना दुकान
+Rice	चावल
+Wheat flour	गेहूँ का आटा
+Cooking oil	खाने का तेल
+Sugar	चीनी
+Pulses	दालें
+Goods once sold are changed within [Days] days.	बिका हुआ सामान [कितने] दिन के भीतर बदला जाएगा।
+Clothing shop	कपड़ों की दुकान
+Shirt	शर्ट
+Trousers	पैंट
+Saree	साड़ी
+Dupatta	दुपट्टा
+Exchange within [Days] days with this bill.	इस बिल के साथ [कितने] दिन के भीतर बदल सकते हैं।
+Shoe shop	जूतों की दुकान
+Leather shoes	चमड़े के जूते
+Sandals	सैंडल
+Socks	मोज़े
+No exchange once worn outside.	बाहर पहनने के बाद बदला नहीं जाएगा।
+Mobile phone shop	मोबाइल की दुकान
+Mobile phone	मोबाइल फ़ोन
+Back cover	बैक कवर
+Screen guard	स्क्रीन गार्ड
+Charger	चार्जर
+IMEI: [Number]. Warranty is given by the maker.	IMEI: [नंबर]। वारंटी कंपनी की ओर से है।
+Computer shop	कंप्यूटर की दुकान
+Laptop	लैपटॉप
+Mouse	माउस
+Memory card	मेमरी कार्ड
+Installing software	सॉफ़्टवेयर डालना
+Serial number: [Number]	सीरियल नंबर: [नंबर]
+Electronics shop	इलेक्ट्रॉनिक्स की दुकान
+Television	टेलीविज़न
+Wall stand	दीवार का स्टैंड
+Fitting	फ़िटिंग
+Warranty card is in the box.	वारंटी कार्ड डिब्बे में है।
+Furniture shop	फ़र्नीचर की दुकान
+Wooden cot	लकड़ी का पलंग
+Mattress	गद्दा
+Dining table	खाने की मेज़
+Delivery	डिलीवरी
+Delivery by [Date].	डिलीवरी [तारीख] तक।
+Hardware shop	हार्डवेयर की दुकान
+Cement	सीमेंट
+Steel rod	सरिया
+Nails	कीलें
+Paint brush	पेंट ब्रश
+Please count the goods when you take them.	सामान लेते समय कृपया गिन लें।
+Electrical shop	बिजली के सामान की दुकान
+Copper wire	ताँबे का तार
+Switch board	स्विच बोर्ड
+LED bulb	LED बल्ब
+Fan	पंखा
+Book shop	किताबों की दुकान
+Text book	पाठ्यपुस्तक
+Notebook	कॉपी
+Pen	पेन
+Books are not taken back once written in.	लिखी हुई किताबें वापस नहीं ली जाएँगी।
+Stationery and printing shop	स्टेशनरी और प्रिंटिंग की दुकान
+Photocopy	फ़ोटोकॉपी
+Colour print	रंगीन प्रिंट
+Binding	बाइंडिंग
+File	फ़ाइल
+Toy shop	खिलौनों की दुकान
+Building blocks	बिल्डिंग ब्लॉक
+Soft toy	सॉफ़्ट टॉय
+Board game	बोर्ड गेम
+Gift wrap	गिफ़्ट पैकिंग
+Jewellery shop	गहनों की दुकान
+Gold ring	सोने की अँगूठी
+Making charge	बनवाई
+Silver anklet	चाँदी की पायल
+Weight and purity as marked on the piece: [Details].	वज़न और शुद्धता गहने पर लिखे अनुसार: [विवरण]।
+Cosmetics shop	कॉस्मेटिक्स की दुकान
+Face cream	फ़ेस क्रीम
+Shampoo	शैंपू
+Lipstick	लिपस्टिक
+Medical shop	दवा की दुकान
+[Medicine]	[दवा]
+Bandage	पट्टी
+Doctor: [Name]. Batch and expiry: [Details].	डॉक्टर: [नाम]। बैच और एक्सपायरी: [विवरण]।
+Optical shop	चश्मे की दुकान
+Spectacle frame	चश्मे का फ़्रेम
+Lenses	लेंस
+Eye test	आँखों की जाँच
+Case	केस
+Power: [Right], [Left]	पावर: [दायाँ], [बायाँ]
+Watch shop	घड़ी की दुकान
+Wrist watch	कलाई घड़ी
+Strap	पट्टा
+Battery change	बैटरी बदलना
+Gift shop	गिफ़्ट की दुकान
+Photo frame	फ़ोटो फ़्रेम
+Greeting card	ग्रीटिंग कार्ड
+Printed mug	प्रिंट वाला मग
+Flower shop	फूलों की दुकान
+Rose bunch	गुलाब का गुच्छा
+Garland	माला
+Car decoration	कार की सजावट
+Sports shop	खेल के सामान की दुकान
+Cricket bat	क्रिकेट बैट
+Ball	गेंद
+Pads	पैड
+Pet shop	पालतू जानवरों की दुकान
+Dog food	कुत्ते का खाना
+Collar	गले का पट्टा
+Grooming	ग्रूमिंग
+Vegetable and fruit seller	सब्ज़ी और फल विक्रेता
+Tomato	टमाटर
+Onion	प्याज़
+Banana	केला
+Mango	आम
+Milk and dairy	दूध और डेयरी
+Milk	दूध
+Curd	दही
+Paneer	पनीर
+Ghee	घी
+For the month of [Month].	[महीना] के लिए।
+Wholesale trader	थोक व्यापारी
+[Goods]	[सामान]
+Loading	लोडिंग
+Payment within [Days] days.	भुगतान [कितने] दिन के भीतर।
+Online seller	ऑनलाइन विक्रेता
+[Product]	[सामान]
+Packing	पैकिंग
+Courier	कूरियर
+Tracking number: [Number]	ट्रैकिंग नंबर: [नंबर]
+Food	खाना-पीना
+Restaurant	रेस्टोरेंट
+Vegetable meal	शाकाहारी थाली
+Chicken biryani	चिकन बिरयानी
+Buttermilk	छाछ
+Water bottle	पानी की बोतल
+Table [Number]	टेबल [नंबर]
+Caterer	केटरर
+Lunch	दोपहर का भोजन
+Snacks and tea	नाश्ता और चाय
+Serving staff	परोसने वाले
+Transport	आना-जाना
+For [Event] on [Date].	[तारीख] को [कार्यक्रम] के लिए।
+Bakery and cakes	बेकरी और केक
+Birthday cake	जन्मदिन का केक
+Cup cakes	कप केक
+Candles	मोमबत्तियाँ
+Words on the cake: [Words]	केक पर लिखना है: [शब्द]
+Sweet shop	मिठाई की दुकान
+Laddu	लड्डू
+Kaju katli	काजू कतली
+Gift box	गिफ़्ट बॉक्स
+Café	कैफ़े
+Coffee	कॉफ़ी
+Sandwich	सैंडविच
+Cake slice	केक का टुकड़ा
+Tiffin service	टिफ़िन सेवा
+Lunch box	दोपहर का डिब्बा
+Dinner box	रात का डिब्बा
+From [Date] to [Date].	[तारीख] से [तारीख] तक।
+Home cook	घर का खाना
+Pickle	अचार
+Papad	पापड़
+Snacks	स्नैक्स
+Made fresh. Best before [Date].	ताज़ा बना है। [तारीख] तक इस्तेमाल करें।
+Food truck	फ़ूड ट्रक
+[Dish]	[व्यंजन]
+Cold drink	कोल्ड ड्रिंक
+Water supplier	पानी सप्लायर
+Water can, 20 litres	पानी का कैन, 20 लीटर
+Can deposit	कैन की जमा राशि
+Building and repair	निर्माण और मरम्मत
+Building contractor	भवन ठेकेदार
+Digging and foundation	खुदाई और नींव
+Brick work	ईंट का काम
+Plaster	प्लास्टर
+Labour	मज़दूरी
+Stage of work: [Stage]	काम का चरण: [चरण]
+Electrician	इलेक्ट्रीशियन
+Wiring	वायरिंग
+Switches and sockets	स्विच और सॉकेट
+Fan fitting	पंखा लगाना
+Material	सामग्री
+Work is guaranteed for [Days] days.	काम की गारंटी [कितने] दिन की है।
+Plumber	प्लंबर
+Leak repair	रिसाव की मरम्मत
+Tap change	नल बदलना
+Pipe	पाइप
+Carpenter	बढ़ई
+Door	दरवाज़ा
+Shelf	शेल्फ़
+Polish	पॉलिश
+Painter	पेंटर
+Wall painting	दीवार की पेंटिंग
+Putty	पुट्टी
+Paint	पेंट
+Colours: [Names]	रंग: [नाम]
+Tile and marble work	टाइल और मार्बल का काम
+Floor tiles	फ़र्श की टाइलें
+Laying	लगाई
+Cement and sand	सीमेंट और रेत
+Interior designer	इंटीरियर डिज़ाइनर
+Design and drawings	डिज़ाइन और ड्रॉइंग
+Modular kitchen	मॉड्यूलर किचन
+False ceiling	फ़ॉल्स सीलिंग
+Site visits	साइट का दौरा
+Architect	आर्किटेक्ट
+Concept design	शुरुआती डिज़ाइन
+Working drawings	काम की ड्रॉइंग
+Stage: [Stage]	चरण: [चरण]
+AC repair	AC की मरम्मत
+General service	सामान्य सर्विस
+Gas filling	गैस भरना
+Part changed: [Part]	बदला गया पुर्ज़ा: [पुर्ज़ा]
+Next service: [Date]	अगली सर्विस: [तारीख]
+Home appliance repair	घरेलू उपकरणों की मरम्मत
+Visit	विज़िट
+Repair of [Machine]	[मशीन] की मरम्मत
+Spare part	स्पेयर पार्ट
+Welding and fabrication	वेल्डिंग और फ़ैब्रिकेशन
+Gate	गेट
+Window grill	खिड़की की ग्रिल
+Borewell work	बोरवेल का काम
+Drilling	ड्रिलिंग
+Casing pipe	केसिंग पाइप
+Pump	पंप
+Depth: [Depth]	गहराई: [गहराई]
+Solar fitting	सोलर फ़िटिंग
+Solar panel	सोलर पैनल
+Inverter	इन्वर्टर
+Stand and wiring	स्टैंड और वायरिंग
+Size: [Size] kW	क्षमता: [क्षमता] kW
+Pest control	कीट नियंत्रण
+Treatment, whole house	पूरे घर का ट्रीटमेंट
+Termite treatment	दीमक का ट्रीटमेंट
+Next visit: [Date]	अगली विज़िट: [तारीख]
+Cleaning service	सफ़ाई सेवा
+Deep cleaning	गहरी सफ़ाई
+Sofa cleaning	सोफ़े की सफ़ाई
+Bathroom cleaning	बाथरूम की सफ़ाई
+Waterproofing	वॉटरप्रूफ़िंग
+Terrace treatment	छत का ट्रीटमेंट
+Crack filling	दरारें भरना
+Guaranteed for [Years] years.	गारंटी [कितने] साल की है।
+Glass and aluminium work	काँच और एल्युमिनियम का काम
+Sliding window	स्लाइडिंग खिड़की
+Glass door	काँच का दरवाज़ा
+Vehicles and transport	वाहन और परिवहन
+Garage	गैराज
+Service	सर्विस
+Engine oil	इंजन ऑयल
+Brake pads	ब्रेक पैड
+Vehicle: [Number]. Reading: [Kilometres] km.	वाहन: [नंबर]। रीडिंग: [किलोमीटर] km।
+Tyre shop	टायर की दुकान
+Tyre	टायर
+Tube	ट्यूब
+Wheel balancing	व्हील बैलेंसिंग
+Alignment	अलाइनमेंट
+Vehicle: [Number]	वाहन: [नंबर]
+Car wash	कार धुलाई
+Full wash	पूरी धुलाई
+Seat cleaning	सीट की सफ़ाई
+Taxi and cab	टैक्सी और कैब
+Hire	किराया
+Driver	ड्राइवर
+Toll and parking	टोल और पार्किंग
+From [Place] to [Place], vehicle [Number].	[जगह] से [जगह] तक, वाहन [नंबर]।
+Goods transport	माल ढुलाई
+Freight	भाड़ा
+Unloading	अनलोडिंग
+Waiting	इंतज़ार का समय
+Vehicle [Number], from [Place] to [Place].	वाहन [नंबर], [जगह] से [जगह] तक।
+Packers and movers	पैकर्स और मूवर्स
+Loading and unloading	लोडिंग और अनलोडिंग
+From [Address] to [Address].	[पता] से [पता] तक।
+Parcel	पार्सल
+Weight above limit	सीमा से ज़्यादा वज़न
+Car hire	कार किराया
+Car	कार
+Extra distance	अतिरिक्त दूरी
+Deposit	जमा राशि
+Driving school	ड्राइविंग स्कूल
+Car lessons	कार चलाना सिखाना
+Licence help	लाइसेंस में मदद
+Vehicle spare parts	वाहन के स्पेयर पार्ट
+[Part]	[पुर्ज़ा]
+Vehicle model: [Model]	वाहन का मॉडल: [मॉडल]
+School bus	स्कूल बस
+Bus fee	बस फ़ीस
+Student: [Name], stop: [Place]	छात्र: [नाम], स्टॉप: [जगह]
+Office and professional	दफ़्तर और पेशेवर
+Consultant	कंसल्टेंट
+Advice	सलाह
+Report	रिपोर्ट
+Meeting	मीटिंग
+Project: [Project]	प्रोजेक्ट: [प्रोजेक्ट]
+Lawyer	वकील
+Drafting	मसौदा तैयार करना
+Appearance in court	अदालत में पेशी
+Consultation	परामर्श
+Matter: [Matter]	मामला: [मामला]
+Accountant	लेखाकार
+Book keeping	बहीखाता
+Return filing	रिटर्न भरना
+Audit	लेखा परीक्षा
+Period: [Period]	अवधि: [अवधि]
+Software developer	सॉफ़्टवेयर डेवलपर
+Design	डिज़ाइन
+Development	डेवलपमेंट
+Testing	टेस्टिंग
+Support	सपोर्ट
+Web designer	वेब डिज़ाइनर
+Website design	वेबसाइट डिज़ाइन
+Hosting	होस्टिंग
+Domain	डोमेन
+Site: [Address]	साइट: [पता]
+Graphic designer	ग्राफ़िक डिज़ाइनर
+Logo	लोगो
+Brochure	ब्रोशर
+Social media post	सोशल मीडिया पोस्ट
+Two rounds of changes are included.	दो बार के बदलाव शामिल हैं।
+Digital marketing	डिजिटल मार्केटिंग
+Social media care	सोशल मीडिया की देखरेख
+Ads set-up	विज्ञापन सेटअप
+Monthly report	मासिक रिपोर्ट
+Month: [Month]	महीना: [महीना]
+Content writer	कंटेंट लेखक
+Article	लेख
+Editing	संपादन
+Website text	वेबसाइट का कंटेंट
+Translator	अनुवादक
+Translation	अनुवाद
+Checking	जाँच
+From [Language] to [Language].	[भाषा] से [भाषा] में।
+Photographer	फ़ोटोग्राफ़र
+Photo shoot	फ़ोटो शूट
+Edited photos	एडिट किए हुए फ़ोटो
+Album	एल्बम
+Event: [Event], date: [Date]	कार्यक्रम: [कार्यक्रम], तारीख: [तारीख]
+Video maker	वीडियो बनाने वाले
+Filming	शूटिंग
+Drone	ड्रोन
+Event: [Event]	कार्यक्रम: [कार्यक्रम]
+Printing press	प्रिंटिंग प्रेस
+Visiting cards	विज़िटिंग कार्ड
+Pamphlets	पर्चे
+Banner	बैनर
+Recruitment agency	भर्ती एजेंसी
+Hiring for [Position]	[पद] के लिए भर्ती
+Advertisement	विज्ञापन
+Security agency	सुरक्षा एजेंसी
+Security guard	सुरक्षा गार्ड
+Supervisor	सुपरवाइज़र
+For [Month], at [Place].	[महीना] के लिए, जगह: [जगह]।
+Staff supply	कर्मचारी सप्लाई
+Helper	हेल्पर
+Skilled worker	कुशल कारीगर
+For [Month].	[महीना] के लिए।
+Office rent	दफ़्तर का किराया
+Office space	दफ़्तर की जगह
+Upkeep	रखरखाव
+Parking	पार्किंग
+Property agent	प्रॉपर्टी एजेंट
+Commission on [Property]	[प्रॉपर्टी] पर कमीशन
+Paper work	कागज़ी काम
+Insurance adviser	बीमा सलाहकार
+Service charge	सर्विस चार्ज
+Policy number: [Number]	पॉलिसी नंबर: [नंबर]
+Cyber café and online service	साइबर कैफ़े और ऑनलाइन सेवा
+Form filling	फ़ॉर्म भरना
+Print	प्रिंट
+Scan	स्कैन
+Computer repair	कंप्यूटर की मरम्मत
+Repair	मरम्मत
+Part: [Part]	पुर्ज़ा: [पुर्ज़ा]
+Data recovery	डेटा रिकवरी
+CCTV fitting	CCTV फ़िटिंग
+Camera	कैमरा
+Recorder	रिकॉर्डर
+Cable	केबल
+Health and care	स्वास्थ्य और देखभाल
+Clinic	क्लिनिक
+Dressing	ड्रेसिंग
+Injection	इंजेक्शन
+Patient: [Name], age [Age]	मरीज़: [नाम], उम्र [उम्र]
+Dentist	दाँतों के डॉक्टर
+Check-up	जाँच
+Filling	दाँत भरना
+Cleaning	सफ़ाई
+Patient: [Name]	मरीज़: [नाम]
+Physiotherapist	फ़िज़ियोथेरेपिस्ट
+Session	सेशन
+Home visit	घर पर विज़िट
+Laboratory	जाँच लैब
+[Test]	[जाँच का नाम]
+Home collection	घर से सैंपल लेना
+Patient: [Name], doctor: [Name]	मरीज़: [नाम], डॉक्टर: [नाम]
+Hospital bill	अस्पताल का बिल
+Room	कमरा
+Nursing	नर्सिंग
+Medicines	दवाएँ
+Doctor's visit	डॉक्टर की विज़िट
+Patient: [Name], from [Date] to [Date]	मरीज़: [नाम], [तारीख] से [तारीख] तक
+Home nurse	घर पर नर्स
+Day care	दिन की देखभाल
+Night care	रात की देखभाल
+Animal doctor	पशु चिकित्सक
+Vaccine	टीका
+Medicine	दवा
+Animal: [Name]	पशु: [नाम]
+Gym	जिम
+Membership	सदस्यता
+Personal training	पर्सनल ट्रेनिंग
+Member number: [Number]	सदस्य नंबर: [नंबर]
+Yoga classes	योग कक्षाएँ
+Classes	कक्षाएँ
+Batch: [Time]	बैच: [समय]
+Salon	सैलून
+Haircut	हेयरकट
+Facial	फ़ेशियल
+Hair colour	बालों का रंग
+Spa	स्पा
+Massage	मसाज
+Steam	स्टीम
+Bridal make-up	दुल्हन का मेकअप
+Hair styling	हेयर स्टाइलिंग
+Family make-up	परिवार का मेकअप
+Date: [Date]	तारीख: [तारीख]
+Tailor	दर्ज़ी
+Blouse stitching	ब्लाउज़ की सिलाई
+Suit stitching	सूट की सिलाई
+Alteration	फ़िटिंग ठीक करना
+Ready on [Date]	[तारीख] को तैयार
+Laundry	लॉन्ड्री
+Shirt, wash and iron	शर्ट, धुलाई और प्रेस
+Saree, dry clean	साड़ी, ड्राई क्लीन
+Blanket	कंबल
+Day care for children	बच्चों का डे केयर
+Meals	भोजन
+Child: [Name]	बच्चा: [नाम]
+Teaching and events	पढ़ाई और कार्यक्रम
+Private tuition	प्राइवेट ट्यूशन
+[Subject] classes	[विषय] की कक्षाएँ
+Student: [Name], class [Class]	छात्र: [नाम], कक्षा [कक्षा]
+Coaching centre	कोचिंग सेंटर
+Course fee	कोर्स फ़ीस
+Study material	पढ़ाई की सामग्री
+Test series	टेस्ट सीरीज़
+Batch: [Batch]	बैच: [बैच]
+Music or dance class	संगीत या नृत्य कक्षा
+Exam fee	परीक्षा फ़ीस
+Student: [Name]	छात्र: [नाम]
+Training for a company	कंपनी के लिए ट्रेनिंग
+Training	ट्रेनिंग
+Travel	यात्रा
+Topic: [Topic]	विषय: [विषय]
+Event manager	इवेंट मैनेजर
+Planning	योजना बनाना
+Stage and decoration	मंच और सजावट
+Sound and light	आवाज़ और लाइट
+Staff	कर्मचारी
+Event: [Event] on [Date]	कार्यक्रम: [कार्यक्रम], [तारीख] को
+Wedding decorator	शादी की सजावट
+Stage	मंच
+Flowers	फूल
+Lights	लाइटें
+Entrance	प्रवेश द्वार
+Tent and chairs hire	टेंट और कुर्सी किराये पर
+Tent	टेंट
+Chair	कुर्सी
+Table	टेबल
+DJ and sound	DJ और साउंड
+Sound system	साउंड सिस्टम
+DJ	DJ
+Function hall	फ़ंक्शन हॉल
+Hall	हॉल
+Dining hall	भोजन कक्ष
+Electricity	बिजली
+Travel, farm and making	यात्रा, खेती और निर्माण
+Hotel	होटल
+Extra bed	अतिरिक्त बिस्तर
+Breakfast	नाश्ता
+From [Date] to [Date], room [Number].	[तारीख] से [तारीख] तक, कमरा [नंबर]।
+Home stay	होम स्टे
+Guest: [Name]	मेहमान: [नाम]
+Travel agency	ट्रैवल एजेंसी
+Air ticket	हवाई टिकट
+Visa	वीज़ा
+Trip: [Trip]	यात्रा: [यात्रा]
+Tour guide	टूर गाइड
+Guide	गाइड
+Entry tickets	प्रवेश टिकट
+Farmer	किसान
+Paddy	धान
+Cotton	कपास
+Chilli	मिर्च
+Weighed at [Place].	तौल की जगह: [जगह]।
+Tractor and machine hire	ट्रैक्टर और मशीन किराये पर
+Ploughing	जुताई
+Harvesting	कटाई
+Village: [Village]	गाँव: [गाँव]
+Plant nursery	पौधों की नर्सरी
+Fruit plant	फल का पौधा
+Flower plant	फूल का पौधा
+Pot	गमला
+Compost	खाद
+Factory	कारखाना
+Order number: [Number]	ऑर्डर नंबर: [नंबर]
+Handicrafts	हस्तशिल्प
+[Craft]	[हस्तशिल्प]
+Made by hand; small differences are natural.	हाथ से बना है; थोड़ा-बहुत अंतर स्वाभाविक है।
+Tax invoices	टैक्स इनवॉइस
+Tax invoice, same state	टैक्स इनवॉइस, एक ही राज्य
+[Goods or service]	[सामान या सेवा]
+[State]	[राज्य]
+Original for recipient	प्राप्तकर्ता के लिए मूल प्रति
+Tax invoice, another state	टैक्स इनवॉइस, दूसरा राज्य
+Tax invoice, tax on each line	टैक्स इनवॉइस, हर पंक्ति पर टैक्स
+[Service]	[सेवा]
+Tax inside the price	कीमत में शामिल टैक्स
+Tax invoice with delivery address	डिलीवरी के पते वाला टैक्स इनवॉइस
+[Name]	[नाम]
+[Address]	[पता]
+Tax invoice, small paper	टैक्स इनवॉइस, छोटा कागज़
+Bill of supply	बिल ऑफ़ सप्लाई
+Export invoice	निर्यात इनवॉइस
+Country of origin	मूल देश
+India	भारत
+Port	बंदरगाह
+[Port]	[बंदरगाह]
+Terms	शर्तें
+[Terms]	[शर्तें]
+Everyday bills	रोज़ के बिल
+Simple invoice	सादा इनवॉइस
+[What you did or sold]	[आपने क्या किया या बेचा]
+Invoice with one tax	एक टैक्स वाला इनवॉइस
+[Another line]	[एक और पंक्ति]
+Invoice for hours	घंटों का इनवॉइस
+[Work], week 1	[काम], हफ़्ता 1
+[Work], week 2	[काम], हफ़्ता 2
+[Work], week 3	[काम], हफ़्ता 3
+Invoice in US dollars	अमेरिकी डॉलर में इनवॉइस
+Invoice in dirhams	दिरहम में इनवॉइस
+Invoice in pounds, VAT	पाउंड में इनवॉइस, VAT
+Invoice with part payment	आंशिक भुगतान वाला इनवॉइस
+[Work]	[काम]
+Advance received on [Date].	[तारीख] को अग्रिम राशि मिली।
+Monthly invoice	मासिक इनवॉइस
+[Service] for [Month]	[महीना] की [सेवा]
+The same amount each month until told otherwise.	जब तक मना न किया जाए, हर महीने यही राशि।
+Final bill for a project	प्रोजेक्ट का अंतिम बिल
+First stage	पहला चरण
+Second stage	दूसरा चरण
+Last stage	आखिरी चरण
+This is the last bill for [Project].	यह [प्रोजेक्ट] का आखिरी बिल है।
+Cash memo	कैश मेमो
+Goods once sold are not taken back.	बिका हुआ सामान वापस नहीं लिया जाएगा।
+Counter bill, small paper	काउंटर बिल, छोटा कागज़
+Statement of account	खाता विवरण
+Bill [Number] of [Date]	बिल [नंबर], तारीख [तारीख]
+Interest	ब्याज
+Please tell us if this does not match your book.	यदि यह आपके हिसाब से मेल न खाए तो कृपया बताएँ।
+Before the sale	बिक्री से पहले
+Quotation	कोटेशन
+Prices are valid until the date above.	ये कीमतें ऊपर लिखी तारीख तक मान्य हैं।
+Quotation for work	काम का कोटेशन
+Half in advance, the rest when the work is finished.	आधी राशि अग्रिम, बाकी काम पूरा होने पर।
+Quotation with terms	शर्तों वाला कोटेशन
+1. [Payment terms]	1. [भुगतान की शर्तें]
+2. [Delivery time]	2. [डिलीवरी का समय]
+3. [Guarantee]	3. [गारंटी]
+Estimate	अनुमानित बिल
+[Material]	[सामग्री]
+This is a guess at the cost. The bill may be a little more or less.	यह खर्च का अनुमान है। बिल थोड़ा कम या ज़्यादा हो सकता है।
+Estimate for repair	मरम्मत का अनुमान
+We ask you first if it will cost more.	खर्च ज़्यादा होने पर पहले आपसे पूछा जाएगा।
+Proforma invoice	प्रोफ़ॉर्मा इनवॉइस
+This is not a demand for payment.	यह भुगतान की माँग नहीं है।
+Purchase order	खरीद आदेश
+Please write our order number on your bill.	कृपया अपने बिल पर हमारा ऑर्डर नंबर लिखें।
+[Delivery address]	[डिलीवरी का पता]
+Work order	कार्य आदेश
+1. Work begins on [Date].	1. काम [तारीख] को शुरू होगा।
+2. Payment after each stage.	2. हर चरण के बाद भुगतान।
+Job card	जॉब कार्ड
+[What is wrong]	[क्या खराबी है]
+Please bring this card when you collect it.	सामान लेने आते समय कृपया यह कार्ड लाएँ।
+Machine or vehicle	मशीन या वाहन
+Given by	किसने दिया
+Booking confirmation	बुकिंग की पुष्टि
+Please tell us two days before if the date changes.	तारीख बदलनी हो तो कृपया दो दिन पहले बताएँ।
+Receipts	रसीदें
+Payment receipt	भुगतान रसीद
+Payment for bill [Number]	बिल [नंबर] का भुगतान
+Paid by	भुगतान का तरीका
+[Cash, UPI or cheque]	[नकद, UPI या चेक]
+Advance receipt	अग्रिम रसीद
+Advance for [Order]	[ऑर्डर] का अग्रिम
+Rent receipt	किराया रसीद
+House rent	मकान का किराया
+For the month	महीना
+[Month]	[महीना]
+Property	मकान
+Rent receipt with upkeep	रखरखाव सहित किराया रसीद
+Water	पानी
+Donation receipt	दान रसीद
+Donation	दान
+Thank you for your kindness.	आपके सहयोग के लिए धन्यवाद।
+Purpose	उद्देश्य
+[Purpose]	[उद्देश्य]
+School fee receipt	स्कूल फ़ीस रसीद
+Tuition fee	ट्यूशन फ़ीस
+Class	कक्षा
+[Class]	[कक्षा]
+Roll number	रोल नंबर
+[Number]	[नंबर]
+Deposit receipt	जमा रसीद
+Deposit, to be given back	जमा राशि, जो लौटाई जाएगी
+Given back when [Condition].	कब लौटाई जाएगी: [शर्त]।
+For	किसलिए
+[What]	[किस चीज़ के लिए]
+After the sale	बिक्री के बाद
+Credit note	क्रेडिट नोट
+[Goods returned]	[लौटाया गया सामान]
+Reason: [Reason]	कारण: [कारण]
+[Bill number]	[बिल नंबर]
+Debit note	डेबिट नोट
+[Difference]	[अंतर की राशि]
+Delivery challan	डिलीवरी चालान
+Received in good order: ____________________	सामान सही हालत में मिला: ____________________
+Vehicle	वाहन
+Packing list	पैकिंग सूची
+[Goods], box 1	[सामान], डिब्बा 1
+[Goods], box 2	[सामान], डिब्बा 2
+Total boxes	कुल डिब्बे
+Total weight	कुल वज़न
+[Weight]	[वज़न]
+Reminder with the bill	बिल के साथ याद दिलाना
+[What was sold]	[क्या बेचा गया था]
+This bill was due on the date above. Please pay it this week, or call us if something is wrong.	इस बिल के भुगतान की तारीख ऊपर लिखी है और निकल चुकी है। कृपया इसी हफ़्ते भुगतान करें, या कुछ गलत हो तो हमें फ़ोन करें।
+Any bill: quiet	कोई भी बिल: सादा
+Any bill: modern	कोई भी बिल: आधुनिक
+Any bill: bold	कोई भी बिल: गहरे रंग

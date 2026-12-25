@@ -21,10 +21,12 @@ const DeckArt = {
   rows(text) { const l = String(text || '').replace(/\t/g, '  ').split('\n').map(s => s.trimEnd()).filter(s => s.trim()); return l.slice(0, 24); },
   part(s) { const m = /^\s*([^:：]{1,60})[:：]\s+(.+)$/.exec(s); return m ? [m[1].trim(), m[2].trim()] : [s.trim(), '']; },
 
+  /* Letters of India are wider when bold than the ones measured with, and hang lower. */
+  INDIC: /[\u0900-\u0D7F]/,
   /** The biggest size, in points, at which every one of the words fits its room. */
   fit(list, most, least = 9) {
     const g = (this.pen ||= Pic.canvas(1, 1).getContext('2d'));
-    const ok = z => list.every(([t, w, h, k = 1]) => { const px = z * k * 4 / 3; g.font = `600 ${px}px Manrope, "Noto Sans", "Nirmala UI", sans-serif`; let lines = 0; for (const p of t.split('\n')) { let at = 0; lines++; for (const word of p.split(/\s+/)) { const n = g.measureText(`${word} `).width; if (n > w + 4) return false; if (at + n > w && at) { lines++; at = 0; } at += n; } } return lines * px * 1.24 <= h; });
+    const ok = z => list.every(([t, w, h, k = 1]) => { const px = z * k * 4 / 3; const far = this.INDIC.test(t) ? 1.14 : 1; g.font = `600 ${px}px Manrope, "Noto Sans", "Nirmala UI", sans-serif`; let lines = 0; for (const p of t.split('\n')) { let at = 0; lines++; for (const word of p.split(/\s+/)) { const n = g.measureText(`${word} `).width * far; if (n > w + 4) return false; if (at + n > w && at) { lines++; at = 0; } at += n; } } return lines * px * 1.24 * (far > 1 ? 1.08 : 1) <= h; });
     let z = most; while (z > least && !ok(z)) z -= .5; return z;
   },
 
@@ -67,7 +69,7 @@ const DeckArt = {
       raw.forEach((p, i) => { const [x, y] = spots[i], w = d * .54, h = d * .42; out.push({ g: 'text', x: W / 2 + x * (o + d * push * .28) - w / 2, y: H / 2 + y * (o + d * push * .28) - h / 2, w, h, t: p, z, al: 'ctr', an: 'ctr', n: i }); }); return out;
     }
     if (kind === 'numbers') {
-      const cols = tall ? (n > 3 ? 2 : 1) : n > 4 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / cols), gap = 18, w = (W - gap * (cols - 1)) / cols, h = Math.min(H * (rows > 1 ? 1 : .74), (H - gap * (rows - 1)) / rows), top = (H - rows * h - (rows - 1) * gap) / 2, z1 = this.fit(raw.map(p => [p[0], w - 28, h * .42]), 72, 14), z2 = this.fit(raw.map(p => [p[1] || ' ', w - 28, h * .4]), Math.min(24, z1 * .6), 9);
+      const cols = tall ? (n > 3 ? 2 : 1) : n > 4 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / cols), gap = 18, w = (W - gap * (cols - 1)) / cols, h = Math.min(H * (rows > 1 ? 1 : .74), (H - gap * (rows - 1)) / rows), top = (H - rows * h - (rows - 1) * gap) / 2, z1 = this.fit(raw.map(p => [p[0], w - 28, h * .42]), raw.some(p => this.INDIC.test(p[0])) ? 46 : 72, 14), z2 = this.fit(raw.map(p => [p[1] || ' ', w - 28, h * .4]), Math.min(24, z1 * .6), 9);
       raw.forEach((p, i) => { const x = i % cols * (w + gap), y = top + Math.floor(i / cols) * (h + gap); out.push({ g: 'rect', x, y, w, h, c: c(i), see: 14, dark: true, t: p, z: z1, k: z2 / z1, n: i }); out.push({ g: 'rect', x, y, w, h: 7, c: c(i) }); }); return out;
     }
     if (kind === 'ticks') {
@@ -140,7 +142,7 @@ Object.assign(Pptx.prototype, {
       const words = q.t && q.t.some(Boolean), ink = q.g === 'text' || q.dark ? tx : inks[q.c], al = q.al || 'ctr', col = q.c ? `accent${q.c}` : 'tx1', pad = Math.round((q.pad ?? 6) * PX), fill = q.g === 'text' ? '<a:noFill/>' : `<a:solidFill><a:schemeClr val="${col}">${q.see || !q.c ? `<a:alpha val="${(q.see || 35) * 1000}"/>` : ''}</a:schemeClr></a:solidFill>`;
       const f = `<a:xfrm${q.rot ? ` rot="${Math.round(q.rot * 60000)}"` : ''}${q.fv ? ' flipV="1"' : ''}><a:off x="${Math.round((b.x + q.x) * PX)}" y="${Math.round((b.y + q.y) * PX)}"/><a:ext cx="${Math.round(q.w * PX)}" cy="${Math.round(q.h * PX)}"/></a:xfrm>`;
       return `<p:sp><p:nvSpPr><p:cNvPr id="2" name="${words && q.n !== undefined ? `Item ${q.n + 1}${q.lv ? ` level ${q.lv}` : ''}` : 'Diagram shape'}"/><p:cNvSpPr${q.g === 'text' ? ' txBox="1"' : ''}/><p:nvPr/></p:nvSpPr><p:spPr>${f}<a:prstGeom prst="${q.g === 'text' ? 'rect' : q.g}"><a:avLst>${q.adj !== undefined ? `<a:gd name="adj" fmla="val ${q.adj}"/>` : ''}</a:avLst></a:prstGeom>${fill}<a:ln><a:noFill/></a:ln></p:spPr>` +
-        `<p:txBody><a:bodyPr wrap="square" lIns="${pad}" tIns="${Math.min(pad, (q.an === 't' ? 14 : 5) * PX)}" rIns="${Math.min(pad, 8 * PX)}" bIns="${Math.min(pad, 5 * PX)}" rtlCol="0" anchor="${q.an || 'ctr'}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${words ? q.t.filter(Boolean).map((s, i) => `<a:p><a:pPr algn="${al}"/>${run(s, i ? q.z * (q.k || .86) : q.z, !i, ink)}</a:p>`).join('') : '<a:p><a:endParaRPr lang="en-IN"/></a:p>'}</p:txBody></p:sp>`;
+        `<p:txBody><a:bodyPr wrap="square" lIns="${pad}" tIns="${Math.min(pad, (q.an === 't' ? 14 : 5) * PX)}" rIns="${Math.min(pad, 8 * PX)}" bIns="${Math.min(pad, 5 * PX)}" rtlCol="0" anchor="${q.an || 'ctr'}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${words ? q.t.filter(Boolean).map((s, i) => `<a:p>${i && q.k && DeckArt.INDIC.test(q.t[0]) ? `<a:pPr algn="${al}"><a:spcBef><a:spcPts val="${Math.round(q.z * 30)}"/></a:spcBef></a:pPr>` : `<a:pPr algn="${al}"/>`}${run(s, i ? q.z * (q.k || .86) : q.z, !i, ink)}</a:p>`).join('') : '<a:p><a:endParaRPr lang="en-IN"/></a:p>'}</p:txBody></p:sp>`;
     };
     const x = `<a:off x="${Math.round(b.x * PX)}" y="${Math.round(b.y * PX)}"/><a:ext cx="${Math.round(b.w * PX)}" cy="${Math.round(b.h * PX)}"/>`;
     return this.add(slide, `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="2" name="Diagram ${kind}" descr="${esc(`${DeckArt.KINDS[kind][0]}: ${DeckArt.rows(text).map(s => s.trim()).join('; ')}`.slice(0, 900))}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm>${x}${x.replaceAll('a:off', 'a:chOff').replaceAll('a:ext', 'a:chExt')}</a:xfrm></p:grpSpPr>${list.map(one).join('')}</p:grpSp>`);

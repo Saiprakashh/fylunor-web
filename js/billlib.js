@@ -220,6 +220,17 @@ Reminder with the bill | invoice | taxMode=none; status=late | [What was sold] ~
     for (const [sh, names] of Object.entries(this.LOOKS)) for (const n of names.split(',')) put(n, sh, { kind: 'invoice', taxMode: 'one', items: [{ description: '[Goods or service]', unit: 'pcs' }, { description: '[Another line]', unit: 'pcs' }, { description: '[Another line]', unit: 'pcs' }] }, 'any simple professional');
     return this.list = out;
   },
+  /** The same ones in Hindi or Telugu, once their words are here. */
+  tongues: {},
+  in(lang) {
+    const map = lang === 'en' ? null : Words.has('bills', lang); if (!map) return this.all();
+    const say = s => !s ? s : map.has(s) ? map.get(s) : s.split('\n').map(l => Words.say(map, l)).join('\n');
+    return this.tongues[lang] ||= this.all().filter(t => t.lang === 'en' || t.lang === lang).map(t => {
+      if (t.lang === lang) return t; const any = /^Any bill/.test(t.shelf), d = { ...t.d, lang, items: t.d.items.map(i => ({ ...i, description: say(i.description) })) };
+      for (const k of ['notes', 'terms', 'place', 'ref', 'ship', 'copy']) if (d[k]) d[k] = say(d[k]); if (d.fields) d.fields = d.fields.map(f => ({ label: say(f.label), value: say(f.value) }));
+      return { ...t, en: t.name, name: any ? t.name : say(t.name), base: t.shelf, shelf: say(t.shelf), lang, d, find: '', words: `${t.name} ${t.words} ${d.items.map(i => i.description).join(' ')}` };
+    });
+  },
   make(t) {
     const h = this.HOLE[t.lang] || this.HOLE.en, { items, ...d } = structuredClone(t.d), K = Bill.KINDS[d.kind];
     return Bill.read({ ...Bill.empty(), v: 2, ...d, design: t.id, number: `${K.no}-001`, due: K.due ? Bill.day(K.due === 'due' ? 15 : 30) : '', from: { name: h.n, address: h.a, phone: h.p }, to: { name: h.c, address: h.a }, signer: h.s, payment: K.due === 'due' && d.kind !== 'statement' ? (d.currency && d.currency !== 'INR' ? h.b.replace('IFSC', 'SWIFT') : h.b) : '', items: items.map(i => ({ ...Bill.line(), unit: i.unit, description: i.description })) });

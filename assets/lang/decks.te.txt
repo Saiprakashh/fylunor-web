@@ -1,0 +1,1046 @@
+Most used	ఎక్కువగా వాడేవి
+At work	ఆఫీసు కోసం
+Selling and money	అమ్మకాలు, డబ్బు
+School and college	పాఠశాల, కళాశాల
+Family and events	కుటుంబం, వేడుకలు
+Good causes and you	మంచి పనులు, మీరు
+Business pitch	బిజినెస్ పిచ్
+Name of the business	వ్యాపారం పేరు
+What you do, in one line	మీరు చేసేది, ఒక్క వాక్యంలో
+The problem	సమస్య
+Who has this problem	ఈ సమస్య ఎవరికి ఉంది
+What it costs them today	ఇప్పుడు దీనివల్ల వారికి ఏం నష్టం
+What they do about it now	ఇప్పుడు వారు దీనికి ఏం చేస్తున్నారు
+Our answer	మా పరిష్కారం
+What we make	మేము తయారు చేసేది
+How it works, in three steps	ఇది ఎలా పని చేస్తుంది, మూడు దశల్లో
+Why it is better	ఇది ఎందుకు మెరుగైనది
+Before and after	ముందు, తర్వాత
+Today	ఈ రోజు
+How it is done now	ఇప్పుడు ఇది ఎలా జరుగుతోంది
+What is slow or costly	ఏది ఆలస్యం లేదా ఖరీదు
+With us	మాతో
+What changes	ఏం మారుతుంది
+What is saved	ఏం ఆదా అవుతుంది
+Who will buy it	దీన్ని ఎవరు కొంటారు
+The customers	కస్టమర్లు ఎవరు
+How many there are	వారు ఎంతమంది
+How we will reach them	మేము వారిని ఎలా చేరుకుంటాం
+Money in and out	ఆదాయం, ఖర్చు
+Year 1	సంవత్సరం 1
+Year 2	సంవత్సరం 2
+Year 3	సంవత్సరం 3
+Sales	అమ్మకాలు
+Costs	ఖర్చులు
+Left over	మిగిలినది
+The team	మా బృందం
+Name, and what they do	పేరు, వారు చేసే పని
+What we are asking for	మాకు కావాల్సింది
+The amount, and what it will be used for	ఎంత మొత్తం, దేనికోసం
+Monthly report	నెలవారీ నివేదిక
+Department and month	విభాగం, నెల
+In short	క్లుప్తంగా
+The most important result	అతి ముఖ్యమైన ఫలితం
+What went well	ఏది బాగా జరిగింది
+What needs attention	దేనిపై దృష్టి పెట్టాలి
+The numbers	అంకెలు
+Measure	కొలిచిన అంశం
+Last month	గత నెల
+This month	ఈ నెల
+Target	లక్ష్యం
+Done and still to do	పూర్తయినవి, మిగిలినవి
+Finished this month	ఈ నెల పూర్తయినవి
+Moving to next month	వచ్చే నెలకు వెళ్లేవి
+Problems and help needed	సమస్యలు, కావాల్సిన సహాయం
+What we need, and from whom	మాకు ఏం కావాలి, ఎవరి నుంచి
+Next month	వచ్చే నెల
+First goal	మొదటి లక్ష్యం
+Second goal	రెండవ లక్ష్యం
+Third goal	మూడవ లక్ష్యం
+Project plan	ప్రాజెక్ట్ ప్రణాళిక
+Name of the project	ప్రాజెక్ట్ పేరు
+Who it is for, and the date	ఎవరి కోసం, తేదీ
+Why we are doing this	మేము ఇది ఎందుకు చేస్తున్నాం
+The need	అవసరం
+What it will change	దీనివల్ల ఏం మారుతుంది
+What is in, what is out	ఏవి ఉంటాయి, ఏవి ఉండవు
+Part of this project	ఈ ప్రాజెక్ట్‌లో భాగం
+Not part of this project	ఈ ప్రాజెక్ట్‌లో భాగం కానివి
+Dates	తేదీలు
+Step	దశ
+Starts	మొదలు
+Ends	ముగింపు
+Who	ఎవరు
+Planning	ప్రణాళిక
+Work	పని
+Checking	తనిఖీ
+Handing over	పని అప్పగించడం
+What could go wrong	ఏ ఇబ్బందులు రావచ్చు
+The risk, and what we will do about it	ప్రమాదం, దానికి మేము చేసేది
+What we need to decide today	ఈ రోజు నిర్ణయించాల్సినవి
+First decision	మొదటి నిర్ణయం
+Second decision	రెండవ నిర్ణయం
+School lesson	పాఠశాల పాఠం
+Name of the lesson	పాఠం పేరు
+Class and subject	తరగతి మరియు సబ్జెక్టు
+What we will learn	మనం నేర్చుకునేవి
+First thing	మొదటి విషయం
+Second thing	రెండవ విషయం
+Third thing	మూడవ విషయం
+Look at this	దీన్ని చూడండి
+What do you see?	మీకు ఏం కనిపిస్తోంది?
+New words	కొత్త పదాలు
+Word: what it means	పదం: దాని అర్థం
+Try it yourself	మీరే ప్రయత్నించండి
+Question 1	ప్రశ్న 1
+Question 2	ప్రశ్న 2
+Question 3	ప్రశ్న 3
+Question 4	ప్రశ్న 4
+Homework	హోంవర్క్
+What to do	ఏం చేయాలి
+When to bring it	ఎప్పుడు తీసుకురావాలి
+College seminar	కాలేజీ సెమినార్
+Topic of the seminar	సెమినార్ అంశం
+Your name, roll number and college	మీ పేరు, రోల్ నంబర్, కాలేజీ
+Contents	విషయ సూచిక
+Introduction	పరిచయం
+How it works	ఇది ఎలా పని చేస్తుంది
+Where it is used	ఇది ఎక్కడ వాడతారు
+Good and bad points	మంచి, చెడు విషయాలు
+Conclusion	ముగింపు
+What it is	ఇది ఏమిటి
+Where it began	ఇది ఎక్కడ మొదలైంది
+Explain the picture	చిత్రాన్ని వివరించండి
+Good points	మంచి విషయాలు
+Bad points	చెడు విషయాలు
+What we have learnt	మనం నేర్చుకున్నది
+What comes next	తర్వాత ఏమిటి
+References	రిఫరెన్సులు
+Book or website, writer and year	పుస్తకం లేదా వెబ్‌సైట్, రచయిత, సంవత్సరం
+Thank you	ధన్యవాదాలు
+Questions?	ప్రశ్నలు ఉన్నాయా?
+Product	ఉత్పత్తి
+Name of the product	ఉత్పత్తి పేరు
+What it is for	ఇది దేనికి ఉపయోగం
+Meet the product	ఉత్పత్తిని చూడండి
+What it does and who it is for	ఇది ఏం చేస్తుంది, ఎవరి కోసం
+Why people like it	ఇది అందరికీ ఎందుకు నచ్చుతుంది
+First reason	మొదటి కారణం
+Second reason	రెండవ కారణం
+Third reason	మూడవ కారణం
+Sizes and prices	సైజులు, ధరలు
+Model	మోడల్
+Size	సైజు
+Price	ధర
+Who said it	ఎవరు చెప్పారు
+What a customer said	ఒక కస్టమర్ చెప్పిన మాట
+How to order	ఎలా ఆర్డర్ చేయాలి
+Phone, address or website	ఫోన్, చిరునామా లేదా వెబ్‌సైట్
+Training	శిక్షణ
+Name of the training	శిక్షణ పేరు
+Who it is for, and how long	ఎవరి కోసం, ఎంతసేపు
+By the end you will	చివరికి మీరు
+Know	ఏం తెలుసుకుంటారు
+Be able to	ఏం చేయగలరు
+Part 1	భాగం 1
+What it covers	ఇందులో ఉన్నవి
+Step by step	ఒక్కో అడుగు
+First step	మొదటి అడుగు
+Second step	రెండవ అడుగు
+Third step	మూడవ అడుగు
+Do and do not	చేయాల్సినవి, చేయకూడనివి
+Do	చేయండి
+The right way	సరైన పద్ధతి
+Do not	చేయవద్దు
+The mistake to avoid	చేయకూడని తప్పు
+Check yourself	మిమ్మల్ని మీరే పరీక్షించుకోండి
+Event or invitation	కార్యక్రమం లేదా ఆహ్వానం
+Name of the event	కార్యక్రమం పేరు
+Date and place	తేదీ మరియు చోటు
+What will happen	ఏమేం జరుగుతాయి
+Time	సమయం
+What	ఏమిటి
+Where	ఎక్కడ
+About the event	కార్యక్రమం గురించి
+A few words about it	దీని గురించి కొన్ని మాటలు
+We hope to see you	మీ రాక కోసం ఎదురుచూస్తాం
+Phone number, and how to get there	ఫోన్ నంబర్, ఎలా చేరుకోవాలి
+Company profile	కంపెనీ పరిచయం
+Name of the company	కంపెనీ పేరు
+What it does, and since when	కంపెనీ ఏం చేస్తుంది, ఎప్పటి నుంచి
+Who we are	మేము ఎవరం
+Where we are	మేము ఎక్కడ ఉంటాము
+What we are known for	మేము దేనికి పేరు పొందాం
+How many of us there are	మేము ఎంతమంది ఉన్నాం
+Our way so far	ఇప్పటివరకు మా ప్రయాణం
+Year	సంవత్సరం
+We began	మేము మొదలుపెట్టాం
+First big step	మొదటి పెద్ద అడుగు
+Another step	మరో అడుగు
+Where we are now	ఇప్పుడు మేము ఎక్కడ ఉన్నాం
+What we do	మేము చేసేది
+First service	మొదటి సేవ
+What it includes	ఇందులో ఉండేవి
+Second service	రెండవ సేవ
+Third service	మూడవ సేవ
+Fourth service	నాల్గవ సేవ
+Our people	మా సిబ్బంది
+Owner	యజమాని
+Head of work	పనుల అధిపతి
+Name	పేరు
+Head of accounts	లెక్కల అధిపతి
+Our work	మా పని
+What this picture shows	ఈ చిత్రంలో ఉన్నది
+Talk to us	మాతో మాట్లాడండి
+Phone, address and website	ఫోన్, చిరునామా, వెబ్‌సైట్
+Proposal	ప్రతిపాదన
+Proposal for	ఎవరికి ప్రతిపాదన
+Name of the customer, and the date	కస్టమర్ పేరు, తేదీ
+What you need	మీకు ఉండాల్సినవి
+The need, in your words	మీ అవసరం, మీ మాటల్లో
+What happens if nothing is done	ఏమీ చేయకపోతే ఏం జరుగుతుంది
+What we will do	మేము ఏం చేస్తాం
+Meet	కలవడం
+Plan	ప్రణాళిక
+Do the work	పని చేయడం
+Hand over	పని అప్పగించడం
+How many	ఎన్ని
+Rate	ధర
+Amount	మొత్తం
+Total	మొత్తం
+Next step	తదుపరి అడుగు
+What you decide	మీరు ఏం నిర్ణయించాలి
+Whom to call	ఎవరికి ఫోన్ చేయాలి
+Marketing plan	మార్కెటింగ్ ప్రణాళిక
+Product, and the months it covers	ఉత్పత్తి, ఏ నెలల కోసం
+Who we want to reach	మేము ఎవరిని చేరాలి
+Age and place	వయసు, ప్రాంతం
+What they care about	వారికి ఏది ముఖ్యం
+Where they spend their time	వారు ఎక్కడ సమయం గడుపుతారు
+From stranger to customer	కొత్తవారి నుంచి కస్టమర్ వరకు
+They hear of us	మా గురించి వింటారు
+They are interested	ఆసక్తి కలుగుతుంది
+They ask	అడుగుతారు
+They buy	కొంటారు
+Where we will be seen	మేము ఎక్కడ కనిపిస్తాం
+What we post	మేము పోస్ట్ చేసేది
+How often	ఎన్నిసార్లు
+Cost	ఖర్చు
+Month by month	నెల నెలా
+Month 1	నెల 1
+What happens	ఏం జరుగుతోంది
+Month 2	నెల 2
+Month 3	నెల 3
+How we will know it worked	పని చేసిందని ఎలా తెలుస్తుంది
+The number we watch	మేము గమనించే సంఖ్య
+What it is today	ఈ రోజు అది ఎంత
+What it should become	అది ఎంత కావాలి
+Strong and weak points	బలాలు, బలహీనతలు
+Where we stand	మనం ఎక్కడ ఉన్నాం
+Name, and the date	పేరు, తేదీ
+Strengths	బలాలు
+What we do well	మేము బాగా చేసేది
+Weaknesses	బలహీనతలు
+What we lack	మాలో లేనిది
+Opportunities	అవకాశాలు
+What could help us	మాకు సహాయపడేవి
+Threats	ముప్పులు
+What could hurt us	మాకు నష్టం చేసేవి
+What we will do about it	మేము దీనికి ఏం చేస్తాం
+Use our strengths	మన బలాలను వాడుకుందాం
+Take the chances	అవకాశాలను అందుకుందాం
+Mend the weak points	బలహీనతలను సరిదిద్దుకుందాం
+Be ready for the threats	ముప్పులకు సిద్ధంగా ఉందాం
+First three steps	మొదటి మూడు అడుగులు
+Who, and by when	ఎవరు, ఎప్పటిలోగా
+Weekly meeting	వారపు సమావేశం
+Team and date	బృందం, తేదీ
+Last week	గత వారం
+Who speaks	ఎవరు మాట్లాడతారు
+This week	ఈ వారం
+Problems	సమస్యలు
+Everyone	అందరూ
+Last week and this week	గత వారం, ఈ వారం
+Finished last week	గత వారం పూర్తయినవి
+To do this week	ఈ వారం చేయాల్సినవి
+Who does what	ఎవరు ఏం చేస్తారు
+By when	ఎప్పటిలోగా
+What is stuck	ఏది ఆగిపోయింది
+Who can help	ఎవరు సహాయం చేయగలరు
+Quiz	క్విజ్
+Subject, and how many questions	సబ్జెక్టు, ఎన్ని ప్రశ్నలు
+How to play	ఎలా ఆడాలి
+One point for each right answer	ప్రతి సరైన జవాబుకు ఒక పాయింట్
+Thirty seconds for each question	ప్రతి ప్రశ్నకు ముప్పై సెకన్లు
+A	A
+Answer	జవాబు
+B	B
+C	C
+D	D
+The answer	సరైన జవాబు
+And why	ఎందుకో కూడా
+Points	పాయింట్లు
+Team	బృందం
+Round 1	రౌండ్ 1
+Round 2	రౌండ్ 2
+Science project	సైన్స్ ప్రాజెక్ట్
+Your name, class and school	మీ పేరు, తరగతి, పాఠశాల
+The question	ప్రశ్న
+What I wanted to find out	నేను తెలుసుకోవాలనుకున్నది
+What I thought would happen	ఏం జరుగుతుందని అనుకున్నాను
+What I did	నేను చేసినది
+Got ready	సిద్ధం చేశాను
+Tried it	ప్రయత్నించాను
+Measured	కొలిచాను
+Compared	పోల్చాను
+What it looked like	ఇది ఎలా కనిపించింది
+What I measured	నేను కొలిచినది
+Try	ప్రయత్నం
+What I changed	నేను మార్చినది
+What I learnt	నేను నేర్చుకున్నది
+Was I right?	నా అంచనా సరైనదేనా?
+What I would do next	తర్వాత నేను చేసేది
+Customer story	కస్టమర్ కథ
+How we helped	మేము ఎలా సహాయం చేశాం
+Name of the customer	కస్టమర్ పేరు
+Before	ముందు
+Who they are	వారు ఎవరు
+What was wrong	ఏం సమస్య ఉండేది
+What we did	మేము చేసినది
+Looked	చూశాం
+Planned	ప్రణాళిక వేశాం
+Built	తయారు చేశాం
+Checked	తనిఖీ చేశాం
+How it was	ముందు ఎలా ఉండేది
+After	తర్వాత
+How it is now	ఇప్పుడు ఎలా ఉంది
+What the customer said	కస్టమర్ ఏమన్నారు
+About me	నా గురించి
+Your name	మీ పేరు
+What you do	మీరు చేసే పని
+Where I am from	నాది ఏ ఊరు
+What I like to do	నాకు ఏం చేయడం ఇష్టం
+My way so far	ఇప్పటివరకు నా ప్రయాణం
+School	పాఠశాల
+College	కళాశాల
+First work	మొదటి ఉద్యోగం
+Now	ఇప్పుడు
+What I am good at	నేను బాగా చేయగలిగినవి
+First	మొదటిది
+An example of it	దీనికి ఒక ఉదాహరణ
+Second	రెండవది
+Third	మూడవది
+Reach me	నన్ను సంప్రదించండి
+Phone and email	ఫోన్, ఈమెయిల్
+Project update	ప్రాజెక్ట్ తాజా సమాచారం
+Name of the project, and the date	ప్రాజెక్ట్ పేరు, తేదీ
+Started	మొదలైంది
+Half way	సగం పూర్తి
+Done	పూర్తి
+In numbers	అంకెల్లో
+Finished	పూర్తయింది
+Days left	మిగిలిన రోజులు
+Things still open	మిగిలిన పనులు
+Done and next	పూర్తయినవి, తర్వాతివి
+Finished since last time	గతసారి తర్వాత పూర్తయినవి
+What we do next	తర్వాత మేము చేసేది
+What is in the way	అడ్డంకులు
+Problem	సమస్య
+What we need from you	మీ నుంచి మాకు కావాల్సింది
+A decision	ఒక నిర్ణయం
+Help, money or time	సహాయం, డబ్బు లేదా సమయం
+Starting a project	ప్రాజెక్ట్ ప్రారంభం
+Let us begin	మొదలుపెడదాం
+What we want to reach	మనం సాధించాల్సింది
+The one goal	ఒకే ముఖ్య లక్ష్యం
+How we will know we are there	చేరుకున్నామని ఎలా తెలుస్తుంది
+Head of the project	ప్రాజెక్ట్ అధిపతి
+what they do	వారు చేసే పని
+The way there	అక్కడికి దారి
+Week 1	వారం 1
+Week 2	వారం 2
+Week 4	వారం 4
+Week 8	వారం 8
+How we work together	మనం కలిసి ఎలా పని చేస్తాం
+When we meet	మనం ఎప్పుడు కలుస్తాం
+Where the files are	ఫైళ్లు ఎక్కడ ఉన్నాయి
+Whom to ask	ఎవరిని అడగాలి
+How we say that something is late	ఆలస్యమైతే ఎలా చెప్పాలి
+First steps	మొదటి అడుగులు
+What each of us does this week	ఈ వారం ఒక్కొక్కరు చేసేది
+Goals for the year	ఈ సంవత్సరం లక్ష్యాలు
+Our goals	మా లక్ష్యాలు
+Team and year	బృందం, సంవత్సరం
+What matters most	అన్నిటికంటే ముఖ్యమైనది
+The one thing	అతి ముఖ్యమైనది
+What helps it	దానికి సహాయపడేది
+Everything else	మిగతావన్నీ
+Three goals	మూడు లక్ష్యాలు
+How we measure it	దీన్ని ఎలా కొలుస్తాం
+Quarter by quarter	మూడు నెలల వారీగా
+Goal	లక్ష్యం
+Jan–Mar	జన–మార్చి
+Apr–Jun	ఏప్రి–జూన్
+Jul–Sep	జులై–సెప్టెం
+Oct–Dec	అక్టో–డిసెం
+What we will stop doing	మేము ఆపేసేది
+One thing we drop to make room	చోటు కోసం వదిలేసే ఒక పని
+Let us do it	చేసి చూపిద్దాం
+When we look at this again	దీన్ని మళ్లీ ఎప్పుడు చూస్తాం
+Meeting for everyone	అందరి సమావేశం
+All together	అందరం కలిసి
+Company and date	కంపెనీ, తేదీ
+How we did	మేము ఎలా చేశాం
+People	వ్యక్తులు
+Your questions	మీ ప్రశ్నలు
+Number	సంఖ్య
+What is changing	ఏం మారుతోంది
+Why	ఎందుకు
+From when	ఎప్పటి నుంచి
+Well done	శభాష్
+Who did something special, and what	ఎవరు ప్రత్యేకంగా చేశారు, ఏం చేశారు
+Month	నెల
+Welcome to new staff	కొత్త సిబ్బందికి స్వాగతం
+Welcome	స్వాగతం
+What we care about	మాకు ఏది ముఖ్యం
+Your first week	మీ మొదటి వారం
+Monday	సోమవారం
+Meet the team	బృందాన్ని కలవండి
+Tuesday	మంగళవారం
+Your tools	మీ పనిముట్లు
+Wednesday	బుధవారం
+First task	మొదటి పని
+Friday	శుక్రవారం
+How was it?	ఎలా ఉంది?
+For	దేనికోసం
+Phone or email	ఫోన్ లేదా ఈమెయిల్
+Salary and leave	జీతం, సెలవు
+Computer	కంప్యూటర్
+Keys and entry	తాళాలు, ప్రవేశం
+Good to know	తెలుసుకోవాల్సినవి
+Hours	గంటలు
+From and to	ఎప్పటి నుంచి ఎప్పటి వరకు
+Leave	సెలవు
+How to ask	ఎలా అడగాలి
+Food	భోజనం
+Where and when	ఎక్కడ, ఎప్పుడు
+Safety	భద్రత
+We are glad you are here	మీరు వచ్చినందుకు సంతోషం
+Looking back at a project	పూర్తయిన ప్రాజెక్ట్‌పై ఒక చూపు
+Looking back	వెనక్కి చూస్తే
+What we set out to do	మేము చేయాలనుకున్నది
+The goal	లక్ష్యం
+The time and the money we had	మాకు ఉన్న సమయం, డబ్బు
+What came of it	దానివల్ల ఏమైంది
+Good and not so good	బాగా జరిగినవి, జరగనివి
+Went well	బాగా జరిగింది
+What we should do again	మళ్లీ చేయాల్సినవి
+Went badly	బాగా జరగలేదు
+What we should change	మేము ఏం మార్చాలి
+What we learnt	మేము నేర్చుకున్నది
+First lesson	మొదటి పాఠం
+Second lesson	రెండవ పాఠం
+Third lesson	మూడవ పాఠం
+What we will do differently	ఇకపై మేము భిన్నంగా చేసేది
+Help with a decision	నిర్ణయానికి సహాయం
+A decision to make	ఒక నిర్ణయం తీసుకోవాలి
+What it is about, and by when	దేని గురించి, ఎప్పటిలోగా
+Why now	ఇప్పుడే ఎందుకు
+What happens if we wait	ఆగితే ఏం జరుగుతుంది
+The choices	ఎంపికలు
+First choice	మొదటి ఎంపిక
+Second choice	రెండవ ఎంపిక
+Third choice	మూడవ ఎంపిక
+Good about it	ఇందులో మంచి
+Bad about it	ఇందులో లోపం
+Our advice	మా సలహా
+We would take	మేము ఇది ఎంచుకుంటాం
+Which one, and why	ఏది, ఎందుకు
+What to watch	దేన్ని గమనించాలి
+What we need today	ఈ రోజు మాకు కావాల్సింది
+Yes, no, or what is missing	అవును, కాదు, లేదా ఏం లోటు
+How the work is done	పని చేసే విధానం
+How we do it	మేము దీన్ని ఎలా చేస్తాం
+Name of the job	పని పేరు
+When and who	ఎప్పుడు, ఎవరు
+When this is done	ఇది ఎప్పుడు చేస్తారు
+Who does it	దీన్ని ఎవరు చేస్తారు
+What is needed	ఏం కావాలి
+Fourth step	నాల్గవ అడుగు
+Right and wrong	సరైనది, తప్పు
+Before you finish	ముగించే ముందు
+First check	మొదటి తనిఖీ
+Second check	రెండవ తనిఖీ
+Third check	మూడవ తనిఖీ
+Safety talk	భద్రతపై మాట
+Safety first	ముందు భద్రత
+Place and date	ప్రదేశం, తేదీ
+What can hurt you here	ఇక్కడ దేనివల్ల గాయం కావచ్చు
+Danger	ప్రమాదం
+How to stay safe	ఎలా జాగ్రత్తపడాలి
+Always wear	ఎప్పుడూ ధరించండి
+Helmet	హెల్మెట్
+Shoes	బూట్లు
+Gloves	గ్లవ్స్
+Belt when you work high up	ఎత్తులో పని చేసేటప్పుడు బెల్ట్
+If something happens	ఏదైనా జరిగితే
+Stop	ఆగండి
+Make it safe	సురక్షితం చేయండి
+Call for help	సహాయం పిలవండి
+Tell the supervisor	సూపర్‌వైజర్‌కు చెప్పండి
+Phone numbers	ఫోన్ నంబర్లు
+Whom	ఎవరికి
+Supervisor	సూపర్‌వైజర్
+First aid	ప్రథమ చికిత్స
+Emergency	అత్యవసరం
+For investors	పెట్టుబడిదారుల కోసం
+Who has it	ఇది ఎవరికి ఉంది
+How big it is for them	వారికి ఇది ఎంత పెద్దది
+What they do about it today	ఈ రోజు వారు దీనికి ఏం చేస్తున్నారు
+What we made	మేము తయారు చేసినది
+What it does	ఇది ఏం చేస్తుంది
+Then	ఆ తర్వాత
+After that	దాని తర్వాత
+Result	ఫలితం
+How many need it	ఇది ఎంతమందికి అవసరం
+Those we can reach now	ఇప్పుడు చేరగలిగినవారు
+Those we can serve	మేము సేవ చేయగలిగినవారు
+Everyone who has the problem	ఈ సమస్య ఉన్న అందరూ
+How we earn	మా సంపాదన ఎలా
+Who pays	ఎవరు చెల్లిస్తారు
+For what	దేనికి
+What we have reached	మేము సాధించినది
+Others who do this	ఇదే పని చేసే ఇతరులు
+We	మేము
+Another	మరొకరు
+What is special	ప్రత్యేకత ఏమిటి
+What they do and did before	చేసే పని, ముందు చేసినది
+Quarter	త్రైమాసికం
+What we reach	మేము సాధించేది
+What we ask for	మేము అడుగుతున్నది
+The amount	ఎంత మొత్తం
+What it is used for	దేనికి వాడతాం
+How long it lasts	ఎంతకాలం సరిపోతుంది
+Name, phone and email	పేరు, ఫోన్, ఈమెయిల్
+Sales talk	అమ్మకాల ప్రసంగం
+How we can help	మేము మీకు ఎలా సహాయపడగలం
+What we heard from you	మీ నుంచి మేము విన్నది
+What troubles you now	ఇప్పుడు మీకు ఉన్న ఇబ్బంది
+Today and with us	ఈ రోజు, మాతో కలిస్తే
+How it is	ఇప్పుడు ఎలా ఉంది
+How it will be	ఎలా ఉంటుంది
+What you get	మీకు లభించేవి
+What it does for you	దీనివల్ల మీకు లాభం
+Fourth	నాల్గవది
+What a customer said about you	మీ గురించి ఒక కస్టమర్ చెప్పిన మాట
+Prices	ధరలు
+Small	చిన్నది
+Middle	మధ్యస్థం
+Large	పెద్దది
+What is in it	ఇందులో ఏమున్నాయి
+How we begin	మనం ఎలా మొదలుపెడతాం
+You say yes	మీరు సరే అనండి
+We set it up	మేము సిద్ధం చేస్తాం
+You use it	మీరు వాడుకోండి
+Price list	ధరల జాబితా
+Our prices	మా ధరలు
+From when they are valid	ఎప్పటి నుంచి అమలు
+First group	మొదటి రకం
+Second group	రెండవ రకం
+Is tax included?	పన్ను కలిపి ఉందా?
+How to pay	ఎలా చెల్లించాలి
+Delivery	డెలివరీ
+Order now	ఇప్పుడే ఆర్డర్ చేయండి
+Restaurant menu	రెస్టారెంట్ మెనూ
+Name of the restaurant	రెస్టారెంట్ పేరు
+What you are known for	మీరు దేనికి ప్రసిద్ధి
+Starters	స్టార్టర్లు
+Dish	వంటకం
+Main dishes	ముఖ్య వంటకాలు
+Sweets and drinks	స్వీట్లు, పానీయాలు
+Dish of the day	ఈ రోజు ప్రత్యేక వంటకం
+Come and eat with us	రండి, కలిసి భోజనం చేద్దాం
+Hours, address and phone	సమయం, చిరునామా, ఫోన్
+House or flat	ఇల్లు లేదా ఫ్లాట్
+Name of the place	స్థలం పేరు
+To rent or to buy, and where	అద్దెకా, అమ్మకానికా, ఎక్కడ
+Bedrooms	బెడ్‌రూమ్‌లు
+Square feet	చదరపు అడుగులు
+Floor	అంతస్తు
+Living room	హాలు
+What is special about it	దీని ప్రత్యేకత ఏమిటి
+Kitchen	వంటగది
+How many, how large	ఎన్ని, ఎంత పెద్దవి
+Near by	దగ్గరలో
+Name and distance	పేరు, దూరం
+Shops	షాపులు
+Bus or metro	బస్సు లేదా మెట్రో
+What it costs	దీనివల్ల ఖర్చు
+Rent or price	అద్దె లేదా ధర
+Deposit	డిపాజిట్
+Maintenance	మెయింటెనెన్స్
+Come and see it	వచ్చి చూడండి
+Name and phone	పేరు మరియు ఫోన్
+Budget	బడ్జెట్
+For what, and which months	దేనికోసం, ఏ నెలలు
+Money in	వచ్చినది
+Money out	పోయినది
+From	ఎక్కడి నుంచి
+Last year	గత సంవత్సరం
+This year	ఈ సంవత్సరం
+What we could save	మేము ఏం ఆదా చేయవచ్చు
+First idea	మొదటి ఆలోచన
+Second idea	రెండవ ఆలోచన
+What we ask you to approve	మీరు ఆమోదించాల్సినవి
+Social media plan	సోషల్ మీడియా ప్రణాళిక
+What we will post	మేము పోస్ట్ చేసేవి
+Name and month	పేరు, నెల
+Who is it for	ఇది ఎవరి కోసం
+What they like	వారికి నచ్చేవి
+When they are online	వారు ఎప్పుడు ఆన్‌లైన్‌లో ఉంటారు
+What we post about	మేము దేని గురించి పోస్ట్ చేస్తాం
+Our name	మా పేరు
+Tips	చిట్కాలు
+Behind the scenes	తెర వెనుక
+Customers	కస్టమర్లు
+Offers	ఆఫర్లు
+The week	వారపు ప్రణాళిక
+Day	రోజు
+Sunday	ఆదివారం
+What we watch	మేము గమనించేవి
+Followers	ఫాలోవర్లు
+Seen by	ఎంతమంది చూశారు
+Asked us something	మమ్మల్ని అడిగినవారు
+What people told us	ప్రజలు మాకు చెప్పినది
+What we asked, and when	మేము అడిగినది, ఎప్పుడు
+Whom we asked	మేము ఎవరిని అడిగాం
+Questions	ప్రశ్నలు
+Days	రోజులు
+What we heard most	మేము ఎక్కువగా విన్నవి
+What they said	వారు ఏమన్నారు
+One sentence that says it all	అంతా చెప్పే ఒక్క వాక్యం
+What surprised us	మమ్మల్ని ఆశ్చర్యపరిచినవి
+We thought	మేము అనుకున్నది
+We found	మేము తెలుసుకున్నది
+What we should do	మనం ఏం చేయాలి
+Us and the others	మేము, ఇతరులు
+What we compared, and when	మేము పోల్చినవి, ఎప్పుడు
+Side by side	పక్కపక్కన
+Quality	నాణ్యత
+Service	సేవ
+How to buy	ఎలా కొనాలి
+Where we win and lose	మేము ఎక్కడ ముందు, ఎక్కడ వెనుక
+We are better at	మేము మెరుగైనవి
+What customers like here	మాలో కస్టమర్లకు నచ్చేవి
+They are better at	వారు మెరుగైనవి
+What customers like there	వారిలో కస్టమర్లకు నచ్చేవి
+What we do about it	దీనిపై మేము చేసేది
+Thesis or viva	థీసిస్ లేదా వైవా
+Title of the work	పరిశోధన శీర్షిక
+Your name, guide, department and year	మీ పేరు, గైడ్, విభాగం, సంవత్సరం
+What I will speak about	నేను మాట్లాడే అంశాలు
+Why this topic	ఈ అంశం ఎందుకు
+What is known	ఇప్పటివరకు తెలిసినది
+How I worked	నేను ఎలా పని చేశాను
+What I found	నేను కనుగొన్నది
+What it means	దీని అర్థం
+What was not known	తెలియనిది ఏమిటి
+What others found	ఇతరులు కనుగొన్నది
+Writer and year: what they found	రచయిత, సంవత్సరం: వారు కనుగొన్నది
+Collected	సేకరించాను
+Sorted	వేరు చేశాను
+What it shows	ఇది చూపేది
+What it does not show	ఇది చూపనిది
+Where it stops	దీని పరిమితులు
+What I could not test	నేను పరీక్షించలేకపోయినది
+What should come next	తర్వాత జరగాల్సినది
+Writer, title, year	రచయిత, శీర్షిక, సంవత్సరం
+I am happy to take your questions	మీ ప్రశ్నలకు స్వాగతం
+About a book	ఒక పుస్తకం గురించి
+Title of the book	పుస్తకం పేరు
+Writer, and your name	రచయిత, మీ పేరు
+What it is about	ఇది దేని గురించి
+Where and when it happens	కథ ఎక్కడ, ఎప్పుడు జరుగుతుంది
+What it is about, without the ending	కథ ఏమిటి, ముగింపు చెప్పకుండా
+The people in it	ఇందులోని పాత్రలు
+Main person	ముఖ్య పాత్ర
+Page number	పేజీ నంబర్
+A line you liked	మీకు నచ్చిన ఒక వాక్యం
+What I think	నా అభిప్రాయం
+I liked	నాకు నచ్చింది
+What was good	ఏది బాగుంది
+I did not like	నాకు నచ్చలేదు
+What could be better	ఏది ఇంకా బాగుండేది
+How good is it?	ఇది ఎంత బాగుంది?
+The story	కథ
+The people	పాత్రలు
+Easy to read	చదవడం సులువు
+History lesson	చరిత్ర పాఠం
+Name of the time or event	కాలం లేదా సంఘటన పేరు
+Where it happened	ఇది ఎక్కడ జరిగింది
+What happened when	ఎప్పుడు ఏం జరిగింది
+What happened	ఏం జరిగింది
+Who was there	అక్కడ ఎవరు ఉన్నారు
+Who they were	వారు ఎవరు
+Why, and what followed	ఎందుకు జరిగింది, తర్వాత ఏమైంది
+Why it happened	ఇది ఎందుకు జరిగింది
+What changed after it	దీని తర్వాత ఏం మారింది
+What do you remember?	మీకు ఏం గుర్తుంది?
+First question	మొదటి ప్రశ్న
+Second question	రెండవ ప్రశ్న
+Third question	మూడవ ప్రశ్న
+Maths lesson	గణితం పాఠం
+Class and chapter	తరగతి, అధ్యాయం
+What we know already	మనకు ఇప్పటికే తెలిసినది
+The rule	సూత్రం
+Write it here	ఇక్కడ రాయండి
+How to do it	దీన్ని ఎలా చేయాలి
+Two examples	రెండు ఉదాహరణలు
+Easy one	సులభమైనది
+Harder one	కొంచెం కష్టమైనది
+Page and numbers	పేజీ, ప్రశ్నల నంబర్లు
+Parents’ meeting	తల్లిదండ్రుల సమావేశం
+Class, school and date	తరగతి, పాఠశాల, తేదీ
+How the class is doing	తరగతి చదువు ఎలా ఉంది
+What comes this term	ఈ టర్మ్‌లో జరిగేవి
+Dates to remember	గుర్తుంచుకోవాల్సిన తేదీలు
+What we learn this term	ఈ టర్మ్‌లో నేర్చుకునేవి
+Subject: what	సబ్జెక్టు: ఏమిటి
+Date	తేదీ
+Exams	పరీక్షలు
+Holidays	సెలవులు
+School event	పాఠశాల కార్యక్రమం
+How you can help at home	ఇంటి దగ్గర మీరు ఎలా సహాయం చేయగలరు
+Read together	కలిసి చదవండి
+A few minutes a day	రోజూ కొన్ని నిమిషాలు
+Sleep	నిద్ర
+Enough of it	సరిపడా నిద్ర
+Ask	అడగండి
+What did you learn today?	ఈ రోజు ఏం నేర్చుకున్నారు?
+Thank you for coming	వచ్చినందుకు ధన్యవాదాలు
+How to reach the class teacher	క్లాస్ టీచర్‌ను ఎలా సంప్రదించాలి
+First day at college	కాలేజీలో మొదటి రోజు
+Welcome to	మీకు స్వాగతం
+Name of the college, and year	కాలేజీ పేరు, సంవత్సరం
+Your campus	మీ క్యాంపస్
+Where everything is	ఏది ఎక్కడ ఉంది
+The first weeks	మొదటి కొన్ని వారాలు
+Day 1	రోజు 1
+Help is here	సహాయం ఇక్కడ దొరుకుతుంది
+Studies	చదువు
+Money	డబ్బు
+Hostel	హాస్టల్
+Ragging	ర్యాగింగ్
+Rules to know	తెలుసుకోవాల్సిన నియమాలు
+Attendance	హాజరు
+Identity card	గుర్తింపు కార్డు
+Have a good start	శుభారంభం కావాలి
+My internship	నా ఇంటర్న్‌షిప్
+Your name, company and dates	మీ పేరు, కంపెనీ, తేదీలు
+The company	కంపెనీ
+Where I worked in it	నేను అక్కడ ఏ విభాగంలో పని చేశాను
+Week 6	వారం 6
+My main task	నా ముఖ్యమైన పని
+What it was	అది ఏమిటి
+What was hard	ఏది కష్టమైంది
+The problem, and how I solved it	సమస్య, దాన్ని నేను ఎలా పరిష్కరించాను
+To those who helped me	నాకు సహాయం చేసినవారికి
+Learning cards	నేర్చుకునే కార్డులు
+Subject. Tap for the answer	సబ్జెక్టు. జవాబు కోసం ట్యాప్ చేయండి
+Answer 1	జవాబు 1
+Answer 2	జవాబు 2
+Answer 3	జవాబు 3
+For and against	అనుకూలం, వ్యతిరేకం
+What the words mean	పదాల అర్థం ఏమిటి
+Why people argue about it	దీనిపై ఎందుకు వాదిస్తారు
+Against	వ్యతిరేకంగా
+What do you think?	మీరు ఏమంటారు?
+Raise your hand	చేయి ఎత్తండి
+Wedding	పెళ్లి
+Name and Name	పేరు & పేరు
+How we met	మేము ఎలా కలిశాం
+A few words	కొన్ని మాటలు
+Our story	మా కథ
+We met	మేము కలిశాం
+What came next	తర్వాత ఏం జరిగింది
+We decided	మేము నిర్ణయించుకున్నాం
+We marry	మా పెళ్లి
+The days	ఏ రోజు ఏమిటి
+Day and time	రోజు, సమయం
+Haldi	హల్దీ
+Mehendi	మెహందీ
+Reception	రిసెప్షన్
+Our families	మా కుటుంబాలు
+Names	పేర్లు
+Come and bless us	రండి, మమ్మల్ని ఆశీర్వదించండి
+Phone, and how to get there	ఫోన్, ఎలా చేరుకోవాలి
+Birthday	పుట్టినరోజు
+Happy birthday	పుట్టినరోజు శుభాకాంక్షలు
+When you were small	మీ చిన్నప్పుడు
+Year and place	సంవత్సరం, ఊరు
+And now	ఇప్పుడు
+What we like about you	మీలో మాకు నచ్చేది
+What makes you you	మీరంటే ఇదే
+Loves	ఇష్టమైనవి
+Laughs at	నవ్వించేవి
+Always says	ఎప్పుడూ అనే మాట
+Is good at	బాగా చేసేవి
+Family and friends	కుటుంబం, స్నేహితులు
+A wish from all of us	మా అందరి తరఫున శుభాకాంక్షలు
+Many happy returns	ఇలాంటి పుట్టినరోజులు మరెన్నో
+Photo memories	ఫోటో జ్ఞాపకాలు
+Our memories	మా జ్ఞాపకాలు
+Which year, or which trip	ఏ సంవత్సరం, లేదా ఏ ప్రయాణం
+Name of the picture	ఫోటో పేరు
+Who is in it	ఇందులో ఎవరెవరు ఉన్నారు
+What was funny about it	ఇందులో సరదా ఏమిటి
+Until next time	మళ్లీ కలుద్దాం
+In memory of	ఒకరి జ్ఞాపకార్థం
+In loving memory	ప్రేమతో స్మరిస్తూ
+Name, and the years	పేరు, జీవించిన సంవత్సరాలు
+A life	ఒక జీవితం
+Where they were born	వారు ఎక్కడ పుట్టారు
+What they did	వారు చేసినది
+Whom they loved	వారు ఎవరిని ప్రేమించారు
+Something they always said	వారు ఎప్పుడూ అనే మాట
+We remember	మాకు గుర్తున్నవి
+A small story	ఒక చిన్న కథ
+Always with us	ఎప్పుడూ మాతోనే
+Prayer meeting: day, time and place	ప్రార్థనా సభ: రోజు, సమయం, ప్రదేశం
+Trip plan	ప్రయాణ ప్రణాళిక
+Where we are going	మనం ఎక్కడికి వెళ్తున్నాం
+Dates, and who comes	తేదీలు, ఎవరెవరు వస్తారు
+Day by day	రోజువారీ కార్యక్రమం
+Day 2	రోజు 2
+Day 3	రోజు 3
+Day 4	రోజు 4
+What we want to see	మనం చూడాలనుకునేవి
+First place	మొదటి ప్రదేశం
+Second place	రెండవ ప్రదేశం
+Third place	మూడవ ప్రదేశం
+Travel and stay	ప్రయాణం, బస
+Date and time	తేదీ మరియు సమయం
+Booking number	బుకింగ్ నంబర్
+Going	వెళ్లడం
+Hotel	హోటల్
+Coming back	తిరిగి రావడం
+To pack	తీసుకెళ్లాల్సినవి
+Tickets and identity card	టికెట్లు, గుర్తింపు కార్డు
+Medicines	మందులు
+Charger	ఛార్జర్
+Warm clothes	వెచ్చని బట్టలు
+Water bottle	నీళ్ల సీసా
+Cash	నగదు
+Each	ఒక్కొక్కరికి
+Together	అందరికీ కలిపి
+House-warming or puja	గృహప్రవేశం లేదా పూజ
+You are invited	మీకు సాదర ఆహ్వానం
+What it is, and the family	ఏ కార్యక్రమం, కుటుంబం పేరు
+When and where	ఎప్పుడు, ఎక్కడ
+Address	చిరునామా
+How to get there	ఎలా చేరుకోవాలి
+The day	ఆ రోజు కార్యక్రమం
+Puja	పూజ
+Please come with your family	కుటుంబ సమేతంగా రండి
+Phone	ఫోన్
+Festival greeting	పండుగ శుభాకాంక్షలు
+Happy	శుభాకాంక్షలు
+Name of the festival	పండుగ పేరు
+From your family, shop or company	మీ కుటుంబం, షాపు లేదా కంపెనీ తరఫున
+Your wish	మీ సందేశం
+With best wishes	శుభాకాంక్షలతో
+Sports day	క్రీడా దినోత్సవం
+School or club, and date	పాఠశాల లేదా క్లబ్, తేదీ
+What and when	ఏమిటి, ఎప్పుడు
+Game	ఆట
+Teams	జట్లు
+Red	ఎరుపు
+Captain	కెప్టెన్
+Blue	నీలం
+Green	ఆకుపచ్చ
+Yellow	పసుపు
+Game 1	ఆట 1
+Game 2	ఆట 2
+And the winner is	విజేత ఎవరంటే
+Good cause	మంచి పని
+Name of the group	బృందం పేరు
+What you stand for	మీ ఉద్దేశం
+Why we do this	మేము ఇది ఎందుకు చేస్తాం
+What is wrong	ఏం సమస్య ఉంది
+Whom it touches	దీని ప్రభావం ఎవరిపై
+How it helps	ఇది ఎలా సహాయపడుతుంది
+People helped	సహాయం పొందినవారు
+Places	స్థలాలు
+Volunteers	వాలంటీర్లు
+One story	ఒక కథ
+Whom we helped, with their consent	మేము ఎవరికి సహాయం చేశాం, వారి అనుమతితో
+How you can help	మీరు ఎలా సహాయం చేయగలరు
+Give	ఇవ్వండి
+How	ఎలా
+Come	రండి
+Tell	చెప్పండి
+Share	పంచుకోండి
+Join us	మాతో చేరండి
+Society meeting	సొసైటీ సమావేశం
+Name, date and time	పేరు, తేదీ, సమయం
+Last meeting	గత సమావేశం
+Accounts	లెక్కలు
+Repairs	మరమ్మతులు
+New matters	కొత్త విషయాలు
+Any questions	ఏవైనా ప్రశ్నలు
+In the bank	బ్యాంకులో
+To be decided	నిర్ణయించాల్సినవి
+First matter: yes or no	మొదటి విషయం: అవునా, కాదా
+Second matter: yes or no	రెండవ విషయం: అవునా, కాదా
+Next meeting	తర్వాతి సమావేశం
+Day, time and place	రోజు, సమయం, ప్రదేశం
+Health talk	ఆరోగ్యంపై ప్రసంగం
+Name of the topic	అంశం పేరు
+Who is speaking, and where	ఎవరు మాట్లాడుతున్నారు, ఎక్కడ
+In plain words	సులభమైన మాటల్లో
+Who can get it	ఇది ఎవరికి రావచ్చు
+Signs to watch	గమనించాల్సిన లక్షణాలు
+First sign	మొదటి లక్షణం
+Second sign	రెండవ లక్షణం
+Third sign	మూడవ లక్షణం
+Fourth sign	నాల్గవ లక్షణం
+What you can do	మీరు చేయగలిగినవి
+What helps	ఏది మేలు చేస్తుంది
+Moving	నడక, వ్యాయామం
+How much	ఎంత
+How long	ఎంతసేపు
+Check-up	చెకప్
+See a doctor if	డాక్టర్‌ను ఎప్పుడు కలవాలి
+Write when to go, and where	ఎప్పుడు, ఎక్కడికి వెళ్లాలో రాయండి
+Where this is from	ఈ సమాచారం ఎక్కడిది
+Name of the source and year	మూలం పేరు, సంవత్సరం
+My work	నా పని
+What you make	మీరు తయారు చేసేది
+What I do	నేను చేసే పని
+For whom I have worked	నేను ఎవరికి పని చేశాను
+First piece of work	నా మొదటి పని
+For whom	ఎవరి కోసం
+Second piece of work	నా రెండవ పని
+Third piece of work	నా మూడవ పని
+What I can do for you	మీకు నేను చేయగలిగినవి
+Let us work together	కలిసి పని చేద్దాం
+Phone, email and website	ఫోన్, ఈమెయిల్, వెబ్‌సైట్
+For an interview	ఇంటర్వ్యూ కోసం
+Why me	నన్నే ఎందుకు ఎంచుకోవాలి
+Your name, and the job	మీ పేరు, ఉద్యోగం
+First job	మొదటి ఉద్యోగం
+Next job	తర్వాతి ఉద్యోగం
+Here	ఇక్కడ
+What I bring	నేను అందించేవి
+Where I showed it	నేను దీన్ని ఎక్కడ చూపించాను
+My first 90 days	నా మొదటి 90 రోజులు
+Listen	వినడం
+First small win	మొదటి చిన్న విజయం
+Bigger task	పెద్ద పని
+Report back	నివేదిక ఇవ్వడం
+What I would like to ask you	నేను మిమ్మల్ని అడగాలనుకునేవి
+Recipe	వంటకం తయారీ
+Name of the dish	వంటకం పేరు
+For how many, and how long it takes	ఎంతమందికి, ఎంత సమయం
+You need	కావాల్సినవి
+First thing and how much	మొదటి పదార్థం, ఎంత
+Second thing and how much	రెండవ పదార్థం, ఎంత
+Third thing and how much	మూడవ పదార్థం, ఎంత
+Fourth thing and how much	నాల్గవ పదార్థం, ఎంత
+How to make it	దీన్ని ఎలా తయారు చేయాలి
+At the end	చివరగా
+Ready	సిద్ధం
+How to serve it	ఎలా వడ్డించాలి
+What goes well with it	దీనితో ఏది బాగుంటుంది
+My year	నా సంవత్సరం
+Your name, and which year	మీ పేరు, ఏ సంవత్సరం
+What matters to me	నాకు ముఖ్యమైనవి
+Me	నేను
+Health	ఆరోగ్యం
+Family	కుటుంబం
+Small steps	చిన్న చిన్న అడుగులు
+Every day	ప్రతిరోజూ
+Every week	ప్రతి వారం
+Every month	ప్రతి నెలా
+Who said them	ఎవరు చెప్పారు
+Words that keep me going	నాకు ధైర్యాన్నిచ్చే మాటలు
+Beginning and end	మొదలు, ముగింపు
+Agenda	అజెండా
+First topic	మొదటి అంశం
+Second topic	రెండవ అంశం
+Third topic	మూడవ అంశం
+Who I am	నా పరిచయం
+Why I am speaking	నేను ఎందుకు మాట్లాడుతున్నాను
+New part	కొత్త భాగం
+Break	విరామం
+We go on at	మళ్లీ ఎప్పుడు మొదలుపెడతాం
+What to remember	గుర్తుంచుకోవాల్సింది
+Contact	సంప్రదింపు
+Reach us	మమ్మల్ని సంప్రదించండి
+Email	ఈమెయిల్
+Website	వెబ్‌సైట్
+Office	ఆఫీసు
+Numbers	సంఖ్యలు
+One big number	ఒక పెద్ద సంఖ్య
+Three numbers	మూడు సంఖ్యలు
+Price table	ధరల పట్టిక
+Explain	వివరించడానికి
+Steps	దశలు
+Timeline	టైమ్‌లైన్
+What happens when	ఎప్పుడు ఏం జరుగుతుంది
+One idea and its sides	ఒక ఆలోచన, దాని కోణాలు
+The idea	ఆలోచన
+Main idea	ముఖ్య ఆలోచన
+One side	ఒక కోణం
+Another side	మరో కోణం
+A third	మూడవ కోణం
+A fourth	నాల్గవ కోణం
+Stairs	మెట్లు
+Step by step up	ఒక్కో మెట్టు పైకి
+Begin	మొదలు
+Next	తర్వాత
+Better	మెరుగు
+Best	అత్యుత్తమం
+Heart of it	అసలు విషయం
+Close by	దగ్గరగా
+Further out	కొంచెం దూరంగా
+Cycle	చక్రం
+It goes round	ఇది తిరుగుతూనే ఉంటుంది
+Check	తనిఖీ చేయండి
+Improve	మెరుగుపరచండి
+Picture and words	చిత్రం, మాటలు
+Why it matters	ఇది ఎందుకు ముఖ్యం
+A word and its meaning	ఒక పదం, దాని అర్థం
+The word	పదం
+Compare	పోలిక
+What could help	సహాయపడేవి
+What could hurt	నష్టం చేసేవి
+What they share	రెండింటిలో సమానమైనవి
+The other side	రెండో వైపు వాదన
+What they do	వారు చేసే పని
+Who is over whom	ఎవరి కింద ఎవరు
+Head	అధిపతి
+Quote	సూక్తి
+The words	చెప్పిన మాటలు
+To do	చేయాల్సినవి
+Checklist	చెక్‌లిస్ట్
+Before we begin	మొదలుపెట్టే ముందు
+Fourth thing	నాల్గవ విషయం
+Mon	సోమ
+Tue	మంగళ
+Wed	బుధ
+Thu	గురు
+Fri	శుక్ర
+Sat	శని
+Goals	లక్ష్యాలు
+How likely	ఎంత అవకాశం
+Question with answers	జవాబులతో ప్రశ్న
+status:Where we are	ఎంతవరకు వచ్చాం
+status:Planned	ప్రణాళిక
+profile:Where we are	మేము ఎక్కడ ఉన్నాం
+debate:For	అనుకూలంగా
+For and against:For	అనుకూలంగా
+quiz:Team	జట్టు
+sports:Team	జట్టు
+Points:Team	జట్టు
+safety:Number	నంబర్

@@ -637,6 +637,9 @@ class Pptx {
     const body = PtKid(e, 'txBody');
     const bp = [PtKid(body, 'bodyPr'), ...me.up.map(u => PtPath(u, 'txBody', 'bodyPr'))].filter(Boolean), o = (n, d) => { const v = Pptx.of(bp, n); return v === null ? d : v; };
     const inset = ['tIns', 'rIns', 'bIns', 'lIns'].map((n, i) => +o(n, i % 2 ? 91440 : 45720) / PX), anchor = o('anchor', 't'), fit = Pptx.kid(bp, 'normAutofit', 'spAutoFit', 'noAutofit');
+    // An arrow keeps its words off its points.
+    const geo = PtPath(e, 'spPr', 'prstGeom'), arrow = /^(chevron|homePlate)$/.exec(geo?.getAttribute('prst') || '')?.[0];
+    if (arrow) { const gd = PtDeep(geo, 'gd')[0]?.getAttribute('fmla'), cut = Math.min(w, Math.min(w, h) * (gd ? +gd.replace('val ', '') : 50000) / 1e5); if (arrow === 'homePlate') inset[1] += cut / 2; else if (w > cut * 2) { inset[1] += cut; inset[3] += cut; } }
     const scale = fit?.localName === 'normAutofit' ? PtNum(fit, 'fontScale', 100000) / 1e5 : 1, squeeze = fit?.localName === 'normAutofit' ? PtNum(fit, 'lnSpcReduction') / 1e5 : 0;
     const ref = PtPath(e, 'style', 'fontRef'), c = ref && this.color(ref, fam), ph = Pptx.ph(e), empty = !body || !PtDeep(body, 't').some(t => t.textContent);
     me.fit = fit?.localName || ''; me.scale = scale; me.canType = true; me.empty = empty; me.ph = ph?.getAttribute('type') || (ph ? 'obj' : '');

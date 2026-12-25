@@ -1,0 +1,1046 @@
+Most used	सबसे ज़्यादा काम के
+At work	दफ़्तर के लिए
+Selling and money	बिक्री और पैसा
+School and college	स्कूल और कॉलेज
+Family and events	परिवार और समारोह
+Good causes and you	नेक काम और आप
+Business pitch	बिज़नेस पिच
+Name of the business	व्यवसाय का नाम
+What you do, in one line	आप क्या करते हैं, एक पंक्ति में
+The problem	समस्या
+Who has this problem	यह समस्या किसे है
+What it costs them today	आज इससे उनका क्या नुकसान होता है
+What they do about it now	अभी वे इसका क्या करते हैं
+Our answer	हमारा समाधान
+What we make	हम क्या बनाते हैं
+How it works, in three steps	यह कैसे काम करता है, तीन चरणों में
+Why it is better	यह बेहतर क्यों है
+Before and after	पहले और बाद में
+Today	आज
+How it is done now	अभी यह कैसे होता है
+What is slow or costly	क्या धीमा या महँगा है
+With us	हमारे साथ
+What changes	क्या बदलेगा
+What is saved	क्या बचेगा
+Who will buy it	इसे कौन खरीदेगा
+The customers	ग्राहक कौन हैं
+How many there are	वे कितने हैं
+How we will reach them	हम उन तक कैसे पहुँचेंगे
+Money in and out	आमदनी और खर्च
+Year 1	साल 1
+Year 2	साल 2
+Year 3	साल 3
+Sales	बिक्री
+Costs	खर्च
+Left over	बचा हुआ
+The team	हमारी टीम
+Name, and what they do	नाम, और वे क्या करते हैं
+What we are asking for	हमें क्या चाहिए
+The amount, and what it will be used for	कितनी रकम, और किस काम के लिए
+Monthly report	मासिक रिपोर्ट
+Department and month	विभाग और महीना
+In short	संक्षेप में
+The most important result	सबसे ज़रूरी नतीजा
+What went well	क्या अच्छा रहा
+What needs attention	किस पर ध्यान देना है
+The numbers	आँकड़े
+Measure	क्या मापा
+Last month	पिछला महीना
+This month	यह महीना
+Target	लक्ष्य
+Done and still to do	जो हुआ और जो बाकी है
+Finished this month	इस महीने पूरा हुआ
+Moving to next month	अगले महीने के लिए
+Problems and help needed	समस्याएँ और ज़रूरी मदद
+What we need, and from whom	हमें क्या चाहिए, और किससे
+Next month	अगला महीना
+First goal	पहला लक्ष्य
+Second goal	दूसरा लक्ष्य
+Third goal	तीसरा लक्ष्य
+Project plan	प्रोजेक्ट की योजना
+Name of the project	प्रोजेक्ट का नाम
+Who it is for, and the date	किसके लिए, और तारीख
+Why we are doing this	हम यह क्यों कर रहे हैं
+The need	ज़रूरत
+What it will change	इससे क्या बदलेगा
+What is in, what is out	क्या शामिल है, क्या नहीं
+Part of this project	इस प्रोजेक्ट में शामिल
+Not part of this project	इस प्रोजेक्ट में शामिल नहीं
+Dates	तारीखें
+Step	चरण
+Starts	शुरू
+Ends	समाप्त
+Who	कौन
+Planning	योजना बनाना
+Work	काम
+Checking	जाँच
+Handing over	काम सौंपना
+What could go wrong	क्या गड़बड़ हो सकती है
+The risk, and what we will do about it	जोखिम, और हम उसका क्या करेंगे
+What we need to decide today	आज क्या तय करना है
+First decision	पहला फ़ैसला
+Second decision	दूसरा फ़ैसला
+School lesson	स्कूल का पाठ
+Name of the lesson	पाठ का नाम
+Class and subject	कक्षा और विषय
+What we will learn	हम क्या सीखेंगे
+First thing	पहली बात
+Second thing	दूसरी बात
+Third thing	तीसरी बात
+Look at this	इसे देखिए
+What do you see?	आपको क्या दिखता है?
+New words	नए शब्द
+Word: what it means	शब्द: उसका अर्थ
+Try it yourself	खुद करके देखिए
+Question 1	सवाल 1
+Question 2	सवाल 2
+Question 3	सवाल 3
+Question 4	सवाल 4
+Homework	होमवर्क
+What to do	क्या करना है
+When to bring it	कब लाना है
+College seminar	कॉलेज सेमिनार
+Topic of the seminar	सेमिनार का विषय
+Your name, roll number and college	आपका नाम, रोल नंबर और कॉलेज
+Contents	विषय सूची
+Introduction	परिचय
+How it works	यह कैसे काम करता है
+Where it is used	इसका उपयोग कहाँ होता है
+Good and bad points	अच्छी और कमज़ोर बातें
+Conclusion	निष्कर्ष
+What it is	यह क्या है
+Where it began	इसकी शुरुआत कहाँ हुई
+Explain the picture	चित्र को समझाइए
+Good points	अच्छी बातें
+Bad points	कमज़ोर बातें
+What we have learnt	हमने क्या सीखा
+What comes next	आगे क्या है
+References	संदर्भ
+Book or website, writer and year	किताब या वेबसाइट, लेखक और साल
+Thank you	धन्यवाद
+Questions?	कोई सवाल?
+Product	उत्पाद
+Name of the product	उत्पाद का नाम
+What it is for	यह किस काम का है
+Meet the product	उत्पाद से मिलिए
+What it does and who it is for	यह क्या करता है और किसके लिए है
+Why people like it	लोगों को यह क्यों पसंद है
+First reason	पहला कारण
+Second reason	दूसरा कारण
+Third reason	तीसरा कारण
+Sizes and prices	साइज़ और कीमतें
+Model	मॉडल
+Size	साइज़
+Price	कीमत
+Who said it	किसने कहा
+What a customer said	किसी ग्राहक ने क्या कहा
+How to order	ऑर्डर कैसे करें
+Phone, address or website	फ़ोन, पता या वेबसाइट
+Training	ट्रेनिंग
+Name of the training	ट्रेनिंग का नाम
+Who it is for, and how long	किसके लिए है, और कितने समय की
+By the end you will	अंत तक आप
+Know	क्या जानेंगे
+Be able to	क्या कर पाएँगे
+Part 1	भाग 1
+What it covers	इसमें क्या है
+Step by step	एक-एक कदम
+First step	पहला कदम
+Second step	दूसरा कदम
+Third step	तीसरा कदम
+Do and do not	क्या करें, क्या न करें
+Do	करें
+The right way	सही तरीका
+Do not	न करें
+The mistake to avoid	जिस गलती से बचना है
+Check yourself	खुद को जाँचिए
+Event or invitation	कार्यक्रम या निमंत्रण
+Name of the event	कार्यक्रम का नाम
+Date and place	तारीख और जगह
+What will happen	क्या-क्या होगा
+Time	समय
+What	क्या
+Where	कहाँ
+About the event	कार्यक्रम के बारे में
+A few words about it	इसके बारे में कुछ शब्द
+We hope to see you	आपके आने का इंतज़ार रहेगा
+Phone number, and how to get there	फ़ोन नंबर, और वहाँ कैसे पहुँचें
+Company profile	कंपनी का परिचय
+Name of the company	कंपनी का नाम
+What it does, and since when	कंपनी क्या करती है, और कब से
+Who we are	हम कौन हैं
+Where we are	हम कहाँ हैं
+What we are known for	हम किसके लिए जाने जाते हैं
+How many of us there are	हम कितने लोग हैं
+Our way so far	अब तक का सफ़र
+Year	साल
+We began	हमने शुरुआत की
+First big step	पहला बड़ा कदम
+Another step	एक और कदम
+Where we are now	अब हम कहाँ हैं
+What we do	हम क्या करते हैं
+First service	पहली सेवा
+What it includes	इसमें क्या शामिल है
+Second service	दूसरी सेवा
+Third service	तीसरी सेवा
+Fourth service	चौथी सेवा
+Our people	हमारे लोग
+Owner	मालिक
+Head of work	काम के प्रमुख
+Name	नाम
+Head of accounts	हिसाब-किताब के प्रमुख
+Our work	हमारा काम
+What this picture shows	इस तस्वीर में क्या है
+Talk to us	हमसे बात कीजिए
+Phone, address and website	फ़ोन, पता और वेबसाइट
+Proposal	प्रस्ताव
+Proposal for	किसके लिए प्रस्ताव
+Name of the customer, and the date	ग्राहक का नाम, और तारीख
+What you need	आपको क्या चाहिए
+The need, in your words	आपकी ज़रूरत, आपके शब्दों में
+What happens if nothing is done	कुछ न किया तो क्या होगा
+What we will do	हम क्या करेंगे
+Meet	मिलना
+Plan	योजना
+Do the work	काम करना
+Hand over	काम सौंपना
+How many	कितने
+Rate	भाव
+Amount	रकम
+Total	कुल
+Next step	अगला कदम
+What you decide	आप क्या तय करेंगे
+Whom to call	किसे फ़ोन करें
+Marketing plan	मार्केटिंग योजना
+Product, and the months it covers	उत्पाद, और किन महीनों के लिए
+Who we want to reach	हम किन तक पहुँचना चाहते हैं
+Age and place	उम्र और जगह
+What they care about	उनके लिए क्या मायने रखता है
+Where they spend their time	वे अपना समय कहाँ बिताते हैं
+From stranger to customer	अनजान से ग्राहक तक
+They hear of us	उन्होंने हमारा नाम सुना
+They are interested	उनकी रुचि जागी
+They ask	उन्होंने पूछा
+They buy	उन्होंने खरीदा
+Where we will be seen	हम कहाँ दिखेंगे
+What we post	हम क्या पोस्ट करेंगे
+How often	कितनी बार
+Cost	लागत
+Month by month	महीने-दर-महीने
+Month 1	महीना 1
+What happens	क्या होता है
+Month 2	महीना 2
+Month 3	महीना 3
+How we will know it worked	हमें कैसे पता चलेगा कि काम हुआ
+The number we watch	हम किस संख्या पर नज़र रखेंगे
+What it is today	आज वह कितनी है
+What it should become	वह कितनी होनी चाहिए
+Strong and weak points	मज़बूत और कमज़ोर पक्ष
+Where we stand	हम कहाँ खड़े हैं
+Name, and the date	नाम, और तारीख
+Strengths	ताकत
+What we do well	हम क्या अच्छा करते हैं
+Weaknesses	कमज़ोरियाँ
+What we lack	हममें क्या कमी है
+Opportunities	अवसर
+What could help us	क्या हमारी मदद कर सकता है
+Threats	खतरे
+What could hurt us	किससे हमें नुकसान हो सकता है
+What we will do about it	हम इसका क्या करेंगे
+Use our strengths	अपनी ताकत काम में लाएँ
+Take the chances	अवसरों का फ़ायदा उठाएँ
+Mend the weak points	कमज़ोर पक्ष सुधारें
+Be ready for the threats	खतरों के लिए तैयार रहें
+First three steps	पहले तीन कदम
+Who, and by when	कौन, और कब तक
+Weekly meeting	साप्ताहिक मीटिंग
+Team and date	टीम और तारीख
+Last week	पिछला हफ़्ता
+Who speaks	कौन बोलेगा
+This week	यह हफ़्ता
+Problems	समस्याएँ
+Everyone	सब लोग
+Last week and this week	पिछला हफ़्ता और यह हफ़्ता
+Finished last week	पिछले हफ़्ते पूरा हुआ
+To do this week	इस हफ़्ते करना है
+Who does what	कौन क्या करेगा
+By when	कब तक
+What is stuck	क्या अटका हुआ है
+Who can help	कौन मदद कर सकता है
+Quiz	क्विज़
+Subject, and how many questions	विषय, और कितने सवाल
+How to play	कैसे खेलें
+One point for each right answer	हर सही जवाब का एक अंक
+Thirty seconds for each question	हर सवाल के लिए तीस सेकंड
+A	A
+Answer	उत्तर
+B	B
+C	C
+D	D
+The answer	सही जवाब
+And why	और क्यों
+Points	अंक
+Team	टीम
+Round 1	दौर 1
+Round 2	दौर 2
+Science project	विज्ञान प्रोजेक्ट
+Your name, class and school	आपका नाम, कक्षा और स्कूल
+The question	सवाल
+What I wanted to find out	मेरा सवाल क्या था
+What I thought would happen	मेरा अनुमान क्या था
+What I did	मैंने क्या किया
+Got ready	तैयारी की
+Tried it	करके देखा
+Measured	मापा
+Compared	तुलना की
+What it looked like	यह कैसा दिखा
+What I measured	मैंने क्या मापा
+Try	कोशिश
+What I changed	मैंने क्या बदला
+What I learnt	मैंने क्या सीखा
+Was I right?	क्या मेरा अनुमान सही था?
+What I would do next	मेरा अगला कदम
+Customer story	ग्राहक की कहानी
+How we helped	हमने कैसे मदद की
+Name of the customer	ग्राहक का नाम
+Before	पहले
+Who they are	वे कौन हैं
+What was wrong	क्या दिक्कत थी
+What we did	हमने क्या किया
+Looked	देखा
+Planned	योजना बनाई
+Built	बनाया
+Checked	जाँचा
+How it was	पहले कैसा था
+After	बाद में
+How it is now	अब कैसा है
+What the customer said	ग्राहक ने क्या कहा
+About me	मेरे बारे में
+Your name	आपका नाम
+What you do	आप क्या करते हैं
+Where I am from	मैं कहाँ से हूँ
+What I like to do	मुझे क्या करना पसंद है
+My way so far	मेरा अब तक का सफ़र
+School	स्कूल
+College	कॉलेज
+First work	पहला काम
+Now	अब
+What I am good at	मेरे हुनर
+First	पहला
+An example of it	इसका एक उदाहरण
+Second	दूसरा
+Third	तीसरा
+Reach me	मुझसे संपर्क करें
+Phone and email	फ़ोन और ईमेल
+Project update	प्रोजेक्ट की ताज़ा जानकारी
+Name of the project, and the date	प्रोजेक्ट का नाम, और तारीख
+Started	शुरू हुआ
+Half way	आधा पूरा
+Done	पूरा
+In numbers	आँकड़ों में
+Finished	पूरा हुआ
+Days left	दिन बाकी
+Things still open	काम बाकी
+Done and next	हो चुका और आगे
+Finished since last time	पिछली बार के बाद पूरा हुआ
+What we do next	आगे हम क्या करेंगे
+What is in the way	क्या रुकावट है
+Problem	समस्या
+What we need from you	हमें आपसे क्या चाहिए
+A decision	एक फ़ैसला
+Help, money or time	मदद, पैसा या समय
+Starting a project	प्रोजेक्ट की शुरुआत
+Let us begin	आइए शुरू करें
+What we want to reach	हम क्या हासिल करना चाहते हैं
+The one goal	एक मुख्य लक्ष्य
+How we will know we are there	कैसे पता चलेगा कि हम पहुँच गए
+Head of the project	प्रोजेक्ट प्रमुख
+what they do	वे क्या करते हैं
+The way there	वहाँ तक का रास्ता
+Week 1	हफ़्ता 1
+Week 2	हफ़्ता 2
+Week 4	हफ़्ता 4
+Week 8	हफ़्ता 8
+How we work together	हम साथ कैसे काम करेंगे
+When we meet	हम कब मिलेंगे
+Where the files are	फ़ाइलें कहाँ हैं
+Whom to ask	किससे पूछें
+How we say that something is late	देरी हो तो कैसे बताएँ
+First steps	पहले कदम
+What each of us does this week	इस हफ़्ते हर कोई क्या करेगा
+Goals for the year	साल के लक्ष्य
+Our goals	हमारे लक्ष्य
+Team and year	टीम और साल
+What matters most	सबसे ज़रूरी क्या है
+The one thing	सबसे ज़रूरी एक बात
+What helps it	जो इसमें मदद करे
+Everything else	बाकी सब
+Three goals	तीन लक्ष्य
+How we measure it	इसे कैसे मापेंगे
+Quarter by quarter	तिमाही-दर-तिमाही
+Goal	लक्ष्य
+Jan–Mar	जन–मार्च
+Apr–Jun	अप्रै–जून
+Jul–Sep	जुला–सित
+Oct–Dec	अक्टू–दिस
+What we will stop doing	हम क्या बंद करेंगे
+One thing we drop to make room	जगह बनाने के लिए एक काम जो छोड़ेंगे
+Let us do it	चलिए कर दिखाएँ
+When we look at this again	हम इसे फिर कब देखेंगे
+Meeting for everyone	सबके लिए मीटिंग
+All together	सब एक साथ
+Company and date	कंपनी और तारीख
+How we did	हमारा काम कैसा रहा
+People	लोग
+Your questions	आपके सवाल
+Number	संख्या
+What is changing	क्या बदल रहा है
+Why	क्यों
+From when	कब से
+Well done	शाबाश
+Who did something special, and what	किसने कुछ खास किया, और क्या
+Month	महीना
+Welcome to new staff	नए कर्मचारियों का स्वागत
+Welcome	स्वागत
+What we care about	हमारे लिए क्या मायने रखता है
+Your first week	आपका पहला हफ़्ता
+Monday	सोमवार
+Meet the team	टीम से मिलिए
+Tuesday	मंगलवार
+Your tools	आपके काम के औज़ार
+Wednesday	बुधवार
+First task	पहला काम
+Friday	शुक्रवार
+How was it?	कैसा रहा?
+For	किसलिए
+Phone or email	फ़ोन या ईमेल
+Salary and leave	वेतन और छुट्टी
+Computer	कंप्यूटर
+Keys and entry	चाबियाँ और प्रवेश
+Good to know	काम की बातें
+Hours	घंटे
+From and to	कब से कब तक
+Leave	छुट्टी
+How to ask	कैसे माँगें
+Food	खाना
+Where and when	कहाँ और कब
+Safety	सुरक्षा
+We are glad you are here	आपके आने से हम खुश हैं
+Looking back at a project	पूरे हुए प्रोजेक्ट पर एक नज़र
+Looking back	पीछे मुड़कर देखें
+What we set out to do	हमने क्या करने की ठानी थी
+The goal	लक्ष्य
+The time and the money we had	हमारे पास कितना समय और पैसा था
+What came of it	उससे क्या हुआ
+Good and not so good	क्या अच्छा रहा, क्या नहीं
+Went well	अच्छा रहा
+What we should do again	जो हमें फिर करना चाहिए
+Went badly	अच्छा नहीं रहा
+What we should change	हमें क्या बदलना चाहिए
+What we learnt	हमने क्या सीखा
+First lesson	पहली सीख
+Second lesson	दूसरी सीख
+Third lesson	तीसरी सीख
+What we will do differently	आगे हम क्या अलग करेंगे
+Help with a decision	फ़ैसला लेने में मदद
+A decision to make	एक फ़ैसला लेना है
+What it is about, and by when	किस बारे में, और कब तक
+Why now	अभी क्यों
+What happens if we wait	इंतज़ार किया तो क्या होगा
+The choices	विकल्प
+First choice	पहला विकल्प
+Second choice	दूसरा विकल्प
+Third choice	तीसरा विकल्प
+Good about it	इसकी अच्छी बात
+Bad about it	इसकी कमी
+Our advice	हमारी सलाह
+We would take	हम यह चुनेंगे
+Which one, and why	कौन सा, और क्यों
+What to watch	किस पर नज़र रखें
+What we need today	आज हमें क्या चाहिए
+Yes, no, or what is missing	हाँ, नहीं, या क्या कमी है
+How the work is done	काम करने का तरीका
+How we do it	हम यह कैसे करते हैं
+Name of the job	काम का नाम
+When and who	कब और कौन
+When this is done	यह कब किया जाता है
+Who does it	इसे कौन करता है
+What is needed	क्या चाहिए
+Fourth step	चौथा कदम
+Right and wrong	सही और गलत
+Before you finish	खत्म करने से पहले
+First check	पहली जाँच
+Second check	दूसरी जाँच
+Third check	तीसरी जाँच
+Safety talk	सुरक्षा पर बातचीत
+Safety first	सुरक्षा सबसे पहले
+Place and date	जगह और तारीख
+What can hurt you here	यहाँ किससे चोट लग सकती है
+Danger	खतरा
+How to stay safe	कैसे बचें
+Always wear	हमेशा पहनें
+Helmet	हेलमेट
+Shoes	जूते
+Gloves	दस्ताने
+Belt when you work high up	ऊँचाई पर काम करते समय बेल्ट
+If something happens	कुछ हो जाए तो
+Stop	रुकें
+Make it safe	जगह सुरक्षित करें
+Call for help	मदद बुलाएँ
+Tell the supervisor	सुपरवाइज़र को बताएँ
+Phone numbers	फ़ोन नंबर
+Whom	किसे
+Supervisor	सुपरवाइज़र
+First aid	प्राथमिक उपचार
+Emergency	आपातकाल
+For investors	निवेशकों के लिए
+Who has it	यह किसे है
+How big it is for them	उनके लिए यह कितनी बड़ी है
+What they do about it today	आज वे इसका क्या करते हैं
+What we made	हमने क्या बनाया
+What it does	यह क्या करता है
+Then	फिर
+After that	उसके बाद
+Result	नतीजा
+How many need it	कितनों को इसकी ज़रूरत है
+Those we can reach now	जिन तक हम अभी पहुँच सकते हैं
+Those we can serve	जिनकी हम सेवा कर सकते हैं
+Everyone who has the problem	जिन सबको यह समस्या है
+How we earn	हम कैसे कमाते हैं
+Who pays	पैसा कौन देता है
+For what	किसलिए
+What we have reached	हमने क्या हासिल किया
+Others who do this	यही काम करने वाले और लोग
+We	हम
+Another	कोई और
+What is special	क्या खास है
+What they do and did before	क्या करते हैं और पहले क्या किया
+Quarter	तिमाही
+What we reach	हम क्या हासिल करेंगे
+What we ask for	हम क्या माँग रहे हैं
+The amount	कितनी रकम
+What it is used for	वह किस काम आएगी
+How long it lasts	वह कब तक चलेगी
+Name, phone and email	नाम, फ़ोन और ईमेल
+Sales talk	बिक्री की बातचीत
+How we can help	हम आपकी कैसे मदद कर सकते हैं
+What we heard from you	हमने आपसे क्या सुना
+What troubles you now	अभी आपको क्या परेशानी है
+Today and with us	आज और हमारे साथ
+How it is	अभी कैसा है
+How it will be	कैसा होगा
+What you get	आपको क्या मिलेगा
+What it does for you	इससे आपको क्या फ़ायदा
+Fourth	चौथा
+What a customer said about you	किसी ग्राहक ने आपके बारे में क्या कहा
+Prices	कीमतें
+Small	छोटा
+Middle	मध्यम
+Large	बड़ा
+What is in it	इसमें क्या-क्या है
+How we begin	हम कैसे शुरू करेंगे
+You say yes	आप हाँ कहें
+We set it up	हम सब तैयार करें
+You use it	आप काम में लाएँ
+Price list	मूल्य सूची
+Our prices	हमारी कीमतें
+From when they are valid	कब से लागू हैं
+First group	पहला समूह
+Second group	दूसरा समूह
+Is tax included?	क्या टैक्स शामिल है?
+How to pay	भुगतान कैसे करें
+Delivery	डिलीवरी
+Order now	अभी ऑर्डर करें
+Restaurant menu	रेस्टोरेंट का मेन्यू
+Name of the restaurant	रेस्टोरेंट का नाम
+What you are known for	आप किसके लिए मशहूर हैं
+Starters	स्टार्टर
+Dish	व्यंजन का नाम
+Main dishes	मुख्य व्यंजन
+Sweets and drinks	मिठाइयाँ और पेय
+Dish of the day	आज का खास व्यंजन
+Come and eat with us	आइए, साथ खाना खाएँ
+Hours, address and phone	समय, पता और फ़ोन
+House or flat	मकान या फ़्लैट
+Name of the place	जगह का नाम
+To rent or to buy, and where	किराये पर या बिक्री के लिए, और कहाँ
+Bedrooms	बेडरूम
+Square feet	वर्ग फुट
+Floor	मंज़िल
+Living room	बैठक
+What is special about it	इसमें क्या खास है
+Kitchen	रसोई
+How many, how large	कितने, कितने बड़े
+Near by	आस-पास
+Name and distance	नाम और दूरी
+Shops	दुकानें
+Bus or metro	बस या मेट्रो
+What it costs	इससे कितना खर्च होगा
+Rent or price	किराया या कीमत
+Deposit	जमा राशि
+Maintenance	रखरखाव
+Come and see it	आकर देखिए
+Name and phone	नाम और फ़ोन
+Budget	बजट
+For what, and which months	किसके लिए, और कौन से महीने
+Money in	आया
+Money out	गया
+From	कहाँ से
+Last year	पिछला साल
+This year	यह साल
+What we could save	हम क्या बचा सकते हैं
+First idea	पहला सुझाव
+Second idea	दूसरा सुझाव
+What we ask you to approve	आपसे किसकी मंज़ूरी चाहिए
+Social media plan	सोशल मीडिया की योजना
+What we will post	हम क्या पोस्ट करेंगे
+Name and month	नाम और महीना
+Who is it for	यह किसके लिए है
+What they like	उन्हें क्या पसंद है
+When they are online	वे कब ऑनलाइन रहते हैं
+What we post about	हम किस बारे में पोस्ट करेंगे
+Our name	हमारा नाम
+Tips	सुझाव
+Behind the scenes	पर्दे के पीछे
+Customers	ग्राहक
+Offers	ऑफ़र
+The week	हफ़्ते की योजना
+Day	दिन
+Sunday	रविवार
+What we watch	हम किस पर नज़र रखेंगे
+Followers	फ़ॉलोअर
+Seen by	कितनों ने देखा
+Asked us something	जिन्होंने हमसे पूछा
+What people told us	लोगों ने हमें क्या बताया
+What we asked, and when	हमने क्या पूछा, और कब
+Whom we asked	हमने किनसे पूछा
+Questions	सवाल
+Days	दिन
+What we heard most	हमने सबसे ज़्यादा क्या सुना
+What they said	उन्होंने क्या कहा
+One sentence that says it all	एक वाक्य जो सब कह दे
+What surprised us	किस बात ने हमें चौंकाया
+We thought	हमने सोचा था
+We found	हमने पाया
+What we should do	हमें क्या करना चाहिए
+Us and the others	हम और दूसरे
+What we compared, and when	हमने क्या तुलना की, और कब
+Side by side	साथ-साथ रखकर
+Quality	गुणवत्ता
+Service	सेवा
+How to buy	कैसे खरीदें
+Where we win and lose	हम कहाँ आगे, कहाँ पीछे
+We are better at	हम इनमें बेहतर हैं
+What customers like here	ग्राहकों को हमारा क्या पसंद है
+They are better at	वे इनमें बेहतर हैं
+What customers like there	ग्राहकों को उनका क्या पसंद है
+What we do about it	हम इस पर क्या कर रहे हैं
+Thesis or viva	थीसिस या वाइवा
+Title of the work	काम का शीर्षक
+Your name, guide, department and year	आपका नाम, गाइड, विभाग और साल
+What I will speak about	आज की चर्चा के विषय
+Why this topic	यह विषय क्यों
+What is known	अब तक क्या पता है
+How I worked	मैंने कैसे काम किया
+What I found	मैंने क्या पाया
+What it means	इसका मतलब
+What was not known	क्या पता नहीं था
+What others found	दूसरों ने क्या पाया
+Writer and year: what they found	लेखक और साल: उन्होंने क्या पाया
+Collected	जुटाया
+Sorted	छाँटा
+What it shows	इससे क्या पता चलता है
+What it does not show	इससे क्या पता नहीं चलता
+Where it stops	इसकी सीमाएँ
+What I could not test	क्या जाँचना बाकी रहा
+What should come next	आगे क्या होना चाहिए
+Writer, title, year	लेखक, शीर्षक, साल
+I am happy to take your questions	आपके सवालों का स्वागत है
+About a book	किसी किताब के बारे में
+Title of the book	किताब का नाम
+Writer, and your name	लेखक, और आपका नाम
+What it is about	यह किस बारे में है
+Where and when it happens	कहानी कहाँ और कब की है
+What it is about, without the ending	कहानी क्या है, अंत बताए बिना
+The people in it	इसके पात्र
+Main person	मुख्य पात्र
+Page number	पेज नंबर
+A line you liked	आपकी पसंद की एक पंक्ति
+What I think	मेरी राय
+I liked	मुझे पसंद आया
+What was good	क्या अच्छा था
+I did not like	मुझे पसंद नहीं आया
+What could be better	क्या बेहतर हो सकता था
+How good is it?	यह कितनी अच्छी है?
+The story	कहानी
+The people	पात्र
+Easy to read	पढ़ने में आसान
+History lesson	इतिहास का पाठ
+Name of the time or event	काल या घटना का नाम
+Where it happened	यह कहाँ हुआ
+What happened when	कब क्या हुआ
+What happened	क्या हुआ
+Who was there	वहाँ कौन-कौन थे
+Who they were	वे कौन थे
+Why, and what followed	क्यों हुआ, और फिर क्या हुआ
+Why it happened	यह क्यों हुआ
+What changed after it	इसके बाद क्या बदला
+What do you remember?	आपको क्या याद है?
+First question	पहला सवाल
+Second question	दूसरा सवाल
+Third question	तीसरा सवाल
+Maths lesson	गणित का पाठ
+Class and chapter	कक्षा और अध्याय
+What we know already	हमें पहले से क्या पता है
+The rule	नियम
+Write it here	यहाँ लिखिए
+How to do it	इसे कैसे करें
+Two examples	दो उदाहरण
+Easy one	आसान वाला
+Harder one	थोड़ा कठिन
+Page and numbers	पेज और सवालों के नंबर
+Parents’ meeting	अभिभावक बैठक
+Class, school and date	कक्षा, स्कूल और तारीख
+How the class is doing	कक्षा की पढ़ाई कैसी चल रही है
+What comes this term	इस सत्र में क्या होगा
+Dates to remember	याद रखने की तारीखें
+What we learn this term	इस सत्र में हम क्या सीखेंगे
+Subject: what	विषय: क्या
+Date	तारीख
+Exams	परीक्षाएँ
+Holidays	छुट्टियाँ
+School event	स्कूल का कार्यक्रम
+How you can help at home	घर पर आप कैसे मदद कर सकते हैं
+Read together	साथ पढ़िए
+A few minutes a day	रोज़ कुछ मिनट
+Sleep	नींद
+Enough of it	पूरी नींद
+Ask	पूछिए
+What did you learn today?	आज आपने क्या सीखा?
+Thank you for coming	आने के लिए धन्यवाद
+How to reach the class teacher	कक्षा अध्यापक से कैसे मिलें
+First day at college	कॉलेज का पहला दिन
+Welcome to	आपका स्वागत है
+Name of the college, and year	कॉलेज का नाम, और साल
+Your campus	आपका कैंपस
+Where everything is	क्या कहाँ है
+The first weeks	पहले कुछ हफ़्ते
+Day 1	दिन 1
+Help is here	मदद यहाँ मिलेगी
+Studies	पढ़ाई
+Money	पैसा
+Hostel	हॉस्टल
+Ragging	रैगिंग
+Rules to know	ज़रूरी नियम
+Attendance	उपस्थिति
+Identity card	पहचान पत्र
+Have a good start	शुरुआत शुभ हो
+My internship	मेरी इंटर्नशिप
+Your name, company and dates	आपका नाम, कंपनी और तारीखें
+The company	कंपनी
+Where I worked in it	मैंने वहाँ कहाँ काम किया
+Week 6	हफ़्ता 6
+My main task	मेरा मुख्य काम
+What it was	वह क्या था
+What was hard	क्या कठिन था
+The problem, and how I solved it	समस्या, और मैंने उसे कैसे सुलझाया
+To those who helped me	जिन्होंने मेरी मदद की
+Learning cards	सीखने के कार्ड
+Subject. Tap for the answer	विषय। जवाब के लिए टैप करें
+Answer 1	जवाब 1
+Answer 2	जवाब 2
+Answer 3	जवाब 3
+For and against	पक्ष और विपक्ष
+What the words mean	शब्दों का अर्थ क्या है
+Why people argue about it	लोग इस पर बहस क्यों करते हैं
+Against	विपक्ष में
+What do you think?	आपकी क्या राय है?
+Raise your hand	हाथ उठाइए
+Wedding	शादी
+Name and Name	नाम और नाम
+How we met	हम कैसे मिले
+A few words	कुछ शब्द
+Our story	हमारी कहानी
+We met	हम मिले
+What came next	आगे क्या हुआ
+We decided	हमने तय किया
+We marry	हमारी शादी
+The days	किस दिन क्या
+Day and time	दिन और समय
+Haldi	हल्दी
+Mehendi	मेहंदी
+Reception	रिसेप्शन
+Our families	हमारे परिवार
+Names	नाम
+Come and bless us	आइए, आशीर्वाद दीजिए
+Phone, and how to get there	फ़ोन, और वहाँ कैसे पहुँचें
+Birthday	जन्मदिन
+Happy birthday	जन्मदिन मुबारक
+When you were small	जब आप छोटे थे
+Year and place	साल और जगह
+And now	और अब
+What we like about you	आपकी कौन सी बात हमें पसंद है
+What makes you you	आप ऐसे ही तो हैं
+Loves	क्या पसंद है
+Laughs at	किस बात पर हँसी आती है
+Always says	हमेशा क्या कहते हैं
+Is good at	किसमें माहिर हैं
+Family and friends	परिवार और दोस्त
+A wish from all of us	हम सबकी ओर से शुभकामना
+Many happy returns	यह दिन बार-बार आए
+Photo memories	फ़ोटो यादें
+Our memories	हमारी यादें
+Which year, or which trip	कौन सा साल, या कौन सी यात्रा
+Name of the picture	फ़ोटो का नाम
+Who is in it	इसमें कौन-कौन है
+What was funny about it	इसमें मज़ेदार क्या था
+Until next time	फिर मिलेंगे
+In memory of	किसी की याद में
+In loving memory	सादर स्मरण
+Name, and the years	नाम, और जन्म से निधन तक के साल
+A life	एक जीवन
+Where they were born	उनका जन्म कहाँ हुआ
+What they did	उन्होंने क्या किया
+Whom they loved	वे किनसे प्यार करते थे
+Something they always said	कोई बात जो वे हमेशा कहते थे
+We remember	हमें याद है
+A small story	एक छोटी सी कहानी
+Always with us	हमेशा हमारे साथ
+Prayer meeting: day, time and place	प्रार्थना सभा: दिन, समय और जगह
+Trip plan	यात्रा की योजना
+Where we are going	हम कहाँ जा रहे हैं
+Dates, and who comes	तारीखें, और कौन-कौन चलेगा
+Day by day	हर दिन का कार्यक्रम
+Day 2	दिन 2
+Day 3	दिन 3
+Day 4	दिन 4
+What we want to see	हम क्या देखना चाहते हैं
+First place	पहली जगह
+Second place	दूसरी जगह
+Third place	तीसरी जगह
+Travel and stay	आना-जाना और ठहरना
+Date and time	तारीख और समय
+Booking number	बुकिंग नंबर
+Going	जाना
+Hotel	होटल
+Coming back	वापसी
+To pack	साथ ले जाने का सामान
+Tickets and identity card	टिकट और पहचान पत्र
+Medicines	दवाएँ
+Charger	चार्जर
+Warm clothes	गरम कपड़े
+Water bottle	पानी की बोतल
+Cash	नकद
+Each	हर एक का
+Together	सबका मिलाकर
+House-warming or puja	गृह प्रवेश या पूजा
+You are invited	आप सादर आमंत्रित हैं
+What it is, and the family	क्या अवसर है, और परिवार का नाम
+When and where	कब और कहाँ
+Address	पता
+How to get there	वहाँ कैसे पहुँचें
+The day	उस दिन का कार्यक्रम
+Puja	पूजा
+Please come with your family	परिवार सहित पधारें
+Phone	फ़ोन
+Festival greeting	त्योहार की शुभकामना
+Happy	शुभकामनाएँ
+Name of the festival	त्योहार का नाम
+From your family, shop or company	आपके परिवार, दुकान या कंपनी की ओर से
+Your wish	आपका संदेश
+With best wishes	शुभकामनाओं सहित
+Sports day	खेल दिवस
+School or club, and date	स्कूल या क्लब, और तारीख
+What and when	क्या और कब
+Game	खेल
+Teams	टीमें
+Red	लाल
+Captain	कप्तान
+Blue	नीला
+Green	हरा
+Yellow	पीला
+Game 1	खेल 1
+Game 2	खेल 2
+And the winner is	और विजेता हैं
+Good cause	नेक काम
+Name of the group	समूह का नाम
+What you stand for	आपका उद्देश्य
+Why we do this	हम यह क्यों करते हैं
+What is wrong	क्या दिक्कत है
+Whom it touches	इसका असर किन पर पड़ता है
+How it helps	इससे कैसे मदद मिलती है
+People helped	कितनों की मदद हुई
+Places	जगहें
+Volunteers	स्वयंसेवक
+One story	एक कहानी
+Whom we helped, with their consent	हमने किसकी मदद की, उनकी सहमति से
+How you can help	आप कैसे मदद कर सकते हैं
+Give	दीजिए
+How	कैसे
+Come	आइए
+Tell	बताइए
+Share	साझा कीजिए
+Join us	हमसे जुड़िए
+Society meeting	सोसाइटी की बैठक
+Name, date and time	नाम, तारीख और समय
+Last meeting	पिछली बैठक
+Accounts	हिसाब
+Repairs	मरम्मत
+New matters	नए मुद्दे
+Any questions	कोई सवाल
+In the bank	बैंक में
+To be decided	क्या तय करना है
+First matter: yes or no	पहला मुद्दा: हाँ या नहीं
+Second matter: yes or no	दूसरा मुद्दा: हाँ या नहीं
+Next meeting	अगली मीटिंग
+Day, time and place	दिन, समय और जगह
+Health talk	सेहत पर बातचीत
+Name of the topic	विषय का नाम
+Who is speaking, and where	कौन बोल रहा है, और कहाँ
+In plain words	आसान शब्दों में
+Who can get it	यह किसे हो सकता है
+Signs to watch	इन लक्षणों पर ध्यान दें
+First sign	पहला लक्षण
+Second sign	दूसरा लक्षण
+Third sign	तीसरा लक्षण
+Fourth sign	चौथा लक्षण
+What you can do	आप क्या कर सकते हैं
+What helps	क्या फ़ायदा करता है
+Moving	चलना-फिरना
+How much	कितना
+How long	कितनी देर
+Check-up	जाँच
+See a doctor if	डॉक्टर को कब दिखाएँ
+Write when to go, and where	लिखें कि कब और कहाँ जाना है
+Where this is from	यह जानकारी कहाँ से है
+Name of the source and year	स्रोत का नाम और साल
+My work	मेरा काम
+What you make	आप क्या बनाते हैं
+What I do	मेरे काम
+For whom I have worked	मैंने किनके लिए काम किया है
+First piece of work	मेरा पहला काम
+For whom	किसके लिए
+Second piece of work	मेरा दूसरा काम
+Third piece of work	मेरा तीसरा काम
+What I can do for you	आपके लिए मेरी सेवाएँ
+Let us work together	आइए साथ काम करें
+Phone, email and website	फ़ोन, ईमेल और वेबसाइट
+For an interview	इंटरव्यू के लिए
+Why me	मुझे ही क्यों चुनें
+Your name, and the job	आपका नाम, और नौकरी
+First job	पहली नौकरी
+Next job	अगली नौकरी
+Here	यहाँ
+What I bring	मेरा योगदान
+Where I showed it	मैंने इसे कहाँ दिखाया
+My first 90 days	मेरे पहले 90 दिन
+Listen	सुनना
+First small win	पहली छोटी जीत
+Bigger task	बड़ा काम
+Report back	रिपोर्ट देना
+What I would like to ask you	आपसे मेरे सवाल
+Recipe	रेसिपी
+Name of the dish	व्यंजन का नाम
+For how many, and how long it takes	कितने लोगों के लिए, और कितना समय
+You need	क्या चाहिए
+First thing and how much	पहली चीज़ और कितनी
+Second thing and how much	दूसरी चीज़ और कितनी
+Third thing and how much	तीसरी चीज़ और कितनी
+Fourth thing and how much	चौथी चीज़ और कितनी
+How to make it	इसे कैसे बनाएँ
+At the end	आखिर में
+Ready	तैयार है
+How to serve it	इसे कैसे परोसें
+What goes well with it	इसके साथ क्या अच्छा लगता है
+My year	मेरा साल
+Your name, and which year	आपका नाम, और कौन सा साल
+What matters to me	मेरे लिए क्या ज़रूरी है
+Me	मैं
+Health	स्वास्थ्य
+Family	परिवार
+Small steps	छोटे-छोटे कदम
+Every day	रोज़
+Every week	हर हफ़्ते
+Every month	हर महीने
+Who said them	ये किसने कहे
+Words that keep me going	जो शब्द मुझे हिम्मत देते हैं
+Beginning and end	शुरुआत और अंत
+Agenda	कार्यसूची
+First topic	पहला विषय
+Second topic	दूसरा विषय
+Third topic	तीसरा विषय
+Who I am	मेरा परिचय
+Why I am speaking	इस विषय से मेरा नाता
+New part	नया भाग
+Break	विराम
+We go on at	हम फिर कब शुरू करेंगे
+What to remember	क्या याद रखना है
+Contact	संपर्क
+Reach us	हमसे संपर्क करें
+Email	ईमेल
+Website	वेबसाइट
+Office	दफ़्तर
+Numbers	संख्याएँ
+One big number	एक बड़ी संख्या
+Three numbers	तीन संख्याएँ
+Price table	कीमतों की तालिका
+Explain	समझाने के लिए
+Steps	चरण
+Timeline	समयरेखा
+What happens when	कब क्या होगा
+One idea and its sides	एक विचार और उसके पहलू
+The idea	विचार
+Main idea	मुख्य विचार
+One side	एक पहलू
+Another side	दूसरा पहलू
+A third	तीसरा पहलू
+A fourth	चौथा पहलू
+Stairs	सीढ़ियाँ
+Step by step up	एक-एक सीढ़ी ऊपर
+Begin	शुरुआत
+Next	आगे
+Better	बेहतर
+Best	सबसे अच्छा
+Heart of it	मूल बात
+Close by	इसके पास
+Further out	थोड़ा दूर
+Cycle	चक्र
+It goes round	यह घूमता रहता है
+Check	जाँचें
+Improve	सुधारें
+Picture and words	चित्र और शब्द
+Why it matters	यह क्यों ज़रूरी है
+A word and its meaning	एक शब्द और उसका अर्थ
+The word	शब्द
+Compare	तुलना
+What could help	क्या मदद कर सकता है
+What could hurt	क्या नुकसान कर सकता है
+What they share	दोनों में क्या समान है
+The other side	दूसरा पक्ष
+What they do	वे क्या करते हैं
+Who is over whom	कौन किसके ऊपर है
+Head	प्रमुख
+Quote	उद्धरण
+The words	कहे गए शब्द
+To do	करने के काम
+Checklist	चेकलिस्ट
+Before we begin	शुरू करने से पहले
+Fourth thing	चौथी बात
+Mon	सोम
+Tue	मंगल
+Wed	बुध
+Thu	गुरु
+Fri	शुक्र
+Sat	शनि
+Goals	लक्ष्य
+How likely	कितनी संभावना
+Question with answers	जवाबों वाला सवाल
+status:Where we are	हम कहाँ तक पहुँचे
+status:Planned	योजना बनी
+profile:Where we are	हमारा पता
+debate:For	पक्ष में
+For and against:For	पक्ष में
+quiz:Team	टीम
+sports:Team	टीम
+Points:Team	टीम
+safety:Number	नंबर

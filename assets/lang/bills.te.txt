@@ -1,0 +1,640 @@
+Shops	షాపులు
+Grocery shop	కిరాణా షాపు
+Rice	బియ్యం
+Wheat flour	గోధుమ పిండి
+Cooking oil	వంట నూనె
+Sugar	చక్కెర
+Pulses	పప్పులు
+Goods once sold are changed within [Days] days.	అమ్మిన వస్తువులను [ఎన్ని] రోజుల్లోపు మార్చి ఇస్తాం.
+Clothing shop	బట్టల షాపు
+Shirt	చొక్కా
+Trousers	ప్యాంటు
+Saree	చీర
+Dupatta	దుపట్టా
+Exchange within [Days] days with this bill.	ఈ బిల్లుతో [ఎన్ని] రోజుల్లోపు మార్చుకోవచ్చు.
+Shoe shop	చెప్పుల షాపు
+Leather shoes	లెదర్ బూట్లు
+Sandals	శాండిల్స్
+Socks	సాక్సులు
+No exchange once worn outside.	బయట వేసుకున్న తర్వాత మార్చబడవు.
+Mobile phone shop	మొబైల్ షాపు
+Mobile phone	మొబైల్ ఫోన్
+Back cover	బ్యాక్ కవర్
+Screen guard	స్క్రీన్ గార్డ్
+Charger	ఛార్జర్
+IMEI: [Number]. Warranty is given by the maker.	IMEI: [నంబర్]. వారంటీ తయారీ కంపెనీ ఇస్తుంది.
+Computer shop	కంప్యూటర్ షాపు
+Laptop	ల్యాప్‌టాప్
+Mouse	మౌస్
+Memory card	మెమరీ కార్డు
+Installing software	సాఫ్ట్‌వేర్ ఇన్‌స్టాల్ చేయడం
+Serial number: [Number]	సీరియల్ నంబర్: [నంబర్]
+Electronics shop	ఎలక్ట్రానిక్స్ షాపు
+Television	టెలివిజన్
+Wall stand	గోడ స్టాండు
+Fitting	ఫిట్టింగ్
+Warranty card is in the box.	వారంటీ కార్డు పెట్టెలో ఉంది.
+Furniture shop	ఫర్నిచర్ షాపు
+Wooden cot	చెక్క మంచం
+Mattress	పరుపు
+Dining table	డైనింగ్ టేబుల్
+Delivery	డెలివరీ
+Delivery by [Date].	డెలివరీ [తేదీ] లోపు.
+Hardware shop	హార్డ్‌వేర్ షాపు
+Cement	సిమెంట్
+Steel rod	ఇనుప కడ్డీ
+Nails	మేకులు
+Paint brush	పెయింట్ బ్రష్
+Please count the goods when you take them.	వస్తువులు తీసుకునేటప్పుడు దయచేసి లెక్క చూసుకోండి.
+Electrical shop	ఎలక్ట్రికల్ షాపు
+Copper wire	రాగి తీగ
+Switch board	స్విచ్ బోర్డు
+LED bulb	LED బల్బు
+Fan	ఫ్యాన్
+Book shop	పుస్తకాల షాపు
+Text book	పాఠ్యపుస్తకం
+Notebook	నోటుబుక్
+Pen	పెన్ను
+Books are not taken back once written in.	రాసిన పుస్తకాలు తిరిగి తీసుకోబడవు.
+Stationery and printing shop	స్టేషనరీ, ప్రింటింగ్ షాపు
+Photocopy	జిరాక్స్
+Colour print	కలర్ ప్రింట్
+Binding	బైండింగ్
+File	ఫైలు
+Toy shop	బొమ్మల షాపు
+Building blocks	బిల్డింగ్ బ్లాక్స్
+Soft toy	సాఫ్ట్ టాయ్
+Board game	బోర్డు గేమ్
+Gift wrap	గిఫ్ట్ ప్యాకింగ్
+Jewellery shop	నగల షాపు
+Gold ring	బంగారు ఉంగరం
+Making charge	తయారీ కూలి
+Silver anklet	వెండి పట్టీలు
+Weight and purity as marked on the piece: [Details].	బరువు, స్వచ్ఛత నగపై ఉన్నట్లు: [వివరాలు].
+Cosmetics shop	కాస్మెటిక్స్ షాపు
+Face cream	ఫేస్ క్రీమ్
+Shampoo	షాంపూ
+Lipstick	లిప్‌స్టిక్
+Medical shop	మందుల దుకాణం
+[Medicine]	[మందు]
+Bandage	బ్యాండేజీ
+Doctor: [Name]. Batch and expiry: [Details].	డాక్టర్: [పేరు]. బ్యాచ్, గడువు: [వివరాలు].
+Optical shop	కళ్లద్దాల షాపు
+Spectacle frame	కళ్లద్దాల ఫ్రేము
+Lenses	లెన్సులు
+Eye test	కంటి పరీక్ష
+Case	కేసు
+Power: [Right], [Left]	పవర్: [కుడి], [ఎడమ]
+Watch shop	గడియారాల షాపు
+Wrist watch	చేతి గడియారం
+Strap	బెల్టు
+Battery change	బ్యాటరీ మార్పు
+Gift shop	గిఫ్ట్ షాపు
+Photo frame	ఫోటో ఫ్రేము
+Greeting card	గ్రీటింగ్ కార్డు
+Printed mug	ప్రింట్ చేసిన మగ్గు
+Flower shop	పూల షాపు
+Rose bunch	గులాబీల గుత్తి
+Garland	పూలదండ
+Car decoration	కారు అలంకరణ
+Sports shop	స్పోర్ట్స్ షాపు
+Cricket bat	క్రికెట్ బ్యాటు
+Ball	బంతి
+Pads	ప్యాడ్లు
+Pet shop	పెంపుడు జంతువుల షాపు
+Dog food	కుక్క ఆహారం
+Collar	మెడ పట్టీ
+Grooming	గ్రూమింగ్
+Vegetable and fruit seller	కూరగాయలు, పండ్ల వ్యాపారి
+Tomato	టమాటా
+Onion	ఉల్లిపాయలు
+Banana	అరటిపండ్లు
+Mango	మామిడి
+Milk and dairy	పాలు, డెయిరీ
+Milk	పాలు
+Curd	పెరుగు
+Paneer	పనీర్
+Ghee	నెయ్యి
+For the month of [Month].	[నెల] కోసం.
+Wholesale trader	హోల్‌సేల్ వ్యాపారి
+[Goods]	[వస్తువు]
+Loading	లోడింగ్
+Payment within [Days] days.	చెల్లింపు [ఎన్ని] రోజుల్లోపు.
+Online seller	ఆన్‌లైన్ అమ్మకందారు
+[Product]	[వస్తువు]
+Packing	ప్యాకింగ్
+Courier	కొరియర్
+Tracking number: [Number]	ట్రాకింగ్ నంబర్: [నంబర్]
+Food	ఆహారం
+Restaurant	రెస్టారెంట్
+Vegetable meal	వెజ్ భోజనం
+Chicken biryani	చికెన్ బిర్యానీ
+Buttermilk	మజ్జిగ
+Water bottle	నీళ్ల సీసా
+Table [Number]	టేబుల్ [నంబర్]
+Caterer	కేటరింగ్
+Lunch	మధ్యాహ్న భోజనం
+Snacks and tea	స్నాక్స్, టీ
+Serving staff	వడ్డించేవారు
+Transport	రవాణా
+For [Event] on [Date].	[తేదీ] న [కార్యక్రమం] కోసం.
+Bakery and cakes	బేకరీ, కేకులు
+Birthday cake	పుట్టినరోజు కేకు
+Cup cakes	కప్ కేకులు
+Candles	కొవ్వొత్తులు
+Words on the cake: [Words]	కేకుపై రాయాల్సింది: [మాటలు]
+Sweet shop	స్వీట్ షాపు
+Laddu	లడ్డూ
+Kaju katli	కాజూ కట్లీ
+Gift box	గిఫ్ట్ బాక్స్
+Café	కేఫ్
+Coffee	కాఫీ
+Sandwich	శాండ్‌విచ్
+Cake slice	కేకు ముక్క
+Tiffin service	టిఫిన్ సర్వీసు
+Lunch box	మధ్యాహ్నం క్యారియర్
+Dinner box	రాత్రి క్యారియర్
+From [Date] to [Date].	[తేదీ] నుంచి [తేదీ] వరకు.
+Home cook	ఇంటి వంట
+Pickle	పచ్చడి
+Papad	అప్పడాలు
+Snacks	చిరుతిళ్లు
+Made fresh. Best before [Date].	తాజాగా చేసినది. [తేదీ] లోపు వాడండి.
+Food truck	ఫుడ్ ట్రక్
+[Dish]	[వంటకం]
+Cold drink	కూల్ డ్రింక్
+Water supplier	నీళ్ల సప్లయర్
+Water can, 20 litres	నీళ్ల క్యాన్, 20 లీటర్లు
+Can deposit	క్యాన్ డిపాజిట్
+Building and repair	నిర్మాణం, మరమ్మతులు
+Building contractor	భవన కాంట్రాక్టర్
+Digging and foundation	తవ్వకం, పునాది
+Brick work	ఇటుక పని
+Plaster	ప్లాస్టరింగ్
+Labour	కూలి
+Stage of work: [Stage]	పని దశ: [దశ]
+Electrician	ఎలక్ట్రీషియన్
+Wiring	వైరింగ్
+Switches and sockets	స్విచ్‌లు, సాకెట్లు
+Fan fitting	ఫ్యాన్ బిగించడం
+Material	సామగ్రి
+Work is guaranteed for [Days] days.	పనికి [ఎన్ని] రోజుల గ్యారంటీ ఉంది.
+Plumber	ప్లంబర్
+Leak repair	లీకేజీ మరమ్మతు
+Tap change	కుళాయి మార్పు
+Pipe	పైపు
+Carpenter	వడ్రంగి
+Door	తలుపు
+Shelf	అల్మారా
+Polish	పాలిష్
+Painter	పెయింటర్
+Wall painting	గోడల పెయింటింగ్
+Putty	పుట్టీ
+Paint	పెయింట్
+Colours: [Names]	రంగులు: [పేర్లు]
+Tile and marble work	టైల్స్, మార్బుల్ పని
+Floor tiles	ఫ్లోర్ టైల్స్
+Laying	వేసే కూలి
+Cement and sand	సిమెంట్, ఇసుక
+Interior designer	ఇంటీరియర్ డిజైనర్
+Design and drawings	డిజైన్, డ్రాయింగ్‌లు
+Modular kitchen	మాడ్యులర్ కిచెన్
+False ceiling	ఫాల్స్ సీలింగ్
+Site visits	సైట్ సందర్శన
+Architect	ఆర్కిటెక్ట్
+Concept design	ప్రాథమిక డిజైన్
+Working drawings	వర్కింగ్ డ్రాయింగ్‌లు
+Stage: [Stage]	దశ: [దశ]
+AC repair	AC మరమ్మతు
+General service	జనరల్ సర్వీసు
+Gas filling	గ్యాస్ నింపడం
+Part changed: [Part]	మార్చిన భాగం: [భాగం]
+Next service: [Date]	తర్వాతి సర్వీసు: [తేదీ]
+Home appliance repair	గృహోపకరణాల మరమ్మతు
+Visit	విజిట్
+Repair of [Machine]	[యంత్రం] మరమ్మతు
+Spare part	స్పేర్ పార్టు
+Welding and fabrication	వెల్డింగ్, ఫ్యాబ్రికేషన్
+Gate	గేటు
+Window grill	కిటికీ గ్రిల్
+Borewell work	బోర్‌వెల్ పని
+Drilling	డ్రిల్లింగ్
+Casing pipe	కేసింగ్ పైపు
+Pump	పంపు
+Depth: [Depth]	లోతు: [లోతు]
+Solar fitting	సోలార్ ఫిట్టింగ్
+Solar panel	సోలార్ ప్యానెల్
+Inverter	ఇన్వర్టర్
+Stand and wiring	స్టాండు, వైరింగ్
+Size: [Size] kW	సామర్థ్యం: [సామర్థ్యం] kW
+Pest control	చీడపీడల నియంత్రణ
+Treatment, whole house	ఇల్లంతా ట్రీట్‌మెంట్
+Termite treatment	చెదల ట్రీట్‌మెంట్
+Next visit: [Date]	తర్వాతి విజిట్: [తేదీ]
+Cleaning service	క్లీనింగ్ సర్వీసు
+Deep cleaning	డీప్ క్లీనింగ్
+Sofa cleaning	సోఫా క్లీనింగ్
+Bathroom cleaning	బాత్‌రూమ్ క్లీనింగ్
+Waterproofing	వాటర్‌ప్రూఫింగ్
+Terrace treatment	డాబా ట్రీట్‌మెంట్
+Crack filling	పగుళ్లు పూడ్చడం
+Guaranteed for [Years] years.	[ఎన్ని] సంవత్సరాల గ్యారంటీ ఉంది.
+Glass and aluminium work	గ్లాస్, అల్యూమినియం పని
+Sliding window	స్లైడింగ్ కిటికీ
+Glass door	గాజు తలుపు
+Vehicles and transport	వాహనాలు, రవాణా
+Garage	గ్యారేజ్
+Service	సర్వీసు
+Engine oil	ఇంజిన్ ఆయిల్
+Brake pads	బ్రేక్ ప్యాడ్లు
+Vehicle: [Number]. Reading: [Kilometres] km.	వాహనం: [నంబర్]. రీడింగ్: [కిలోమీటర్లు] km.
+Tyre shop	టైర్ల షాపు
+Tyre	టైరు
+Tube	ట్యూబు
+Wheel balancing	వీల్ బ్యాలెన్సింగ్
+Alignment	అలైన్‌మెంట్
+Vehicle: [Number]	వాహనం: [నంబర్]
+Car wash	కార్ వాష్
+Full wash	ఫుల్ వాష్
+Seat cleaning	సీట్ల క్లీనింగ్
+Taxi and cab	టాక్సీ, క్యాబ్
+Hire	అద్దె
+Driver	డ్రైవర్
+Toll and parking	టోల్, పార్కింగ్
+From [Place] to [Place], vehicle [Number].	[చోటు] నుంచి [చోటు] వరకు, వాహనం [నంబర్].
+Goods transport	సరుకు రవాణా
+Freight	రవాణా ఛార్జీ
+Unloading	అన్‌లోడింగ్
+Waiting	వేచి ఉన్న సమయం
+Vehicle [Number], from [Place] to [Place].	వాహనం [నంబర్], [చోటు] నుంచి [చోటు] వరకు.
+Packers and movers	ప్యాకర్స్ అండ్ మూవర్స్
+Loading and unloading	లోడింగ్, అన్‌లోడింగ్
+From [Address] to [Address].	[చిరునామా] నుంచి [చిరునామా] వరకు.
+Parcel	పార్సిల్
+Weight above limit	పరిమితి మించిన బరువు
+Car hire	కారు అద్దె
+Car	కారు
+Extra distance	అదనపు దూరం
+Deposit	డిపాజిట్
+Driving school	డ్రైవింగ్ స్కూల్
+Car lessons	కారు డ్రైవింగ్ పాఠాలు
+Licence help	లైసెన్స్ సహాయం
+Vehicle spare parts	వాహన స్పేర్ పార్టులు
+[Part]	[భాగం]
+Vehicle model: [Model]	వాహన మోడల్: [మోడల్]
+School bus	స్కూల్ బస్సు
+Bus fee	బస్సు ఫీజు
+Student: [Name], stop: [Place]	విద్యార్థి: [పేరు], స్టాప్: [చోటు]
+Office and professional	ఆఫీసు, వృత్తి నిపుణులు
+Consultant	కన్సల్టెంట్
+Advice	సలహా
+Report	నివేదిక
+Meeting	సమావేశం
+Project: [Project]	ప్రాజెక్ట్: [ప్రాజెక్ట్]
+Lawyer	న్యాయవాది
+Drafting	డ్రాఫ్టింగ్
+Appearance in court	కోర్టు హాజరు
+Consultation	సంప్రదింపు
+Matter: [Matter]	కేసు: [కేసు]
+Accountant	అకౌంటెంట్
+Book keeping	బుక్ కీపింగ్
+Return filing	రిటర్న్ ఫైలింగ్
+Audit	ఆడిట్
+Period: [Period]	కాలం: [కాలం]
+Software developer	సాఫ్ట్‌వేర్ డెవలపర్
+Design	డిజైన్
+Development	డెవలప్‌మెంట్
+Testing	టెస్టింగ్
+Support	సపోర్ట్
+Web designer	వెబ్ డిజైనర్
+Website design	వెబ్‌సైట్ డిజైన్
+Hosting	హోస్టింగ్
+Domain	డొమైన్
+Site: [Address]	సైట్: [చిరునామా]
+Graphic designer	గ్రాఫిక్ డిజైనర్
+Logo	లోగో
+Brochure	బ్రోచర్
+Social media post	సోషల్ మీడియా పోస్ట్
+Two rounds of changes are included.	రెండుసార్లు మార్పులు ఇందులో ఉన్నాయి.
+Digital marketing	డిజిటల్ మార్కెటింగ్
+Social media care	సోషల్ మీడియా నిర్వహణ
+Ads set-up	యాడ్స్ సెటప్
+Monthly report	నెలవారీ నివేదిక
+Month: [Month]	నెల: [నెల]
+Content writer	కంటెంట్ రైటర్
+Article	వ్యాసం
+Editing	ఎడిటింగ్
+Website text	వెబ్‌సైట్ కంటెంట్
+Translator	అనువాదకులు
+Translation	అనువాదం
+Checking	తనిఖీ
+From [Language] to [Language].	[భాష] నుంచి [భాష]కు.
+Photographer	ఫోటోగ్రాఫర్
+Photo shoot	ఫోటో షూట్
+Edited photos	ఎడిట్ చేసిన ఫోటోలు
+Album	ఆల్బమ్
+Event: [Event], date: [Date]	కార్యక్రమం: [కార్యక్రమం], తేదీ: [తేదీ]
+Video maker	వీడియోగ్రాఫర్
+Filming	వీడియో షూటింగ్
+Drone	డ్రోన్
+Event: [Event]	కార్యక్రమం: [కార్యక్రమం]
+Printing press	ప్రింటింగ్ ప్రెస్
+Visiting cards	విజిటింగ్ కార్డులు
+Pamphlets	కరపత్రాలు
+Banner	బ్యానర్
+Recruitment agency	రిక్రూట్‌మెంట్ ఏజెన్సీ
+Hiring for [Position]	[ఉద్యోగం] కోసం నియామకం
+Advertisement	ప్రకటన
+Security agency	సెక్యూరిటీ ఏజెన్సీ
+Security guard	సెక్యూరిటీ గార్డు
+Supervisor	సూపర్‌వైజర్
+For [Month], at [Place].	[నెల], చోటు: [చోటు].
+Staff supply	సిబ్బంది సరఫరా
+Helper	హెల్పర్
+Skilled worker	నైపుణ్యం గల కార్మికులు
+For [Month].	[నెల] కోసం.
+Office rent	ఆఫీసు అద్దె
+Office space	ఆఫీసు స్థలం
+Upkeep	మెయింటెనెన్స్
+Parking	పార్కింగ్
+Property agent	ప్రాపర్టీ ఏజెంట్
+Commission on [Property]	[ప్రాపర్టీ] పై కమిషన్
+Paper work	డాక్యుమెంట్ల పని
+Insurance adviser	బీమా సలహాదారు
+Service charge	సర్వీస్ ఛార్జీ
+Policy number: [Number]	పాలసీ నంబర్: [నంబర్]
+Cyber café and online service	సైబర్ కేఫ్, ఆన్‌లైన్ సేవలు
+Form filling	ఫారం నింపడం
+Print	ప్రింట్
+Scan	స్కాన్
+Computer repair	కంప్యూటర్ మరమ్మతు
+Repair	మరమ్మతు
+Part: [Part]	భాగం: [భాగం]
+Data recovery	డేటా రికవరీ
+CCTV fitting	CCTV ఫిట్టింగ్
+Camera	కెమెరా
+Recorder	రికార్డర్
+Cable	కేబుల్
+Health and care	ఆరోగ్యం, సంరక్షణ
+Clinic	క్లినిక్
+Dressing	డ్రెస్సింగ్
+Injection	ఇంజెక్షన్
+Patient: [Name], age [Age]	పేషెంట్: [పేరు], వయసు [వయసు]
+Dentist	దంత వైద్యులు
+Check-up	చెకప్
+Filling	పన్ను ఫిల్లింగ్
+Cleaning	శుభ్రం చేయడం
+Patient: [Name]	పేషెంట్: [పేరు]
+Physiotherapist	ఫిజియోథెరపిస్ట్
+Session	సెషన్
+Home visit	ఇంటికి విజిట్
+Laboratory	ల్యాబ్
+[Test]	[పరీక్ష పేరు]
+Home collection	ఇంటి వద్ద శాంపిల్ సేకరణ
+Patient: [Name], doctor: [Name]	పేషెంట్: [పేరు], డాక్టర్: [పేరు]
+Hospital bill	ఆసుపత్రి బిల్లు
+Room	గది
+Nursing	నర్సింగ్
+Medicines	మందులు
+Doctor's visit	డాక్టర్ విజిట్
+Patient: [Name], from [Date] to [Date]	పేషెంట్: [పేరు], [తేదీ] నుంచి [తేదీ] వరకు
+Home nurse	హోమ్ నర్స్
+Day care	పగటి సంరక్షణ
+Night care	రాత్రి సంరక్షణ
+Animal doctor	పశు వైద్యులు
+Vaccine	టీకా
+Medicine	మందు
+Animal: [Name]	జంతువు: [పేరు]
+Gym	జిమ్
+Membership	సభ్యత్వం
+Personal training	పర్సనల్ ట్రైనింగ్
+Member number: [Number]	సభ్యత్వ నంబర్: [నంబర్]
+Yoga classes	యోగా తరగతులు
+Classes	తరగతులు
+Batch: [Time]	బ్యాచ్: [సమయం]
+Salon	సెలూన్
+Haircut	హెయిర్‌కట్
+Facial	ఫేషియల్
+Hair colour	హెయిర్ కలర్
+Spa	స్పా
+Massage	మసాజ్
+Steam	స్టీమ్
+Bridal make-up	పెళ్లికూతురి మేకప్
+Hair styling	హెయిర్ స్టైలింగ్
+Family make-up	కుటుంబ సభ్యుల మేకప్
+Date: [Date]	తేదీ: [తేదీ]
+Tailor	టైలర్
+Blouse stitching	బ్లౌజు కుట్టు
+Suit stitching	సూటు కుట్టు
+Alteration	ఆల్టరేషన్
+Ready on [Date]	[తేదీ] న సిద్ధం
+Laundry	లాండ్రీ
+Shirt, wash and iron	చొక్కా, వాష్ అండ్ ఐరన్
+Saree, dry clean	చీర, డ్రై క్లీన్
+Blanket	దుప్పటి
+Day care for children	పిల్లల డే కేర్
+Meals	భోజనాలు
+Child: [Name]	పిల్లల పేరు: [పేరు]
+Teaching and events	బోధన, కార్యక్రమాలు
+Private tuition	ప్రైవేటు ట్యూషన్
+[Subject] classes	[సబ్జెక్టు] తరగతులు
+Student: [Name], class [Class]	విద్యార్థి: [పేరు], తరగతి [తరగతి]
+Coaching centre	కోచింగ్ సెంటర్
+Course fee	కోర్సు ఫీజు
+Study material	స్టడీ మెటీరియల్
+Test series	టెస్ట్ సిరీస్
+Batch: [Batch]	బ్యాచ్: [బ్యాచ్]
+Music or dance class	సంగీతం లేదా నృత్య తరగతి
+Exam fee	పరీక్ష ఫీజు
+Student: [Name]	విద్యార్థి: [పేరు]
+Training for a company	కంపెనీ శిక్షణ
+Training	శిక్షణ
+Travel	ప్రయాణం
+Topic: [Topic]	అంశం: [అంశం]
+Event manager	ఈవెంట్ మేనేజర్
+Planning	ప్రణాళిక
+Stage and decoration	వేదిక, అలంకరణ
+Sound and light	సౌండ్ మరియు లైటింగ్
+Staff	సిబ్బంది
+Event: [Event] on [Date]	కార్యక్రమం: [కార్యక్రమం], [తేదీ] న
+Wedding decorator	పెళ్లి డెకరేషన్
+Stage	వేదిక
+Flowers	పూలు
+Lights	లైట్లు
+Entrance	ప్రవేశ ద్వారం
+Tent and chairs hire	టెంట్, కుర్చీల అద్దె
+Tent	టెంటు
+Chair	కుర్చీ
+Table	టేబుల్
+DJ and sound	DJ, సౌండ్
+Sound system	సౌండ్ సిస్టమ్
+DJ	DJ
+Function hall	ఫంక్షన్ హాలు
+Hall	హాలు
+Dining hall	డైనింగ్ హాలు
+Electricity	విద్యుత్
+Travel, farm and making	ప్రయాణం, వ్యవసాయం, తయారీ
+Hotel	హోటల్
+Extra bed	అదనపు పడక
+Breakfast	అల్పాహారం
+From [Date] to [Date], room [Number].	[తేదీ] నుంచి [తేదీ] వరకు, గది [నంబర్].
+Home stay	హోమ్ స్టే
+Guest: [Name]	అతిథి: [పేరు]
+Travel agency	ట్రావెల్ ఏజెన్సీ
+Air ticket	విమాన టికెట్
+Visa	వీసా
+Trip: [Trip]	ప్రయాణం: [ప్రయాణం]
+Tour guide	టూర్ గైడ్
+Guide	గైడ్
+Entry tickets	ప్రవేశ టికెట్లు
+Farmer	రైతు
+Paddy	వరి ధాన్యం
+Cotton	పత్తి
+Chilli	మిర్చి
+Weighed at [Place].	తూకం వేసిన చోటు: [చోటు].
+Tractor and machine hire	ట్రాక్టర్, యంత్రాల అద్దె
+Ploughing	దున్నకం
+Harvesting	కోత
+Village: [Village]	గ్రామం: [గ్రామం]
+Plant nursery	మొక్కల నర్సరీ
+Fruit plant	పండ్ల మొక్క
+Flower plant	పూల మొక్క
+Pot	కుండీ
+Compost	ఎరువు
+Factory	కర్మాగారం
+Order number: [Number]	ఆర్డర్ నంబర్: [నంబర్]
+Handicrafts	హస్తకళలు
+[Craft]	[హస్తకళ వస్తువు]
+Made by hand; small differences are natural.	చేతితో చేసినది; చిన్న తేడాలు సహజం.
+Tax invoices	టాక్స్ ఇన్వాయిస్‌లు
+Tax invoice, same state	టాక్స్ ఇన్వాయిస్, అదే రాష్ట్రం
+[Goods or service]	[వస్తువు లేదా సేవ]
+[State]	[రాష్ట్రం]
+Original for recipient	గ్రహీత కోసం అసలు ప్రతి
+Tax invoice, another state	టాక్స్ ఇన్వాయిస్, వేరే రాష్ట్రం
+Tax invoice, tax on each line	టాక్స్ ఇన్వాయిస్, ప్రతి వరుసకు పన్ను
+[Service]	[సేవ]
+Tax inside the price	ధరలోనే పన్ను
+Tax invoice with delivery address	డెలివరీ చిరునామాతో టాక్స్ ఇన్వాయిస్
+[Name]	[పేరు]
+[Address]	[చిరునామా]
+Tax invoice, small paper	టాక్స్ ఇన్వాయిస్, చిన్న కాగితం
+Bill of supply	బిల్ ఆఫ్ సప్లై
+Export invoice	ఎగుమతి ఇన్వాయిస్
+Country of origin	తయారైన దేశం
+India	భారతదేశం
+Port	ఓడరేవు
+[Port]	[ఓడరేవు]
+Terms	షరతులు
+[Terms]	[షరతులు]
+Everyday bills	రోజువారీ బిల్లులు
+Simple invoice	సాధారణ ఇన్వాయిస్
+[What you did or sold]	[మీరు చేసిన పని లేదా అమ్మిన వస్తువు]
+Invoice with one tax	ఒకే పన్నుతో ఇన్వాయిస్
+[Another line]	[మరో వరుస]
+Invoice for hours	గంటల ఇన్వాయిస్
+[Work], week 1	[పని], వారం 1
+[Work], week 2	[పని], వారం 2
+[Work], week 3	[పని], వారం 3
+Invoice in US dollars	అమెరికన్ డాలర్లలో ఇన్వాయిస్
+Invoice in dirhams	దిర్హమ్‌లలో ఇన్వాయిస్
+Invoice in pounds, VAT	పౌండ్లలో ఇన్వాయిస్, VAT
+Invoice with part payment	పాక్షిక చెల్లింపుతో ఇన్వాయిస్
+[Work]	[పని]
+Advance received on [Date].	[తేదీ] న అడ్వాన్స్ అందింది.
+Monthly invoice	నెలవారీ ఇన్వాయిస్
+[Service] for [Month]	[నెల] నెల [సేవ]
+The same amount each month until told otherwise.	వద్దని చెప్పేవరకు ప్రతి నెలా ఇదే మొత్తం.
+Final bill for a project	ప్రాజెక్ట్ చివరి బిల్లు
+First stage	మొదటి దశ
+Second stage	రెండవ దశ
+Last stage	చివరి దశ
+This is the last bill for [Project].	[ప్రాజెక్ట్] కు ఇది చివరి బిల్లు.
+Cash memo	క్యాష్ మెమో
+Goods once sold are not taken back.	అమ్మిన వస్తువులు తిరిగి తీసుకోబడవు.
+Counter bill, small paper	కౌంటర్ బిల్లు, చిన్న కాగితం
+Statement of account	ఖాతా వివరాలు
+Bill [Number] of [Date]	బిల్లు [నంబర్], తేదీ [తేదీ]
+Interest	వడ్డీ
+Please tell us if this does not match your book.	ఇది మీ లెక్కతో సరిపోకపోతే దయచేసి చెప్పండి.
+Before the sale	అమ్మకానికి ముందు
+Quotation	కొటేషన్
+Prices are valid until the date above.	ఈ ధరలు పైన ఉన్న తేదీ వరకు చెల్లుతాయి.
+Quotation for work	పనికి కొటేషన్
+Half in advance, the rest when the work is finished.	సగం అడ్వాన్స్, మిగతాది పని పూర్తయ్యాక.
+Quotation with terms	షరతులతో కొటేషన్
+1. [Payment terms]	1. [చెల్లింపు షరతులు]
+2. [Delivery time]	2. [డెలివరీ సమయం]
+3. [Guarantee]	3. [గ్యారంటీ]
+Estimate	అంచనా బిల్లు
+[Material]	[సామగ్రి]
+This is a guess at the cost. The bill may be a little more or less.	ఇది ఖర్చు అంచనా మాత్రమే. బిల్లు కొంచెం ఎక్కువ లేదా తక్కువ కావచ్చు.
+Estimate for repair	మరమ్మతు అంచనా
+We ask you first if it will cost more.	ఖర్చు ఎక్కువైతే ముందు మిమ్మల్ని అడుగుతాం.
+Proforma invoice	ప్రొఫార్మా ఇన్వాయిస్
+This is not a demand for payment.	ఇది చెల్లించమని అడిగే బిల్లు కాదు.
+Purchase order	కొనుగోలు ఆర్డర్
+Please write our order number on your bill.	దయచేసి మీ బిల్లుపై మా ఆర్డర్ నంబర్ రాయండి.
+[Delivery address]	[డెలివరీ చిరునామా]
+Work order	వర్క్ ఆర్డర్
+1. Work begins on [Date].	1. పని [తేదీ] న మొదలవుతుంది.
+2. Payment after each stage.	2. ప్రతి దశ తర్వాత చెల్లింపు.
+Job card	జాబ్ కార్డ్
+[What is wrong]	[ఏం పాడైంది]
+Please bring this card when you collect it.	తీసుకోవడానికి వచ్చేటప్పుడు దయచేసి ఈ కార్డు తీసుకురండి.
+Machine or vehicle	యంత్రం లేదా వాహనం
+Given by	ఇచ్చినవారు
+Booking confirmation	బుకింగ్ నిర్ధారణ
+Please tell us two days before if the date changes.	తేదీ మారితే దయచేసి రెండు రోజుల ముందు చెప్పండి.
+Receipts	రసీదులు
+Payment receipt	చెల్లింపు రసీదు
+Payment for bill [Number]	బిల్లు [నంబర్] చెల్లింపు
+Paid by	చెల్లించిన విధానం
+[Cash, UPI or cheque]	[నగదు, UPI లేదా చెక్కు]
+Advance receipt	అడ్వాన్స్ రసీదు
+Advance for [Order]	[ఆర్డర్] కోసం అడ్వాన్స్
+Rent receipt	అద్దె రసీదు
+House rent	ఇంటి అద్దె
+For the month	నెల
+[Month]	[నెల]
+Property	ఇల్లు
+Rent receipt with upkeep	మెయింటెనెన్స్‌తో అద్దె రసీదు
+Water	నీళ్లు
+Donation receipt	విరాళం రసీదు
+Donation	విరాళం
+Thank you for your kindness.	మీ సహాయానికి ధన్యవాదాలు.
+Purpose	ఉద్దేశం
+[Purpose]	[ఉద్దేశం]
+School fee receipt	స్కూల్ ఫీజు రసీదు
+Tuition fee	ట్యూషన్ ఫీజు
+Class	తరగతి
+[Class]	[తరగతి]
+Roll number	రోల్ నంబర్
+[Number]	[నంబర్]
+Deposit receipt	డిపాజిట్ రసీదు
+Deposit, to be given back	డిపాజిట్, తిరిగి ఇవ్వబడుతుంది
+Given back when [Condition].	ఎప్పుడు తిరిగి ఇస్తారు: [షరతు].
+For	దేనికోసం
+[What]	[దేనికోసం]
+After the sale	అమ్మకం తర్వాత
+Credit note	క్రెడిట్ నోట్
+[Goods returned]	[తిరిగి వచ్చిన వస్తువులు]
+Reason: [Reason]	కారణం: [కారణం]
+[Bill number]	[బిల్లు నంబర్]
+Debit note	డెబిట్ నోట్
+[Difference]	[తేడా మొత్తం]
+Delivery challan	డెలివరీ చలాన్
+Received in good order: ____________________	వస్తువులు మంచి స్థితిలో అందాయి: ____________________
+Vehicle	వాహనం
+Packing list	ప్యాకింగ్ జాబితా
+[Goods], box 1	[వస్తువులు], పెట్టె 1
+[Goods], box 2	[వస్తువులు], పెట్టె 2
+Total boxes	మొత్తం పెట్టెలు
+Total weight	మొత్తం బరువు
+[Weight]	[బరువు]
+Reminder with the bill	బిల్లుతో రిమైండర్
+[What was sold]	[అమ్మిన వస్తువు]
+This bill was due on the date above. Please pay it this week, or call us if something is wrong.	ఈ బిల్లు చెల్లించాల్సిన తేదీ పైన ఉంది, అది దాటిపోయింది. దయచేసి ఈ వారమే చెల్లించండి, లేదా ఏదైనా తప్పు ఉంటే మాకు ఫోన్ చేయండి.
+Any bill: quiet	ఏ బిల్లయినా: సాదా
+Any bill: modern	ఏ బిల్లయినా: ఆధునికం
+Any bill: bold	ఏ బిల్లయినా: ముదురు రంగులు

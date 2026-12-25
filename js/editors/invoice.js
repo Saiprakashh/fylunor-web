@@ -207,7 +207,7 @@ EDITORS.invoice = () => ({
 
 Gallery.SETS.invoice = {
   title: 'Invoices and bills', hint: 'Search, such as rent or tailor', empty: 'A plain invoice', first: ['Tax invoice, same state', 'Simple invoice', 'Quotation', 'Payment receipt', 'Grocery shop'],
-  all: () => BillLib.all(), make: t => BillLib.make(t), wear: (t, b) => BillLib.wear(t, b), page: (b, o) => Bill.page(o.seen === 'clean' ? BillLib.shown(b) : b, o),
-  name: (t, d) => t.d.kind !== 'invoice' || t.lang !== 'en' || /^Any bill|^Everyday|^After/.test(t.shelf) ? (/^Any bill/.test(t.shelf) ? 'Invoice' : t.name) : `${Bill.title(d)}, ${/^[A-Z]{2}/.test(t.name) ? t.name : t.name.toLowerCase()}`,
+  langs: 'bills', all: lang => BillLib.in(lang), make: t => BillLib.make(t), wear: (t, b) => BillLib.wear(t, b), page: (b, o) => Bill.page(o.seen === 'clean' ? BillLib.shown(b) : b, o),
+  name: (t, d) => t.lang !== 'en' && t.base ? (/^Any bill/.test(t.base) ? Bill.title(d) : t.name) : t.d.kind !== 'invoice' || t.lang !== 'en' || /^Any bill|^Everyday|^After/.test(t.shelf) ? (/^Any bill/.test(t.shelf) ? 'Invoice' : t.name) : `${Bill.title(d)}, ${/^[A-Z]{2}/.test(t.name) ? t.name : t.name.toLowerCase()}`,
   start: d => BillBook.mine(d)
 };

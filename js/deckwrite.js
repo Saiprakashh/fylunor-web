@@ -54,6 +54,7 @@ const DeckWrite = {
       case 'fromPic': { const got = await Pic.choose('Colours from a picture'); if (!got) return; const c = await this.coloursOf(got.blob, PptxNew.darkOf(p)); PptxNew.recolour(p, c); done(true); return toast('The slides wear its colours now'); }
       case 'ready': return this.putReady(val);
       case 'script': return this.script();
+      case 'tongue': try { localStorage.setItem('fylunor.tpl.lang', val); } catch { /* private mode */ } await DeckLang.load(val); return this.again();
       case 'shelf': this.shelf = +val; return this.again();
       case 'oneshelf': this.oneShelf = +val; return this.again();
     }
@@ -91,23 +92,26 @@ const DeckWrite = {
   },
   draws(i) {
     try {
-      const [kind, a, b] = i.dataset.see.split('|'), start = kind === 'start' ? PptxNew.STARTS[a] : null, m = this.mould(start?.design, this.p), s = start ? start.slides[0] : DECK_ONES[a][+b][1], part = PptxNew.slide(m, s); m.now = part; const e = m.draw(part);
+      const [kind, a, b] = i.dataset.see.split('|'), start = kind === 'start' ? DeckLang.start(a, b) : null, m = this.mould(start?.design, this.p), s = start ? start.slides[0] : DeckLang.one(a, b)[1], part = PptxNew.slide(m, s); m.now = part; const e = m.draw(part);
       e.style.transform = `scale(${i.clientWidth / m.w})`; e.style.transformOrigin = '0 0'; i.replaceChildren(e); m.dropSlide(m.slides.length - 1);
     } catch (err) { console.error(err); }
   },
   async putReady(val) {
-    const [g, i] = val.split('|'), s = DECK_ONES[g][+i][1], p = this.p; this.stopTyping(); this.picked = null; const part = PptxNew.slide(p, s, this.at + 1); void part; this.at++; this.closePanel(true); this.changed(true); this.rail.children[this.at]?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const [g, i] = val.split('|'), s = DeckLang.one(g, i)[1], p = this.p; this.stopTyping(); this.picked = null; const part = PptxNew.slide(p, s, this.at + 1); void part; this.at++; this.closePanel(true); this.changed(true); this.rail.children[this.at]?.scrollIntoView({ inline: 'center', block: 'nearest' });
   },
   startsFor(q) {
-    const all = PptxNew.STARTS, low = q.trim().toLowerCase(), names = Object.keys(DECK_GROUPS); if (!low) return DECK_GROUPS[names[this.shelf || 0]];
-    return Object.keys(all).filter(k => { const s = ` ${all[k].label} ${DECK_WORDS[k] || ''} ${names.find(n => DECK_GROUPS[n].includes(k)) || ''}`.toLowerCase(); return low.split(/\s+/).every(w => s.includes(` ${w}`)); });
+    return q.trim() ? DeckLang.find(q) : Object.values(DECK_GROUPS)[this.shelf || 0];
   },
   startTiles(q = '') {
-    const l = this.startsFor(q); return l.length ? l.map(k => `<button type="button" data-sl="start" data-val="${k}"><i data-see="start|${k}" style="aspect-ratio:16 / 9"></i><span>${PptxNew.STARTS[k].label}</span></button>`).join('') : '<p class="fq-none">Nothing by that name. Try another word, or begin with an empty one.</p>';
+    const l = this.startsFor(q), lang = DeckLang.now(q); return l.length ? l.map(k => `<button type="button" data-sl="start" data-val="${k}"><i data-see="start|${k}|${lang}" style="aspect-ratio:16 / 9"></i><span lang="${lang}">${DeckLang.start(k, lang).label}</span></button>`).join('') : '<p class="fq-none">Nothing by that name. Try another word, or begin with an empty one.</p>';
   },
   /** What a panel needs once it is on the page. */
   wired(el) {
-    this.peeks(el); const f = $('#ds-find', el); if (f) f.oninput = () => { $('#ds-shelves').hidden = Boolean(f.value.trim()); $('#ds-list').innerHTML = this.startTiles(f.value); this.peeks(el); };
+    this.peeks(el); const f = $('#ds-find', el); if (f) {
+      const list = () => { $('#ds-shelves').hidden = Boolean(f.value.trim()); $('#ds-list').innerHTML = this.startTiles(f.value); this.peeks(el); };
+      f.oninput = () => { list(); const l = DeckLang.asked(f.value); if (l !== DeckLang.now(f.value)) DeckLang.load(l).then(ok => { if (ok && f.isConnected && DeckLang.asked(f.value) === l) list(); }); };
+    }
+    const l = Library.lang(); if ($('.sl-langs', el) && l !== DeckLang.now()) DeckLang.load(l).then(ok => { if (ok && el.isConnected && $('.sl-langs', el) && !$('#ds-find', el)?.value) this.again(); });
     for (const n of $$('[data-exact]', el)) n.onchange = () => { if (n.value !== '') this.writeAct('exact', n.dataset.exact, n.value).catch(err => { console.error(err); toast(err.message); }); };
   },
 
@@ -156,9 +160,9 @@ const DeckWritePanels = {
       <div class="dp-row" style="margin-top:var(--s4)">${chip('bare', '', 'Take every look away')}</div>`;
   },
   ready() {
-    const names = Object.keys(DECK_ONES), n = this.oneShelf || 0, g = names[n];
-    return `<div class="dp-back"><button type="button" class="dp-chip" data-sl="panel" data-val="new">${icon('i-chev')}New slide</button><b>Ready-made slides</b></div><div class="dp-row is-scroll">${names.map((k, i) => `<button type="button" class="dp-chip${i === n ? ' on' : ''}" data-sl="oneshelf" data-val="${i}">${k}</button>`).join('')}</div>
-      <div class="sl-picks is-wide">${DECK_ONES[g].map(([l], i) => `<button type="button" data-sl="ready" data-val="${g}|${i}"><i data-see="one|${g}|${i}" style="aspect-ratio:${this.p.w} / ${this.p.h}"></i><span>${l}</span></button>`).join('')}</div>`;
+    const names = Object.keys(DECK_ONES), n = this.oneShelf || 0, g = names[n], lang = DeckLang.now();
+    return `<div class="dp-back"><button type="button" class="dp-chip" data-sl="panel" data-val="new">${icon('i-chev')}New slide</button><b>Ready-made slides</b></div>${DeckLang.row()}<div class="dp-row is-scroll">${names.map((k, i) => `<button type="button" class="dp-chip${i === n ? ' on' : ''}" data-sl="oneshelf" data-val="${i}" lang="${lang}">${DeckLang.say(lang, '', k)}</button>`).join('')}</div>
+      <div class="sl-picks is-wide">${DECK_ONES[g].map((_, i) => `<button type="button" data-sl="ready" data-val="${g}|${i}"><i data-see="one|${g}|${i}" style="aspect-ratio:${this.p.w} / ${this.p.h}"></i><span lang="${lang}">${DeckLang.one(g, i, lang)[0]}</span></button>`).join('')}</div>`;
   },
   pairs() {
     const now = PtDeep(this.p.xml(PptxNew.themes(this.p)[0]), 'latin').slice(0, 2).map(e => e.getAttribute('typeface')).join('|'), css = f => Pptx.family(f).replace(/"/g, "'");

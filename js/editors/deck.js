@@ -370,8 +370,8 @@ EDITORS.deck = () => ({
     ...DeckWritePanels,
     start() {
       return `<p class="dp-label">Make it from</p><div class="dp-row"><button type="button" class="dp-chip" data-sl="start" data-val="">${icon('i-blank')}Empty</button><button type="button" class="dp-chip" data-sl="openfile">${icon('i-import')}A PowerPoint file</button><button type="button" class="dp-chip" data-sl="fromwords">${icon('i-doc')}Words or a document</button><button type="button" class="dp-chip" data-sl="photos">${icon('i-image')}Photos</button></div>
-        <p class="dp-label">Ready-made · ${Object.keys(PptxNew.STARTS).length}</p><label class="fq-find">${icon('i-search')}<input id="ds-find" type="search" placeholder="Pitch, seminar, wedding…" aria-label="Find a ready-made presentation" autocomplete="off"></label>
-        <div class="dp-row is-scroll fq-shelves" id="ds-shelves">${Object.keys(DECK_GROUPS).map((g, i) => `<button type="button" class="dp-chip${i === (this.shelf || 0) ? ' on' : ''}" data-sl="shelf" data-val="${i}">${g}</button>`).join('')}</div>
+        <p class="dp-label">Ready-made · ${Object.keys(PptxNew.STARTS).length}</p><label class="fq-find">${icon('i-search')}<input id="ds-find" type="search" placeholder="Pitch, seminar, wedding…" aria-label="Find a ready-made presentation" autocomplete="off"></label>${DeckLang.row()}
+        <div class="dp-row is-scroll fq-shelves" id="ds-shelves">${Object.keys(DECK_GROUPS).map((g, i) => `<button type="button" class="dp-chip${i === (this.shelf || 0) ? ' on' : ''}" data-sl="shelf" data-val="${i}" lang="${DeckLang.now()}">${DeckLang.say(DeckLang.now(), '', g)}</button>`).join('')}</div>
         <div class="sl-picks is-wide" id="ds-list">${this.startTiles()}</div>`;
     },
     new() {
@@ -507,7 +507,7 @@ ${t.group ? '' : `<p class="dp-label">Exact place and size, in cm</p><div class=
 
         /* slides */
         case 'start': {
-          if (val) { const s = PptxNew.STARTS[val]; this.p.close(); this.p = PptxNew.fromDeck(s.slides, s.design); this.at = 0; this.changed(true); if (!$('#editor-title').value || /^Untitled/.test($('#editor-title').value)) $('#editor-title').value = s.label; }
+          if (val) { const s = DeckLang.start(val, DeckLang.now($('#ds-find')?.value)); this.p.close(); this.p = PptxNew.fromDeck(s.slides, s.design); this.at = 0; this.changed(true); if (!$('#editor-title').value || /^Untitled/.test($('#editor-title').value)) $('#editor-title').value = s.label; }
           return this.openPanel('design');
         }
         case 'add': this.stopTyping(); this.picked = null; p.addSlide(p.layouts()[+val].part, this.at + 1); this.at++; this.closePanel(true); this.changed(true); return this.rail.children[this.at]?.scrollIntoView({ inline: 'center', block: 'nearest' });
