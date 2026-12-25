@@ -6076,7 +6076,7 @@ const StepArgs = {
       if (!State.folders.length) { toast('Make a folder first'); return null; }
       const arg = await Dialog.choose({
         title: 'Which folder?',
-        options: State.folders.map(f => ({ value: f.id, label: f.name, icon: 'i-files' }))
+        options: State.folders.map(f => ({ value: f.id, label: f.name, kind: 'folder' }))
       });
       if (!arg) return null;
       return { arg, argLabel: State.folderById(arg)?.name || 'that folder' };
@@ -6087,7 +6087,7 @@ const StepArgs = {
       if (!kinds.length) { toast('Add a file first'); return null; }
       const arg = await Dialog.choose({
         title: 'Which file type?',
-        options: kinds.map(k => ({ value: k, label: KIND_LABEL[k] || k, icon: 'i-doc' }))
+        options: kinds.map(k => ({ value: k, label: KIND_LABEL[k] || k, kind: k }))
       });
       if (!arg) return null;
       return { arg, argLabel: KIND_LABEL[arg] || arg };

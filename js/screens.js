@@ -774,7 +774,7 @@ const Dashboard = {
       ${folders.length ? `<div class="folder-strip">
         ${folders.map(d => `
           <button class="folder-card" data-act="folder-open" data-id="${d.id}">
-            <span class="folder-glyph">${icon('i-files')}</span>
+            ${kindArt('folder')}
             <span class="folder-body">
               <span class="t">${esc(d.name)}</span>
               <span class="d">${d.count} file${d.count === 1 ? '' : 's'}</span>

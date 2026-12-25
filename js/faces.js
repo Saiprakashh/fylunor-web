@@ -21,16 +21,16 @@ const Face = {
     [/^(auto-filing$|fr-)/, 'home/storage'], [/^brand/, 'tools/template'],
     [/^(templates?$|template-|tpl-)/, 'tools/template'],
     [/^(backup|bk-|sync|restore|drive)/, 'home/backup'], [/^(vf-|ver-)/, 'home/backup'],
-    [/^(storage|cl-|find-dupes|dupe)/, 'home/storage'], [/^(folder|move-to|sel-move)/, 'home/storage'],
+    [/^(storage|cl-|find-dupes|dupe)/, 'home/storage'], [/^(folder|move-to|sel-move)/, 'kinds/folder'],
     [/^exp-/, 'tools/export'], [/^(expiry|ar-)/, 'i-clock'], [/^vault/, 'tools/protect'], [/^pw-/, 'tools/protect'],
     [/^(activity|act-)/, 'tools/replace'], [/^(cmp|split)/, 'tools/compare'], [/^ocr-/, 'tools/ocr'],
-    [/^(sg-|sig-)/, 'i-sign'], [/^(pro-|upgrade|buy)/, 'i-sparkle'], [/^customise/, 'tools/nup'],
-    [/^shortcuts/, 'i-quick'], [/^(convert)/, 'home/convert'], [/^rd-/, 'i-erase'], [/^pt-/, 'i-check'],
-    [/^(tag|file-tags|sel-tag)/, 'i-tag'], [/^sp-/, 'i-speaker'], [/^voice/, 'i-mic'],
+    [/^(sg-|sig-)/, 'tools/sign'], [/^(pro-|upgrade|buy)/, 'i-sparkle'], [/^customise/, 'tools/nup'],
+    [/^shortcuts/, 'i-quick'], [/^(convert)/, 'home/convert'], [/^rd-/, 'tools/redact'], [/^pt-/, 'tools/portal'],
+    [/^(tag|file-tags|sel-tag)/, 'i-tag'], [/^sp-/, 'tools/read'], [/^voice/, 'i-mic'],
     [/^(trash|purged|sel-delete)/, 'i-trash'], [/^sel-/, 'i-select'], [/^setup-google/, 'i-user'], [/^perm/, 'i-shield']
   ],
   BY_JOB: {          // from a file's menu
-    share: 'i-share', rename: 'i-write', move: 'home/storage', privacy: 'tools/privacy', history: 'i-clock', expiry: 'i-clock',
+    share: 'i-share', rename: 'i-write', move: 'kinds/folder', privacy: 'tools/privacy', history: 'i-clock', expiry: 'i-clock',
     activity: 'tools/replace', compare: 'tools/compare', project: 'intro/organise', vault: 'tools/protect', ocr: 'tools/ocr',
     redact: 'tools/redact', signing: 'tools/sign', read: 'tools/read', brand: 'tools/template', merge: 'tools/letters', tags: 'i-tag', health: 'i-check'
   },
@@ -40,11 +40,11 @@ const Face = {
     const t = TOOL_ART[id]?.at(-1) || ROW_ART[id];
     return t || TOOL_CATEGORIES.flatMap(c => c.tools).find(t => t.id === id)?.icon || null;
   },
-  ofFile(f) { return !f ? null : KIND_ART.includes(f.kind) ? `kinds/${f.kind}` : KIND_ICON[f.kind] || 'i-doc'; },
+  ofFile(f) { return !f ? null : KIND_ART[f.kind] || 'i-doc'; },
 
   STEPS: {
     'to-pdf': 'home/convert', 'extract-text': 'tools/ocr', compress: 'tools/compress', 'compress-to': 'tools/compress', rename: 'i-write',
-    'shrink-image': 'tools/crop', grayscale: 'tools/grey', watermark: 'tools/water', tag: 'i-tag', move: 'home/storage', favourite: 'i-star'
+    'shrink-image': 'tools/crop', grayscale: 'tools/grey', watermark: 'tools/water', tag: 'i-tag', move: 'kinds/folder', favourite: 'i-star'
   },
 
   /** Something was tapped. Decides what the next pop-up is about. */

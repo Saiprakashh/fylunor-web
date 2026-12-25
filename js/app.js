@@ -338,7 +338,7 @@ const ACTIONS = {
       <div class="section" style="margin-top:var(--s4)">
         ${State.folders.length ? rows.map(([id, label, sub]) => `
           <button class="rec" data-act="sel-move-to" ${id ? `data-folder="${id}"` : ''}>
-            <span class="glyph">${icon(id ? 'i-files' : 'i-home')}</span>
+            <span class="glyph${id ? ' is-file' : ''}">${id ? kindArt('folder') : icon('i-home')}</span>
             <span class="rec-body"><span class="t">${esc(label)}</span><span class="d">${esc(sub)}</span></span>
             <span class="go">${icon('i-chev')}</span>
           </button>`).join('')
@@ -1554,7 +1554,7 @@ function moveToFolder(rec) {
     <div class="section" style="margin-top:var(--s4)">
       ${rows.length ? rows.map(([id, label, sub]) => `
         <button class="rec" data-act="move-to" data-id="${rec.id}" ${id ? `data-folder="${id}"` : ''}>
-          <span class="glyph">${icon(id ? 'i-files' : 'i-home')}</span>
+          <span class="glyph${id ? ' is-file' : ''}">${id ? kindArt('folder') : icon('i-home')}</span>
           <span class="rec-body"><span class="t">${esc(label)}</span><span class="d">${esc(sub)}</span></span>
           <span class="go">${icon('i-chev')}</span>
         </button>`).join('')

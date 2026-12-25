@@ -822,18 +822,19 @@ const TPL_ART = [
   [/certificate/i, 'tools/resume'], [/form|apply|application/i, 'kinds/form'], [/work|business|office|job/i, 'tools/report']
 ];
 
-/* Kinds with a picture in assets/kinds. The others fall back to their icon, so
-   adding one is: drop in the file, name it here, and list it in sw.js. */
-const KIND_ART = ['doc', 'sheet', 'pdf', 'scan', 'image', 'deck', 'form'];
-const KIND_ICON = { text: 'i-type', invoice: 'i-receipt', resume: 'i-resume' };
+/* The picture of each kind of file, and of a folder. A new one also goes in sw.js. */
+const KIND_ART = {
+  doc: 'kinds/doc', sheet: 'kinds/sheet', pdf: 'kinds/pdf', scan: 'kinds/scan', image: 'kinds/image', deck: 'kinds/deck', form: 'kinds/form',
+  text: 'tools/text', invoice: 'tools/invoice', resume: 'tools/resume', folder: 'kinds/folder'
+};
 
 /** "Documents", "Sheets": the words the Files screen uses for a kind. */
 const kindName = kind => FILE_FILTERS.find(x => x.kind && x.id === kind)?.label || KIND_LABEL[kind] || kind;
 
 function kindArt(kind) {
-  return KIND_ART.includes(kind)
-    ? `<span class="k-art"><img src="assets/kinds/${kind}.webp" alt="" width="320" height="320" draggable="false"></span>`
-    : `<span class="k-art is-icon">${icon(KIND_ICON[kind] || 'i-doc')}</span>`;
+  return KIND_ART[kind]
+    ? `<span class="k-art"><img src="assets/${KIND_ART[kind]}.webp" alt="" width="320" height="320" draggable="false"></span>`
+    : `<span class="k-art is-icon">${icon('i-doc')}</span>`;
 }
 
 /* A file's own preview when there is one, otherwise a picture of what it is. */
