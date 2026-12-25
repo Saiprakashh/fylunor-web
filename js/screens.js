@@ -881,7 +881,10 @@ const Dashboard = {
   watchTools() {
     this.toolEye?.disconnect(); this.toolPin = null; const seen = new Set(), box = $('#tools-full'), end = $('#tl-end');
     this.litChip = () => {
-      if (this.toolPin || !box.offsetParent) return;    // the one that was tapped, until the page is moved by hand
+      if (!box.offsetParent) return;
+      // The one that was tapped stays lit where it came to rest. Moved from there in any way, the page decides again.
+      if (this.toolPin && this.pinAt !== null && Math.abs(scrollY - this.pinAt) > 4) this.toolPin = null;
+      if (this.toolPin) return;
       const chips = $$('#tl-jump .tl-chip');
       // The last groups are too short to reach the top, so the foot of the page counts as the last one.
       this.lightChip(scrollY > 40 && end.getBoundingClientRect().top < innerHeight ? chips.at(-1) : chips.find(b => seen.has(b.dataset.id)));
@@ -897,6 +900,15 @@ const Dashboard = {
     });
     this.toolTop.observe($('#tl-top')); this.toolTop.observe(end);
     box.ontouchmove = box.onwheel = e => { if (!e.target.closest('.tl-jump')) this.toolPin = null; };
+    if (!this.toolRest) addEventListener('scroll', this.toolRest = () => {
+      const to = this.toolPin && this.pinAt === null && $(`#cat-${this.toolPin}`);
+      // A slow phone can pause on the way: only at the group, or at the foot of the page, has a jump ended.
+      const there = !to || Math.abs(to.getBoundingClientRect().top - (parseFloat(getComputedStyle(to).scrollMarginTop) || 0)) < 4 || scrollY + innerHeight > document.documentElement.scrollHeight - 4;
+      clearTimeout(this.restWait); this.restWait = setTimeout(() => {
+        if (!$('#tools-full').offsetParent) { this.toolPin = null; return; }
+        if (this.toolPin && this.pinAt === null) this.pinAt = scrollY; else this.litChip();
+      }, there ? 200 : 1200);
+    }, { passive: true });
   },
   lightChip(on) {
     if (!on || on.classList.contains('on')) return;
@@ -908,7 +920,7 @@ const Dashboard = {
     const bar = $('#tl-jump'), on = $('#tl-jump .on'); if (!on || !bar.clientWidth) return;
     bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: Gesture.reduced() ? 'auto' : 'smooth' });
   },
-  jumpTool(id) { this.toolPin = id; this.lightChip($(`#tl-jump [data-id="${id}"]`)); $(`#cat-${id}`)?.scrollIntoView({ behavior: Gesture.reduced() ? 'auto' : 'smooth', block: 'start' }); },
+  jumpTool(id) { this.toolPin = id; this.pinAt = null; this.toolRest(); this.lightChip($(`#tl-jump [data-id="${id}"]`)); $(`#cat-${id}`)?.scrollIntoView({ behavior: Gesture.reduced() ? 'auto' : 'smooth', block: 'start' }); },
   /** Every word typed has to be somewhere in the tool's name, its group or its other names. */
   findTool(q) {
     $('#tools-full').classList.toggle('is-finding', Boolean(q.trim()));
