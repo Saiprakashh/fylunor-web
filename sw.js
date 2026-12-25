@@ -12,7 +12,7 @@
  * That is not hypothetical: an update once put a new sync.js next to a stale
  * app.js, and the feature's own entry point was missing because it lived in the
  * file that did not update. */
-const CACHE = 'fylunor-v133';
+const CACHE = 'fylunor-v134';
 
 /* WHAT GETS PRECACHED IS READ OUT OF index.html, NOT LISTED HERE.
  *
@@ -144,6 +144,12 @@ const EXTRAS = [
   'assets/tools/tiles.webp',
   'assets/tools/unzip.webp',
   'assets/tools/words.webp',
+  'assets/tools/apart.webp',
+  'assets/tools/magnet.webp',
+  'assets/tools/broom.webp',
+  'assets/tools/brush.webp',
+  'assets/tools/labels.webp',
+  'assets/tools/counter.webp',
   /* Reached from @font-face inside the CSS, so there is no tag to find them by.
      Precached rather than left to the runtime because a display serif that
      arrives late reflows every heading — and offline it would never arrive. */

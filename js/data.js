@@ -804,6 +804,8 @@ const TOOL_ART = {
 const ROW_ART = {
   'invoice-new': 'tools/invoice', resume: 'tools/resume', 'text-new': 'tools/text',
   'doc-replace': 'tools/replace', 'doc-letters': 'tools/letters', 'file-compare': 'tools/compare',
+  'doc-split': 'tools/apart', 'doc-take': 'tools/magnet', 'doc-tidy': 'tools/broom', 'doc-dress': 'tools/brush',
+  'doc-labels': 'tools/labels', 'doc-count': 'tools/counter',
   'pdf-fill': 'kinds/form', 'pdf-convert': 'home/convert',
   'pdf-size': 'tools/size', 'pdf-booklet': 'tools/booklet', 'pdf-poster': 'tools/poster', 'pdf-mix': 'tools/mix',
   'pdf-order': 'tools/order', 'pdf-blank-add': 'tools/blank-add', 'pdf-blank-off': 'tools/blank-off',
