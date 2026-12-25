@@ -30,9 +30,9 @@ const Face = {
     [/^(trash|purged|sel-delete)/, 'i-trash'], [/^sel-/, 'i-select'], [/^setup-google/, 'i-user'], [/^perm/, 'i-shield']
   ],
   BY_JOB: {          // from a file's menu
-    share: 'i-share', rename: 'i-write', move: 'home/storage', privacy: 'i-shield', history: 'i-clock', expiry: 'i-clock',
+    share: 'i-share', rename: 'i-write', move: 'home/storage', privacy: 'tools/privacy', history: 'i-clock', expiry: 'i-clock',
     activity: 'tools/replace', compare: 'tools/compare', project: 'intro/organise', vault: 'tools/protect', ocr: 'tools/ocr',
-    redact: 'i-erase', signing: 'i-sign', read: 'i-speaker', brand: 'tools/template', merge: 'tools/letters', tags: 'i-tag', health: 'i-check'
+    redact: 'tools/redact', signing: 'tools/sign', read: 'tools/read', brand: 'tools/template', merge: 'tools/letters', tags: 'i-tag', health: 'i-check'
   },
   KINDS: { 'i-doc': 1, 'i-pdf': 1, 'i-sheet': 1, 'i-image': 1, 'i-scan': 1, 'i-deck': 1, 'i-form': 1, 'i-type': 1, 'i-invoice': 1, 'i-receipt': 1, 'i-resume': 1, 'i-files': 1 },
 
@@ -44,7 +44,7 @@ const Face = {
 
   STEPS: {
     'to-pdf': 'home/convert', 'extract-text': 'tools/ocr', compress: 'tools/compress', 'compress-to': 'tools/compress', rename: 'i-write',
-    'shrink-image': 'tools/crop', grayscale: 'i-image', watermark: 'tools/water', tag: 'i-tag', move: 'home/storage', favourite: 'i-star'
+    'shrink-image': 'tools/crop', grayscale: 'tools/grey', watermark: 'tools/water', tag: 'i-tag', move: 'home/storage', favourite: 'i-star'
   },
 
   /** Something was tapped. Decides what the next pop-up is about. */

@@ -776,18 +776,21 @@ const FILE_FILTERS = [
 const TOOL_ART = {
   'doc-new': ['home/create'], 'doc-edit': ['kinds/doc'], 'file-open': ['home/import'], 'deck-new': ['kinds/deck'],
   'form-new': ['kinds/form'], letter: ['tools/letter'], report: ['tools/report'], templates: ['tools/template'],
-  'doc-join': ['tools/join'], 'doc-saveas': ['home/convert'],
+  'doc-join': ['tools/join'], 'doc-saveas': ['home/convert'], 'file-read': ['tools/read'], 'file-print': ['tools/print'],
   'pdf-markup': ['kinds/pdf'], 'pdf-merge': ['tools/merge'], 'pdf-split': ['tools/split'],
   'pdf-compress': ['tools/compress'], 'pdf-export': ['tools/export'], 'pdf-protect': ['tools/protect'],
+  portal: ['tools/portal'], privacy: ['tools/privacy'], 'pdf-sign': ['tools/sign'], 'pdf-organise': ['tools/organise'],
   'pdf-cut': ['tools/cut'], 'pdf-crop': ['tools/crop'], 'pdf-turn': ['tools/turn'], 'pdf-nup': ['tools/nup'],
-  'pdf-header': ['tools/header'], 'pdf-water': ['tools/water'], 'pdf-bates': ['tools/bates'], 'pdf-unlock': ['tools/unlock'],
+  'pdf-header': ['tools/header'], 'pdf-water': ['tools/water'], 'pdf-bates': ['tools/bates'],
+  'pdf-letterhead': ['tools/letterhead'], 'pdf-redact': ['tools/redact'], 'pdf-unlock': ['tools/unlock'],
   'pdf-to-doc': ['kinds/pdf', 'kinds/doc'], 'pdf-to-sheet': ['kinds/pdf', 'kinds/sheet'],
   'pdf-to-slides': ['kinds/pdf', 'kinds/deck'], 'pdf-to-pics': ['kinds/pdf', 'kinds/image'],
   'img-resize': ['kinds/image'], 'img-compress': ['tools/clamp'], 'img-pdf': ['kinds/image', 'kinds/pdf'],
+  'img-bg': ['tools/cutout'], 'img-passport': ['tools/passport'], 'pic-join': ['tools/collage'],
   'scan-doc': ['home/scan'], 'scan-receipt': ['tools/receipt'], 'scan-id': ['tools/id'], 'scan-book': ['tools/book'], 'scan-board': ['tools/board'],
   'scan-ocr': ['tools/ocr'], 'scan-table': ['tools/table'],
   'sheet-new': ['kinds/sheet'], 'sheet-expense': ['tools/wallet'], 'sheet-budget': ['tools/piggy'], 'sheet-charts': ['tools/chart'],
-  'zip-make': ['tools/pack']
+  'qr-make': ['tools/qr'], 'zip-make': ['tools/pack'], 'zip-open': ['tools/unzip']
 };
 /* The smaller jobs stay rows, with their picture where the icon would be. One picture
    each: a pair is a muddle at this size. A tool that
@@ -798,15 +801,18 @@ const ROW_ART = {
   'pdf-fill': 'kinds/form', 'pdf-convert': 'home/convert',
   'pdf-size': 'tools/size', 'pdf-booklet': 'tools/booklet', 'pdf-poster': 'tools/poster', 'pdf-mix': 'tools/mix',
   'pdf-order': 'tools/order', 'pdf-blank-add': 'tools/blank-add', 'pdf-blank-off': 'tools/blank-off',
-  'pdf-attach': 'tools/attach', 'pdf-repair': 'tools/repair',
+  'pdf-attach': 'tools/attach', 'pdf-repair': 'tools/repair', 'pdf-flat': 'tools/flat', 'pdf-colours': 'tools/grey',
+  'pdf-details': 'tools/details', 'pdf-bookmarks': 'tools/marks',
   'pdf-pictures': 'tools/takeout', 'pdf-to-text': 'tools/totext',
-  'img-convert': 'home/convert',
-  'sheet-csv': 'home/import', 'sheet-saveas': 'home/convert'
+  'img-convert': 'home/convert', 'pic-many': 'tools/many', 'pic-id': 'tools/idpage', 'pic-words': 'tools/words',
+  'pic-pad': 'tools/shape', 'pic-tiles': 'tools/tiles', 'pic-private': 'tools/hidden',
+  'sheet-csv': 'home/import', 'sheet-join': 'tools/sheets', 'sheet-saveas': 'home/convert'
 };
 const TOOL_SAY = {
-  'pdf-crop': 'Drag the corners to what should stay', 'pdf-header': 'Page numbers, a title or the date',
+  'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Several files into one, in your order',
+  'pdf-markup': 'Type, draw and highlight',
   'pdf-to-doc': 'Words, tables and pictures you can edit', 'scan-table': 'A photo of a table, as cells you can edit',
-  'sheet-new': 'Empty, or from a ready template', 'zip-make': 'Many files packed into one'
+  'sheet-new': 'Empty, or from a ready template'
 };
 
 /* The picture over each group of templates. The first that matches. */
