@@ -383,8 +383,9 @@ const ACTIONS = {
     ACTIONS['backup-now'](ids);
   },
 
+  /* No cap here: getting rid of your own files is never something to pay for. */
   async 'sel-delete'() {
-    const ids = ACTIONS._selScope(); if (!ids) return;
+    const ids = [...Dashboard.selection || []]; if (!ids.length) return;
     const yes = await Dialog.confirm({
       title: `Move ${ids.length} file${ids.length === 1 ? '' : 's'} to the trash?`,
       message: `You can restore ${ids.length === 1 ? 'it' : 'them'} from Files → Trash for ${TRASH_DAYS} days.`,

@@ -599,7 +599,7 @@ function promoSaving(amount) {
 const PRO_FEATURES = {
   'batch': {
     label: 'Bulk actions on more than ' + FREE_LIMITS.batchFiles + ' files',
-    detail: `Free handles up to ${FREE_LIMITS.batchFiles} files at a time. Pro has no limit.`,
+    detail: `Free handles up to ${FREE_LIMITS.batchFiles} files at a time, and deletes as many as you choose. Pro has no limit.`,
     where: 'Files → Select → Process',
     free: `${FREE_LIMITS.batchFiles} files at a time`, pro: 'No limit'
   },
@@ -814,6 +814,8 @@ const ROW_ART = {
   'doc-split': 'tools/apart', 'doc-take': 'tools/magnet', 'doc-tidy': 'tools/broom', 'doc-dress': 'tools/brush',
   'doc-labels': 'tools/labels', 'doc-count': 'tools/counter',
   'pdf-fill': 'kinds/form', 'pdf-convert': 'home/convert',
+  'pdf-edit': 'tools/tweezers', 'pdf-stamp': 'tools/rubber', 'pdf-ocr': 'tools/scanbar', 'pdf-clean': 'tools/wipe',
+  'pdf-find': 'tools/findmany', 'pdf-many': 'tools/fillmany', 'pdf-form': 'tools/boxes',
   'pdf-size': 'tools/size', 'pdf-booklet': 'tools/booklet', 'pdf-poster': 'tools/poster', 'pdf-mix': 'tools/mix',
   'pdf-order': 'tools/order', 'pdf-blank-add': 'tools/blank-add', 'pdf-blank-off': 'tools/blank-off',
   'pdf-attach': 'tools/attach', 'pdf-repair': 'tools/repair', 'pdf-flat': 'tools/flat', 'pdf-colours': 'tools/grey',

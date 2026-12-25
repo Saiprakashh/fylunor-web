@@ -695,15 +695,16 @@ const Dashboard = {
     const cap = State.limit('batchFiles');
     const over = n > cap;
 
+    const along = $('.selbar-acts', bar)?.scrollLeft || 0;      // Delete is the last one: the row stays where it was pushed to
     bar.hidden = false;
     bar.innerHTML = `
       <div class="selbar-head">
         <button class="btn btn-quiet btn-sm" data-act="sel-cancel">Cancel</button>
-        <span class="selbar-count">${n} selected${over ? ` · Free does ${cap} at a time` : ''}</span>
+        <span class="selbar-count">${n} selected</span>
         <button class="btn btn-quiet btn-sm" data-act="sel-all">${allSelected ? 'Select none' : 'Select all'}</button>
       </div>
       ${over ? `<button class="selbar-note" data-act="upgrade" data-id="batch">
-          ${icon('i-sparkle')} Act on all ${n} with Pro</button>` : ''}
+          ${icon('i-sparkle')} <span>Delete works on all ${n}. The rest do ${cap} at a time without Pro.</span></button>` : ''}
       <div class="selbar-acts">
         ${[
           ['sel-favourite', makeFavourite ? 'i-star-on' : 'i-star', makeFavourite ? 'Favourite' : 'Unfavourite'],
@@ -720,6 +721,7 @@ const Dashboard = {
             <span class="glyph">${icon(ic)}</span><span>${label}</span>
           </button>`).join('')}
       </div>`;
+    if (along) $('.selbar-acts', bar).scrollLeft = along;
   },
 
   /* Say which of the active constraints emptied the list, rather than one
