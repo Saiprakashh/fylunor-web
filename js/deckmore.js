@@ -214,10 +214,10 @@ const DeckMore = {
   async fromPhotos() {
     this.stopTyping(); this.closePanel(true); const files = await pickFile('image/*', true); if (!files.length) return;
     const how = await Dialog.choose({ title: `${files.length} photo${files.length === 1 ? '' : 's'}`, message: 'How many on a slide?', options: [{ value: '1', label: 'One, as large as it goes', icon: 'i-image' }, { value: '1n', label: 'One, with its name above', icon: 'i-caption' }, ...(files.length > 1 ? [{ value: '2', label: 'Two', icon: 'i-columns' }] : []), ...(files.length > 2 ? [{ value: '4', label: 'Four', icon: 'i-organise' }] : [])] }); if (!how) return;
-    const p = this.p, per = parseInt(how, 10), bare = !this.touched && p.slides.length === 1 && !p.readSlide(p.slides[0]).title; const job = DocEdit.steps(); let at = this.at, bad = 0, n = 0; this.busy = true;
-    try { const ok = []; for (const f of files) { let g = f; if (OpenFile.HEIC.test(f.name)) g = await OpenFile.heic(f); try { if (!g) throw 0; await this.sized(g); ok.push({ blob: g, name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') }); } catch { bad++; } }
-      for (let i = 0; i < ok.length; i += per) { if (!job.show('Adding the photos', `${i + 1} of ${ok.length}`)) break; await this.photo(++at, ok.slice(i, i + per), how === '1n'); n++; } if (n) { if (bare) { p.dropSlide(0); this.at = 0; } else this.at++; } } finally { this.busy = false; job.end(); }
-    if (n) { this.picked = null; this.changed(true); } toast(bad ? `${bad} photo${bad === 1 ? '' : 's'} could not be read` : `${n} slide${n === 1 ? '' : 's'} added`);
+    const p = this.p, per = parseInt(how, 10), bare = !this.touched && p.slides.length === 1 && !p.readSlide(p.slides[0]).title; const job = DocEdit.steps(); let at = this.at, bad = 0, n = 0, cut = false; this.busy = true;
+    try { const ok = []; for (const [i, f] of files.entries()) { if (!job.show('Adding the photos', `Looking at ${i + 1} of ${files.length}`)) break; let g = f; if (OpenFile.HEIC.test(f.name)) g = await OpenFile.heic(f); try { if (!g) throw 0; await this.sized(g); ok.push({ blob: g, name: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') }); } catch { bad++; } }
+      for (let i = 0; i < ok.length; i += per) { if (!job.show('Adding the photos', `${i + 1} of ${ok.length}`)) break; await this.photo(++at, ok.slice(i, i + per), how === '1n'); n++; } if (n) { if (bare) { p.dropSlide(0); this.at = 0; } else this.at++; } } finally { this.busy = false; cut = !job.open(); job.end(); }
+    if (n) { this.picked = null; this.changed(true); } toast(cut ? n ? `Stopped. ${n} slide${n === 1 ? '' : 's'} added` : 'Stopped. Nothing was changed' : bad ? `${bad} photo${bad === 1 ? '' : 's'} could not be read` : `${n} slide${n === 1 ? '' : 's'} added`);
   },
 
   /* ================= looking it over ================= */
