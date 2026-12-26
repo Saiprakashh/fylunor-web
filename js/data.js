@@ -491,7 +491,9 @@ const GUIDE_TOPICS = [
       'Home → Scan, or Tools → Scanner.',
       'Lay the page on a surface that is not the same colour as the paper. That edge is what gets found.',
       'Pick what it is: Document, Receipt, ID card, Book, Whiteboard or Photo. An ID card is asked for on both sides, and a book is cut into its two pages.',
-      'Hold still and the picture takes itself. Turn the page and the next one does too. Tap Auto to press the button yourself.',
+      'Hold still and the picture takes itself. Fylunor feels when the phone is calm, takes a few pictures and keeps the sharpest. Turn the page and the next one does too. Tap Auto to press the button yourself.',
+      'Zoom with + and −, or with two fingers. Tap a place on the picture to make it sharp there.',
+      'Words come out dark on white paper, also faint or pencilled ones. For the photo as it was, tap Pages, then Look, then As it is.',
       'Tap Pages to change corners, the look, or the order. Tidy straightens curved lines and takes off fingers and pen marks.',
       'If the page cannot be found confidently, Fylunor keeps your photo as it is rather than guessing a crop.'
     ],
@@ -958,7 +960,7 @@ const PERMISSIONS = {
   camera: {
     art: 'home/scan', icon: 'i-camera', title: 'Camera access for scanning',
     why: 'Fylunor uses the camera to scan pages, receipts and ID cards.',
-    access: 'Only while the scanner is open. It looks for a page in the picture on your phone, keeps only the pages it takes, and sends nothing anywhere.',
+    access: 'Only while the scanner is open. It looks for a page in the picture on your phone, keeps only the pages it takes, and sends nothing anywhere. The motion sensor tells it when the phone is still; that is not kept.',
     decline: 'You can still choose photos from your phone, but live scanning stays off.',
     later: 'Change this any time in Settings → Permissions, or in your system settings.'
   },

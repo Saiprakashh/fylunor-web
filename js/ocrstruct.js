@@ -202,7 +202,7 @@ const OcrStruct = {
   _asGrid(g, words) {
     const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2, place = (list, v) => { for (let i = 0; i + 1 < list.length; i++) if (v >= list[i] && v < list[i + 1]) return i; return -1; };
     const cells = g.ys.slice(1).map(() => g.xs.slice(1).map(() => [])); for (const w of words) { const r = place(g.ys, cy(w)), c = place(g.xs, cx(w)); if (r < 0 || c < 0 || /^[|_~—–.,'‘’`-]$/.test(w.text) || !/[\p{L}\p{N}\p{M}₹$€£%✓✔✗*+-]/u.test(w.text)) continue; /* What is left of a printed line reads as a short, unsure mark right beside it. */ const edge = Math.min(Math.abs(w.bbox.x0 - g.xs[c]), Math.abs(w.bbox.x1 - g.xs[c + 1])); if (w.text.length < 3 && w.confidence < 60 && edge < 10) continue; cells[r][c].push(w); }
-    let rows = cells.map(r => r.map(c => this.lines(c).map(l => l.text).join(' ').replace(/^[\s:;|=_~.,'‘’`]+(?=[\p{L}\p{N}₹$€£(+-])/u, ''))); rows = rows.filter(r => r.some(Boolean)); if (rows.length < 2) return null;
+    let rows = cells.map(r => r.map(c => this.lines(c).map(l => l.text).join(' ').replace(/^[\s:;|=_~.,'‘’`]+(?=[\p{L}\p{N}₹$€£(+-])/u, '').replace(/^((?:[₹$€£]\s*)?\d{1,3}(?:[.,]\d{2,3})*[.,]\d{3})(\.\d{2})$/, (_, a, b) => a.replace(/\./g, ',') + b))); // an amount has one point: the marks before it were commas rows = rows.filter(r => r.some(Boolean)); if (rows.length < 2) return null;
     const keep = g.xs.slice(1).map((_, c) => rows.some(r => r[c])); rows = rows.map(r => r.filter((_, c) => keep[c])); if (rows[0].length < 2) return null;
     return { rows, columns: rows[0].length, headerRow: this._looksLikeHeader(rows), top: g.ys[0], bottom: g.ys[g.ys.length - 1] };
   },
@@ -219,14 +219,32 @@ const OcrStruct = {
      Rules, stated as rules. Each match carries the line it came from so the
      person can see what it was read out of and correct it. */
 
-  MONEY: /(?:[₹$€£]\s*)?\d{1,3}(?:[,\s]\d{2,3})*(?:\.\d{1,2})?/,
+  MONEY: /(?:[₹$€£]\s*)?(?:\d{1,3}(?:, ?\d{2,3})*, ?\d{3}|\d+)(?:\.\d{1,2})?/g,
 
+  /**
+   * The amount on a line, or null. An amount is taken whole or not at all: a
+   * piece of one that was read badly ("61¢.66", "9l6.66") must never come back
+   * as a smaller amount, and "3 450.00" could be two numbers or one.
+   */
   _money(text) {
-    const m = String(text).match(new RegExp(this.MONEY.source + '\\s*$'))
-           || String(text).match(this.MONEY);
-    if (!m) return null;
-    const n = Number(m[0].replace(/[^\d.]/g, ''));
-    return Number.isFinite(n) ? { raw: m[0].trim(), value: n } : null;
+    const s = String(text), whole = [...s.matchAll(this.MONEY)].map(m => ({ m, before: s.slice(0, m.index), after: s.slice(m.index + m[0].length) }))
+      .filter(o => (/(?:^|[\s:=(+*|-])$/.test(o.before) || /(?:^|[^\p{L}])(?:rs|inr|re)\.?$/iu.test(o.before)) && /^(?:$|[\s)*|=;:]|\/-|-|[.,](?:\s|$))/.test(o.after));
+    const o = whole.find(x => /^[\s)*|=;:.,/-]*$/.test(x.after)) || whole.find(x => /\.\d\d$/.test(x.m[0])) || whole[0];
+    if (!o || (/(?:^|\s)\d{1,3} $/.test(o.before) && /^\d{3}(?:\.|$)/.test(o.m[0]))) return null;
+    const n = Number(o.m[0].replace(/[^\d.]/g, ''));
+    return Number.isFinite(n) ? { raw: o.m[0].trim(), value: n } : null;
+  },
+
+  /**
+   * Does the paper agree with itself? The sub total and the taxes named on it
+   * are added up and held against the total.
+   * @returns true when they make the total, false when they do not, null when
+   *   the paper does not show enough to tell
+   */
+  sums(lines, total) {
+    const of = re => lines.filter(l => re.test(l.text)).map(l => this._money(l.text)?.value), sub = of(/sub\s*-?\s*total/i).at(-1), tax = of(/\b(cgst|sgst|igst|utgst|cess|vat|service\s*(tax|charge))\b/i);
+    if (total === undefined || sub === undefined || tax.some(v => v === undefined)) return null;
+    return Math.abs(sub + tax.reduce((a, b) => a + b, 0) - total) <= 1; // shops round to the rupee
   },
 
   /**

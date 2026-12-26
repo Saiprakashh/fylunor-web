@@ -39,6 +39,8 @@ EDITORS.scan = () => ({
               <button type="button" class="cam-pill" data-cam="auto" aria-pressed="${this.auto}">${icon('i-autofix')}<span></span></button>
               <button type="button" class="cam-pill" data-cam="torch" aria-pressed="false" hidden>${icon('i-sun')}<span>Light</span></button>
             </div>
+            <i class="cam-spot" aria-hidden="true"></i>
+            <div class="cam-zoom" role="group" aria-label="Zoom"><button type="button" data-cam="out" aria-label="Zoom out">${icon('i-minus')}</button><button type="button" data-cam="one" aria-label="Zoom 1 time. Tap for the next step.">1×</button><button type="button" data-cam="in" aria-label="Zoom in">${icon('i-plus')}</button></div>
             <p class="cam-say" role="status"></p>
             <div class="cam-none" hidden><span class="glyph">${icon('i-camera')}</span><p></p><button type="button" class="btn btn-primary" data-cam="phone">Take a photo</button><button type="button" class="btn btn-ghost" data-cam="import">Choose from this phone</button><button type="button" class="btn btn-quiet" data-cam="retry">Try the camera again</button></div>
           </div>
@@ -60,7 +62,7 @@ EDITORS.scan = () => ({
         </div>
       </div>`;
     this.el = host.querySelector('#cam'); const q = s => this.el.querySelector(s);
-    this.ui = { video: q('video'), over: q('.cam-over'), say: q('.cam-say'), none: q('.cam-none'), live: q('.cam-live'), desk: q('.cam-desk'), img: q('.cam-page img'), edge: q('.cam-page canvas'), wait: q('.cam-page .tk-wait'), note: q('.cam-note'), panel: q('.cam-panel'), strip: q('.cam-strip'), last: q('.cam-last'), torch: q('[data-cam="torch"]'), auto: q('[data-cam="auto"]'), save: q('[data-cam="save"]') };
+    this.ui = { video: q('video'), over: q('.cam-over'), see: q('.cam-see'), spot: q('.cam-spot'), zoom: q('[data-cam="one"]'), say: q('.cam-say'), none: q('.cam-none'), live: q('.cam-live'), desk: q('.cam-desk'), img: q('.cam-page img'), edge: q('.cam-page canvas'), wait: q('.cam-page .tk-wait'), note: q('.cam-note'), panel: q('.cam-panel'), strip: q('.cam-strip'), last: q('.cam-last'), torch: q('[data-cam="torch"]'), auto: q('[data-cam="auto"]'), save: q('[data-cam="save"]') };
     this.ui.save.textContent = { ocr: 'Read the words', table: 'Make the spreadsheet' }[this.after] || 'Save';
     this.el.addEventListener('click', e => {
       const m = e.target.closest('[data-mode]'); if (m) return this.setMode(m.dataset.mode);
@@ -68,7 +70,7 @@ EDITORS.scan = () => ({
       const b = e.target.closest('[data-cam]'); if (b && !b.disabled) Promise.resolve(this.act(b.dataset.cam, b)).catch(err => { console.warn(err); toast(err.message || 'That did not work'); });
     });
     this.el.addEventListener('input', e => { if (e.target.dataset.more === undefined) return; const p = this.pages[this.at]; p.more = +e.target.value; clearTimeout(this.slide); this.slide = setTimeout(() => this.redo(p), 220); });
-    this.hold(); this.flick(); this.showAuto(); this.say(ScanKit.MODES[this.mode].say); this.showLast();
+    this.pinch(); this.hold(); this.flick(); this.showAuto(); this.say(ScanKit.MODES[this.mode].say); this.showLast();
     this.seen = () => { if (document.hidden) { if (this.stream) { this.stop(); this.slept = true; } } else if (this.slept) { this.slept = false; if (this.view === 'camera') this.start(); } }; document.addEventListener('visibilitychange', this.seen);
     ScanKit.side(); await this.start();
   },
@@ -95,8 +97,8 @@ EDITORS.scan = () => ({
       if (main && !gone()) { s.getTracks().forEach(t => t.stop()); s = await ask(main).then(x => { ScanKit.lens = main; return x; }, () => ask()); }
       /* The answer can come after the person has left. A camera nobody is looking at must not stay on. */
       if (gone()) return s.getTracks().forEach(t => t.stop());
-      this.stream = s; video.srcObject = s; none.hidden = true; video.hidden = false; const track = s.getVideoTracks()[0], can = track.getCapabilities?.() || {}; this.lit(track, turn); this.ui.torch.setAttribute('aria-pressed', false); this.el.classList.add('is-on');
-      if (can.focusMode?.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+      this.stream = s; video.srcObject = s; none.hidden = true; video.hidden = false; const track = s.getVideoTracks()[0]; ScanEye.open(track, video); this.lit(track, turn); this.ui.torch.setAttribute('aria-pressed', false); this.el.classList.add('is-on');
+      setTimeout(() => { if (turn === this.turn) { ScanEye.again(); this.showZoom(); } }, 700); this.showZoom();
       await video.play?.().catch(() => {}); this.watch();
     } catch (err) {
       if (gone()) return; video.hidden = true; none.hidden = false; this.ui.torch.hidden = true; this.el.classList.remove('is-on'); this.say('');
@@ -111,11 +113,11 @@ EDITORS.scan = () => ({
   async lit(track, turn) {
     const b = this.ui.torch; b.hidden = true; for (const ms of [0, 400, 800, 1500, 2500]) { await new Promise(r => setTimeout(r, ms)); if (turn !== this.turn || track.readyState !== 'live') return; if (track.getCapabilities?.().torch) { b.hidden = false; return; } if (ms === 400 && 'ImageCapture' in window) { const c = await new ImageCapture(track).getPhotoCapabilities().catch(() => null); if (turn !== this.turn) return; if (c?.fillLightMode?.length) { b.hidden = false; return; } } }
   },
-  stop() { this.turn++; this.stream?.getTracks().forEach(t => t.stop()); this.stream = null; this.quad = null; this.still = null; if (this.ui) { this.ui.video.srcObject = null; const c = this.ui.over; c.getContext('2d').clearRect(0, 0, c.width, c.height); this.el.classList.remove('is-on'); } },
+  stop() { this.turn++; ScanEye.close(); this.stream?.getTracks().forEach(t => t.stop()); this.stream = null; this.quad = null; this.still = null; if (this.ui) { this.ui.video.srcObject = null; const c = this.ui.over; c.getContext('2d').clearRect(0, 0, c.width, c.height); this.el.classList.remove('is-on'); } },
   /** The video small, with how bright it is and a tiny copy to notice a change by. */
   peek() {
-    const v = this.ui.video, k = 300 / Math.max(v.videoWidth, v.videoHeight), a = this.mid ||= Pic.canvas(1, 1), b = this.low ||= Pic.canvas(1, 1), size = (c, w, h) => { w = Math.round(w); h = Math.round(h); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c.getContext('2d', { willReadFrequently: c === b }); };
-    size(a, v.videoWidth * k * 2, v.videoHeight * k * 2).drawImage(v, 0, 0, a.width, a.height); const g = size(b, v.videoWidth * k, v.videoHeight * k); g.drawImage(a, 0, 0, b.width, b.height); const im = g.getImageData(0, 0, b.width, b.height), tiny = new Float32Array(24 * 24); n = new Uint16Array(576); let sum = 0;
+    const v = this.ui.video, [VW, VH] = ScanEye.size(), k = 300 / Math.max(VW, VH), a = this.mid ||= Pic.canvas(1, 1), b = this.low ||= Pic.canvas(1, 1), size = (c, w, h) => { w = Math.round(w); h = Math.round(h); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c.getContext('2d', { willReadFrequently: c === b }); };
+    ScanEye.draw(size(a, VW * k * 2, VH * k * 2), a.width, a.height); const g = size(b, VW * k, VH * k); g.drawImage(a, 0, 0, b.width, b.height); const im = g.getImageData(0, 0, b.width, b.height), tiny = new Float32Array(24 * 24); n = new Uint16Array(576); let sum = 0;
     for (let y = 0, o = 0; y < b.height; y++) { const j = Math.floor(y * 24 / b.height) * 24; for (let x = 0; x < b.width; x++, o += 4) { const c = j + Math.floor(x * 24 / b.width); tiny[c] += ScanWork.lum(im.data, o); n[c]++; } } for (let i = 0; i < 576; i++) { tiny[i] /= n[i] || 1; sum += tiny[i]; } return { im: { d: im.data, w: b.width, h: b.height }, tiny, light: sum / 576 };
   },
   /** How much the place where the page was has changed, whatever the light. A page being turned or a hand over it is enough. */
@@ -125,25 +127,33 @@ EDITORS.scan = () => ({
   },
   /** The sheet in view, to know it again later: a phone in a hand moves, and that must not look like a new page. */
   async face(q) {
-    const v = this.ui.video, k = Math.min(1, 1200 / Math.max(v.videoWidth, v.videoHeight)), c = Pic.canvas(Math.round(v.videoWidth * k), Math.round(v.videoHeight * k)), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, c.width, c.height);
+    const c = ScanEye.frame(1200), g = c.getContext('2d', { willReadFrequently: true });
     return ScanKit.run('face', { d: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }, q).catch(() => null);
   },
   async again(q) {
     if (this.swap !== null) return false; const list = this.pages.slice(this.mode === 'id' ? -1 : -8).map(p => this.faces.get(p)).filter(Boolean); if (!list.length) return false;
     const f = await this.face(q); return Boolean(f) && ScanKit.run('known', f, list).catch(() => false);
   },
+  LONG: 520, // how long a page must be in view, in milliseconds
   async watch() {
-    const turn = this.turn, rest = ms => new Promise(r => setTimeout(r, ms)), here = () => turn === this.turn && this.stream; this.paint(turn); let lost = performance.now(); this.still = null;
+    const turn = this.turn, rest = ms => new Promise(r => setTimeout(r, ms)), here = () => turn === this.turn && this.stream; this.paint(turn); let lost = performance.now(), seen = lost, jump = 0; this.still = null;
     while (here()) {
       await rest(this.quad ? 70 : 130); if (!here()) return; const v = this.ui.video, m = ScanKit.MODES[this.mode]; if (this.taking || !v.videoWidth || document.hidden) continue; if (m.plain) { this.quad = null; this.say(m.say); await rest(250); continue; }
-      const p = this.peek(); let got = null; try { got = await ScanKit.run('find', p.im, [], this.mode === 'id'); } catch { await rest(500); continue; } if (!here() || this.taking) continue; const now = performance.now(), dark = p.light < 42;
+      const view = this.zooms, p = this.peek(); let got = null; try { got = await ScanKit.run('find', p.im, [], this.mode === 'id'); } catch { await rest(500); continue; } if (!here() || this.taking || view !== this.zooms) continue; const now = performance.now(), dark = p.light < 42;
       if (this.was && this.changed(p.tiny) > 11) this.was = null;
+      ScanEye.quick(!dark && p.light > 85 && ScanEye.felt && ScanEye.hand.rate > 7);
+      // One look that finds nothing is a flicker, not a page that went away.
+      if (!got && this.quad && now - this.found < 380) continue;
       if (!got) { this.quad = null; this.still = null; this.say(dark ? this.ui.torch.hidden ? 'It is too dark here' : 'It is too dark. Tap Light.' : now - lost > 7000 ? 'The edges are not clear. Press the button to take it anyway.' : this.was ? this.next : m.say, dark ? 'warn' : ''); continue; }
-      lost = now; const q = got.q, area = ScanWork.area(q), moved = this.quad ? Math.max(...q.map((c, i) => Math.hypot(c[0] - this.quad[i][0], c[1] - this.quad[i][1]))) : 1; this.quad = q; this.found = now;
+      const raw = got.q, moved = this.quad ? Math.max(...raw.map((c, i) => Math.hypot(c[0] - this.quad[i][0], c[1] - this.quad[i][1]))) : 1;
+      // A single look that says something quite different is a slip. Said twice, it is believed.
+      if (this.quad && moved > .16 && !jump) { jump = 1; continue; } jump = 0; const k = moved > .1 ? 1 : moved > .03 ? .7 : .4, q = this.quad ? raw.map((c, i) => [this.quad[i][0] + (c[0] - this.quad[i][0]) * k, this.quad[i][1] + (c[1] - this.quad[i][1]) * k]) : raw, step = Math.min(200, now - seen); seen = lost = now; const area = ScanWork.area(q); this.quad = q; this.found = now;
       if (this.was) { this.still = null; this.say(this.next); continue; } if (dark) { this.still = null; this.say(this.ui.torch.hidden ? 'It is too dark here' : 'It is too dark. Tap Light.', 'warn'); continue; }
-      if (area < (this.mode === 'id' ? .1 : .2)) { this.still = null; this.say('Move a little closer'); continue; } if (got.rims && this.mode !== 'receipt' && this.mode !== 'board') { this.still = null; this.say('Fit all four corners in the picture'); continue; }
-      if (!this.auto) { this.say('Ready. Press the button.', 'ok'); continue; } if (moved > .022) { this.still = null; this.say('Hold still'); continue; }
-      this.still ||= { from: now, n: 0 }; this.still.n++; this.say('Hold still', 'ok'); if (now - this.still.from > 750 && this.still.n >= 3) { if (await this.again(q)) { if (!here()) return; this.was = p.tiny; this.wasAt = q; this.still = null; if (this.mode !== 'id') this.next = 'This page is in already. Turn to the next, or press the button.'; this.say(this.next); continue; } if (!here()) return; await this.shot(); lost = performance.now(); }
+      if (area < (this.mode === 'id' ? .1 : .2)) { this.still = null; this.say('Come closer, or zoom in'); continue; } if (got.rims && this.mode !== 'receipt' && this.mode !== 'board') { this.still = null; this.say('Fit all four corners in the picture'); continue; }
+      if (!this.auto) { this.say('Ready. Press the button.', 'ok'); continue; } 
+      /* The page may drift in a hand. What counts is how long it is in view without a jolt, so a small tremble only costs a little time. With the sensors on, more drift is allowed: they know when nothing smears. */
+      const S = this.still ||= { had: 0, n: 0, from: now }, limit = ScanEye.felt ? .05 : .026; if (ScanEye.shaking || moved > limit) { S.had = Math.max(0, S.had - step * (moved > .1 ? 4 : 1.2)); S.n = 0; this.say(ScanEye.shaking ? 'The phone is shaking. Hold it with both hands.' : 'Hold still'); continue; }
+      S.n++; S.had += step; this.say('Hold still', 'ok'); if (S.had > this.LONG && S.n >= 3) { if (await this.again(q)) { if (!here()) return; this.was = p.tiny; this.wasAt = q; this.still = null; if (this.mode !== 'id') this.next = 'This page is in already. Turn to the next, or press the button.'; this.say(this.next); continue; } if (!here()) return; await this.shot(true); lost = seen = performance.now(); }
     }
   },
   /** The outline over the video. It glides, since the paper is only looked for a few times a second. */
@@ -152,26 +162,42 @@ EDITORS.scan = () => ({
     const go = () => {
       if (turn !== this.turn) return; requestAnimationFrame(go); const W = over.clientWidth, H = over.clientHeight, z = Math.min(2, devicePixelRatio || 1); if (!W || !video.videoWidth) return; if (over.width !== Math.round(W * z) || over.height !== Math.round(H * z)) { over.width = Math.round(W * z); over.height = Math.round(H * z); }
       const g = over.getContext('2d'); g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, W, H); const q = this.taking ? null : this.quad; alpha += ((q ? 1 : 0) - alpha) * .22; if (q) cur = cur && alpha > .15 ? cur.map((c, i) => [c[0] + (q[i][0] - c[0]) * soft, c[1] + (q[i][1] - c[1]) * soft]) : q.map(c => [...c]); if (!cur || alpha < .03) return;
-      const k = Math.min(W / video.videoWidth, H / video.videoHeight), w = video.videoWidth * k, h = video.videoHeight * k, x = (W - w) / 2, y = (H - h) / 2, P = cur.map(c => [x + c[0] * w, y + c[1] * h]), path = () => { g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p)); g.closePath(); };
+      const [VW, VH] = ScanEye.size(), k = Math.min(W / VW, H / VH), w = VW * k, h = VH * k, x = (W - w) / 2, y = (H - h) / 2, P = cur.map(c => [x + c[0] * w, y + c[1] * h]), path = () => { g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p)); g.closePath(); };
       g.globalAlpha = alpha; path(); g.fillStyle = 'rgba(85,226,193,.16)'; g.fill(); g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = '#55E2C1'; g.stroke();
-      if (this.still && this.auto) { const part = Math.min(1, (performance.now() - this.still.from) / 750), len = P.map((p, i) => Math.hypot(P[(i + 1) % 4][0] - p[0], P[(i + 1) % 4][1] - p[1])), all = len.reduce((a, b) => a + b, 0); path(); g.setLineDash([all * part, all]); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke(); g.setLineDash([]); } g.globalAlpha = 1;
+      if (this.still && this.auto) { const part = Math.min(1, this.still.had / this.LONG), len = P.map((p, i) => Math.hypot(P[(i + 1) % 4][0] - p[0], P[(i + 1) % 4][1] - p[1])), all = len.reduce((a, b) => a + b, 0); path(); g.setLineDash([all * part, all]); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke(); g.setLineDash([]); } g.globalAlpha = 1;
     }; requestAnimationFrame(go);
   },
-  /** The best picture this camera gives: a real photo when it can, the video when it cannot. */
-  async photo() {
-    const v = this.ui.video, track = this.stream.getVideoTracks()[0];
-    if ('ImageCapture' in window && !this.noPhoto && track.readyState === 'live') { try { const b = await Promise.race([new ImageCapture(track).takePhoto(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 2500))]); if (b?.size > 2000) { const im = await createImageBitmap(b); if (Math.max(im.width, im.height) >= Math.max(v.videoWidth, v.videoHeight) * .9 && (im.width > im.height) === (v.videoWidth > v.videoHeight)) return { blob: b, im }; im.close(); } this.noPhoto = true; } catch { this.noPhoto = true; } }
-    const c = Pic.canvas(v.videoWidth, v.videoHeight); c.getContext('2d').drawImage(v, 0, 0); return { blob: await canvasBlob(c, 'image/jpeg', .94), im: c };
+  /** @param self taken by itself, so it may wait for a calmer moment */
+  async shot(self = false) {
+    if (this.taking) return; if (!this.stream || !this.ui.video.videoWidth) return toast('The camera is not ready yet'); this.taking = true; const turn = this.turn, p = this.peek(), at = this.quad && this.quad.map(c => [...c]), flash = () => { this.el.classList.remove('is-flash'); void this.el.offsetWidth; this.el.classList.add('is-flash'); navigator.vibrate?.(18); }; if (!self) flash();
+    try {
+      const face = at ? await this.face(at) : null, got = await ScanEye.best(at, { wait: self ? 900 : 350, tries: ScanKit.MODES[this.mode].plain ? 1 : 3, go: () => turn === this.turn, say: t => this.say(t) }); if (!got || turn !== this.turn) { got?.im.close?.(); return; } if (self) flash();
+      const { blob, im } = got, again = this.swap !== null, n = again ? this.swap : this.pages.length; await this.add(blob, im, this.mode, got.same ? at : null); if (face && this.pages[n]) this.faces.set(this.pages[n], face); im.close?.(); this.was = p.tiny; this.wasAt = at; this.next = got.sharp < .3 ? 'Got it, but it is a little blurred. Press the button to take it again.' : 'Got it. Turn to the next page.'; if (this.mode === 'id' && !again) { const n = this.pages.filter(x => x.mode === 'id').length; this.next = n % 2 ? 'Now turn the card over' : 'Both sides are done'; if (n % 2 === 0) { this.at = this.pages.length - 2; this.show('desk'); } } if (this.view === 'camera') this.say(this.next, 'ok');
+    } finally { this.taking = false; this.still = null; ScanEye.quick(false); }
   },
-  async shot() {
-    if (this.taking) return; if (!this.stream || !this.ui.video.videoWidth) return toast('The camera is not ready yet'); this.taking = true; const p = this.peek(), at = this.quad; this.el.classList.remove('is-flash'); void this.el.offsetWidth; this.el.classList.add('is-flash'); navigator.vibrate?.(18);
-    try { const face = at ? await this.face(at) : null, { blob, im } = await this.photo(), again = this.swap !== null, n = again ? this.swap : this.pages.length; await this.add(blob, im); if (face && this.pages[n]) this.faces.set(this.pages[n], face); im.close?.(); this.was = p.tiny; this.wasAt = at; this.next = 'Got it. Turn to the next page.'; if (this.mode === 'id' && !again) { const n = this.pages.filter(x => x.mode === 'id').length; this.next = n % 2 ? 'Now turn the card over' : 'Both sides are done'; if (n % 2 === 0) { this.at = this.pages.length - 2; this.show('desk'); } } if (this.view === 'camera') this.say(this.next, 'ok'); }
-    finally { this.taking = false; this.still = null; }
+  /** Nearer or further, with the buttons or with two fingers. */
+  zoom(k) { ScanEye.zoom(k); this.zooms = (this.zooms || 0) + 1; this.quad = null; this.still = null; this.showZoom(); },
+  showZoom() {
+    const { zoom: b, video: v, see } = this.ui, { min, max } = ScanEye.reach, k = ScanEye.at, c = ScanEye.cut, t = `${k >= 10 ? Math.round(k) : +k.toFixed(1)}×`; b.textContent = t; b.setAttribute('aria-label', `Zoom ${t.slice(0, -1)} times. Tap for the next step.`); this.el.querySelector('[data-cam="out"]').disabled = k <= min + .01; this.el.querySelector('[data-cam="in"]').disabled = k >= max - .01;
+    // Where the camera has no zoom, its picture is made larger here and cut to the same frame, so that what is seen is what is taken.
+    if (c === 1 || !v.videoWidth) { v.style.transform = v.style.clipPath = ''; return; } const W = see.clientWidth, H = see.clientHeight, z = Math.min(W / v.videoWidth, H / v.videoHeight), x = (W - v.videoWidth * z / c) / 2, y = (H - v.videoHeight * z / c) / 2; v.style.transform = `scale(${c})`; v.style.clipPath = `inset(${y}px ${x}px)`;
+  },
+  /** Two fingers zoom, one tap makes it sharp there. */
+  pinch() {
+    const see = this.ui.see, on = new Map(); let far = 0, from = 1, two = false, down = null; const gap = () => { const [a, b] = [...on.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+    see.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; on.set(e.pointerId, [e.clientX, e.clientY]); if (on.size === 1) { two = false; down = [e.clientX, e.clientY, e.timeStamp]; } if (on.size === 2) { two = true; far = gap(); from = ScanEye.at; } });
+    see.addEventListener('pointermove', e => { if (!on.has(e.pointerId)) return; on.set(e.pointerId, [e.clientX, e.clientY]); if (on.size === 2 && far > 10) { const k = from * gap() / far; if (Math.abs(k - ScanEye.at) > .03) this.zoom(k); } });
+    const up = e => { if (!on.delete(e.pointerId) || on.size || two || e.type !== 'pointerup' || !this.stream || e.timeStamp - down[2] > 500 || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 12) return; this.touch(e.clientX, e.clientY); }; see.addEventListener('pointerup', up); see.addEventListener('pointercancel', up);
+    see.addEventListener('wheel', e => { if (!this.stream) return; e.preventDefault(); this.zoom(ScanEye.at * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); }, { passive: false });
+  },
+  async touch(cx, cy) {
+    const { see, spot } = this.ui, r = see.getBoundingClientRect(), [VW, VH] = ScanEye.size(), z = Math.min(r.width / VW, r.height / VH), x = (cx - r.left - (r.width - VW * z) / 2) / (VW * z), y = (cy - r.top - (r.height - VH * z) / 2) / (VH * z); if (x < 0 || y < 0 || x > 1 || y > 1 || !await ScanEye.focus(x, y)) return;
+    spot.style.left = `${cx - r.left}px`; spot.style.top = `${cy - r.top}px`; spot.classList.remove('is-on'); void spot.offsetWidth; spot.classList.add('is-on');
   },
 
   /* ================= pages ================= */
-  async add(blob, src = null, mode = this.mode) {
-    const own = src || await ScanKit.open(blob, blob.name), list = await ScanKit.pages(blob, mode, own); if (!src) own.close?.(); if (!this.el.isConnected) return;
+  async add(blob, src = null, mode = this.mode, hint = null) {
+    const own = src || await ScanKit.open(blob, blob.name), list = await ScanKit.pages(blob, mode, own, hint); if (!src) own.close?.(); if (!this.el.isConnected) return;
     if (this.swap !== null) { const old = this.pages[this.swap]; if (old) { const n = old.half ? this.pages.filter(p => p.raw === old.raw).length : 1, from = this.pages.findIndex(p => p.raw === old.raw && (old.half || p === old)); for (const p of this.pages.splice(from, n, ...list)) this.free(p); this.at = from; this.swap = null; this.show('desk'); } } else this.pages.push(...list);
     this.showLast(); for (const p of list) this.redo(p);
   },
@@ -188,7 +214,7 @@ EDITORS.scan = () => ({
   },
   mark() { const p = this.pages[this.at]; if (p && this.view !== 'camera') this.ui.wait.hidden = this.panel === 'corners' || p.ready === p.v; },
   tell(p) {
-    const n = p.note || {}, out = []; if (n.sharp !== undefined && n.sharp < .3 && !/photo|board/.test(p.mode)) return ['This page looks blurred. You can take it again with Retake.', 'warn']; if (n.fingers) out.push('Fingers were taken away.'); if (n.bent) out.push('Curved lines were made straight.');
+    const n = p.note || {}, out = []; if (n.sharp !== undefined && n.sharp < .3 && !/photo|board/.test(p.mode)) return ['This page looks blurred. You can take it again with Retake.', 'warn']; if (n.fingers) out.push('Fingers were taken away.'); if (n.bent) out.push('Curved lines were made straight.'); if (n.faint > .4) out.push('Faint words were made darker.');
     if (Object.values(p.marks).some(Boolean)) out.push(n.gone > .0002 ? 'Marks were taken away. Check that no words went with them.' : 'No such marks were found.'); if (!p.q && !ScanKit.MODES[p.mode].plain && !out.length) out.push('The edges were not clear, so the whole photo is used. Tap Corners to set them.'); return [out.join(' '), ''];
   },
   draw() {
@@ -212,7 +238,9 @@ EDITORS.scan = () => ({
     switch (a) {
       case 'shot': return this.shot();
       case 'auto': this.auto = !this.auto; State.setPref('scanAuto', this.auto ? 'on' : 'off'); this.still = null; return this.showAuto();
-      case 'torch': { const on = b.getAttribute('aria-pressed') !== 'true'; try { await this.stream?.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: on }] }); } catch { b.hidden = true; return toast('The light cannot be used here'); } return b.setAttribute('aria-pressed', on); }
+      case 'torch': { const on = b.getAttribute('aria-pressed') !== 'true'; try { await ScanEye.tell({ torch: on }); } catch { b.hidden = true; return toast('The light cannot be used here'); } return b.setAttribute('aria-pressed', on); }
+      case 'in': case 'out': return this.zoom(ScanEye.at * (a === 'in' ? 1.25 : .8));
+      case 'one': { const { max } = ScanEye.reach; return this.zoom([1, 1.5, 2, 3, 5].find(v => v > ScanEye.at + .04 && v <= max + .01) || 1); }
       case 'retry': return this.start();
       case 'import': { const fs = [await pickFile('image/*', true)].flat().filter(Boolean); return this.bring(fs); }
       case 'phone': { const f = await ScanKit.own(); return f && this.bring([f]); }

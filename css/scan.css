@@ -8,7 +8,7 @@
 
 /* ---------- the camera. Dark in every theme: it is a window, not a page. ---------- */
 .cam-live { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); background: #021211; color: #F7FFFC; }
-.cam-see { position: relative; min-height: 0; overflow: hidden; }
+.cam-see { position: relative; min-height: 0; overflow: hidden; touch-action: none; }
 .cam-see video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .cam-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .cam-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
@@ -19,6 +19,16 @@
 .cam-pill svg { width: 18px; height: 18px; }
 .cam-pill[aria-pressed="true"] { background: #55E2C1; border-color: #55E2C1; color: #042827; }
 .cam-top [data-cam="torch"] { margin-left: auto; }
+.cam-zoom { position: absolute; right: 12px; bottom: 96px; display: grid; justify-items: center; border-radius: 99px; background: rgba(2, 18, 17, .78); border: 1px solid rgba(200, 255, 241, .28); }
+.cam-zoom button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #F7FFFC; font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cam-zoom [data-cam="in"] { order: -1; }
+.cam-zoom [data-cam="out"] { order: 1; }
+.cam-zoom svg { width: 20px; height: 20px; }
+.cam-zoom button:disabled { opacity: .4; }
+.cam-live:has(.cam-none:not([hidden])) .cam-zoom { display: none; }
+.cam-spot { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border: 2px solid #55E2C1; border-radius: 18px; opacity: 0; pointer-events: none; }
+.cam-spot.is-on { animation: cam-spot 1.1s ease-out; }
+@keyframes cam-spot { from { opacity: 0; transform: scale(1.35); } 20%, 70% { opacity: 1; transform: none; } to { opacity: 0; } }
 .cam-say { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 9px 16px; border-radius: 18px; background: rgba(2, 18, 17, .82); color: #F7FFFC; font-size: var(--fs-body); font-weight: 600; line-height: 1.35; text-align: center; pointer-events: none; }
 .cam-say:empty { display: none; }
 .cam-say[data-tone="ok"] { background: #0B6157; }

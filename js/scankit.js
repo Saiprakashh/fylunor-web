@@ -62,9 +62,9 @@ const ScanKit = {
   async shape(q, w, h) { return q ? ScanWork.tidy(ScanWork.ratio(q, w, h)).r : null; },
 
   /* ================= a page ================= */
-  /** @returns one page, or two for an open book */
-  async pages(blob, mode = 'doc', src = null) {
-    const own = src || await this.open(blob), m = this.MODES[mode], w = own.width, h = own.height, q = m.plain ? null : await this.paper(own, mode === 'id'), r = await this.shape(q, w, h);
+  /** @param hint where the camera saw the page just before, for a photo in which it is hard to find  @returns one page, or two for an open book */
+  async pages(blob, mode = 'doc', src = null, hint = null) {
+    const own = src || await this.open(blob), m = this.MODES[mode], w = own.width, h = own.height, seen = m.plain ? null : await this.paper(own, mode === 'id'), q = hint && !m.plain && (!seen || ScanWork.area(seen) < ScanWork.area(hint) * .6) ? hint : seen, r = await this.shape(q, w, h);
     const p = { id: `p${++this.nth}`, raw: blob, w, h, q, r, mode, look: m.look, more: 0, turn: 0, flat: Boolean(m.flat), fingers: Boolean(m.fingers), marks: {}, half: '', blob: null, url: '', words: null };
     let two = false; if (m.halves) { const wide = r || w / h; two = wide > 1.12; if (two) { const im = this.dots(own, 900), k = q ? ScanWork.warp(im, q, 900, Math.round(900 / wide)) : im; p.fold = ScanWork.fold(k)?.x ?? .5; } } if (!src) own.close?.();
     return two ? [{ ...p, half: 'l' }, { ...p, id: `${p.id}r`, half: 'r', marks: {} }] : [p];

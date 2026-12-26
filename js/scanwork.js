@@ -189,9 +189,13 @@ const ScanWork = {
     const { d, w, h } = im, B = Math.max(8, Math.round(Math.max(w, h) / 70)), bw = Math.ceil(w / B), bh = Math.ceil(h / B), map = [0, 1, 2].map(() => new Float32Array(bw * bh)), L = new Float32Array(bw * bh), step = Math.max(1, Math.round(B / 9));
     for (let j = 0; j < bh; j++) for (let i = 0; i < bw; i++) { const v = []; for (let y = j * B, y1 = Math.min(h, y + B); y < y1; y += step) for (let x = i * B, x1 = Math.min(w, x + B); x < x1; x += step) { const p = y * w + x; if (skip && skip.a[Math.min(skip.h - 1, Math.floor(y * skip.h / h)) * skip.w + Math.min(skip.w - 1, Math.floor(x * skip.w / w))]) continue; v.push([this.lum(d, p * 4), p * 4]); } if (v.length < 4) continue; v.sort((a, b) => a[0] - b[0]); const from = Math.floor(v.length * .72), to = Math.max(from + 1, Math.floor(v.length * .94)); let r = 0, g = 0, b = 0; for (let k = from; k < to; k++) { r += d[v[k][1]]; g += d[v[k][1] + 1]; b += d[v[k][1] + 2]; } const n = to - from, q = j * bw + i; map[0][q] = r / n; map[1][q] = g / n; map[2][q] = b / n; L[q] = map[0][q] * .299 + map[1][q] * .587 + map[2][q] * .114; }
     // A dark picture on the page is not a dark place on the paper: it takes its paper from round about.
-    const near = this.reach(L, bw, bh, Math.max(2, Math.round(Math.max(bw, bh) / 9))), ok = new Uint8Array(L.length); for (let i = 0; i < L.length; i++) ok[i] = L[i] > near[i] * .5 && L[i] > 24 ? 1 : 0; if (!ok.includes(1)) ok.fill(1);
+    const near = this.reach(L, bw, bh, Math.max(2, Math.round(Math.max(bw, bh) / 9))), ok = new Uint8Array(L.length); const art = new Uint8Array(L.length); // The page is one piece whose colour changes slowly. Behind a sharp edge lies either shade, which keeps the colour of the paper, or a picture, which does not.
+    const hue = i => [map[0][i] / (L[i] || 1), map[2][i] / (L[i] || 1)], off = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), H = Array.from(L, (_, i) => hue(i)), of = new Int32Array(L.length), list = [];
+    for (let i = 0; i < L.length; i++) { if (of[i]) continue; const id = list.length + 1, p = [i]; of[i] = id; for (let q = 0; q < p.length; q++) { const a = p[q], x = a % bw; for (const b of [x ? a - 1 : -1, x < bw - 1 ? a + 1 : -1, a - bw, a + bw]) if (b >= 0 && b < L.length && !of[b] && Math.abs(L[a] - L[b]) < Math.max(L[a], L[b]) * .15 + 2 && off(H[a], H[b]) < .06 + 4 / (L[a] || 1)) { of[b] = id; p.push(b); } } list.push(p); }
+    const main = list.reduce((a, b) => b.length > a.length ? b : a), mid = c => main.map(i => H[i][c]).sort((a, b) => a - b)[main.length >> 1], tone = [mid(0), mid(1)], odd = list.map(p => p !== main && p.filter(i => off(H[i], tone) > .1 + 6 / (L[i] || 1)).length > p.length * .35); // small patches beside a picture belong to it
+    for (let i = 0; i < L.length; i++) ok[i] = L[i] > near[i] * .5 && L[i] > 24 && !odd[of[i] - 1] ? 1 : 0; for (let i = 0; i < L.length; i++) if (odd[of[i] - 1] && list[of[i] - 1].length > 3) art[i] = 1; if (!ok.includes(1)) ok.fill(1);
     for (let left = bw + bh; left > 0 && ok.includes(0); left--) { const now = Uint8Array.from(ok); for (let j = 0; j < bh; j++) for (let i = 0; i < bw; i++) { const q = j * bw + i; if (ok[q]) continue; let n = 0; const s = [0, 0, 0]; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) { const X = i + x, Y = j + y; if (X < 0 || Y < 0 || X >= bw || Y >= bh || !ok[Y * bw + X]) continue; n++; for (let c = 0; c < 3; c++) s[c] += map[c][Y * bw + X]; } if (n) { for (let c = 0; c < 3; c++) map[c][q] = s[c] / n; now[q] = 1; } } ok.set(now); }
-    return { B, w: bw, h: bh, m: map.map(a => this.blur(a, bw, bh, 1)) };
+    return { B, w: bw, h: bh, art: art.includes(1) ? this.reach(Float32Array.from(art), bw, bh, 1, true) : null, m: map.map(a => this.blur(a, bw, bh, 1)) };
   },
   /** The paper's colour along one row, ready to be read dot by dot. */
   row(P, y, w, out) {
@@ -214,6 +218,76 @@ const ScanWork = {
     }
     return im;
   },
+  /**
+   * The word engine. Every word is measured by itself: how dark its own ink is, and how rough the paper is just there. Blurred strokes are drawn together
+   * again, faint words become as dark as the others, and what is not ink becomes white. Colour stays. Pictures and coloured bands are left to `light`.
+   * @param more -50 to 50: how strong the ink is
+   * @returns im, with note { faint: how much of the ink was pale, soft: how blurred the strokes were }
+   */
+  ink(im, look = 'clean', more = 0, P = null) {
+    const { d, w, h } = im, n = w * h, a = new Float32Array(n), t = new Float32Array(w * 3), size = Math.max(w, h), k = more / 100, hard = look === 'bw'; P ||= this.paper(im);
+    // How much light the ink takes away, 0 being paper and 1 being black.
+    for (let y = 0, i = 0, p = 0; y < h; y++) { this.row(P, y, w, t); for (let x = 0, q = 0; x < w; x++, i++, p += 4, q += 3) a[i] = 1 - (d[p] * .299 + d[p + 1] * .587 + d[p + 2] * .114) / (t[q] * .299 + t[q + 1] * .587 + t[q + 2] * .114); }
+    // Most of a page is empty. How much that part goes up and down is the grain, and its middle is the paper itself.
+    const at = (v, u) => { v.sort(); return v[v.length * u | 0]; }, rough = b => { const v = new Float32Array(Math.floor(n / 23)); for (let i = 0, q = 0; q < v.length; i += 23, q++) v[q] = b[i]; const m = at(v, .4); return [m, Math.max(.003, (m - v[v.length * .08 | 0]) / 1.05)]; };
+    let s = a, [flat, grain] = rough(a); const first = grain;
+    // How wide an edge is, along and down: a sharp letter goes from paper to ink in two dots, a blurred one in five or more. Wide in one way only means the phone moved.
+    const wide = (one, far) => { const v = [], T = Math.max(.14, grain * 4), dy = n > 3e6 ? 5 : 2; for (let y = 6; y < h - 6; y += dy) for (let x = 6; x < w - 6; x += 3) { const i = y * w + x, f = Math.abs(a[i + far] - a[i - far]); if (f > T) { const g = Math.abs(a[i + one] - a[i - one]) / f; if (g > .15) v.push(g); } } return v.length > 80 ? Math.max(0, Math.min(1, (.62 - at(Float32Array.from(v), .6)) / .34)) : 0; };
+    const sx = wide(1, 4), sy = wide(w, 4 * w), soft = Math.max(sx, sy), even = Math.min(sx, sy), moved = soft - even > .3;
+    if (grain > .011) s = this.calm(s, w, h, grain, flat); if (grain > .09) { const b = this.box(s, w, h); for (let i = 0; i < n; i++) s[i] = b[i] * .6 + s[i] * .4; } if (s !== a) [flat, grain] = rough(s);
+    if (even > .22 && soft - even < .2) { // drawn together again: what blurring took away is put back a little at a time
+      const from = s, z = Math.min(.9, .4 + even * .5) * Math.max(.3, 1 - first * 5), low = flat - grain; s = Float32Array.from(from); for (let go = 0; go < 3; go++) { const b = this.box(this.box(s, w, h), w, h); for (let i = 0; i < n; i++) { const v = s[i] + (from[i] - b[i]) * z; s[i] = v < low ? low : v; } }
+    }
+    if (Math.abs(flat) > .004) for (let i = 0; i < n; i++) s[i] -= flat;
+    // A pale tint under the words, as in the head of a table, and the edge of a hand's shadow are ground and not ink: what is as dark right beside it. Where the ground is not clean, ink must be darker to count. Smeared letters run together, so on a blurred page more is needed before something is ground.
+    const C = Math.max(2, Math.round(size / 850)), cw = Math.ceil(w / C), ch = Math.ceil(h / C), ground = new Float32Array(cw * ch), count = new Uint16Array(cw * ch); for (let y = 0; y < h; y++) { const o = (y / C | 0) * cw; for (let x = 0, i = y * w; x < w; x++, i++) { const q = o + (x / C | 0); ground[q] += s[i]; count[q]++; } } for (let i = 0; i < ground.length; i++) ground[i] /= count[i];
+    const wet = soft > .24, MUD = .18, floor = z => { const G = Math.max(3, Math.round(size / z / C)); return this.blur(this.reach(this.reach(ground, cw, ch, G, false), cw, ch, G, true), cw, ch, 1); }, under = floor(wet ? 80 : 180); if (under.some(v => v > .02 && v < MUD)) for (let y = 0; y < h; y++) { const o = (y / C | 0) * cw; for (let x = 0, i = y * w; x < w; x++, i++) { const u = under[o + (x / C | 0)]; if (u > .008 && u < MUD && !(P.art && P.art[(y / P.B | 0) * P.w + (x / P.B | 0)])) s[i] = (s[i] - u * 1.1) / (1 - u); } }
+    // The darkest ink round about, about a letter and a half each way, kept small: one place for a few dots.
+    const dark = new Float32Array(cw * ch), part = new Float32Array(cw * ch);
+    for (let y = 0; y < h - 1; y++) { const o = (y / C | 0) * cw; for (let x = 0, i = y * w; x < w - 1; x++, i++) { const v = (s[i] + s[i + 1] + s[i + w] + s[i + w + 1]) * .25, q = o + (x / C | 0); if (v > dark[q]) dark[q] = v; } }
+    const r = Math.max(2, Math.round(Math.max(5, size / 230) / C)), top = this.blur(this.reach(dark, cw, ch, r, true), cw, ch, r), gate = Math.max(.045, grain * 3.6), mud = this.blur(this.reach(wet ? floor(180) : under, cw, ch, 2, true), cw, ch, 2), inked = top.filter(v => v > gate).sort(), weak = wet && inked.length ? inked[inked.length * .8 | 0] * .28 : 0; // on a blurred page a dirty place counts only when it is dark beside the other words
+    // In the shade there is more grain than in the light, so it is measured place by place, on the part of each place that is paper.
+    const N = Math.max(24, Math.round(size / 45)), nw = Math.ceil(w / N), nh = Math.ceil(h / N), local = new Float32Array(nw * nh); for (let j = 0; j < nh; j++) for (let i = 0; i < nw; i++) { const v = []; for (let y = j * N, y1 = Math.min(h, y + N); y < y1; y += 3) for (let x = i * N, x1 = Math.min(w, x + N); x < x1; x += 2) v.push(s[y * w + x]); const o = Float32Array.from(v).sort(); local[j * nw + i] = Math.min(grain * 3.5, Math.max(0, o[o.length * .35 | 0] - o[o.length * .07 | 0]) / 1.09); } const wild = this.blur(this.reach(local, nw, nh, 1, true), nw, nh, 1), bar = new Float32Array(cw * ch); // nothing under the bar is ink
+    for (let y = 0; y < ch; y++) { const o = Math.min(nh - 1, y * C / N | 0) * nw; for (let x = 0, i = y * cw; x < cw; x++, i++) { const u = mud[i], g = Math.max(gate, wild[o + Math.min(nw - 1, x * C / N | 0)] * (wet ? 2.4 : 4.4)); bar[i] = wet ? Math.max(g * .55, u > .003 && u < MUD ? weak * .6 : 0) : g * .8; if (top[i] < g + (u > .008 && u < MUD ? wet ? Math.max(0, weak - g) : u * 1.3 : 0)) top[i] = 0; } }
+    // Where most of a place is covered, it is a picture or a band and not writing.
+    for (let y = 0; y < h; y++) { const o = (y / C | 0) * cw; for (let x = 0, i = y * w; x < w; x++, i++) { const q = o + (x / C | 0); if (s[i] > .1 && s[i] > top[q] * .45) part[q]++; } } for (let i = 0; i < part.length; i++) part[i] /= C * C; const Z = Math.max(3, Math.round(Math.max(12, size / 55) / C)), most = this.blur(part, cw, ch, Z); let solid = false, full = most.map(v => { if (v > .72) { solid = true; return 1; } return 0; }); if (solid) { const near = this.reach(full, cw, ch, Z + 2, true); for (let i = 0; i < full.length; i++) full[i] = near[i] && (part[i] > .5 || most[i] > .55) ? 1 : 0; full = this.blur(full, cw, ch, 1); } if (P.art) { solid = true; for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (P.art[Math.min(P.h - 1, y * C / P.B | 0) * P.w + Math.min(P.w - 1, x * C / P.B | 0)]) full[y * cw + x] = 1; }
+    const O = this.LOOKS[look] || this.LOOKS.clean, grey = O.grey || hard, old = solid ? this.light({ d: new Uint8ClampedArray(d), w, h }, look, more, P).d : null, sat = O.sat || 1, lo = hard ? .42 - k * .3 : (wet ? .25 : .18) - Math.min(.5, soft) * .24 - k * .2, hi = hard ? .6 - k * .3 : (wet ? .84 : .72) + Math.min(.5, soft) * .7 - k * .3; let pale = 0, all = 0;
+    const V = new Float32Array(n), round9 = this.box(this.box(s, w, h), w, h), M = new Float32Array(w); // the maps are smooth, so between two places the value lies between them
+    const line = (map, y) => { const gy = Math.max(0, Math.min(ch - 1, y / C - .5)), y0 = gy | 0, y1 = Math.min(ch - 1, y0 + 1), ty = gy - y0; for (let x = 0; x < w; x++) { const gx = Math.max(0, Math.min(cw - 1, x / C - .5)), x0 = gx | 0, x1 = x0 + 1 < cw ? x0 + 1 : x0, tx = gx - x0, u = map[y0 * cw + x0] * (1 - tx) + map[y0 * cw + x1] * tx, v = map[y1 * cw + x0] * (1 - tx) + map[y1 * cw + x1] * tx; M[x] = u * (1 - ty) + v * ty; } };
+    for (let y = 0, i = 0; y < h; y++) { line(top, y); const o = (y / C | 0) * cw; for (let x = 0; x < w; x++, i++) { const m = M[x]; if (m <= gate || s[i] <= m * lo || s[i] < bar[o + (x / C | 0)]) continue; const thin = wet ? 0 : s[i] - round9[i] - bar[o + (x / C | 0)] * .4; let v = ((thin > 0 ? s[i] + thin * 1.2 : s[i]) / m - lo) / (hi - lo); /* a stroke hardly one dot wide is paler than it was written */ v = v >= 1 ? 1 : v * v * (3 - 2 * v); if (m < gate * 1.4) v *= (m - gate) / (gate * .4); V[i] = v; if (v > .6) { all++; if (m < .4) pale++; } } }
+    // A speck stands alone, and only shows beside ink that is hardly darker than the grain. Beside dark ink a small dot is the dot of an i.
+    if (first > .011) { const b = this.box(this.box(V, w, h), w, h), far = first * 11; for (let y = 0, i = 0; y < h; y++) { const o = Math.min(ch - 1, y / C | 0) * cw; for (let x = 0; x < w; x++, i++) if (V[i] && b[i] < .13 && top[o + (x / C | 0)] < far) V[i] = 0; } }
+    // What is pale, small and alone, with no word in reach, is dirt.
+    const load = new Float32Array(cw * ch); for (let y = 0, i = 0; y < h; y++) { const o = (y / C | 0) * cw; for (let x = 0; x < w; x++, i++) if (V[i]) load[o + (x / C | 0)] += V[i] * s[i]; } const R = Math.max(5, Math.round(size / 110 / C)), round = this.blur(load, cw, ch, R), few = 3.2 / (2 * R + 1) ** 2; for (let y = 0, i = 0; y < h; y++) { const o = (y / C | 0) * cw; for (let x = 0; x < w; x++, i++) if (V[i] && round[o + (x / C | 0)] < few) V[i] = 0; }
+    // Ruled lines and the borders of a table are no words: they stay as pale or as dark as they are.
+    const rule = new Uint8Array(n), long = Math.max(40, Math.round(size / 42)), thin = Math.max(4, Math.round(size / 430)), run = (go, many, step, side) => { for (let k = 0, from = go, miss = 0, i = go; k <= many; k++, i += step) if (k < many && V[i] > .06 && (V[Math.max(0, i - side)] < .3 || V[Math.min(n - 1, i + side)] < .3)) miss = 0; else if (k === many || ++miss > 5) { const len = (i - miss * step - from) / step; if (len >= long) { let clear = 0; for (let q = from; q < i; q += step) if (V[Math.max(0, q - side)] < .3 && V[Math.min(n - 1, q + side)] < .3) clear++; if (clear > len * .8) for (let q = from; q < i; q += step) rule[q] = 1; } from = i + step; miss = 0; } }; for (let y = 0; y < h; y++) run(y * w, w, 1, thin * w); for (let x = 0; x < w; x++) run(x, h, w, thin);
+    for (let y = 0, i = 0, p = 0; y < h; y++) {
+      this.row(P, y, w, t); line(top, y); const m0 = Float32Array.from(M); if (solid) line(full, y);
+      for (let x = 0, q = 0; x < w; x++, i++, p += 4, q += 3) {
+        const v = V[i], f = solid ? Math.max(0, Math.min(1, (M[x] - .3) / .4)) : 0; if (!v && !f) { d[p] = d[p + 1] = d[p + 2] = 255; continue; } const want = v * (hard ? 1 : rule[i] ? Math.min(.97, Math.max(0, a[i]) * 1.15) : Math.min(.97, .72 + .3 * Math.min(1, m0[x]) + k * .3)), base = Math.max(.02, a[i]), at = Math.min(1, base / .12) * sat;
+        for (let c = 0; c < 3; c++) { const tint = grey ? 1 : Math.max(.35, Math.min(1.5, 1 + (Math.max(0, 1 - d[p + c] / t[q + c]) / base - 1) * at)), z = 255 * (1 - Math.min(1, want * tint)); d[p + c] = f ? z * (1 - f) + old[p + c] * f : z; }
+      }
+    }
+    im.note = { faint: all ? +(pale / all).toFixed(2) : 0, soft: +soft.toFixed(2), moved }; return im;
+  },
+  /** Larger, along smooth curves, so that the strokes of small letters stay round and whole. */
+  grow(im, k) {
+    const { d, w, h } = im, W = Math.round(w * k), H = Math.round(h * k), taps = (n, N) => { const at = new Int32Array(N * 4), by = new Float32Array(N * 4); for (let i = 0; i < N; i++) { const x = (i + .5) * n / N - .5, f = Math.floor(x), t = x - f, c = [-.5 * t + t * t - .5 * t ** 3, 1 - 2.5 * t * t + 1.5 * t ** 3, .5 * t + 2 * t * t - 1.5 * t ** 3, -.5 * t * t + .5 * t ** 3]; for (let j = 0; j < 4; j++) { at[i * 4 + j] = Math.max(0, Math.min(n - 1, f - 1 + j)); by[i * 4 + j] = c[j]; } } return [at, by]; };
+    const [xa, xb] = taps(w, W), [ya, yb] = taps(h, H), m = new Float32Array(W * h * 3), out = new Uint8ClampedArray(W * H * 4);
+    for (let y = 0, o = 0; y < h; y++) { const r = y * w; for (let x = 0; x < W; x++) { const j = x * 4, a = (r + xa[j]) * 4, b = (r + xa[j + 1]) * 4, c = (r + xa[j + 2]) * 4, e = (r + xa[j + 3]) * 4; for (let q = 0; q < 3; q++) m[o++] = d[a + q] * xb[j] + d[b + q] * xb[j + 1] + d[c + q] * xb[j + 2] + d[e + q] * xb[j + 3]; } }
+    for (let y = 0, o = 0; y < H; y++) { const j = y * 4, a = ya[j] * W * 3, b = ya[j + 1] * W * 3, c = ya[j + 2] * W * 3, e = ya[j + 3] * W * 3; for (let x = 0, i = 0; x < W; x++) { for (let q = 0; q < 3; q++, i++) out[o++] = m[a + i] * yb[j] + m[b + i] * yb[j + 1] + m[c + i] * yb[j + 2] + m[e + i] * yb[j + 3]; out[o++] = 255; } }
+    return { d: out, w: W, h: H };
+  },
+  /** Each dot the mean of the nine round it. Written out, since it runs over millions of them many times. */
+  box(a, w, h) {
+    const o = new Float32Array(a.length), t = new Float32Array(a.length); for (let y = 0; y < h; y++) { const i = y * w; t[i] = (a[i] * 2 + a[i + 1]) / 3; for (let x = 1, k = i + 1; x < w - 1; x++, k++) t[k] = (a[k - 1] + a[k] + a[k + 1]) / 3; t[i + w - 1] = (a[i + w - 1] * 2 + a[i + w - 2]) / 3; }
+    for (let y = 0; y < h; y++) { const i = y * w, u = y ? i - w : i, v = y < h - 1 ? i + w : i; for (let x = 0; x < w; x++) o[i + x] = (t[u + x] + t[i + x] + t[v + x]) / 3; } return o;
+  },
+  /** Grain taken out of the paper, and strokes left alone: a dot far from its neighbours is ink, one near them is grain. */
+  calm(a, w, h, grain, flat = 0) {
+    const o = Float32Array.from(a), T = 1 / (grain * 4.2 + .01), Q = T * 2, g = this.box(a, w, h), S = Int32Array.of(-1, 1, -w, w, -w - 1, -w + 1, w - 1, w + 1, -2, 2, -2 * w, 2 * w), low = flat + grain * .9; // bare paper needs only the mean, but for the dots its grain is measured on
+    for (let y = 2; y < h - 2; y++) for (let i = y * w + 2, e = y * w + w - 2; i < e; i++) { const v = g[i]; if (v < low && i % 23) { o[i] = v; continue; } const u = 1 - Math.abs(a[i] - v) * T; if (u <= 0) continue; let s = a[i] * 2, n = 2; for (let k = 0; k < 12; k++) { const j = i + S[k], q = 1 - Math.abs(g[j] - v) * Q; if (q > 0) { const z = q * u * 2; s += a[j] * z; n += z; } } o[i] = s / n; } return o;
+  },
   /** Slivers of table that were left along the edge of the sheet become paper. Only what is dark, thin and against the edge. */
   rim(im) {
     const s = this.small(im, 420), { d, w, h } = s, a = new Uint8Array(w * h), out = new Uint8Array(w * h); let n = 0; for (let i = 0; i < a.length; i++) if (this.lum(d, i * 4) < 150) a[i] = 1;
@@ -228,9 +302,13 @@ const ScanWork = {
   },
   /** How sharp the letters are, whatever the light: about 1 is good, under .4 is hard to read. */
   sharp(im) {
-    const s = im.w > 1300 || im.h > 1300 ? this.small(im, 1300) : im, { d, w, h } = s, e = []; for (let y = 2; y < h - 2; y += 2) for (let x = 2; x < w - 2; x += 2) { const i = (y * w + x) * 4, g = Math.max(Math.abs(this.lum(d, i + 4) - this.lum(d, i - 4)), Math.abs(this.lum(d, i + w * 4) - this.lum(d, i - w * 4))), far = Math.max(Math.abs(this.lum(d, i + 8) - this.lum(d, i - 8)), Math.abs(this.lum(d, i + w * 8) - this.lum(d, i - w * 8))); if (far > 40) e.push(g / far); }
-    if (e.length < 60) return 1; e.sort((a, b) => a - b); return +Math.max(0, Math.min(1.5, (e[Math.floor(e.length * .8)] - .5) / .42)).toFixed(2);
+    const s = im.w > 1300 || im.h > 1300 ? this.small(im, 1300) : im, { d, w, h } = s, pale = []; let e = [], n = 0; for (let y = 2; y < h - 2; y += 2) for (let x = 2; x < w - 2; x += 2) { const i = (y * w + x) * 4, g = Math.max(Math.abs(this.lum(d, i + 4) - this.lum(d, i - 4)), Math.abs(this.lum(d, i + w * 4) - this.lum(d, i - w * 4))), far = Math.max(Math.abs(this.lum(d, i + 8) - this.lum(d, i - 8)), Math.abs(this.lum(d, i + w * 8) - this.lum(d, i - w * 8))); n++; if (far > 40) e.push(g / far); else if (far > 16) pale.push(g / far); }
+    // Writing that is faint, or smeared until it is faint, is judged too. Only a page with hardly anything on it cannot be.
+    if (e.length < 60 || e.length < pale.length * .05) { if (pale.length < Math.max(60, n * .012)) return 1; e = e.concat(pale); } e.sort((a, b) => a - b); return +Math.max(0, Math.min(1.5, (e[Math.floor(e.length * .8)] - .5) / .42)).toFixed(2);
   },
+
+  /** How sharp the page inside a photo is. @param q where it is */
+  clear(im, q) { const P = q.map(([x, y]) => [x * im.w, y * im.h]), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), W = Math.max(len(P[0], P[1]), len(P[2], P[3])), H = Math.max(len(P[0], P[3]), len(P[1], P[2])), k = Math.min(1, 1300 / Math.max(W, H, 1)); return this.sharp(this.warp(im, [[.04, .04], [.96, .04], [.96, .96], [.04, .96]].map(([u, v]) => this.spot(q, u, v)), Math.max(40, Math.round(W * k * .92)), Math.max(40, Math.round(H * k * .92)))); },
 
   /* ================= pages that are not flat ================= */
   /** How the lines of writing bend, from how far each narrow strip is shifted against the next. */
@@ -378,9 +456,10 @@ const ScanWork = {
     if (o.q) { const P = o.q.map(([x, y]) => [x * im.w, y * im.h]), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), most = Math.max(len(P[0], P[1]), len(P[2], P[3]), len(P[0], P[3]), len(P[1], P[2])), [W, H] = long(o.r || this.ratio(o.q, im.w, im.h), Math.round(Math.min(o.side || 2600, Math.max(700, most * 1.04)))); const t = .0028, q = [[t, t], [1 - t, t], [1 - t, 1 - t], [t, 1 - t]].map(([u, v]) => this.spot(o.q, u, v)); im = this.warp(im, q, W, H); } else if (Math.max(im.w, im.h) > (o.side || 2600)) im = this.small(im, o.side || 2600);
     im = this.turn(im, o.turn || 0); let parts = [im]; if (o.halves) { const f = o.halves.x ?? this.fold(im)?.x ?? .5; parts = [this.part(im, 0, f), this.part(im, f, 1)]; if (o.only !== undefined) parts = [parts[o.only]]; }
     for (let p of parts) {
-      const note = { sharp: this.sharp(p) }, white = /^(clean|grey|bw|board)$/.test(o.look); if (o.fingers) { const m = this.fingers(p); if (m) { this.fill(p, m, this.paper(p, m)); note.fingers = m.n; } }
+      const note = { sharp: this.sharp(p) }, white = /^(clean|grey|bw|board)$/.test(o.look), words = !o.plain && /^(clean|grey|bw)$/.test(o.look); if (o.fingers) { const m = this.fingers(p); if (m) { this.fill(p, m, this.paper(p, m)); note.fingers = m.n; } }
       if (o.flat) { const b = this.bend(p); if (b && b.most > .006 && b.sure > .45) { p = this.flat(p, b); note.bent = b.most; } }
-      if (o.marks) { this.light(p, 'clean', o.more || 0); p = this.unmark(p, o.marks); note.gone = p.gone; if (o.look === 'grey' || o.look === 'bw') this.light(p, o.look, 0); } else this.light(p, o.look || 'photo', o.more || 0); if (white && o.q) this.rim(p); if (o.look && o.look !== 'photo' && o.look !== 'bw') this.crisp(p, .4); done.push({ im: p, note });
+      const long = Math.max(p.w, p.h); if (words && !o.marks && long < 1900 && long > 200) p = this.grow(p, Math.min(2, 2000 / long)); // small letters have too few dots to be drawn well
+      if (o.marks) { this.light(p, 'clean', o.more || 0); p = this.unmark(p, o.marks); note.gone = p.gone; if (words) this.ink(p, o.look); } else if (words) { this.ink(p, o.look, o.more || 0); Object.assign(note, { faint: p.note.faint, soft: p.note.soft }); } else this.light(p, o.look || 'photo', o.more || 0); if (white && o.q) this.rim(p); if (o.look && o.look !== 'photo' && !words) this.crisp(p, .4); done.push({ im: p, note });
     }
     return done;
   }
