@@ -13,14 +13,14 @@
 const ScanKit = {
   lens: '',            // the main camera at the back, once it is known
   MODES: {
-    doc: { label: 'Document', name: 'Scan', look: 'clean', say: 'Point the camera at a page' },
+    doc: { label: 'Document', name: 'Scan', look: 'colour', say: 'Point the camera at a page' },
     receipt: { label: 'Receipt', name: 'Receipt', look: 'grey', say: 'Fit the whole receipt in the picture' },
     id: { label: 'ID card', name: 'ID card', look: 'even', say: 'The front of the card first' },
-    book: { label: 'Book', name: 'Book', look: 'clean', flat: true, fingers: true, halves: true, say: 'Open the book flat, both pages in the picture' },
+    book: { label: 'Book', name: 'Book', look: 'colour', flat: true, fingers: true, halves: true, say: 'Open the book flat, both pages in the picture' },
     board: { label: 'Whiteboard', name: 'Whiteboard', look: 'board', say: 'Fit the whole board in the picture' },
     photo: { label: 'Photo', name: 'Photo', look: 'photo', plain: true, say: 'Kept just as the camera sees it' }
   },
-  LOOKS: [['clean', 'Clean'], ['even', 'Soft'], ['grey', 'Grey'], ['bw', 'Black'], ['board', 'Board'], ['photo', 'As it is']],
+  LOOKS: [['colour', 'True colour'], ['clean', 'White paper'], ['even', 'Soft'], ['grey', 'Grey'], ['bw', 'Black'], ['board', 'Board'], ['photo', 'As it is']],
   PENS: [['blue', 'Blue pen'], ['red', 'Red pen'], ['green', 'Green pen'], ['pencil', 'Pencil'], ['lines', 'Ruled lines']],
 
   /** How the scanner is opened for one kind of paper. @param then 'ocr' or 'table' when the page is to be read straight away */

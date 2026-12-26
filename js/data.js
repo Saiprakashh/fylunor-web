@@ -226,7 +226,7 @@ const TOOL_CATEGORIES = [
       { id: 'scan-book',    label: 'Book',          icon: 'i-book', find: 'two pages split curved fingers camera' },
       { id: 'scan-board',   label: 'Whiteboard',    icon: 'i-board', find: 'blackboard class meeting notes camera' },
       { id: 'scan-ocr',     label: 'OCR',           icon: 'i-ocr', find: 'read words text from photo copy' },
-      { id: 'scan-fix',     label: 'Clean up photos', icon: 'i-sparkle', find: 'photo of paper shadow white background crop edges straighten' },
+      { id: 'scan-fix',     label: 'Clean up photos', icon: 'i-sparkle', find: 'photo of paper shadow colour coloured page white background crop edges straighten' },
       { id: 'scan-more',    label: 'Add pages to a PDF', icon: 'i-plus', find: 'scan more insert append camera' },
       { id: 'scan-flat',    label: 'Flatten curved pages', icon: 'i-align-j', find: 'book curve bent warp dewarp fold' },
       { id: 'scan-pen',     label: 'Remove pen marks', icon: 'i-erase', find: 'handwriting blue red ink pencil ruled lines erase answers' },
