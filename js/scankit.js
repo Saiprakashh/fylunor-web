@@ -11,6 +11,14 @@
  *   read           the words on the pages
  */
 const ScanKit = {
+  /** A phone with several lenses at the back may hand over the wide one, which bends the page, darkens its corners and has no light. The main one has the lowest number. @returns its id, or null when it is in use already */
+  async mainLens(s) {
+    try { const no = d => +(/camera2?\s+(\d+)/i.exec(d.label)?.[1] ?? NaN), track = s.getVideoTracks()[0], back = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && /back|rear|environment/i.test(d.label) && no(d) >= 0).sort((a, b) => no(a) - no(b)); return back.length > 1 && back[0].label !== track.label ? back[0].deviceId : null; } catch { return null; }
+  },
+  /** Android names the light only once the camera has been running for a moment, so it is asked for a few times. @returns whether it has one */
+  async light(track, here) {
+    for (const ms of [0, 400, 800, 1500, 2500]) { await new Promise(r => setTimeout(r, ms)); if (!here() || track.readyState !== 'live') return false; if (track.getCapabilities?.().torch) return true; if (ms === 400 && 'ImageCapture' in window) { const c = await new ImageCapture(track).getPhotoCapabilities().catch(() => null); if (!here()) return false; if (c?.fillLightMode?.length) return true; } } return false;
+  },
   lens: '',            // the main camera at the back, once it is known
   MODES: {
     doc: { label: 'Document', name: 'Scan', look: 'colour', say: 'Point the camera at a page' },

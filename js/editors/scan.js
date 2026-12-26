@@ -93,7 +93,7 @@ EDITORS.scan = () => ({
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('none');
       const ask = lens => navigator.mediaDevices.getUserMedia({ audio: false, video: { ...(lens ? { deviceId: { exact: lens } } : { facingMode: { ideal: 'environment' } }), width: { ideal: 2560 }, height: { ideal: 1920 } } });
-      let s = await (ScanKit.lens ? ask(ScanKit.lens).catch(() => ask()) : ask()); const main = ScanKit.lens ? null : await this.mainLens(s);
+      let s = await (ScanKit.lens ? ask(ScanKit.lens).catch(() => ask()) : ask()); const main = ScanKit.lens ? null : await ScanKit.mainLens(s);
       if (main && !gone()) { s.getTracks().forEach(t => t.stop()); s = await ask(main).then(x => { ScanKit.lens = main; return x; }, () => ask()); }
       /* The answer can come after the person has left. A camera nobody is looking at must not stay on. */
       if (gone()) return s.getTracks().forEach(t => t.stop());
@@ -105,14 +105,7 @@ EDITORS.scan = () => ({
       none.querySelector('p').textContent = err.name === 'NotAllowedError' ? 'The camera is not allowed for Fylunor. You can allow it in the phone’s settings, or use a photo.' : err.name === 'NotReadableError' ? 'Another app is using the camera. Close it, or use a photo.' : 'No camera was found here. You can use a photo.';
     }
   },
-  /** A phone with several lenses at the back may hand over the wide one, which bends the page, darkens its corners and has no light. The main one has the lowest number. @returns its id, or null when it is in use already */
-  async mainLens(s) {
-    try { const no = d => +(/camera2?\s+(\d+)/i.exec(d.label)?.[1] ?? NaN), track = s.getVideoTracks()[0], back = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && /back|rear|environment/i.test(d.label) && no(d) >= 0).sort((a, b) => no(a) - no(b)); return back.length > 1 && back[0].label !== track.label ? back[0].deviceId : null; } catch { return null; }
-  },
-  /** Android names the light only once the camera has been running for a moment, so it is asked for a few times. */
-  async lit(track, turn) {
-    const b = this.ui.torch; b.hidden = true; for (const ms of [0, 400, 800, 1500, 2500]) { await new Promise(r => setTimeout(r, ms)); if (turn !== this.turn || track.readyState !== 'live') return; if (track.getCapabilities?.().torch) { b.hidden = false; return; } if (ms === 400 && 'ImageCapture' in window) { const c = await new ImageCapture(track).getPhotoCapabilities().catch(() => null); if (turn !== this.turn) return; if (c?.fillLightMode?.length) { b.hidden = false; return; } } }
-  },
+  async lit(track, turn) { const b = this.ui.torch; b.hidden = true; if (await ScanKit.light(track, () => turn === this.turn)) b.hidden = false; },
   stop() { this.turn++; ScanEye.close(); this.stream?.getTracks().forEach(t => t.stop()); this.stream = null; this.quad = null; this.still = null; if (this.ui) { this.ui.video.srcObject = null; const c = this.ui.over; c.getContext('2d').clearRect(0, 0, c.width, c.height); this.el.classList.remove('is-on'); } },
   /** The video small, with how bright it is and a tiny copy to notice a change by. */
   peek() {
