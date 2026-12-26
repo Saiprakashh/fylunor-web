@@ -490,7 +490,7 @@ const SheetTools = {
   },
   pickChart(i) { this.picked = i; this.drawCharts(); this.grip.hidden = i !== null; this.context(); if (i === null) this.render(true); },
   /** Moves the grid until this chart is in view. */
-  bring(ch) { const [c, r] = refAt(ch.at), i = Math.max(0, this.line(r)); this.wrap.scrollLeft = Math.max(0, this.lefts[Math.min(c, this.cols - 1)] - this.lefts[this.sheet.frozen[1]] - Math.max(8, (this.wrap.clientWidth - 46 - ch.w * this.grow) / 2)); this.wrap.scrollTop = Math.max(0, this.Y(i) - this.Y(this.sheet.frozen[0]) - this.H); this.render(true); },
+  bring(ch) { const [c, r] = refAt(ch.at), i = Math.max(0, this.line(r)); this.wrap.scrollLeft = Math.max(0, this.lefts[Math.min(c, this.cols - 1)] - this.lefts[this.sheet.frozen[1]] - Math.max(8, (this.wrap.clientWidth - 46 - ch.w * this.grow) / 2)); this.wrap.scrollTop = Math.max(0, this.Y(i) - this.Y(this.stays()[0]) - this.H); this.render(true); },
   chartDown(e) {
     const el = e.target.closest('.sh-chart'); if (!el || +el.dataset.i !== this.picked) return;
     e.preventDefault(); const i = this.picked, ch = this.sheet.charts[i], size = !!e.target.closest('.sh-size'), x0 = e.clientX, y0 = e.clientY, sx = this.wrap.scrollLeft, sy = this.wrap.scrollTop, L = el.offsetLeft, T = el.offsetTop, W = el.offsetWidth, HH = el.offsetHeight; let moved = false;

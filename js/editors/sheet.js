@@ -77,7 +77,10 @@ EDITORS.sheet = () => ({
     on(document, 'copy', e => { if (this.mine()) { e.preventDefault(); e.clipboardData.setData('text/plain', this.take()); } });
     on(document, 'cut', e => { if (this.mine()) { e.preventDefault(); e.clipboardData.setData('text/plain', this.take()); this.wipe(); } });
     on(document, 'paste', e => { if (this.mine()) { e.preventDefault(); this.paste(e.clipboardData.getData('text/plain')); } });
-    const ro = new ResizeObserver(() => { this.render(); if (this.editing) this.reveal(); });
+    // Putting the phone's keyboard away ends the typing, or the next tap would bring it back.
+    let keys = false; const vv = window.visualViewport, shut = () => { const up = Ads.keyboardUp(); if (keys && !up && this.editing) this.quit(); keys = up; }; vv?.addEventListener('resize', shut); this.off.push(() => vv?.removeEventListener('resize', shut));
+    on($('#sh-charts', host), 'keydown', e => { if (e.key === 'Enter' && e.target.matches('.sh-chart')) { e.preventDefault(); e.stopPropagation(); e.target.click(); } });
+    const ro = new ResizeObserver(() => { this.render(); if (this.editing || this.panel) this.reveal(); });
     ro.observe(this.wrap); this.off.push(() => ro.disconnect());
 
     this.measure(); this.tabs(); const first = SheetMarks.joined(this.sheet)?.over.get('A1') || 'A1'; this.select(...refAt(first)); this.buttons(); this.context();
@@ -151,9 +154,12 @@ EDITORS.sheet = () => ({
   line(r) { return this.where ? this.where.get(r) ?? -1 : r; },
   rowAt(i) { return this.view ? this.view[i] : i; },
 
+  /** The rows and columns that stay put. Rows that would fill most of a short screen are let go until there is room. */
+  stays() { const [r, c] = this.sheet.frozen; return [r && this.H + this.Y(r) > this.wrap.clientHeight * .6 ? 0 : r, c]; },
+
   render(force) {
     if (!this.book || !this.wrap.clientHeight) return;
-    const { H } = this, [fr, fc] = this.sheet.frozen, total = this.view ? this.view.length : this.rows, L = this.lefts;
+    const { H } = this, [fr, fc] = this.stays(), total = this.view ? this.view.length : this.rows, L = this.lefts;
     const top = this.wrap.scrollTop, left = this.wrap.scrollLeft, tall = this.wrap.clientHeight, wide = this.wrap.clientWidth;
     if (!this.filter && top + tall > this.Y(total) - 12 * H) { this.more += 200; this.measure(); return this.render(true); }
     let r0 = Math.max(fr, this.lineAt(top + this.Y(fr)) - 6); const r1 = Math.min(total, this.lineAt(top + tall) + 7);
@@ -264,8 +270,8 @@ EDITORS.sheet = () => ({
     this.render(true); this.said(); this.pressed(); if (!this.editing) this.context();
   },
   reveal(c = this.sel.c, r = this.sel.r) {
-    const { H, wrap } = this, [fr, fc] = this.sheet.frozen, y = this.line(r), x0 = this.lefts[c], x1 = this.lefts[c + 1];
-    if (y >= fr) { if (this.Y(y) < wrap.scrollTop + this.Y(fr)) wrap.scrollTop = this.Y(y) - this.Y(fr); else if (H + this.Y(y + 1) > wrap.scrollTop + wrap.clientHeight - 6) wrap.scrollTop = H + this.Y(y + 1) - wrap.clientHeight + 6; }
+    const { H, wrap } = this, own = $('#sh-status')?.offsetHeight || 0, foot = own ? own + 14 : 6, [fr, fc] = this.stays(), y = this.line(r), x0 = this.lefts[c], x1 = this.lefts[c + 1];
+    if (y >= fr) { if (this.Y(y) < wrap.scrollTop + this.Y(fr)) wrap.scrollTop = this.Y(y) - this.Y(fr); else if (H + this.Y(y + 1) > wrap.scrollTop + wrap.clientHeight - foot) wrap.scrollTop = Math.min(this.Y(y) - this.Y(fr), H + this.Y(y + 1) - wrap.clientHeight + foot); }
     if (c >= fc) { if (x0 < wrap.scrollLeft + this.lefts[fc]) wrap.scrollLeft = x0 - this.lefts[fc]; else if (x1 + 46 > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = x1 + 46 - wrap.clientWidth + 8; }
   },
   move(dx, dy, more) {
@@ -296,6 +302,7 @@ EDITORS.sheet = () => ({
   tapped(e) {
     if (this.picked !== null && !e.target.closest('.sh-chart')) this.pickChart(null);
     if (this.dragged) { this.dragged = false; return; }
+    const pic = e.target.closest('.sh-chart'); if (pic) { this.quit(); if (+pic.dataset.i !== this.picked) { this.closePanel(); this.pickChart(+pic.dataset.i); } return; }
     const t = e.target.closest('td[data-ref], th[data-row], th[data-col], th[data-all]');
     if (!t) return;
     if (this.editing && !t.dataset.ref) this.quit();
@@ -308,6 +315,8 @@ EDITORS.sheet = () => ({
     if (this.editing) {
       if (this.point(t.dataset.ref)) return;
       if (t.dataset.ref === this.ref) return;
+      const kind = SheetMarks.check(this.sheet, c, r)?.k;       // chosen or ticked, not typed: the keyboard goes
+      if (kind === 'list' || kind === 'tick') { this.quit(); this.select(c, r); if (kind === 'tick') return e.target.closest('[data-tick]') ? this.change({ [t.dataset.ref]: SheetCalc.value(t.dataset.ref) === true ? 'FALSE' : 'TRUE' }) : undefined; return this.type(); }
       this.commit(this.bar.value); this.select(c, r);
       this.bar.value = this.sheet.cells[this.ref] ?? ''; this.bar.select();
       return;
@@ -727,6 +736,16 @@ EDITORS.sheet = () => ({
     }
   },
 
+  /** A cell that already adds up the place this total would go, as at the top of a ready-made list: the total would be counted twice. */
+  summed(k) {
+    const [c, r] = refAt(k);
+    for (const [at, f] of Object.entries(this.sheet.cells)) {
+      if (at === k || typeof f !== 'string' || f[0] !== '=') continue;
+      for (const m of f.matchAll(/(?<![\w.!])SUM\(\$?([A-Z]{1,3})\$?(\d+):\$?([A-Z]{1,3})\$?(\d+)\)/gi)) { const [c0, r0] = refAt((m[1] + m[2]).toUpperCase()), [c1, r1] = refAt((m[3] + m[4]).toUpperCase()); if (c >= c0 && c <= c1 && r >= r0 && r <= r1) return at; }
+    }
+    return null;
+  },
+  already(k) { const at = this.summed(k); if (!at) return false; const [c, r] = refAt(at); this.select(c, r); this.reveal(); toast(`${at} already adds this up. A second total in the list would be counted twice.`); return true; },
   /** The numbers above, or to the left, or the ones chosen. */
   sum() {
     if (this.editing) { if (this.bar.value) return this.useFn('SUM'); this.quit(); }
@@ -736,6 +755,7 @@ EDITORS.sheet = () => ({
       if (across) { const c = (S.cells[refOf(b.c1, b.r0)] ?? '') === '' ? b.c1 : b.c1 + 1; out[refOf(c, b.r0)] = `=SUM(${refOf(b.c0, b.r0)}:${refOf(c - 1, b.r0)})`; }
       else { let r = end + 1; const free = Array.from({ length: b.c1 - b.c0 + 1 }, (_, i) => S.cells[refOf(b.c0 + i, end)] ?? '').every(v => v === ''); if (free) r = end; for (let c = b.c0; c <= b.c1; c++) out[refOf(c, r)] = `=SUM(${refOf(c, b.r0)}:${refOf(c, r - 1)})`; }
       if (Object.keys(out).some(k => (S.cells[k] ?? '') !== '')) return toast('The next cell is not empty, so the total was not put there');
+      if (Object.keys(out).some(k => this.already(k))) return;
       this.change(out); const [c, r] = refAt(Object.keys(out)[0]); return this.select(c, r);
     }
     const { c, r } = this.sel; let a = r - 1, z = c - 1;
@@ -744,6 +764,7 @@ EDITORS.sheet = () => ({
     while (num(z, r)) z--;
     const v = last > a ? `=SUM(${refOf(c, a + 1)}:${refOf(c, r - 1)})` : z < c - 1 ? `=SUM(${refOf(z + 1, r)}:${refOf(c - 1, r)})` : '=SUM(';
     if (v.endsWith('(')) { this.bar.focus(); this.bar.value = v; this.echo(); return toast('Tap the cells to add up, or type them'); }
+    if (this.already(this.ref)) return;
     // Hours add up to more than a day, so they are shown as hours.
     const [a0] = v.slice(5).split(':'), hrs = SheetCalc.value(a0) instanceof XDate || ['time', 'hours'].includes(S.style[a0]?.nf);
     this.change({ [this.ref]: v }, hrs ? { [this.ref]: { ...(S.style[this.ref] || {}), nf: 'hours' } } : null);
