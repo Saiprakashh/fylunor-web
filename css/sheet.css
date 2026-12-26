@@ -160,5 +160,5 @@ table.sheetgrid :is(thead th.cut) { border-left: 2px solid #0B7A6B; }
   #editor-tools :is(.doc-panel, .doc-ctx) { order: -1; }
   .sh-tabs { padding-block: 0 3px; }
   .sh-tabs button { height: 32px; }
-  #screen-editor[data-kind="sheet"] .etop { padding-block: 4px; min-height: 0; }
+  #screen-editor[data-kind="sheet"] .etop { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; min-height: 0; }
 }
