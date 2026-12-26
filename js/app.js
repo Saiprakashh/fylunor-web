@@ -1283,6 +1283,13 @@ const ACTIONS = {
   /* OCR */
   ocr(el) { OcrFlow.runOnFile(el.dataset.id, { straightTo: el.dataset.to || null }); },
   'ocr-cancel'() { Sheet.close(); toast('Stopped. Nothing was changed'); },
+  'ocr-camera'(el) { Sheet.close(); Editor.open('scan', null, ScanKit.seed('doc', el.dataset.to)); },
+  async 'ocr-phone'(el) {
+    const to = el.dataset.to, f = await pickFile('image/*,.pdf,application/pdf'); if (!f) return;
+    const got = await bringIn(f); await Workspace.reload(); App.refresh();
+    if (!got.rec || !['image', 'pdf', 'scan'].includes(got.rec.kind)) return toast(got.note || 'Only photos and PDFs can be read here');
+    return OcrFlow.runOnFile(got.rec.id, { straightTo: to === 'table' ? 'table' : null });
+  },
   'ocr-save-doc'() { OcrFlow.saveAsDocument(); },
   'ocr-searchable'() { OcrFlow.saveSearchablePdf(); },
   'ocr-copy'() { OcrFlow.copyText(); },
@@ -1384,7 +1391,7 @@ const TOOL_ROUTES = {
   resume: ['resume'],
   sheet: ['sheet-new', 'sheet-csv', 'sheet-expense', 'sheet-budget', 'sheet-charts'],
   image: ['img-passport'],
-  scan: ['scan-doc', 'scan-receipt', 'scan-id', 'scan-book', 'scan-board', 'scan-ocr', 'scan-table']
+  scan: ['scan-doc', 'scan-receipt', 'scan-id', 'scan-book', 'scan-board', 'scan-ocr', 'scan-table']   // the rest are in js/scantools.js
 };
 
 /** A template in its editor, asking for whatever it has left blank. */
@@ -1403,7 +1410,8 @@ function runTool(id) {
   // and invoice tools now route to their own editors, so neither seeds a
   // document template any more.
   const seeds = {
-    'sheet-expense': TEMPLATES.expense, 'sheet-budget': TEMPLATES.budget
+    'sheet-expense': TEMPLATES.expense, 'sheet-budget': TEMPLATES.budget,
+    ...Object.fromEntries(['doc', 'receipt', 'id', 'book', 'board'].map(m => [`scan-${m}`, ScanKit.seed(m)]))
   };
   // OCR runs over an existing scan or image rather than opening the scanner
   if (id === 'scan-ocr') return pickForOcr();
@@ -1446,20 +1454,21 @@ function pickPdf() {
  *                   between. Null for plain Extract.
  */
 function pickForOcr(straightTo = null) {
-  const candidates = State.files.filter(f => f.kind === 'scan' || f.kind === 'image');
-  if (!candidates.length) {
-    toast('Scan a document or import an image first');
-    return Editor.open('scan');
-  }
+  const candidates = State.files.filter(f => (f.kind === 'scan' || f.kind === 'image' || f.kind === 'pdf') && !f.vault && !f.deletedAt).slice(0, 200);
   Sheet.open(`
     <h2 id="sheet-title">${straightTo === 'table' ? 'Photo to spreadsheet' : 'Extract text'}</h2>
     <p class="sheet-sub">${straightTo === 'table'
       ? 'Pick the picture with the table in it. A table running over several pages comes across as one sheet.'
-      : 'OCR works on Fylunor scans and images.'}</p>
-    <div class="section" style="margin-top:var(--s4)">
+      : 'Reads the printed English words of a photo, a scan or a PDF.'}</p>
+    <div class="tk-foot">
+      <button class="btn btn-primary" data-act="ocr-camera" data-to="${straightTo || 'ocr'}">${icon('i-camera')} Take a photo of it</button>
+      <button class="btn btn-ghost" data-act="ocr-phone" data-to="${straightTo || 'ocr'}">${icon('i-plus')} Choose from this phone</button>
+    </div>
+    ${candidates.length ? '<p class="tk-or">Or from your files</p>' : ''}
+    <div class="section" style="margin-top:0">
       ${candidates.map(f => `
         <button class="rec" data-act="ocr" data-id="${f.id}"${straightTo ? ` data-to="${straightTo}"` : ''}>
-          <span class="glyph">${icon(f.kind === 'scan' ? 'i-scan' : 'i-image')}</span>
+          <span class="glyph">${icon(f.kind === 'scan' ? 'i-scan' : f.kind === 'pdf' ? 'i-pdf' : 'i-image')}</span>
           <span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${esc(f.edited)}</span></span>
           <span class="go">${icon('i-chev')}</span>
         </button>`).join('')}

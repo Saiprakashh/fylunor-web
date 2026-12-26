@@ -200,9 +200,10 @@ const OcrFlow = {
     this.render({ stage: 'Starting', progress: 0, page: 1, pages: pages.length }, job);
 
     try {
-      const results = [];
-      for (const [i, blob] of pages.entries()) {
+      const results = []; let made = false; // A slanted table comes out right only when the sheet is made flat first.
+      for (const [i, page] of pages.entries()) {
         if (this.stopped(job)) return;
+        const blob = this.straightTo === 'table' && typeof ScanKit !== 'undefined' ? await ScanKit.straight(page) : page; made ||= blob !== page;
         const r = await OCR.recognize(blob, p =>
           this.render({ ...p, page: i + 1, pages: pages.length }, job));
         results.push({ blob, ocr: r });
@@ -216,7 +217,7 @@ const OcrFlow = {
         ...(rec.props || {}), ocrText: text, ocrConfidence: confidence,
         /* Keep the words, not just the joined text: without them a review
            has nothing to mark up and corrections would start from scratch. */
-        ocrPages: results.map(r => r.ocr)
+        ...(made ? {} : { ocrPages: results.map(r => r.ocr) }) // the places of the words are those of the flat page, not of this photo
       } });
       this.results = results;
       this.rec = rec;

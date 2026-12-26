@@ -60,6 +60,8 @@ const OCR = {
         onProgress({ stage, progress: m.progress ?? 0 });
       }
     }).then(ok, no));
+    // Given a canvas, the engine makes a file of it with toBlob, which waits seconds each time on a phone. See canvasBlob.
+    const read = this.worker.recognize; this.worker.recognize = async (im, ...more) => read(im instanceof HTMLCanvasElement ? await canvasBlob(im) || im : im, ...more);
     return this.worker;
   },
 
@@ -81,10 +83,29 @@ const OCR = {
    * @param source Blob, canvas, ImageBitmap or data URL
    * @returns { text, confidence, words: [{text, bbox, confidence}], lines }
    */
+  /** The page without the lines of its tables, and where those lines are. Null when it has none, or when that cannot be told. */
+  async tableLines(source) {
+    try {
+      if (typeof ScanKit === 'undefined') return null; const src = source instanceof Blob ? await createImageBitmap(source) : source; if (!(src.width > 60)) return null; // Most pages have no table: a small copy tells that quickly.
+      const none = Math.max(src.width, src.height) > 1500 && !await ScanKit.run('grid', ScanKit.dots(src, 1250)), dots = none ? null : ScanKit.dots(src, 1e9); if (source instanceof Blob) src.close?.(); if (none) return null;
+      const got = await ScanKit.run('grid', dots); return got && { canvas: ScanKit.canvas(got.im), im: got.im, grids: got.grids };
+    } catch (err) { console.warn('The lines of a table could not be looked for', err); return null; }
+  },
+
+  /** What is written in a cell and was passed over is read again by itself, larger. */
+  async missedCells(worker, ruled, words) {
+    let left = 90; const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2;
+    for (const g of ruled.grids) for (const c of ScanWork.filled(ruled.im, g)) {
+      const inside = words.filter(w => cx(w) > g.xs[c.c] && cx(w) < g.xs[c.c + 1] && cy(w) > g.ys[c.r] && cy(w) < g.ys[c.r + 1]), poor = inside.length && inside.reduce((s, w) => s + w.confidence, 0) / inside.length < 55; if ((inside.length && !poor) || left-- <= 0) continue;
+      const W = c.x1 - c.x0, H = c.y1 - c.y0, k = Math.max(1, Math.min(4, 44 / H)), pad = 16, t = document.createElement('canvas'); t.width = Math.round(W * k) + pad * 2; t.height = Math.round(H * k) + pad * 2; const x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, t.width, t.height); x.imageSmoothingQuality = 'high'; x.drawImage(ruled.canvas, c.x0, c.y0, W, H, pad, pad, W * k, H * k);
+      const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(b => b.paragraphs || []).flatMap(p => p.lines || []).flatMap(l => l.words || []).filter(w => w.text?.trim()); if (!got.length || (poor && data.confidence < 55)) continue;
+      for (const w of inside) words.splice(words.indexOf(w), 1); for (const w of got) words.push({ text: w.text, confidence: w.confidence, bbox: { x0: c.x0 + (w.bbox.x0 - pad) / k, y0: c.y0 + (w.bbox.y0 - pad) / k, x1: c.x0 + (w.bbox.x1 - pad) / k, y1: c.y0 + (w.bbox.y1 - pad) / k } });
+    }
+  },
+
   async recognize(source, onProgress) {
-    const worker = await this.getWorker(onProgress);
-    const { data } = await worker.recognize(source, {}, { blocks: true });
-    this.scheduleIdleRelease();
+    const worker = await this.getWorker(onProgress), ruled = await this.tableLines(source);
+    const { data } = await worker.recognize(ruled ? ruled.canvas : source, {}, { blocks: true });
 
     const words = [];
     for (const block of data.blocks || []) {
@@ -97,6 +118,9 @@ const OCR = {
       }
     }
 
+    if (ruled) await this.missedCells(worker, ruled, words);
+    this.scheduleIdleRelease();
+
     /* Word boxes are in the source image's own pixels. Without its size they
        cannot be placed on a displayed copy at any other scale, so it is
        recorded here rather than re-measured by every caller that needs it. */
@@ -107,13 +131,16 @@ const OCR = {
       bmp.close?.();
     } catch { /* not something we can measure; the review falls back */ }
 
+    /* With cells read by themselves, the text is put together again from where the words are. */
+    const text = ruled ? OcrStruct.lines(words).map(l => l.text).join('\n') : (data.text || '').trim();
     return {
-      text: (data.text || '').trim(),
+      ...(ruled ? { grids: ruled.grids } : {}),
+      text,
       confidence: Math.round(data.confidence || 0),
       words,
       imageWidth,
       imageHeight,
-      lines: (data.text || '').split('\n').filter(l => l.trim())
+      lines: text.split('\n').filter(l => l.trim())
     };
   },
 

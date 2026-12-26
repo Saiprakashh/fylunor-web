@@ -686,6 +686,12 @@ const Storage = {
     return (keys || []).filter(k => typeof k === 'string' && k.startsWith(`${id}::`));
   },
 
+  /** Pages past the last one, left from when the file had more. */
+  async trimAux(id, prefix, n) {
+    const old = (await this.listAux(id)).filter(k => k.startsWith(`${id}::${prefix}`) && Number(k.split(prefix).pop()) >= n);
+    if (old.length) await this.tx(['blobs'], 'readwrite', b => { old.forEach(k => b.delete(k)); });
+  },
+
   async auxBlobs(id, prefix = 'page') {
     const keys = (await this.listAux(id))
       .filter(k => k.startsWith(`${id}::${prefix}`))

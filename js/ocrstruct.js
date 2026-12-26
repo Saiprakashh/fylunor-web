@@ -198,6 +198,15 @@ const OcrStruct = {
     };
   },
 
+  /** A table whose lines were seen on the page: every word goes in the cell it stands in. */
+  _asGrid(g, words) {
+    const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2, place = (list, v) => { for (let i = 0; i + 1 < list.length; i++) if (v >= list[i] && v < list[i + 1]) return i; return -1; };
+    const cells = g.ys.slice(1).map(() => g.xs.slice(1).map(() => [])); for (const w of words) { const r = place(g.ys, cy(w)), c = place(g.xs, cx(w)); if (r < 0 || c < 0 || /^[|_~—–.,'‘’`-]$/.test(w.text) || !/[\p{L}\p{N}\p{M}₹$€£%✓✔✗*+-]/u.test(w.text)) continue; /* What is left of a printed line reads as a short, unsure mark right beside it. */ const edge = Math.min(Math.abs(w.bbox.x0 - g.xs[c]), Math.abs(w.bbox.x1 - g.xs[c + 1])); if (w.text.length < 3 && w.confidence < 60 && edge < 10) continue; cells[r][c].push(w); }
+    let rows = cells.map(r => r.map(c => this.lines(c).map(l => l.text).join(' ').replace(/^[\s:;|=_~.,'‘’`]+(?=[\p{L}\p{N}₹$€£(+-])/u, ''))); rows = rows.filter(r => r.some(Boolean)); if (rows.length < 2) return null;
+    const keep = g.xs.slice(1).map((_, c) => rows.some(r => r[c])); rows = rows.map(r => r.filter((_, c) => keep[c])); if (rows[0].length < 2) return null;
+    return { rows, columns: rows[0].length, headerRow: this._looksLikeHeader(rows), top: g.ys[0], bottom: g.ys[g.ys.length - 1] };
+  },
+
   _looksLikeHeader(rows) {
     if (rows.length < 3) return false;
     const numeric = cells => cells.filter(c => /\d/.test(c)).length;
@@ -290,10 +299,13 @@ const OcrStruct = {
     if (!words.length) return { lines: [], paragraphs: [], columns: [], tables: [], table: null, fields: [] };
 
     const lines = this.lines(words);
-    const tables = this.tables(lines);
+    const boxed = (ocr.grids || []).map(g => ({ g, t: this._asGrid(g, words) })).filter(x => x.t);
+    const inBox = w => boxed.some(({ g }) => { const x = (w.bbox.x0 + w.bbox.x1) / 2, y = (w.bbox.y0 + w.bbox.y1) / 2; return x >= g.xs[0] && x <= g.xs[g.xs.length - 1] && y >= g.ys[0] && y <= g.ys[g.ys.length - 1]; });
+    const rest = boxed.length ? this.lines(words.filter(w => !inBox(w))) : lines;
+    const tables = [...boxed.map(x => x.t), ...this.tables(rest)].sort((a, b) => a.top - b.top);
     return {
       lines,
-      paragraphs: this.paragraphs(lines),
+      paragraphs: this.paragraphs(rest),
       columns: this.columns(words, ocr.imageWidth),
       tables,
       /* The biggest one, for callers that want a single table. Derived from
@@ -401,7 +413,8 @@ const OcrStruct = {
     if (!table) return '';
     const width = Math.max(...table.rows.map(r => r.length));
     return table.rows.map(r => {
-      const cells = [...r, ...Array(width - r.length).fill('')];
+      // Nothing that was read off paper may turn into a formula.
+      const cells = [...r, ...Array(width - r.length).fill('')].map(v => String(v ?? '').replace(/^[\s=@]+/, ''));
       return cells.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(',');
     }).join('\r\n');
   }

@@ -137,14 +137,14 @@ const ToolKit = {
     if (job.files.length > 1 && def.each) job.batch = true;
     for (const f of this.every()) if (f.id && !(f.id in v)) v[f.id] = f.value ?? (f.type === 'switch' ? false : f.options ? f.options[0][0] : '');
     if (!def.fields && !self && !def.sample) return this.make();
-    this.setting = true; const last = this.last(), sample = def.sample && !self, act = job.inside ? ['step', job.step ? 'Keep the changes' : 'Add this job'] : ['make', (self && def.autoGo) || def.go || 'Make it'];
+    this.setting = true; const last = this.last(), sample = def.sample && !self, act = def.stuck?.(job) ? ['own', 'Choose another photo', 'other'] : job.inside ? ['step', job.step ? 'Keep the changes' : 'Add this job'] : ['make', (self && def.autoGo) || def.go || 'Make it'];
     this.show(`
       ${this.head(def.title, this.about())}
       ${job.batch && job.files.length > 1 ? `<p class="tk-hint tk-note">${sample && !def.views ? `The picture shows ${esc(job.files[0].name)}. ` : ''}The same is done to ${job.files.length === 2 ? 'both files' : `all ${job.files.length} files`}.</p>` : ''}
       ${sample ? '<div class="tk-view" id="tk-view" aria-live="polite"><div class="tk-wait"></div></div>' : ''}${sample && def.views ? '<div class="ps-bar tk-pager" id="tk-pager" hidden></div>' : ''}
       ${last ? `<button class="chip tk-last" data-tk="last">${icon('i-clock')} Same settings as last time</button>` : ''}
       <div id="tk-fields">${this.form()}</div>
-      <div class="tk-foot is-held"><button class="btn btn-primary" data-tk="${act[0]}">${esc(act[1])}</button></div>`);
+      <div class="tk-foot is-held"><button class="btn btn-primary" data-tk="${act[0]}"${act[2] ? ` data-o="${act[2]}"` : ''}>${esc(act[1])}</button></div>`);
     if (sample) this.look(0);
     def.shown?.(this.job);
   },

@@ -114,43 +114,8 @@
 
 /* The image editor has a sheet of its own: css/image.css. */
 
-/* ---------- scanner ---------- */
-.scan-stage { position: relative; background: #000; height: 100%; display: grid; place-items: center; overflow: hidden; }
-.scan-stage video { width: 100%; height: 100%; object-fit: cover; }
-.scan-guide {
-  position: absolute; inset: 9% 7%; border: 2px dashed rgba(255, 255, 255, .55);
-  border-radius: var(--r-md); pointer-events: none;
-}
-.scan-fallback { position: absolute; display: grid; justify-items: center; gap: var(--s3); text-align: center; padding: var(--s5); }
-.scan-fallback .glyph { width: 54px; height: 54px; border-radius: 17px; }
+/* The scanner has a sheet of its own: css/scan.css. */
 
-.scan-bar {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3);
-  padding: var(--s4) var(--s4) max(var(--s5), env(safe-area-inset-bottom));
-  /* §30: minimal translucent controls over the camera. Glass rather than a
-     black gradient, so the preview stays visible right to the bottom edge —
-     the camera is the working surface here, not a backdrop. */
-  background: rgba(4, 22, 21, .55);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border-top: 1px solid rgba(200, 255, 241, .12);
-}
-.scan-pages { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
-.scan-pages::-webkit-scrollbar { display: none; }
-.scan-thumb { position: relative; flex: none; width: 40px; height: 52px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .3); }
-.scan-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.scan-thumb span {
-  position: absolute; right: 2px; bottom: 2px; font-size: 9px; font-weight: 700;
-  background: rgba(0, 0, 0, .7); color: #fff; border-radius: 4px; padding: 0 4px;
-}
-.scan-shutter {
-  width: 64px; height: 64px; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .28);
-  transition: transform var(--t-fast) var(--ease);
-}
-.scan-shutter:active { transform: scale(.9); }
-.scan-count { font-size: var(--fs-xs); color: #fff; text-align: right; opacity: .85; }
 .seg-tools .etool { min-width: 52px; }
 
 /* ---------- structured document editors (invoice, resume) ----------

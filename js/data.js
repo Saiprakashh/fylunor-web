@@ -220,13 +220,22 @@ const TOOL_CATEGORIES = [
     id: 'scanner', label: 'Scanner', icon: 'i-scan',
     short: 'Scanner', say: 'Paper into files, with your camera',
     tools: [
-      { id: 'scan-doc',     label: 'Document scan', icon: 'i-scan' },
-      { id: 'scan-receipt', label: 'Receipt',       icon: 'i-receipt' },
-      { id: 'scan-id',      label: 'ID card',       icon: 'i-id' },
-      { id: 'scan-book',    label: 'Book',          icon: 'i-book' },
-      { id: 'scan-board',   label: 'Whiteboard',    icon: 'i-board' },
-      { id: 'scan-ocr',     label: 'OCR',           icon: 'i-ocr' },
-      { id: 'scan-table',   label: 'Photo to sheet', icon: 'i-sheet' }
+      { id: 'scan-doc',     label: 'Document scan', icon: 'i-scan', find: 'camera paper page letter pdf' },
+      { id: 'scan-receipt', label: 'Receipt',       icon: 'i-receipt', find: 'bill camera narrow till slip' },
+      { id: 'scan-id',      label: 'ID card',       icon: 'i-id', find: 'aadhaar pan licence voter both sides front back camera' },
+      { id: 'scan-book',    label: 'Book',          icon: 'i-book', find: 'two pages split curved fingers camera' },
+      { id: 'scan-board',   label: 'Whiteboard',    icon: 'i-board', find: 'blackboard class meeting notes camera' },
+      { id: 'scan-ocr',     label: 'OCR',           icon: 'i-ocr', find: 'read words text from photo copy' },
+      { id: 'scan-fix',     label: 'Clean up photos', icon: 'i-sparkle', find: 'photo of paper shadow white background crop edges straighten' },
+      { id: 'scan-more',    label: 'Add pages to a PDF', icon: 'i-plus', find: 'scan more insert append camera' },
+      { id: 'scan-flat',    label: 'Flatten curved pages', icon: 'i-align-j', find: 'book curve bent warp dewarp fold' },
+      { id: 'scan-pen',     label: 'Remove pen marks', icon: 'i-erase', find: 'handwriting blue red ink pencil ruled lines erase answers' },
+      { id: 'scan-long',    label: 'Long paper in parts', icon: 'i-pagesetup', find: 'long receipt bill statement stitch join panorama' },
+      { id: 'scan-card',    label: 'Business card', icon: 'i-people', find: 'contact visiting card vcf phone number save' },
+      { id: 'scan-bills',   label: 'Receipts to a spreadsheet', icon: 'i-budget', find: 'bills expenses total gst rows excel' },
+      { id: 'scan-pass',    label: 'Passport details', icon: 'i-user', find: 'mrz visa number date of birth expiry read' },
+      { id: 'scan-old',     label: 'Old photos', icon: 'i-image', find: 'album prints cut apart restore faded several' },
+      { id: 'scan-table',   label: 'Photo to sheet', icon: 'i-sheet', find: 'table excel spreadsheet cells' }
     ]
   },
   {
@@ -477,11 +486,13 @@ const GUIDE_TOPICS = [
   },
   {
     id: 'scan', icon: 'i-scan', title: 'Scan paper',
-    lede: 'Fylunor looks for the four corners of the page and flattens it back into a rectangle.',
+    lede: 'Point the camera at a page. Fylunor finds its corners, takes the picture by itself, and makes it straight and clean.',
     steps: [
       'Home → Scan, or Tools → Scanner.',
       'Lay the page on a surface that is not the same colour as the paper. That edge is what gets found.',
-      'Pick what it is — Document, Receipt, ID card, Book or Whiteboard. Each one is treated differently.',
+      'Pick what it is: Document, Receipt, ID card, Book, Whiteboard or Photo. An ID card is asked for on both sides, and a book is cut into its two pages.',
+      'Hold still and the picture takes itself. Turn the page and the next one does too. Tap Auto to press the button yourself.',
+      'Tap Pages to change corners, the look, or the order. Tidy straightens curved lines and takes off fingers and pen marks.',
       'If the page cannot be found confidently, Fylunor keeps your photo as it is rather than guessing a crop.'
     ],
     act: 'tool', arg: 'scan-doc', cta: 'Scan a document'
@@ -490,7 +501,7 @@ const GUIDE_TOPICS = [
     id: 'ocr', icon: 'i-ocr', title: 'Read the text off a page',
     lede: 'OCR turns a picture of words into words you can search and copy.',
     steps: [
-      'Tools → Scanner → OCR, then pick a scan, a photo or a PDF.',
+      'Tools → Scanner → OCR, then take a photo, or pick a scan, a photo or a PDF.',
       'The text it reads is stored with the file, so search finds it later and says it matched "scanned text".',
       `On the free plan it reads the first ${FREE_LIMITS.ocrPages} pages of a document. Pro reads every page.`,
       'Check names, numbers and dates yourself. OCR gets things wrong, and it is confident when it does.'
@@ -858,6 +869,7 @@ const TOOL_SAY = {
   'pdf-markup': 'Type, draw, highlight and add photos',
   'pdf-to-doc': 'Words, tables and pictures you can edit', 'pdf-to-sheet': 'Tables with real numbers and dates',
   'pdf-notes': 'Everything marked or written on it', 'pdf-steps': 'One list of jobs, done to every PDF you choose', 'scan-table': 'A photo of a table, as cells you can edit',
+  'scan-more': 'New pages from the camera, put where you want them', 'scan-bills': 'Date, shop, tax and total, a row for each',
   'sheet-new': 'Empty, or from a ready template'
 };
 
@@ -945,9 +957,9 @@ const RECOMMENDATION_RULES = [
 const PERMISSIONS = {
   camera: {
     art: 'home/scan', icon: 'i-camera', title: 'Camera access for scanning',
-    why: 'Fylunor uses the camera to capture pages, receipts and ID cards.',
-    access: 'Only the frames you capture while the scanner is open. Nothing is recorded in the background.',
-    decline: 'You can still import photos from your gallery, but live scanning stays off.',
+    why: 'Fylunor uses the camera to scan pages, receipts and ID cards.',
+    access: 'Only while the scanner is open. It looks for a page in the picture on your phone, keeps only the pages it takes, and sends nothing anywhere.',
+    decline: 'You can still choose photos from your phone, but live scanning stays off.',
     later: 'Change this any time in Settings → Permissions, or in your system settings.'
   },
   storage: {

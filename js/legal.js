@@ -10,7 +10,7 @@
  * There is no refunds page and none should be added.
  */
 const LEGAL_CONTACT = 'support@lyvorianstudio.co.in';
-const LEGAL_DATE = '25 December 2026';
+const LEGAL_DATE = '26 December 2026';
 const LEGAL_DELETE = 'https://fylunor.lyvorianstudio.co.in/delete-account.html';
 
 const LEGAL = {
@@ -110,6 +110,7 @@ const LEGAL = {
         'They stay on your device unless you turn on backup or share them yourself. Backup writes only to your own Google Drive, never to a Fylunor server.',
         'On a phone, Fylunor keeps a second copy of them in its own private folder, so the phone cannot lose them when it runs short of space. Other apps cannot open that folder. A file you erase for good is erased from it too, and removing the app removes it.',
         'Fylunor asks Android to leave your files out of the phone’s own cloud backup. Moving your apps straight to a new phone can still bring them across.',
+        'The camera is used only while the scanner is open, and only if you allow it. The picture is looked at on your device to find the page. Only the pages that are taken are kept, with your other files.',
         'Scanning, reading text and every PDF tool run on your device, so Fylunor holds no copy of your files.'
       ]],
       ['If you sign in with Google', [
