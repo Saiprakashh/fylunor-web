@@ -10,7 +10,7 @@
 
 const PdfStage = {
   now: null,
-  html: (tall = '') => `<div class="ps${tall ? ` is-${tall}` : ''}"><div class="ps-view no-swipe" id="ps-view" tabindex="-1"><div class="ps-page" id="ps-page"><div id="ps-paper"></div><div id="ps-layer"></div></div></div>
+  html: (tall = '') => `<div class="pstage${tall ? ` is-${tall}` : ''}"><div class="ps-view no-swipe" id="ps-view" tabindex="-1"><div class="ps-page" id="ps-page"><div id="ps-paper"></div><div id="ps-layer"></div></div></div>
     <div class="ps-bar"><button type="button" data-ps="-1" aria-label="Page before">${icon('i-chev')}</button><label class="ps-go">Page <input id="ps-no" type="number" inputmode="numeric" min="1" aria-label="Page"> of <span id="ps-all"></span></label><button type="button" data-ps="1" aria-label="Next page">${icon('i-chev')}</button><button type="button" data-ps="zoom" id="ps-zoom" aria-label="Larger" aria-pressed="false">${icon('i-search')}</button></div></div>`,
 
   /**
@@ -20,7 +20,7 @@ const PdfStage = {
   async open(o) {
     const last = this.now; this.now = { at: 0, zoom: 1, items: [], ...o }; if (last?.pdf && last.pdf !== o.pdf) PdfView.close(last.pdf);
     const s = this.now, box = $('#ps-page'); s.pdf ||= await PdfView.open(o.bytes.slice()); if (s !== this.now || !box?.isConnected) return; s.n = s.pdf.numPages;
-    box.closest('.ps').onclick = e => { const b = e.target.closest('[data-ps]'); if (b) this.act(b.dataset.ps); };
+    box.closest('.pstage').onclick = e => { const b = e.target.closest('[data-ps]'); if (b) this.act(b.dataset.ps); };
     $('#ps-no').onchange = e => this.go(Math.min(s.n, Math.max(1, Math.round(+e.target.value) || 1)) - 1);
     box.onpointerdown = e => this.down(e); box.onclick = e => this.tapped(e); await this.go(Math.min(s.at, s.n - 1));
   },

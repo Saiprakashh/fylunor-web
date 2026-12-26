@@ -2,10 +2,10 @@
    (js/pdfstage.js, pdfpower.js, pdfsign.js, pdfform.js, pdfedit.js). */
 
 /* ---------- one page, with things on it ---------- */
-.ps { margin-top: var(--s3); border-radius: var(--r-md); border: 1px solid var(--line); overflow: hidden; background: #042827; }
-:root[data-theme="light"] .ps { background: #DDEBE8; }
+.pstage { margin-top: var(--s3); border-radius: var(--r-md); border: 1px solid var(--line); overflow: hidden; background: #042827; }
+:root[data-theme="light"] .pstage { background: #DDEBE8; }
 .ps-view { position: relative; height: min(46dvh, 460px); overflow: auto; overscroll-behavior: contain; outline: none; -webkit-overflow-scrolling: touch; }
-.ps.is-tall .ps-view { height: min(50dvh, 520px); }
+.pstage.is-tall .ps-view { height: min(50dvh, 520px); }
 .ps-page { position: relative; width: 100%; container-type: inline-size; background: #fff; min-height: 120px; }
 .ps-page canvas { display: block; width: 100%; height: auto; }
 #ps-layer { position: absolute; inset: 0; }

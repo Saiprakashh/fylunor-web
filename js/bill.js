@@ -152,7 +152,7 @@ const Bill = {
     const facts = [['number', b.number, 'number'], ['issued', this.date(b.issued, b.lang), 'issued'], K.due && b.due && [K.due, this.date(b.due, b.lang), 'due'], b.ref && ['ref', b.ref, 'ref'], b.po && ['po', b.po, 'po'], b.place && ['place', b.place, 'place']].filter(Boolean).map(([k, v, p]) => `<div ${at(p)}><span>${w(k)}</span><b>${T(v)}</b></div>`).concat(b.fields.filter(x => x.label || x.value).map((x, i) => `<div data-part="fields" data-i="${i}"><span>${T(x.label)}</span><b>${T(x.value)}</b></div>`)).join('');
     const meta = facts ? `<div class="mt mt-${d.meta}">${facts}</div>` : '', who = (label, x, part) => `<div class="pt" ${at(part)}><div class="lb">${label}</div>${x}</div>`;
     const them = who(w(K.to || 'to'), `${b.to.name ? `<div class="nm">${T(b.to.name)}</div>` : ''}${b.to.address ? `<div>${br(b.to.address)}</div>` : ''}${[b.to.phone, b.to.email].filter(Boolean).length ? `<div>${[b.to.phone, b.to.email].filter(Boolean).map(T).join(', ')}</div>` : ''}${taxNo(b.to.taxId, 'to')}`, 'to'), ship = b.ship.trim() ? who(w('ship'), `<div>${br(b.ship)}</div>`, 'ship') : '';
-    const listed = d.meta === 'list' && !side, people = `<div class="ps ps-${d.pt}">${them}${ship}${listed ? `<div class="pt pt-m">${meta}</div>` : ''}</div>`;
+    const listed = d.meta === 'list' && !side, people = `<div class="bw bw-${d.pt}">${them}${ship}${listed ? `<div class="pt pt-m">${meta}</div>` : ''}</div>`;
     const stamp = b.status && this.W.stamp[b.status] ? `<div class="stamp st-${b.status}" ${at('status')}>${esc(this.W.stamp[b.status][{ en: 0, hi: 1, te: 2 }[b.lang] || 0])}</div>` : '';
     const first = side ? `<div class="hd">${title}${stamp}</div>${meta}${people}` : `<div class="hd">${d.top === 'title' ? `<div>${title}</div><div class="rt">${logo}${me}</div>` : d.top === 'center' ? `${logo}${me}${title}` : `<div class="lf0">${logo}${me}</div><div class="rt">${title}</div>`}</div><div class="bd">${listed ? '' : meta}${people}${stamp}</div>`;
 
@@ -217,8 +217,8 @@ Leaf.add(`
 .bl .mt-bar { background: var(--s); padding: 8u 12u; border-radius: 4u; }
 .bl .mt-boxes { gap: 6u; } .bl .mt-boxes > div { flex: 1 1 86u; border: .8u solid var(--rule); border-radius: 4u; padding: 5u 9u; }
 .bl .mt-list { flex-direction: column; gap: 3u; margin: 0; } .bl .mt-list > div { display: flex; justify-content: space-between; gap: 12u; } .bl .mt-list b { text-align: right; }
-.bl .ps { display: flex; gap: 18u; margin-bottom: calc(16*var(--u)*var(--g)); } .bl .pt { flex: 1 1 0; min-width: 0; } .bl .nm { font-weight: 700; font-size: calc(10.8t*var(--z)); }
-.bl .ps-boxes { gap: 9u; } .bl .ps-boxes .pt { border: .8u solid var(--rule); border-radius: 5u; padding: 8u 11u; } .bl .ps-tint { gap: 9u; } .bl .ps-tint .pt { background: var(--s); border-radius: 5u; padding: 9u 11u; } .bl .ps-rule .pt { border-top: 1.4u solid var(--a); padding-top: 6u; }
+.bl .bw { display: flex; gap: 18u; margin-bottom: calc(16*var(--u)*var(--g)); } .bl .pt { flex: 1 1 0; min-width: 0; } .bl .nm { font-weight: 700; font-size: calc(10.8t*var(--z)); }
+.bl .bw-boxes { gap: 9u; } .bl .bw-boxes .pt { border: .8u solid var(--rule); border-radius: 5u; padding: 8u 11u; } .bl .bw-tint { gap: 9u; } .bl .bw-tint .pt { background: var(--s); border-radius: 5u; padding: 9u 11u; } .bl .bw-rule .pt { border-top: 1.4u solid var(--a); padding-top: 6u; }
 
 .bl .lf-main { padding: 0 var(--mx); } .bl.is-next .lf-main { padding-top: 38u; }
 .bl .got { font-size: calc(11t*var(--z)); line-height: 1.6; padding-bottom: calc(14*var(--u)*var(--g)); }
