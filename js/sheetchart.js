@@ -1,95 +1,62 @@
-/* Fylunor — a chart from the cells, kept as a picture.
+/* Fylunor — charts from the cells.
  *
- * Drawn here on a canvas, so it needs no library and works offline. The picture
- * is saved with the other files, ready to go into a document or a slide.
+ * A chart stays on its sheet and changes with the cells it looks at. What it
+ * is lives on the sheet as { on, k, t, at, w, h, u, p, v, head, names, flip };
+ * js/sheetmore.js reads its numbers, js/docchart.js draws it, and a file for
+ * Excel gets a chart of Excel's own.
  */
-
 const SheetChart = {
-  INKS: ['#0B7A6B', '#E08A1E', '#3B6FD4', '#C2476B', '#7A5BC0', '#5E8C31'],
-
-  open(ed) {
-    this.ed = ed; this.kind ||= 'bar';
-    this.data = this.read(ed);
-    if (!this.data) return toast('Choose cells with numbers in them first');
-    Sheet.open(`<div id="sc-all"><h2 id="sheet-title">Chart</h2><p class="sheet-sub">From ${esc(this.data.from)}. Choose other cells first to chart those.</p>
-      <div class="dp-seg" style="margin-top:var(--s4)">${[['bar', 'Bars'], ['line', 'Line'], ['pie', 'Pie']].map(([v, l]) => `<button type="button" data-sc="${v}">${l}</button>`).join('')}</div>
-      <input class="ds-input" id="sc-name" aria-label="Chart title" placeholder="Title" value="${esc(this.data.title)}" style="margin-top:var(--s3)">
-      <canvas id="sc-pic" class="sc-pic" width="1600" height="1100" role="img" aria-label="Chart preview"></canvas>
-      <p class="tiny" id="sc-note" hidden></p>
-      <button class="btn btn-primary" data-sc="save" style="width:100%;margin-top:var(--s4)">Save as a picture</button></div>`);
-    $('#sc-all').onclick = e => { const v = e.target.closest('[data-sc]')?.dataset.sc; if (v === 'save') this.save(); else if (v) { this.kind = v; this.paint(); } };
-    $('#sc-name').addEventListener('input', () => this.paint());
-    this.paint();
-  },
-
-  /** The chosen cells, or the table round the one that is chosen. */
-  read(ed) {
-    const t = ed.block(), S = ed.sheet, val = (c, r) => S.cells[refOf(c, r)] === undefined ? null : SheetCalc.value(refOf(c, r));
-    const last = t.r1 - t.total, rows = [];
-    for (let r = t.r0 + (t.head ? 1 : 0); r <= last; r++) if (ed.line(r) >= 0) rows.push(r);
-    const nums = [], words = [];
-    for (let c = t.c0; c <= t.c1; c++) { const v = rows.map(r => val(c, r)).filter(x => x !== null && x !== ''); if (!v.length) continue; (v.every(x => typeof x === 'number') ? nums : words).push(c); }
-    if (!nums.length) return null;
-    const label = words[0], use = rows.filter(r => nums.some(c => val(c, r) !== null));
-    if (!use.length) return null;
-    const name = c => t.head ? SheetCalc.show(refOf(c, t.r0)) || colName(c) : `Column ${colName(c)}`;
-    return {
-      from: `${refOf(t.c0, t.r0)} to ${refOf(t.c1, last)}`, title: nums.length === 1 && t.head ? name(nums[0]) : '',
-      labels: use.slice(0, 60).map(r => label === undefined ? String(r + 1) : String(SheetCalc.show(refOf(label, r)) || `Row ${r + 1}`)), more: Math.max(0, use.length - 60),
-      sets: nums.slice(0, 6).map(c => ({ name: name(c), list: use.slice(0, 60).map(r => Number(val(c, r)) || 0) })), over: Math.max(0, nums.length - 6)
+  /** @param i the chart being changed, or null for a new one */
+  open(ed, i = null) {
+    const now = i !== null ? ed.sheet.charts[i] : null, start = now ? { ...now } : this.guess(ed);
+    if (!start) return toast('Choose cells with numbers in them first');
+    const o = { v: 1, p: 'teal', ...start }; let title = o.t || '';
+    Sheet.open(`<div id="sc-all" class="sh-pop"><h2 id="sheet-title">${now ? 'Change the chart' : 'Chart'}</h2>
+      <div class="ch-see" id="sc-see"></div>
+      <div class="dp-row is-scroll ch-kinds">${Object.entries(DocChart.KINDS).map(([k, l]) => `<button type="button" class="dp-chip" data-kind="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ChartSheet.ICONS[k]}"/></svg>${l}</button>`).join('')}</div>
+      <input class="ds-input" id="sc-name" maxlength="140" aria-label="Chart title" placeholder="Title" value="${esc(title)}" autocomplete="off">
+      <label class="sh-field"><span>From these cells</span><input class="ds-input" id="sc-on" value="${o.on}" autocapitalize="characters" autocomplete="off"></label><p class="tiny" id="sc-note" aria-live="polite"></p>
+      <label class="sh-switch"><input type="checkbox" data-o="head" ${o.head !== 0 ? 'checked' : ''}><span>The first row has headings</span></label><label class="sh-switch"><input type="checkbox" data-o="names" ${o.names !== 0 ? 'checked' : ''}><span>The first column has names</span></label><label class="sh-switch"><input type="checkbox" data-o="flip" ${o.flip ? 'checked' : ''}><span>Turn rows into columns</span></label>
+      <div class="dp-two"><div><p class="dp-label">Numbers are in</p><div class="dp-seg" id="sc-u">${Object.entries(DocChart.UNITS).map(([k, l]) => `<button type="button" data-v="${k}">${l}</button>`).join('')}</div></div><div><p class="dp-label">Numbers on the chart</p><div class="dp-seg" id="sc-v"><button type="button" data-v="1">Show</button><button type="button" data-v="">Hide</button></div></div></div>
+      <p class="dp-label">Colours</p><div class="dp-seg ch-pals" id="sc-p">${Object.entries(DocChart.PALS).map(([k, [l, c]]) => `<button type="button" data-v="${k}"><i>${c.slice(0, 4).map(x => `<b style="background:${x}"></b>`).join('')}</i>${l}</button>`).join('')}</div>
+      <div class="ds-go"><button type="button" class="btn btn-primary" data-sc="put">${now ? 'Save' : 'Put it in the sheet'}</button><button type="button" class="btn btn-ghost" data-sc="pic">Save as a picture</button></div></div>`);
+    const el = $('#sc-all');
+    const place = () => { const at = $('#sc-on').value.trim().toUpperCase().replace(/\$/g, '').replace(/\s+TO\s+/, ':'); return /^[A-Z]{1,3}\d{1,6}(:[A-Z]{1,3}\d{1,6})?$/.test(at) ? SheetMarks.name(SheetMarks.box(at)) : null; };
+    const paint = () => {
+      o.t = $('#sc-name').value.trim(); const at = place(); if (at) { const b = SheetMarks.box(at); o.on = SheetMarks.name({ ...b, r1: Math.min(b.r1, b.r0 + 2000), c1: Math.min(b.c1, b.c0 + 60) }); }
+      const c = SheetMarks.chart(o), b = SheetMarks.box(o.on), none = DocChart.empty(c), many = (o.flip ? b.c1 - b.c0 : b.r1 - b.r0) + 1 - (o.head !== 0 ? 1 : 0), sets = SheetMarks.cols.length;
+      $('#sc-see').innerHTML = DocChart.svg(c, 451, 270, DocShape.face); this.now = c;
+      for (const x of $$('#sc-all [data-kind]')) { const on = x.dataset.kind === o.k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }
+      for (const [id, v] of [['u', o.u || ''], ['v', o.v === 0 ? '' : '1'], ['p', o.p]]) for (const x of $$(`#sc-${id} button`)) { const on = x.dataset.v === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }
+      $('#sc-note').textContent = !at ? 'Write the cells like A1:C9.' : none ? 'There are no numbers in these cells.' : [many > DocChart.ROWS && `Only the first ${DocChart.ROWS} rows are shown.`, sets > DocChart.SETS && `Only the first ${DocChart.SETS} columns are shown.`, DocChart.round(o.k) && sets > 1 && 'A pie shows the first column of numbers only.'].filter(Boolean).join(' ');
+      for (const x of $$('#sc-all [data-sc]')) x.disabled = !at || none;
     };
+    el.addEventListener('input', paint);
+    el.onchange = e => { const k = e.target.dataset.o; if (!k) return; if (k === 'flip') { if (e.target.checked) o.flip = 1; else delete o.flip; } else if (e.target.checked) delete o[k]; else o[k] = 0; paint(); };
+    el.onclick = e => {
+      const k = e.target.closest('[data-kind]')?.dataset.kind, s = e.target.closest('.dp-seg button'), b = e.target.closest('[data-sc]')?.dataset.sc;
+      if (k) { o.k = k; return paint(); } if (s) { const id = s.parentElement.id.slice(3); if (id === 'v') o.v = s.dataset.v ? 1 : 0; else o[id] = s.dataset.v; return paint(); }
+      if (b === 'pic') return this.save(this.now, ed);
+      if (b === 'put') { Sheet.close(); const l = [...(ed.sheet.charts || [])], c = { ...o }; if (now) l[i] = c; else l.push(c); ed.put(ed.swap({ ...ed.sheet, charts: l })); ed.pickChart(now ? i : l.length - 1); ed.bring(l[now ? i : l.length - 1]); }
+    };
+    paint();
   },
 
-  paint() {
-    const c = $('#sc-pic'), g = c.getContext('2d'), d = this.data, W = 800, H = 550, font = (s, w = 500) => { g.font = `${w} ${s}px Manrope, sans-serif`; };
-    $$('#sc-all .dp-seg button').forEach(b => { b.classList.toggle('on', b.dataset.sc === this.kind); b.setAttribute('aria-pressed', b.dataset.sc === this.kind); });
-    // Drawn at twice this size, so it is still sharp in print.
-    g.setTransform(2, 0, 0, 2, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-    const title = $('#sc-name').value.trim(), cut = (t, w) => { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
-    g.textBaseline = 'middle'; g.textAlign = 'left';
-    let top = 30;
-    if (title) { font(30, 700); g.fillStyle = '#12302C'; g.fillText(cut(title, W - 70), 34, 42); top = 78; }
-    const said = [d.more && `the first 60 of ${d.more + 60} rows`, d.over && 'the first 6 columns'];
-    if (this.kind === 'pie') this.pie(g, W, H, top, font, cut, said); else this.axes(g, W, H, top, font, cut);
-    const note = $('#sc-note'), t = said.filter(Boolean).join(' and '); note.hidden = !t; note.textContent = t ? `Showing ${t}.` : '';
+  /** The chosen cells, or the table round the one that is chosen, without its total. */
+  guess(ed) {
+    const t = ed.block(), S = ed.sheet, last = t.r1 - t.total, at = ed.book.at; let nums = 0, words = 0, unit = '', name = '', days = 0;
+    for (let c = t.c0; c <= t.c1; c++) { let n = 0, all = 0; for (let r = t.r0 + (t.head ? 1 : 0); r <= last; r++) { const v = SheetCalc.value(refOf(c, r)); if (v === null || v === '') continue; all++; if (typeof v === 'number') n++; const nf = S.style[refOf(c, r)]?.nf; if (nf === '₹' || nf === '$') unit = nf; } if (all && n === all) { nums++; if (nums === 1) name = t.head ? String(SheetCalc.show(refOf(c, t.r0))) : ''; } else if (all && c === t.c0) words++; }
+    if (!nums) return null;
+    // The first column with numbers begins the chart, and the words just before it name the rows.
+    let from = t.c0; const isNum = c => { for (let r = t.r0 + (t.head ? 1 : 0); r <= last; r++) { const v = SheetCalc.value(refOf(c, r)); if (v !== null && v !== '') return typeof v === 'number'; } return false; };
+    let c1 = t.c0; while (c1 < t.c1 && !isNum(c1)) c1++; if (c1 > t.c0) from = c1 - 1; let end = c1; while (end < t.c1 && isNum(end + 1)) end++;
+    const bare = c1 === t.c0, rows = last - t.r0 - (t.head ? 1 : 0) + 1;
+    return { on: SheetMarks.name({ c0: from, c1: end, r0: t.r0, r1: last }), k: rows > 14 ? 'line' : 'col', t: end === c1 && name ? name : '', u: unit, at: refOf(Math.min(end + 2, 200), t.r0), w: 340, h: 240, ...(!t.head && { head: 0 }), ...(bare && { names: 0 }) };
   },
-  key(g, W, top, font, cut) {
-    if (this.data.sets.length < 2) return top;
-    let x = 34; font(20, 600);
-    this.data.sets.forEach((s, i) => { const t = cut(s.name, 260), w = g.measureText(t).width + 64; if (x + w > W - 40) { x = 34; top += 32; } g.fillStyle = this.INKS[i]; g.beginPath(); g.roundRect(x, top - 10, 22, 20, 5); g.fill(); g.fillStyle = '#35534E'; g.fillText(t, x + 32, top + 1); x += w; });
-    return top + 34;
-  },
-  short(v) { const a = Math.abs(v), s = v < 0 ? '-' : '', f = (n, u) => s + +n.toFixed(n < 10 ? 1 : 0) + u; return a >= 1e7 ? f(a / 1e7, ' cr') : a >= 1e5 ? f(a / 1e5, ' lakh') : a >= 1e4 ? f(a / 1e3, 'k') : String(+v.toFixed(2)); },
-  axes(g, W, H, top, font, cut) {
-    const d = this.data, all = d.sets.flatMap(s => s.list), hi0 = Math.max(0, ...all), lo0 = Math.min(0, ...all), raw = (hi0 - lo0 || 1) / 5, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(k => k * p >= raw) * p;
-    const hi = Math.ceil(hi0 / step - 1e-9) * step || step, lo = Math.floor(lo0 / step + 1e-9) * step; top = this.key(g, W, top, font, cut) + 10;
-    font(20); let left = 24; const ticks = []; for (let v = lo; v <= hi + step / 2; v += step) ticks.push(+v.toPrecision(12));
-    left += Math.max(...ticks.map(v => g.measureText(this.short(v)).width)) + 18;
-    const n = d.labels.length, right = W - 24, slot = (right - left) / n, lean = slot < 90 && n > 4, bottom = H - (lean ? 112 : 56), y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
-    g.lineWidth = 1.5;
-    for (const v of ticks) { g.strokeStyle = v === 0 ? '#8FA5A1' : '#E1EAE8'; g.beginPath(); g.moveTo(left, y(v)); g.lineTo(right, y(v)); g.stroke(); g.fillStyle = '#5B6B69'; g.textAlign = 'right'; g.fillText(this.short(v), left - 14, y(v)); }
-    const every = Math.ceil(n / (lean ? 30 : 12));
-    d.labels.forEach((t, i) => { if (i % every) return; const x = left + slot * (i + .5); g.fillStyle = '#35534E'; g.save(); if (lean) { g.translate(x + 6, bottom + 18); g.rotate(-Math.PI / 4.5); g.textAlign = 'right'; g.fillText(cut(t, 150), 0, 0); } else { g.textAlign = 'center'; g.fillText(cut(t, slot - 10), x, bottom + 30); } g.restore(); });
-    const k = d.sets.length;
-    if (this.kind === 'bar') {
-      const w = Math.min(84, slot * .76 / k);
-      d.sets.forEach((s, j) => s.list.forEach((v, i) => { const x = left + slot * (i + .5) + (j - k / 2) * w, a = y(Math.max(v, 0)), b = y(Math.min(v, 0)); g.fillStyle = this.INKS[j]; const r = Math.min(8, w / 3, Math.max(0, b - a)); g.beginPath(); g.roundRect(x + 1.5, a, Math.max(1, w - 3), Math.max(1, b - a), v >= 0 ? [r, r, 0, 0] : [0, 0, r, r]); g.fill(); if (k === 1 && n <= 9) { g.fillStyle = '#12302C'; g.textAlign = 'center'; font(20, 650); g.fillText(this.short(v), x + w / 2, v >= 0 ? a - 14 : b + 14); font(20); } }));
-    } else d.sets.forEach((s, j) => {
-      g.strokeStyle = g.fillStyle = this.INKS[j]; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath();
-      s.list.forEach((v, i) => g[i ? 'lineTo' : 'moveTo'](left + slot * (i + .5), y(v))); g.stroke();
-      if (n <= 30) s.list.forEach((v, i) => { g.beginPath(); g.arc(left + slot * (i + .5), y(v), 7, 0, 7); g.fill(); });
-    });
-  },
-  pie(g, W, H, top, font, cut, said) {
-    const d = this.data, s = d.sets[0]; if (d.sets.length > 1) said.push(`only ${s.name}`);
-    let list = d.labels.map((l, i) => [l, s.list[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-    if (s.list.some(v => v < 0)) said.push('only the amounts above zero');
-    if (list.length > 6) list = [...list.slice(0, 5), ['Others', list.slice(5).reduce((a, x) => a + x[1], 0)]];
-    const all = list.reduce((a, x) => a + x[1], 0), R = Math.min(205, (H - top - 40) / 2), cx = 34 + R, cy = top + (H - top - 24) / 2; let a = -Math.PI / 2;
-    list.forEach(([l, v], i) => { const z = a + v / all * Math.PI * 2; g.fillStyle = this.INKS[i]; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, a, z); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.stroke(); a = z; const y = cy - (list.length - 1) * 30 + i * 60, x = cx + R + 40; g.fillStyle = this.INKS[i]; g.beginPath(); g.roundRect(x, y - 12, 24, 24, 6); g.fill(); g.textAlign = 'left'; font(23, 650); g.fillStyle = '#12302C'; g.fillText(cut(l, W - x - 60), x + 38, y - 12); font(20); g.fillStyle = '#5B6B69'; g.fillText(`${(v / all * 100).toFixed(1)}% · ${this.short(v)}`, x + 38, y + 15); });
-  },
-  async save() {
-    const name = `${$('#sc-name').value.trim() || $('#editor-title').value.trim() || 'Sheet'} (chart)`, blob = await canvasBlob($('#sc-pic'), 'image/png');
-    await Storage.save({ name, kind: 'image', bucket: 'recent', props: {} }, blob); await Workspace.reload(); Sheet.close(); toast(`Saved to your files as “${name}”`);
+
+  /** Drawn as a picture and kept with the other files. */
+  async save(o, ed) {
+    const name = `${o.t || $('#editor-title')?.value.trim() || 'Sheet'} (chart)`.replace(/[\\/:*?"<>|]/g, ' ');
+    await Storage.save({ name, kind: 'image', bucket: 'recent', props: {} }, await SheetOut.picture(o, 480, 300, 10 / 3)); await Workspace.reload(); Sheet.close(); toast(`Saved to your files as “${name}”`);
   }
 };

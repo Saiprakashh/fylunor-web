@@ -695,12 +695,11 @@ const Office = {
 
   /* Newer Excel functions are stored under a longer name, and without it Excel
      shows #NAME? until the cell is typed again. AVG is this app's own word. */
-  LATER_FN: ['CONCAT', 'TEXTJOIN', 'IFS', 'SWITCH', 'XLOOKUP', 'MAXIFS', 'MINIFS', 'IFNA', 'DAYS'],
   _forExcel(formula) {
-    return String(formula).replace(/"(?:[^"]|"")*"|\b([A-Z][A-Z.]*)(?=\s*\()/gi, (all, fn) => {
+    return SheetExcel.spell(String(formula)).replace(/"(?:[^"]|"")*"|(?<![\w.])([A-Z][A-Z\d.]*)(?=\s*\()/gi, (all, fn) => {
       if (!fn) return all;
       const f = fn.toUpperCase();
-      return f === 'AVG' ? 'AVERAGE' : this.LATER_FN.includes(f) ? '_xlfn.' + f : f;
+      return f === 'AVG' ? 'AVERAGE' : SheetExcel.WS.has(f) ? '_xlfn._xlws.' + f : SheetExcel.LATER.has(f) ? '_xlfn.' + f : f;
     });
   },
 
@@ -719,25 +718,25 @@ const Office = {
    *              where sheets saved by an earlier version kept them
    */
   async xlsx(raw, { formulas = null, sheetName = '' } = {}) {
-    const book = SheetBook.open(String(raw || ''), formulas);
+    const book = SheetExcel.ready(SheetBook.open(String(raw || ''), formulas));
     const was = SheetCalc.book;
     SheetCalc.use(book);
     try {
-      const looks = [''], fonts = ['<font><sz val="11"/><name val="Calibri"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'], codes = [], xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+      const looks = [''], fonts = ['<font><sz val="11"/><name val="Calibri"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'], codes = [], edges = ['<border/>'], dxfs = [], xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
       const add = (list, v) => { const at = list.indexOf(v); return at < 0 ? list.push(v) - 1 : at; };
       const style = (l, dated) => {
-        l = { ...l }; if (dated && !l.nf) l.nf = 'date';
+        l = { ...l }; if (dated && !l.nf) l.nf = dated;
         const key = JSON.stringify(l);
         if (key === '{}') return 0;
         let at = looks.indexOf(key);
         if (at > 0) return at;
         const rgb = c => `rgb="FF${c.slice(1).toUpperCase()}"`;
-        const font = add(fonts, `<font>${l.b ? '<b/>' : ''}${l.i ? '<i/>' : ''}${l.u ? '<u/>' : ''}<sz val="11"/>${l.c ? `<color ${rgb(l.c)}/>` : ''}<name val="Calibri"/></font>`);
+        const font = add(fonts, `<font>${l.b ? '<b/>' : ''}${l.i ? '<i/>' : ''}${l.st ? '<strike/>' : ''}${l.u ? '<u/>' : ''}<sz val="${l.fs || 11}"/>${l.c ? `<color ${rgb(l.c)}/>` : ''}<name val="Calibri"/></font>`);
         const fill = l.bg ? add(fills, `<fill><patternFill patternType="solid"><fgColor ${rgb(l.bg)}/><bgColor indexed="64"/></patternFill></fill>`) : 0;
         const dp = n => n ? '.' + '0'.repeat(n) : '';
-        const code = !l.nf ? '' : l.nf === 'date' ? 'dd/mm/yyyy' : l.nf === 'text' ? '@' : l.nf === 'pct' ? `0${dp(l.dp ?? 0)}%` : `${l.nf === 'num' ? '' : `"${l.nf}"`}#,##0${dp(l.dp ?? 2)}`;
-        const num = code ? 164 + add(codes, code) : 0, al = { c: 'center', r: 'right', l: 'left' }[l.al];
-        xfs.push(`<xf numFmtId="${num}" fontId="${font}" fillId="${fill}" borderId="0" xfId="0"${num ? ' applyNumberFormat="1"' : ''}${font ? ' applyFont="1"' : ''}${fill ? ' applyFill="1"' : ''}${al ? ` applyAlignment="1"><alignment horizontal="${al}"/></xf>` : '/>'}`);
+        const code = !l.nf ? '' : l.nf in SheetExcel.DAYS ? SheetExcel.DAYS[l.nf] : l.nf === 'text' ? '@' : l.nf === 'pct' ? `0${dp(l.dp ?? 0)}%` : `${l.nf === 'num' ? '' : `"${l.nf}"`}#,##0${dp(l.dp ?? 2)}`;
+        const num = code ? 164 + add(codes, code) : 0, al = { c: 'center', r: 'right', l: 'left' }[l.al], va = { t: 'top', b: 'bottom' }[l.va] || 'center', line = l.bd ? add(edges, SheetExcel.border(l.bd)) : 0, lay = `${al ? ` horizontal="${al}"` : ''}${l.w || l.va ? ` vertical="${va}"` : ''}${l.w ? ' wrapText="1"' : ''}`;
+        xfs.push(`<xf numFmtId="${num}" fontId="${font}" fillId="${fill}" borderId="${line}" xfId="0"${line ? ' applyBorder="1"' : ''}${num ? ' applyNumberFormat="1"' : ''}${font ? ' applyFont="1"' : ''}${fill ? ' applyFill="1"' : ''}${lay ? ` applyAlignment="1"><alignment${lay}/></xf>` : '/>'}`);
         return looks.push(key) - 1;
       };
 
@@ -757,24 +756,31 @@ const Office = {
         return at < 0 ? all : `'${names[at].replace(/'/g, "''")}'!`;
       });
 
+      const dxf = r => add(dxfs, `<dxf>${r.b || r.c || r.st ? `<font>${r.b ? '<b/>' : ''}${r.st ? '<strike/>' : ''}${r.c ? `<color rgb="FF${r.c.slice(1).toUpperCase()}"/>` : ''}</font>` : ''}${r.bg ? `<fill><patternFill><bgColor rgb="FF${r.bg.slice(1).toUpperCase()}"/></patternFill></fill>` : ''}</dxf>`);
+
       let kept = 0, rows = 0;
-      const parts = book.sheets.map((sheet, si) => {
+      const more = { parts: [], types: [], count: 0, vml: false, names, dxf, formula: f => this._forExcel(renamed(f)) };
+      const parts = [];
+      for (const [si, sheet] of book.sheets.entries()) {
         const [w, h] = SheetCalc.size(sheet);
         rows += h;
         let [lw, lh] = [w, h];
         for (const k in sheet.style) { const [c, r] = refAt(k); lw = Math.max(lw, c + 1); lh = Math.max(lh, r + 1); }
+        const poured = SheetCalc.spill.get(si), off = new Set(sheet.hideR || []), ends = new Map(); for (const [k, p] of poured || []) { const [a, b] = refAt(k), e = ends.get(p.from) || refAt(p.from); ends.set(p.from, [Math.max(e[0], a), Math.max(e[1], b)]); }
+        lh = Math.max(lh, ...(sheet.hideR || []).map(r => r + 1), ...Object.keys(sheet.height || {}).map(r => +r + 1));
         let data = '';
         for (let r = 0; r < lh; r++) {
           let cells = '';
           for (let c = 0; c < lw; c++) {
-            const ref = refOf(c, r), src = sheet.cells[ref], look = sheet.style[ref];
+            const ref = refOf(c, r), src = sheet.cells[ref] ?? (poured?.has(ref) ? '\u0000' : undefined), look = sheet.style[ref];
             if (src === undefined && !look) continue;
             const v = SheetCalc.value(ref, si), f = src?.[0] === '=' && src.length > 1;
             const day = v instanceof XDate ? v.n : !f && typeof v === 'string' && src[0] !== "'" && look?.nf !== 'text' ? SheetDate.read(v) : null;
-            const s = style(look, day !== null), at = `<c r="${ref}"${s ? ` s="${s}"` : ''}`;
+            const typed = !f && day === null && typeof v === 'number' && !look?.nf && /%$/.test(src || '');
+            const s = typed ? style({ ...look, nf: 'pct', dp: (/\.(\d+)%$/.exec(src)?.[1] || '').length }, null) : style(look, day === null ? null : day >= 0 && day < 1 ? (f || /[ap]\.?m/i.test(src) ? 'time' : 'hours') : Math.abs(day - Math.round(day)) > 1e-6 ? 'when' : 'date'), at = `<c r="${ref}"${s ? ` s="${s}"` : ''}`;
             if (src === undefined || src === '') { cells += at + '/>'; continue; }
             const num = day ?? (typeof v === 'number' ? v : null);
-            let own = f && !(v instanceof XErr && v.code === '#NAME?');
+            let own = f && !(v instanceof XErr && /NAME|SPILL|CALC/.test(v.code)) && !SheetExcel.OURS.test(src.replace(/"[^"]*"/g, ''));
             if (own) {
               kept++;
               /* A total that takes in its own cell adds up here, and is a
@@ -784,30 +790,35 @@ const Office = {
                 return [p[0], { ...p[1], r: r - 1 }];
               }))));
               /* Formula BEFORE value: the other order reads as a damaged file. */
-              cells += num !== null ? `${at}><f>${body}</f><v>${num}</v></c>`
-                : typeof v === 'boolean' ? `${at} t="b"><f>${body}</f><v>${+v}</v></c>`
-                : v instanceof XErr ? `${at} t="e"><f>${body}</f><v>${this.x(v.code)}</v></c>`
-                : `${at} t="str"><f>${body}</f><v>${this.x(v)}</v></c>`;
+              const to = ends.get(ref), F = to || SheetExcel.array(SheetParse.tree(src.slice(1))) ? `<f t="array" ref="${ref}${to ? `:${refOf(...to)}` : ''}">${body}</f>` : `<f>${body}</f>`;
+              cells += num !== null ? `${at}>${F}<v>${num}</v></c>`
+                : typeof v === 'boolean' ? `${at} t="b">${F}<v>${+v}</v></c>`
+                : v instanceof XErr ? `${at} t="e">${F}<v>${this.x(v.code)}</v></c>`
+                : `${at} t="str">${F}<v>${this.x(v)}</v></c>`;
               continue;
             }
-            cells += num !== null ? `${at}><v>${num}</v></c>` : `${at} t="inlineStr"><is><t xml:space="preserve">${this.x(SheetCalc.text(v))}</t></is></c>`;
+            if (v === null) { cells += at + '/>'; continue; }
+            cells += num !== null ? `${at}><v>${num}</v></c>` : typeof v === 'boolean' ? `${at} t="b"><v>${+v}</v></c>` : v instanceof XErr ? `${at} t="e"><v>${this.x(/SPILL|CALC|CYCLE/.test(v.code) ? '#VALUE!' : v.code)}</v></c>` : `${at} t="inlineStr"><is><t xml:space="preserve">${this.x(SheetCalc.text(v))}</t></is></c>`;
           }
-          if (cells) data += `<row r="${r + 1}">${cells}</row>`;
+          const tall = sheet.height?.[r]; if (cells || off.has(r) || tall) data += `<row r="${r + 1}"${tall ? ` ht="${(tall * .72).toFixed(1)}" customHeight="1"` : ''}${off.has(r) ? ' hidden="1"' : ''}>${cells}</row>`;
         }
         const [fr, fc] = sheet.frozen;
         const view = `<sheetViews><sheetView workbookViewId="0"${si === book.at ? ' tabSelected="1"' : ''}${fr || fc ? `><pane${fc ? ` xSplit="${fc}"` : ''}${fr ? ` ySplit="${fr}"` : ''} topLeftCell="${refOf(fc, fr)}" activePane="${fr && fc ? 'bottomRight' : fr ? 'bottomLeft' : 'topRight'}" state="frozen"/></sheetView>` : '/>'}</sheetViews>`;
-        const cols = Object.keys(sheet.width).map(colIndex).sort((a, b) => a - b).map(c => `<col min="${c + 1}" max="${c + 1}" width="${((sheet.width[colName(c)] - 12) / 7).toFixed(2)}" customWidth="1"/>`).join('');
-        return this.part(`xl/worksheets/sheet${si + 1}.xml`, `<worksheet xmlns="${this.S_NS}">${view}<sheetFormatPr defaultColWidth="12" defaultRowHeight="15"/>${cols ? `<cols>${cols}</cols>` : ''}<sheetData>${data}</sheetData></worksheet>`);
-      });
+        const shut = new Set(sheet.hideC || []), cols = [...new Set([...Object.keys(sheet.width).map(colIndex), ...shut])].sort((a, b) => a - b).map(c => `<col min="${c + 1}" max="${c + 1}" width="${(((sheet.width[colName(c)] || 96) - 12) / 7).toFixed(2)}" customWidth="1"${shut.has(c) ? ' hidden="1"' : ''}/>`).join('');
+        const m = await SheetExcel.marks(sheet, Object.assign(more, { si }));
+        if (m.rels.length) more.parts.push(this.part(`xl/worksheets/_rels/sheet${si + 1}.xml.rels`, `<Relationships xmlns="${this.RELS_NS}">${m.rels.map(([id, t, to]) => `<Relationship Id="${id}" Type="${this.R_NS}/${t}" Target="${to}"/>`).join('')}</Relationships>`));
+        parts.push(this.part(`xl/worksheets/sheet${si + 1}.xml`, `<worksheet xmlns="${this.S_NS}" xmlns:r="${this.R_NS}">${view}<sheetFormatPr defaultColWidth="12" defaultRowHeight="15"/>${cols ? `<cols>${cols}</cols>` : ''}<sheetData>${data}</sheetData>${m.joins}${m.rules}${m.checks}${m.draw}</worksheet>`));
+      }
+      const named = Object.entries(book.names || {}).map(([k, f]) => `<definedName name="${this.x(k)}">${this.x(more.formula(f))}</definedName>`).join('');
 
       const each = fn => book.sheets.map((_, i) => fn(i + 1)).join('');
       const blob = await Zip.write([
         this.part('[Content_Types].xml', `<Types xmlns="${this.CT_NS}">` +
           '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' + (more.vml ? '<Default Extension="vml" ContentType="application/vnd.openxmlformats-officedocument.vmlDrawing"/>' : '') +
           '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
           each(i => `<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`) +
-          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + more.types.join('') +
           '</Types>'),
         this.part('_rels/.rels', `<Relationships xmlns="${this.RELS_NS}">` +
           '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
@@ -818,13 +829,13 @@ const Office = {
           '</Relationships>'),
         this.part('xl/workbook.xml', `<workbook xmlns="${this.S_NS}" xmlns:r="${this.R_NS}">` +
           `<bookViews><workbookView activeTab="${book.at}"/></bookViews>` +
-          `<sheets>${names.map((n, i) => `<sheet name="${this.x(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`),
+          `<sheets>${names.map((n, i) => `<sheet name="${this.x(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"${book.sheets[i].off && i !== book.at ? ' state="hidden"' : ''}/>`).join('')}</sheets>${named ? `<definedNames>${named}</definedNames>` : ''}</workbook>`),
         this.part('xl/styles.xml', `<styleSheet xmlns="${this.S_NS}">` +
           (codes.length ? `<numFmts count="${codes.length}">${codes.map((c, i) => `<numFmt numFmtId="${164 + i}" formatCode="${this.x(c)}"/>`).join('')}</numFmts>` : '') +
           `<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills>` +
-          '<borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs>' +
-          `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs></styleSheet>`),
-        ...parts
+          `<borders count="${edges.length}">${edges.join('')}</borders><cellStyleXfs count="1"><xf/></cellStyleXfs>` +
+          `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs>${dxfs.length ? `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="${dxfs.length}">${dxfs.join('')}</dxfs>` : ''}</styleSheet>`),
+        ...parts, ...more.parts
       ]);
       return { blob, rows, sheets: book.sheets.length, formulasKept: kept };
     } finally { if (was) SheetCalc.use(was); }

@@ -1410,7 +1410,6 @@ function runTool(id) {
   // and invoice tools now route to their own editors, so neither seeds a
   // document template any more.
   const seeds = {
-    'sheet-expense': TEMPLATES.expense, 'sheet-budget': TEMPLATES.budget,
     ...Object.fromEntries(['doc', 'receipt', 'id', 'book', 'board'].map(m => [`scan-${m}`, ScanKit.seed(m)]))
   };
   // OCR runs over an existing scan or image rather than opening the scanner
@@ -1422,6 +1421,9 @@ function runTool(id) {
   if (id === 'letter' || id === 'report') return Library.open(id);
   if (Gallery.SETS[kind]) return Gallery.open(kind);
   // Conversion tools share the one Convert panel
+  if (id === 'sheet-new') return SheetStart.open();
+  if (id === 'sheet-expense') return SheetStart.go('expense-tracker');
+  if (id === 'sheet-budget') return SheetStart.go('monthly-budget');
   if (id === 'sheet-csv') return openSheetFile();
   if (id === 'sheet-charts') return openChart();
   if (id === 'img-passport') return PhotoMaker.start();

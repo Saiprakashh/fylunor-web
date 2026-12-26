@@ -49,7 +49,7 @@ function parseCsv(text) {
 /* ---------- values ---------- */
 class XDate { constructor(n) { this.n = n; } }
 class XErr { constructor(code) { this.code = code; } toString() { return this.code; } }
-const ERR = Object.fromEntries(['DIV/0!', 'NAME?', 'VALUE!', 'REF!', 'N/A', 'NUM!', 'CYCLE'].map(k => [k.replace(/\W/g, ''), new XErr('#' + k)]));
+const ERR = Object.fromEntries(['DIV/0!', 'NAME?', 'VALUE!', 'REF!', 'N/A', 'NUM!', 'CYCLE', 'SPILL!', 'CALC!'].map(k => [k.replace(/\W/g, ''), new XErr('#' + k)]));
 
 const SheetDate = {
   MONTHS: ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'],
@@ -69,7 +69,29 @@ const SheetDate = {
     return this.serial(y, mo, d);
   },
   show(n) { const p = this.parts(n), z = v => String(v).padStart(2, '0'); return `${z(p.d)}/${z(p.m)}/${p.y}`; },
-  today() { const d = new Date(); return this.serial(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+  today() { const d = new Date(); return this.serial(d.getFullYear(), d.getMonth() + 1, d.getDate()); },
+  /** 9:30, 5:15 pm, 23/12/2026 18:05: a part of a day, so that taking one from another gives hours. */
+  time(s) {
+    const m = /^(?:(\S+(?: [A-Za-z]{3,9} \d{2,4})?) )?(\d{1,3}):(\d{2})(?::(\d{2}))?(?: ?([ap])\.?m\.?)?$/i.exec(String(s).trim()); if (!m) return null;
+    let h = +m[2]; const day = m[1] === undefined ? 0 : this.read(m[1]);
+    if (day === null || +m[3] > 59 || +(m[4] || 0) > 59 || (m[5] && (h < 1 || h > 12))) return null;
+    if (m[5]) h = h % 12 + (/p/i.test(m[5]) ? 12 : 0);
+    return day + (h * 3600 + m[3] * 60 + +(m[4] || 0)) / 86400;
+  },
+  /** Every way a day or a time can be written: [key, name, how]. */
+  LOOKS: {
+    date: 'dd/mm/yyyy', date2: 'd mmm yyyy', date3: 'ddd, d mmm', date4: 'mmmm yyyy', time: 'h:mm am/pm', when: 'dd/mm/yyyy hh:mm', hours: '[h]:mm'
+  },
+  /** @param f one of LOOKS */
+  dress(n, f) {
+    const z = v => String(v).padStart(2, '0'), up = t => t[0].toUpperCase() + t.slice(1), p = this.parts(n), M = up(this.MONTHS[p.m - 1]);
+    if (f === 'hours') { const t = Math.round(Math.abs(n) * 1440); return `${n < 0 ? '-' : ''}${Math.floor(t / 60)}:${z(t % 60)}`; }
+    if (f === 'time') return `${p.h % 12 || 12}:${z(p.i)} ${p.h < 12 ? 'am' : 'pm'}`;
+    if (f === 'date2') return `${p.d} ${M} ${p.y}`;
+    if (f === 'date3') return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][p.w]}, ${p.d} ${M}`;
+    if (f === 'date4') return `${new Date(Date.UTC(2000, p.m - 1, 1)).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })} ${p.y}`;
+    return this.show(n) + (f === 'when' ? ` ${z(p.h)}:${z(p.i)}` : '');
+  }
 };
 
 /** What was typed, as a number when it is one. 001 and long codes stay words. */
@@ -94,7 +116,7 @@ const SheetParse = {
     }
     return t;
   },
-  TOKEN: /\s*(?:("(?:[^"]|"")*")|((?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)|((?:'(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?(\$?[A-Za-z]{1,3}\$?\d{1,7}(?![\w(.])(?::\$?[A-Za-z]{1,3}\$?\d{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![\w(]))|([A-Za-z_][\w.]*)|(#[A-Z/0]+[!?]?)|(<>|<=|>=|[-+*\/^&=<>%(),;{}]))/iy,
+  TOKEN: /\s*(?:("(?:[^"]|"")*")|((?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)|((?:'(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?(\$?[A-Za-z]{1,3}\$?\d{1,7}(?![\w(.])(?::\$?[A-Za-z]{1,3}\$?\d{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![\w(]))|([A-Za-z_][\w.]*)|(#[A-Z/0]+[!?]?)|(<>|<=|>=|[-+*\/^&=<>%(),;{}#]))/iy,
   read(src) {
     const list = [];
     this.TOKEN.lastIndex = 0;
@@ -108,7 +130,7 @@ const SheetParse = {
       else if (m[4]) list.push({ t: 'ref', sheet: m[3] ? m[3].slice(0, -1).replace(/^'|'$/g, '').replace(/''/g, "'") : null, v: m[4].replace(/\$/g, '').toUpperCase() });
       else if (m[5]) list.push({ t: 'name', v: m[5].toUpperCase().replace(/^_XLFN\.(_XLWS\.)?/, '') });
       else if (m[6]) list.push({ t: 'err', v: new XErr(m[6]) });
-      else list.push({ t: 'op', v: m[7] === ';' ? ',' : m[7] });
+      else list.push({ t: 'op', v: m[7] === ';' ? ',' : m[7], row: m[7] === ';' });
     }
     let i = 0;
     const is = v => list[i]?.t === 'op' && list[i].v === v, take = v => { if (!is(v)) throw new Error(v); i++; };
@@ -119,6 +141,15 @@ const SheetParse = {
       if (k.t === 'op') {
         if (k.v === '(') { const e = compare(); take(')'); return e; }
         if (k.v === '-' || k.v === '+') return { t: 'neg', minus: k.v === '-', a: post() };
+        if (k.v === '{') {                                                // {1,2;3,4}
+          const rows = [[]];
+          for (;;) {
+            const e = post(); rows[rows.length - 1].push(e.t === 'neg' ? (e.minus ? -1 : 1) * e.a.v : e.v);
+            if (is('}')) break;
+            const row = list[i]?.row; take(','); if (row) rows.push([]);
+          }
+          i++; return { t: 'arr', v: { rows, w: rows[0].length, h: rows.length } };
+        }
         throw new Error(k.v);
       }
       if (k.t === 'ref') {
@@ -135,9 +166,9 @@ const SheetParse = {
         return { t: 'fn', n: k.v, args };
       }
       if (k.v === 'TRUE' || k.v === 'FALSE') return { t: 'num', v: k.v === 'TRUE' };
-      return { t: 'err', v: ERR.NAME };
+      return { t: 'var', n: k.v };
     };
-    const post = () => { let a = atom(); while (is('%')) { i++; a = { t: 'pct', a }; } return a; };
+    const post = () => { let a = atom(); while (is('%') || is('#')) { a = is('%') ? { t: 'pct', a } : { t: 'fn', n: 'ANCHORARRAY', args: [a] }; i++; } return a; };
     const power = left(post, ['^']), times = left(power, ['*', '/']), plus = left(times, ['+', '-']), join = left(plus, ['&']);
     const compare = left(join, ['=', '<>', '<', '>', '<=', '>=']);
     const out = compare();
@@ -166,11 +197,12 @@ const SheetParse = {
 
 /* ---------- formulas: a tree to an answer ---------- */
 const SheetCalc = {
-  book: null, memo: new Map(), busy: new Set(),
+  book: null, memo: new Map(), busy: new Set(), spill: new Map(), reach: new WeakMap(),
 
   use(book) { this.book = book; this.again(); },
   again() {
-    this.memo = new Map(); this.busy = new Set();
+    this.memo = new Map(); this.busy = new Set(); this.spill = new Map(); this.reach = new WeakMap(); this.names = null;
+    this.spread();
     /* Top to bottom first, so a running balance thousands of rows long is a
        short step each time instead of one very deep one. */
     for (let s = 0; s < this.book.sheets.length; s++) {
@@ -189,6 +221,41 @@ const SheetCalc = {
       }
     }
   },
+  /**
+   * Formulas whose answer is more than one cell. What they fill is found first,
+   * over and over until nothing moves, because one can feed another and because
+   * everything else reads those cells as if they had been typed.
+   */
+  spread() {
+    const list = [];
+    this.book.sheets.forEach((sheet, s) => { for (const ref of this.formulas(sheet)) if (SheetGrid.wide(SheetParse.tree(sheet.cells[ref].slice(1)))) list.push([ref, s]); });
+    if (!list.length) return;
+    let was = '';
+    for (let n = 0; n < 8; n++) {
+      this.memo = new Map(); this.busy = new Set(); this.next = new Map();
+      for (const [ref, s] of list) try { this.value(ref, s); } catch (e) { if (!(e instanceof RangeError)) throw e; this.busy = new Set(); this.memo.set(s + '!' + ref, ERR.NUM); }
+      this.spill = this.next; this.reach = new WeakMap(); let now = '';
+      for (const [s, cells] of this.spill) {
+        let w = 0, h = 0; for (const [ref, x] of cells) { const [c, r] = refAt(ref); if (c >= w) w = c + 1; if (r >= h) h = r + 1; now += `${s}!${ref}=${this.text(x.v)}|`; }
+        this.reach.set(this.book.sheets[s].cells, [w, h]);
+      }
+      if (now === was) break;
+      was = now;
+    }
+    this.next = null;
+  },
+  /** Lay an answer of many cells out from its own; it needs them empty. */
+  pour(ref, s, got) {
+    const [c0, r0] = refAt(ref), cells = this.book.sheets[s].cells, out = [], h = Math.min(got.h, 5000), w = Math.min(got.w, 500);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (!y && !x) continue; const k = refOf(c0 + x, r0 + y); if ((cells[k] ?? '') !== '') return ERR.SPILL; out.push([k, got.rows[y]?.[x] ?? null]); }
+    const to = this.next || this.spill; if (!to.has(s)) to.set(s, new Map());
+    const all = to.get(s); for (const [k] of out) if (all.has(k) && all.get(k).from !== ref) return ERR.SPILL;
+    for (const [k, v] of out) all.set(k, { v, from: ref });
+    return got.rows[0]?.[0] ?? null;
+  },
+  /** The cell whose formula filled this one, or null. */
+  source(ref, s = this.book.at) { return this.spill.get(s)?.get(ref)?.from || null; },
+
   lists: new WeakMap(),
   formulas(sheet) {
     let l = this.lists.get(sheet.cells);
@@ -204,19 +271,21 @@ const SheetCalc = {
   size(sheet) {
     let z = this.sizes.get(sheet.cells);
     if (!z) { z = [0, 0]; for (const k in sheet.cells) { const [c, r] = refAt(k); if (c >= z[0]) z[0] = c + 1; if (r >= z[1]) z[1] = r + 1; } this.sizes.set(sheet.cells, z); }
-    return z;
+    const more = this.reach.get(sheet.cells);
+    return more ? [Math.max(z[0], more[0]), Math.max(z[1], more[1])] : z;
   },
 
   /** number | string | boolean | XDate | XErr | null for an empty cell */
   value(ref, s = this.book.at) {
     const raw = this.book.sheets[s]?.cells[ref];
-    if (raw === undefined || raw === '') return null;
-    if (raw[0] !== '=' || raw.length < 2) { if (raw[0] === "'") return raw.slice(1); return readNumber(raw) ?? raw; }
+    if (raw === undefined || raw === '') return this.spill.size ? this.spill.get(s)?.get(ref)?.v ?? null : null;
+    if (raw[0] !== '=' || raw.length < 2) { if (raw[0] === "'") return raw.slice(1); if (raw === 'TRUE' || raw === 'FALSE') return raw === 'TRUE'; if (raw[raw.length > 2 && raw[1] === ':' ? 1 : raw[2] === ':' ? 2 : 3] === ':') { const t = SheetDate.time(raw); if (t !== null) return new XDate(t); } return readNumber(raw) ?? raw; }
     const key = s + '!' + ref;
     if (this.memo.has(key)) return this.memo.get(key);
     if (this.busy.has(key)) return ERR.CYCLE;
     this.busy.add(key);
-    let v = this.one(this.run(SheetParse.tree(raw.slice(1)), { s, ref }));
+    const got = this.run(SheetParse.tree(raw.slice(1)), { s, ref });
+    let v = SheetGrid.many(got) ? this.pour(ref, s, got) : this.one(got);
     if (v === null) v = 0;
     if (typeof v === 'number' && !Number.isFinite(v)) v = Number.isNaN(v) ? ERR.NUM : ERR.DIV0;
     this.busy.delete(key); this.memo.set(key, v);
@@ -226,7 +295,8 @@ const SheetCalc = {
 
   run(t, at) {
     switch (t.t) {
-      case 'num': case 'str': case 'err': return t.v;
+      case 'num': case 'str': case 'err': case 'arr': return t.v;
+      case 'var': return at.env && t.n in at.env ? at.env[t.n] : SheetGrid.named(t.n, at);
       case 'cell': { const s = this.sheetNo(t.sheet, at.s); return s < 0 ? ERR.REF : this.value(t.ref, s); }
       case 'range': {
         const s = this.sheetNo(t.sheet, at.s);
@@ -241,16 +311,21 @@ const SheetCalc = {
         }
         return { rows, w: t.c1 - t.c0 + 1, h: full - t.r0 + 1, at: t, s };
       }
-      case 'neg': { const v = this.num(this.run(t.a, at)); return v instanceof XErr ? v : t.minus ? -v : v; }
-      case 'pct': { const v = this.num(this.run(t.a, at)); return v instanceof XErr ? v : v / 100; }
-      case 'bin': return this.bin(t.o, this.one(this.run(t.a, at)), this.one(this.run(t.b, at)));
+      case 'neg': return SheetGrid.each([this.run(t.a, at)], a => { const v = this.num(a); return v instanceof XErr ? v : t.minus ? -v : v; });
+      case 'pct': return SheetGrid.each([this.run(t.a, at)], a => { const v = this.num(a); return v instanceof XErr ? v : v / 100; });
+      case 'bin': return SheetGrid.each([this.run(t.a, at), this.run(t.b, at)], (a, b) => this.bin(t.o, a, b));
       case 'fn': {
         const f = SHEET_FN[t.n];
         if (!f) return ERR.NAME;
         if (f.lazy) return f(t.args, at);
-        const args = t.args.map(a => this.run(a, at));
-        if (!f.brave) for (const a of args) if (a instanceof XErr) return a;
-        try { return f(...args) ?? null; } catch (e) { if (e instanceof XErr) return e; if (e instanceof RangeError) throw e; return ERR.VALUE; }
+        const args = t.args.map(a => this.run(a, at)), lift = SHEET_LIFT[t.n];
+        const go = list => {
+          if (!f.brave) for (const a of list) if (a instanceof XErr) return a;
+          try { return f(...list) ?? null; } catch (e) { if (e instanceof XErr) return e; if (e instanceof RangeError) throw e; return ERR.VALUE; }
+        };
+        /* One cell's worth of work, asked of many: done for each of them. */
+        if (lift !== undefined && args.some((a, i) => (lift === '*' || lift.includes(i)) && SheetGrid.many(a))) return SheetGrid.each(args, (...l) => go(l), lift);
+        return go(args);
       }
     }
     return ERR.NAME;
@@ -263,10 +338,10 @@ const SheetCalc = {
     if (typeof v === 'boolean') return +v;
     if (v instanceof XDate) return v.n;
     if (v.trim() === '') return 0;
-    const n = readNumber(v) ?? SheetDate.read(v) ?? (/^-?0\d+$/.test(v) ? Number(v) : null);
+    const n = readNumber(v) ?? SheetDate.read(v) ?? SheetDate.time(v) ?? (/^-?0\d+$/.test(v) ? Number(v) : null);
     return n === null ? ERR.VALUE : n;
   },
-  text(v) { v = this.one(v); return v === null ? '' : v instanceof XDate ? SheetDate.show(v.n) : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : v instanceof XErr ? v.code : typeof v === 'number' ? String(+v.toPrecision(15)) : v; },
+  text(v) { v = this.one(v); return v === null ? '' : v instanceof XDate ? SheetGrid.day(v.n) : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : v instanceof XErr ? v.code : typeof v === 'number' ? String(+v.toPrecision(15)) : v; },
   bin(o, a, b) {
     if (a instanceof XErr) return a;
     if (b instanceof XErr) return b;
@@ -285,7 +360,7 @@ const SheetCalc = {
   },
   /** Numbers and dates before words, words before yes and no, as Excel sorts. */
   order(a, b) {
-    const plain = v => { if (v instanceof XDate) return v.n; if (typeof v === 'string') return SheetDate.read(v) ?? v.toLowerCase(); return v; };
+    const plain = v => { if (v instanceof XDate) return v.n; if (typeof v === 'string') return SheetDate.read(v) ?? SheetDate.time(v) ?? v.toLowerCase(); return v; };
     a = plain(a); b = plain(b);
     if (a === null) a = typeof b === 'string' ? '' : typeof b === 'boolean' ? false : 0;
     if (b === null) b = typeof a === 'string' ? '' : typeof a === 'boolean' ? false : 0;
@@ -297,17 +372,18 @@ const SheetCalc = {
   /* ---------- how it is shown ---------- */
   show(ref, s = this.book.at) {
     const sheet = this.book.sheets[s], raw = sheet.cells[ref], f = sheet.style[ref]?.nf;
-    if (raw === undefined || raw === '') return '';
+    if ((raw === undefined || raw === '') && !this.spill.get(s)?.has(ref)) return '';
     const v = this.value(ref, s);
+    if (v === null) return '';
     if (v instanceof XErr) return v.code;
     if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
     if (f && f !== 'text') {
-      if (f === 'date') { const n = v instanceof XDate ? v.n : typeof v === 'number' ? v : SheetDate.read(v); return n === null ? v : SheetDate.show(n); }
+      if (f in SheetDate.LOOKS) { const n = v instanceof XDate ? v.n : typeof v === 'number' ? v : SheetDate.read(v) ?? SheetDate.time(v); return n === null ? v : SheetDate.dress(n, f); }
       const n = v instanceof XDate ? null : typeof v === 'number' ? v : null;
       if (n !== null) return this.dress(n, f, sheet.style[ref].dp);
     }
-    if (v instanceof XDate) return SheetDate.show(v.n);
-    if (raw[0] !== '=') return raw[0] === "'" ? raw.slice(1) : raw;
+    if (raw && raw[0] !== '=') return raw[0] === "'" ? raw.slice(1) : raw;
+    if (v instanceof XDate) return SheetGrid.day(v.n);
     return typeof v === 'number' ? String(+v.toFixed(Math.abs(v) < 1e-6 ? 12 : 6)) : v;
   },
   dress(n, f, dp) {
@@ -336,8 +412,9 @@ const SheetArgs = {
   test(want) {
     want = SheetCalc.one(want);
     if (typeof want !== 'string') return v => want === null ? v === null || v === '' : v !== null && !(v instanceof XErr) && typeof v !== 'string' === true && SheetCalc.order(v, want) === 0 || (typeof v === 'string' && SheetCalc.order(v, want) === 0);
-    const m = /^(<>|<=|>=|=|<|>)?([\s\S]*)$/.exec(want), op = m[1] || '=', n = readNumber(m[2]) ?? SheetDate.read(m[2]);
-    if (n !== null) return v => { const x = v instanceof XDate ? v.n : typeof v === 'number' ? v : typeof v === 'string' ? readNumber(v) ?? SheetDate.read(v) : null; return x === null ? op === '<>' : SheetCalc.bin(op, x, n); };
+    const m = /^(<>|<=|>=|=|<|>)?([\s\S]*)$/.exec(want), op = m[1] || '=', n = readNumber(m[2]) ?? SheetDate.read(m[2]) ?? SheetDate.time(m[2]);
+    if (/^(true|false)$/i.test(m[2])) return v => (v === /^true$/i.test(m[2]) || (typeof v === 'string' && v.toLowerCase() === m[2].toLowerCase())) === (op !== '<>');
+    if (n !== null) return v => { const x = v instanceof XDate ? v.n : typeof v === 'number' ? v : typeof v === 'string' ? readNumber(v) ?? SheetDate.read(v) ?? SheetDate.time(v) : null; return x === null ? op === '<>' : SheetCalc.bin(op, x, n); };
     if (op === '=' || op === '<>') {
       const re = new RegExp('^' + m[2].replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/~([*?])|([*?])/g, (_, lit, wild) => lit ? '\\' + lit : wild === '*' ? '.*' : '.') + '$', 'is');
       return v => re.test(SheetCalc.text(v)) === (op === '=');
@@ -380,9 +457,9 @@ const SHEET_FN = (() => {
     ROUND: (v, d) => round(n(v), n(d), Math.round), ROUNDUP: (v, d) => round(n(v), n(d), Math.ceil), ROUNDDOWN: (v, d) => round(n(v), n(d), Math.floor), INT: v => Math.floor(n(v)), TRUNC: v => Math.trunc(n(v)),
     CEILING: (v, k) => Math.ceil(+(n(v) / n(k, 1)).toPrecision(15)) * n(k, 1), FLOOR: (v, k) => Math.floor(+(n(v) / n(k, 1)).toPrecision(15)) * n(k, 1),
     MOD: (a, b) => { const y = n(b); if (!y) throw ERR.DIV0; return n(a) - y * Math.floor(n(a) / y); }, ABS: v => Math.abs(n(v)), SQRT: v => n(v) < 0 ? ERR.NUM : Math.sqrt(n(v)), POWER: (a, b) => n(a) ** n(b), PI: () => Math.PI,
-    IF: lazy((a, at) => { const c = one(run(a[0], at)); if (c instanceof XErr) return c; try { return yes(c) ? a[1] ? run(a[1], at) : true : a[2] ? run(a[2], at) : false; } catch (e) { if (e instanceof XErr) return e; throw e; } }),
+    IF: lazy((a, at) => { const q = run(a[0], at); if (SheetGrid.many(q)) return SheetGrid.each([q, a[1] ? run(a[1], at) : true, a[2] ? run(a[2], at) : false], (c, x, y) => { try { return c instanceof XErr ? c : yes(c) ? x : y; } catch (e) { if (e instanceof XErr) return e; throw e; } }); const c = one(q); if (c instanceof XErr) return c; try { return yes(c) ? a[1] ? run(a[1], at) : true : a[2] ? run(a[2], at) : false; } catch (e) { if (e instanceof XErr) return e; throw e; } }),
     IFS: lazy((a, at) => { for (let i = 0; i < a.length; i += 2) { const c = one(run(a[i], at)); if (c instanceof XErr) return c; if (c === true || (typeof c === 'number' && c)) return run(a[i + 1], at); } return ERR.NA; }),
-    IFERROR: lazy((a, at) => { const v = one(run(a[0], at)); return v instanceof XErr ? run(a[1], at) : v; }), IFNA: lazy((a, at) => { const v = one(run(a[0], at)); return v === ERR.NA ? run(a[1], at) : v; }),
+    IFERROR: lazy((a, at) => { const v = run(a[0], at); return SheetGrid.many(v) ? SheetGrid.each([v, run(a[1], at)], (x, y) => x instanceof XErr ? y : x) : one(v) instanceof XErr ? run(a[1], at) : one(v); }), IFNA: lazy((a, at) => { const v = run(a[0], at); return SheetGrid.many(v) ? SheetGrid.each([v, run(a[1], at)], (x, y) => x === ERR.NA ? y : x) : one(v) === ERR.NA ? run(a[1], at) : one(v); }),
     SWITCH: (v, ...a) => { for (let i = 0; i + 1 < a.length; i += 2) if (SheetCalc.order(one(v), one(a[i])) === 0) return a[i + 1]; return a.length % 2 ? a[a.length - 1] : ERR.NA; }, CHOOSE: (k, ...a) => a[n(k) - 1] ?? ERR.VALUE,
     AND: (...a) => all(a).filter(v => v !== null).every(yes), OR: (...a) => all(a).filter(v => v !== null).some(yes), NOT: v => !yes(v),
     ISBLANK: brave(v => one(v) === null), ISNUMBER: brave(v => typeof one(v) === 'number' || one(v) instanceof XDate), ISTEXT: brave(v => typeof one(v) === 'string'), ISERROR: brave(v => one(v) instanceof XErr),
@@ -406,10 +483,9 @@ const SHEET_FN = (() => {
     MAXIFS: (g, ...a) => Math.max(0, ...cells(g, A.match(a))), MINIFS: (g, ...a) => { const l = cells(g, A.match(a)); return l.length ? Math.min(...l) : 0; },
     VLOOKUP: (v, r, k, near) => { const i = A.seek(r.rows.map(x => x[0]), one(v), near === undefined || yes(near)); return i < 0 ? ERR.NA : n(k) > r.w ? ERR.REF : r.rows[i][n(k) - 1] ?? null; },
     HLOOKUP: (v, r, k, near) => { const i = A.seek(r.rows[0] || [], one(v), near === undefined || yes(near)); return i < 0 ? ERR.NA : n(k) > r.h ? ERR.REF : r.rows[n(k) - 1]?.[i] ?? null; },
-    XLOOKUP: (v, l, r, none) => { const flat = l.h === 1 ? l.rows[0] : l.rows.map(x => x[0]), i = A.seek(flat, one(v), false); return i < 0 ? none ?? ERR.NA : (l.h === 1 ? r.rows[0]?.[i] : r.rows[i]?.[0]) ?? null; },
     MATCH: (v, l, kind) => { const flat = l.h === 1 ? l.rows[0] : l.rows.map(x => x[0]), i = A.seek(flat, one(v), kind === undefined || n(kind) !== 0); return i < 0 ? ERR.NA : i + 1; },
-    INDEX: (r, y, x) => { let a = n(y), b = x === undefined ? 1 : n(x); if (r.h === 1 && x === undefined) { b = a; a = 1; } return a > r.h || b > r.w || a < 1 || b < 1 ? ERR.REF : r.rows[a - 1]?.[b - 1] ?? null; },
-    ROW: lazy((a, at) => (a[0] ? a[0].t === 'range' ? a[0].r0 : refAt(a[0].ref)[1] : refAt(at.ref)[1]) + 1), COLUMN: lazy((a, at) => (a[0] ? a[0].t === 'range' ? a[0].c0 : refAt(a[0].ref)[0] : refAt(at.ref)[0]) + 1), ROWS: r => r.h, COLUMNS: r => r.w,
+    INDEX: (r, y, x) => { if (!r?.rows) r = SheetGrid.of([[r]]); let a = n(y), b = x === undefined ? r.h > 1 && r.w > 1 ? 0 : 1 : n(x); if (r.h === 1 && x === undefined) { b = a; a = 1; } if ((!a || !b) && a <= r.h && b <= r.w) return SheetGrid.of(r.rows.slice(a ? a - 1 : 0, a || undefined).map(q => b ? [q[b - 1] ?? null] : q)); b = x === undefined ? 1 : n(x); a = n(y); if (r.h === 1 && x === undefined) { b = a; a = 1; } return a > r.h || b > r.w || a < 1 || b < 1 ? ERR.REF : r.rows[a - 1]?.[b - 1] ?? null; },
+    ROW: lazy((a, at) => (a[0] ? a[0].t === 'range' ? a[0].r0 : refAt(a[0].ref)[1] : refAt(at.ref)[1]) + 1), COLUMN: lazy((a, at) => (a[0] ? a[0].t === 'range' ? a[0].c0 : refAt(a[0].ref)[0] : refAt(at.ref)[0]) + 1), ROWS: r => r?.h ?? 1, COLUMNS: r => r?.w ?? 1,
     TODAY: () => date(SheetDate.today()), NOW: () => date(SheetDate.today() + (Date.now() - new Date().setHours(0, 0, 0, 0)) / 864e5), DATE: (y, m, d) => date(SheetDate.serial(n(y), n(m), n(d))), DATEVALUE: v => date(n(v)),
     YEAR: v => p(v).y, MONTH: v => p(v).m, DAY: v => p(v).d, HOUR: v => p(v).h, MINUTE: v => p(v).i, WEEKDAY: (v, k) => n(k, 1) === 2 ? (p(v).w || 7) : p(v).w + 1, DAYS: (a, b) => n(a) - n(b),
     EDATE: (v, by) => { const [y, m, d] = months(v, n(by)); return date(SheetDate.serial(y, m, d)); }, EOMONTH: (v, by) => { const [y, m, , last] = months(v, n(by)); return date(SheetDate.serial(y, m, last)); },
@@ -440,12 +516,13 @@ const SheetBook = {
       Object.assign(s.cells, m.f || {});
       const looks = more?.looks || [];
       for (const [k, v] of Object.entries(m.s || {})) for (const ref of this.span(v)) s.style[ref] = looks[k];
-      s.width = m.w || {}; s.frozen = m.z || [0, 0];
+      for (const v of m.p ? this.span(m.p) : []) delete s.cells[v];
+      s.width = m.w || {}; s.frozen = m.z || [0, 0]; SheetMarks.open(s, m);
       return s;
     });
     // Sheets saved before there was a tail kept their formulas on the record.
     if (!more && formulas) Object.assign(sheets[0].cells, formulas);
-    return { sheets, at: Math.min(more?.at || 0, sheets.length - 1) };
+    return { sheets, at: Math.min(more?.at || 0, sheets.length - 1), ...(more?.names ? { names: more.names } : {}) };
   },
 
   /** Every word and number in it, on every tab, for searching. */
@@ -502,7 +579,7 @@ const SheetBook = {
       const row = [];
       for (let c = 0; c < w; c++) {
         const raw = sheet.cells[refOf(c, r)] ?? '';
-        row.push(csvCell(raw[0] === '=' && raw.length > 1 ? SheetCalc.text(SheetCalc.value(refOf(c, r), s)) : raw));
+        row.push(csvCell((raw[0] === '=' && raw.length > 1) || (raw === '' && SheetCalc.spill.get(s)?.has(refOf(c, r))) ? SheetCalc.text(SheetCalc.value(refOf(c, r), s)) : raw));
       }
       rows.push(row.join(','));
     }
@@ -510,10 +587,13 @@ const SheetBook = {
   },
 
   save(book) {
+    // Values are read from the book in use, so it has to be this one while it is written down.
+    if (SheetCalc.book !== book) { const was = SheetCalc.book; SheetCalc.use(book); try { return this.save(book); } finally { if (was) SheetCalc.use(was); } }
     const looks = [], seen = new Map();
     const sheets = book.sheets.map((s, i) => {
       const f = {}, by = {};
-      for (const k in s.cells) if (s.cells[k][0] === '=' && s.cells[k].length > 1) f[k] = s.cells[k];
+      // In the same order every time, so that opening and saving leaves the file as it was.
+      for (const k of Object.keys(s.cells).filter(k => s.cells[k][0] === '=' && s.cells[k].length > 1).sort()) f[k] = s.cells[k];
       for (const k in s.style) {
         const key = JSON.stringify(s.style[k]);
         if (key === '{}') continue;
@@ -526,10 +606,12 @@ const SheetBook = {
       if (Object.keys(by).length) out.s = Object.fromEntries(Object.entries(by).map(([k, l]) => [k, this.pack(l)]));
       if (Object.keys(s.width).length) out.w = s.width;
       if (s.frozen[0] || s.frozen[1]) out.z = s.frozen;
+      const poured = SheetCalc.spill.get(i); if (poured?.size && SheetCalc.book === book) out.p = this.pack([...poured.keys()]);
+      SheetMarks.save(s, out);
       return out;
     });
-    const extra = sheets.length > 1 || Object.keys(sheets[0]).length > 1 || sheets[0].name !== 'Sheet 1';
-    return this.csv(book, 0) + (extra ? '\r\n' + SHEET_TAIL + JSON.stringify({ v: 1, at: book.at, looks, sheets }) : '');
+    const extra = sheets.length > 1 || (book.names && Object.keys(book.names).length) || Object.keys(sheets[0]).length > 1 || sheets[0].name !== 'Sheet 1';
+    return this.csv(book, 0) + (extra ? '\r\n' + SHEET_TAIL + JSON.stringify({ v: 1, at: book.at, looks, sheets, ...(book.names && Object.keys(book.names).length ? { names: book.names } : {}) }) : '');
   },
   /** A1,A2,A3,B1 -> A1:3 B1 — styled columns are long and mostly unbroken. */
   pack(list) {
@@ -580,10 +662,12 @@ const SheetBook = {
         for (const k in sheet.style) { const k2 = to(k); if (k2) fresh.style[k2] = sheet.style[k]; }
         // New rows look like the row above them, new columns like the one before.
         if (!gone && at > 0) for (const k in sheet.style) { const p = refAt(k), j = key === 'c' ? 0 : 1; if (p[j] === at - 1 && !(j === 1 && p[1] === 0)) for (let n = 0; n < by; n++) { const q = [...p]; q[j] = at + n; fresh.style[refOf(...q)] = sheet.style[k]; } }
+        SheetMarks.shift(fresh, sheet, key, at, by);
         if (key === 'c') { fresh.width = {}; for (const c in sheet.width) { const i2 = colIndex(c); if (gone && i2 >= at && i2 < at + gone) continue; fresh.width[colName(i2 >= at ? i2 + by : i2)] = sheet.width[c]; } }
       }
       return changed ? fresh : sheet;
     });
-    return { ...book, sheets };
+    const names = book.names && Object.fromEntries(Object.entries(book.names).map(([k, f]) => [k, SheetParse.mapRefs(f, (p, on) => move(p, on !== null && on.toLowerCase() === name, -1))]));
+    return { ...book, sheets, ...(names ? { names } : {}) };
   }
 };

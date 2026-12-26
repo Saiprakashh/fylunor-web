@@ -9,6 +9,7 @@
  *
  * T[id] = {
  *   title, sub, go         words on the sheet
+ *   live(job)              what it comes to, as HTML under the fields, asked again after every change
  *   takes: 'pdf'|'image'|'doc'|'sheet'|'any', many, two, min
  *   fields(job)            [{ id, type, label, … , when(v) }], or a list
  *   sample                 how many pages the picture needs; 0 for no picture
@@ -143,9 +144,9 @@ const ToolKit = {
       ${job.batch && job.files.length > 1 ? `<p class="tk-hint tk-note">${sample && !def.views ? `The picture shows ${esc(job.files[0].name)}. ` : ''}The same is done to ${job.files.length === 2 ? 'both files' : `all ${job.files.length} files`}.</p>` : ''}
       ${sample ? '<div class="tk-view" id="tk-view" aria-live="polite"><div class="tk-wait"></div></div>' : ''}${sample && def.views ? '<div class="ps-bar tk-pager" id="tk-pager" hidden></div>' : ''}
       ${last ? `<button class="chip tk-last" data-tk="last">${icon('i-clock')} Same settings as last time</button>` : ''}
-      <div id="tk-fields">${this.form()}</div>
+      <div id="tk-fields">${this.form()}</div>${def.live ? '<div class="tk-live" id="tk-live" aria-live="polite"></div>' : ''}
       <div class="tk-foot is-held"><button class="btn btn-primary" data-tk="${act[0]}"${act[2] ? ` data-o="${act[2]}"` : ''}>${esc(act[1])}</button></div>`);
-    if (sample) this.look(0);
+    if (sample || def.live) this.look(0);
     def.shown?.(this.job);
   },
   about() { const { files, def } = this.job; if (!files.length) return def.sub; const p = files.reduce((n, f) => n + (f.pages || 0), 0); return files.length === 1 ? `${files[0].name}${p ? ` · ${p} page${p === 1 ? '' : 's'}` : ''}` : `${files.length} files${p && files.every(f => f.pages) ? ` · ${p} pages` : ''}`; },
@@ -160,6 +161,7 @@ const ToolKit = {
         case 'switch': return `<div class="opt-row"><div style="flex:1"><div class="t">${esc(f.label)}</div>${f.hint ? `<div class="d">${esc(f.hint)}</div>` : ''}</div><button class="switch${val ? ' on' : ''}" role="switch" aria-checked="${Boolean(val)}" aria-label="${esc(f.label)}" data-tk="flip" data-k="${f.id}"><i></i></button></div>`;
         case 'range': return `<div class="tk-row"><div class="tk-line">${lab}<output id="${id}-o">${esc(f.say ? f.say(val) : String(val))}</output></div><input class="range no-swipe" type="range" id="${id}" data-k="${f.id}" min="${f.min}" max="${f.max}" step="${f.step || 1}" value="${val}"></div>`;
         case 'number': return `<div class="opt-row"><div style="flex:1"><label class="t" for="${id}">${esc(f.label)}</label>${f.hint ? `<div class="d">${esc(f.hint)}</div>` : ''}</div><input class="num-input" type="number" inputmode="numeric" id="${id}" data-k="${f.id}" ${f.min !== undefined ? `min="${f.min}"` : ''} ${f.max !== undefined ? `max="${f.max}"` : ''} step="${f.step || 1}" value="${esc(String(val))}"></div>`;
+        case 'choose': return `<div class="tk-row">${lab}<select class="tk-text" id="${id}" data-k="${f.id}">${f.options.map(([o, say]) => `<option value="${esc(String(o))}"${String(o) === String(val) ? ' selected' : ''}>${esc(say)}</option>`).join('')}</select>${hint}</div>`;
         case 'area': return `<div class="tk-row">${lab}<textarea class="tk-text" id="${id}" data-k="${f.id}" rows="${f.rows || 5}" spellcheck="false" placeholder="${esc(f.placeholder || '')}">${esc(val)}</textarea>${hint}</div>`;
         case 'file': return `<div class="tk-row"><span class="tk-label">${esc(f.label)}</span><button class="btn btn-ghost" data-tk="pic" data-k="${f.id}">${icon('i-image')} ${val ? 'Change the picture' : 'Choose a picture'}</button>${hint}</div>`;
         case 'note': return `<p class="tk-hint tk-note">${esc(f.label)}</p>`;
@@ -173,7 +175,9 @@ const ToolKit = {
 
   /** The picture of what will be made. Only the last one asked for is shown. */
   look(wait = 260) {
-    const job = this.job; if (!job?.def.sample) { if (job?.def.redo && job.s && $('#tk-fields')) job.def.redo(job); return; } clearTimeout(this.timer); const turn = ++job.turn;
+    const job = this.job;
+    if (job?.def.live && $('#tk-live')) { clearTimeout(this.timer); this.timer = setTimeout(() => { const el = $('#tk-live'); if (!el || job !== this.job) return; try { el.innerHTML = job.def.live(job); } catch (err) { el.innerHTML = `<p class="tk-hint">${esc(err.message || 'This cannot be shown.')}</p>`; } }, wait); return; }
+    if (!job?.def.sample) { if (job?.def.redo && job.s && $('#tk-fields')) job.def.redo(job); return; } clearTimeout(this.timer); const turn = ++job.turn;
     this.timer = setTimeout(async () => {
       const box = $('#tk-view'); if (!box || job !== this.job) return; box.classList.add('is-busy');
       try {

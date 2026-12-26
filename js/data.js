@@ -242,11 +242,22 @@ const TOOL_CATEGORIES = [
     id: 'sheets', label: 'Spreadsheets', icon: 'i-sheet',
     short: 'Sheets', say: 'Money, lists and charts',
     tools: [
-      { id: 'sheet-new',     label: 'Create sheet',   icon: 'i-sheet' },
+      { id: 'sheet-new',     label: 'Create sheet',   icon: 'i-sheet', find: 'ready made template 109 register calculator emi gst stock attendance timetable' },
       { id: 'sheet-csv',     label: 'Open Excel or CSV', icon: 'i-csv' },
       { id: 'sheet-expense', label: 'Expense tracker', icon: 'i-receipt' },
       { id: 'sheet-budget',  label: 'Budget',         icon: 'i-budget' },
       { id: 'sheet-charts',  label: 'Charts',         icon: 'i-chart' },
+      { id: 'sheet-khata',   label: 'Customer ledger', icon: 'i-book', find: 'khata udhaar credit hisab give take' },
+      { id: 'sheet-bank',    label: 'Where money went', icon: 'i-summarise', find: 'bank statement spending categories analyse' },
+      { id: 'sheet-loan',    label: 'Loan plan',      icon: 'i-clock', find: 'emi instalment interest home car prepayment amortisation' },
+      { id: 'sheet-bills',   label: 'Split bills',    icon: 'i-people', find: 'friends trip share expenses who owes settle' },
+      { id: 'sheet-marks',   label: 'Marks and grades', icon: 'i-form', find: 'school class result report rank' },
+      { id: 'sheet-attend',  label: 'Attendance',     icon: 'i-check', find: 'staff school present absent register' },
+      { id: 'sheet-form',    label: 'Fill as a form', icon: 'i-write', find: 'data entry row by row' },
+      { id: 'sheet-summary', label: 'Summary table',  icon: 'i-sum', find: 'pivot total group count average' },
+      { id: 'sheet-tidy',    label: 'Clean up a list', icon: 'i-erase', find: 'duplicates repeats spaces empty rows dates trim' },
+      { id: 'sheet-match',   label: 'Match two lists', icon: 'i-columns', find: 'vlookup compare missing common reconcile' },
+      { id: 'sheet-split',   label: 'Split spreadsheet', icon: 'i-split', find: 'separate tabs files by class month' },
       { id: 'sheet-join',    label: 'Join spreadsheets', icon: 'i-merge', find: 'merge combine excel' },
       { id: 'sheet-saveas',  label: 'Change file kind', icon: 'i-convert', find: 'convert excel xlsx csv pdf html json' }
     ]
@@ -547,11 +558,13 @@ const GUIDE_TOPICS = [
   },
   {
     id: 'sheets', icon: 'i-sheet', title: 'Keep numbers in a spreadsheet',
-    lede: 'A plain sheet, or one that already knows what it is for.',
+    lede: 'An empty sheet, or one of 109 that already know what they are for.',
     steps: [
       'Tools → Spreadsheets.',
-      'Create sheet starts empty. Open Excel or CSV brings in a file you already have, and keeps the original beside it.',
-      'Expense tracker and Budget open with their columns and formulas already set.',
+      'Create sheet shows 109 ready-made sheets with their totals set, from expenses and stock to marks and loans, or starts empty. Open Excel or CSV brings in a file you already have, and keeps the original beside it.',
+      'In a sheet, the bar at the bottom has colours, borders, lists to choose from, rules that colour cells, sorting, filters, charts and about 250 functions with an example for each.',
+      'Summary table adds up a list for each name or month. Clean up a list, Match two lists and Split spreadsheet work on any Excel or CSV file.',
+      'Where money went reads a bank statement, Loan plan lists every instalment, and Split bills says who pays whom.',
       'Charts draws bars, a line or a pie from a sheet you have. Save a copy gives you Excel, PDF or CSV.'
     ],
     act: 'cat-jump', arg: 'sheets', cta: 'Open spreadsheet tools'
@@ -864,7 +877,9 @@ const ROW_ART = {
   'pdf-pictures': 'tools/takeout', 'pdf-to-text': 'tools/totext',
   'img-convert': 'home/convert', 'pic-many': 'tools/many', 'pic-id': 'tools/idpage', 'pic-words': 'tools/words',
   'pic-pad': 'tools/shape', 'pic-tiles': 'tools/tiles', 'pic-private': 'tools/hidden',
-  'sheet-csv': 'home/import', 'sheet-join': 'tools/sheets', 'sheet-saveas': 'home/convert'
+  'sheet-csv': 'home/import', 'sheet-join': 'tools/sheets', 'sheet-saveas': 'home/convert',
+  'sheet-khata': 'tools/book', 'sheet-bank': 'tools/wallet', 'sheet-loan': 'tools/piggy', 'sheet-bills': 'tools/receipt', 'sheet-marks': 'tools/report', 'sheet-attend': 'tools/board',
+  'sheet-form': 'kinds/form', 'sheet-summary': 'tools/chart', 'sheet-tidy': 'tools/broom', 'sheet-match': 'tools/compare', 'sheet-split': 'tools/apart'
 };
 const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
@@ -872,7 +887,9 @@ const TOOL_SAY = {
   'pdf-to-doc': 'Words, tables and pictures you can edit', 'pdf-to-sheet': 'Tables with real numbers and dates',
   'pdf-notes': 'Everything marked or written on it', 'pdf-steps': 'One list of jobs, done to every PDF you choose', 'scan-table': 'A photo of a table, as cells you can edit',
   'scan-more': 'New pages from the camera, put where you want them', 'scan-bills': 'Date, shop, tax and total, a row for each',
-  'sheet-new': 'Empty, or from a ready template'
+  'sheet-new': '109 ready-made sheets, or an empty one', 'sheet-khata': 'What each customer took and paid', 'sheet-bank': 'A bank statement, added up by kind',
+  'sheet-loan': 'Every instalment, and what paying extra saves', 'sheet-bills': 'Who owes whom, in the fewest payments', 'sheet-marks': 'Totals, grades and places by themselves', 'sheet-attend': 'A month at a time, counted for you',
+  'sheet-form': 'One row at a time, with big boxes', 'sheet-summary': 'Totals for each name, kind or month', 'sheet-tidy': 'Repeats, spaces, empty rows and dates', 'sheet-match': 'What is in both, and what is missing', 'sheet-split': 'One file or tab for each name or month'
 };
 
 /* The picture over each group of templates. The first that matches. */
