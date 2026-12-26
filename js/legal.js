@@ -110,7 +110,7 @@ const LEGAL = {
         'They stay on your device unless you turn on backup or share them yourself. Backup writes only to your own Google Drive, never to a Fylunor server.',
         'On a phone, Fylunor keeps a second copy of them in its own private folder, so the phone cannot lose them when it runs short of space. Other apps cannot open that folder. A file you erase for good is erased from it too, and removing the app removes it.',
         'Fylunor asks Android to leave your files out of the phone’s own cloud backup. Moving your apps straight to a new phone can still bring them across.',
-        'The camera is used only while the scanner is open, and only if you allow it. The picture is looked at on your device to find the page. Only the pages that are taken are kept, with your other files. While the camera is on, the motion sensor of your device tells the scanner when it is held still. What it says is used at once, on your device, and is not kept or sent.',
+        'The camera is used only while the scanner or a code reader is open, and only if you allow it. The picture is looked at on your device to find the page or the code. Only the pages that are taken are kept, with your other files. The pictures from reading a code are not kept. What the code says is shown to you, and is kept only if you save it. While the camera is on, the motion sensor of your device tells the scanner when it is held still. What it says is used at once, on your device, and is not kept or sent.',
         'Scanning, reading text and every PDF tool run on your device, so Fylunor holds no copy of your files.'
       ]],
       ['If you sign in with Google', [

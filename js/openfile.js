@@ -46,7 +46,7 @@ const Aes = {
    Many files in one: ZIP, TAR, GZ
    ========================================================= */
 const Packs = {
-  NAME: /\.(zip|cbz|tar|tgz|gz|jar)$|^winmail\.dat$/i, MOST: 2000,
+  NAME: /\.(zip|cbz|tar|tgz|gz|jar|7z|xz|txz|bz2|tbz2?)$|^winmail\.dat$/i, MOST: 2000,
   is(name) { return this.NAME.test(name); },
   /** @returns [{ name, path, size, locked, get(password) }] */
   async list(file, most = this.MOST) {
@@ -57,6 +57,7 @@ const Packs = {
       const inner = file.name.replace(/\.tgz$/i, '.tar').replace(/\.gz$/i, ''); return this.tarred(b) ? this.tar(b) : [{ name: inner.split('/').pop() || 'File', path: '', size: b.length, get: async () => b }];
     }
     if (h[0] === 0x78 && h[1] === 0x9F && h[2] === 0x3E) return OpenMore.winmail(new Uint8Array(await file.arrayBuffer())).map(x => this.item(x.name || 'File', x.bytes.length, async () => x.bytes)).filter(Boolean);
+    if (['7z', 'xz', 'bz2'].includes(Unpack.is(new Uint8Array(await file.slice(0, 600).arrayBuffer())))) return (await Unpack.open(new Uint8Array(await file.arrayBuffer()), file.name)).files.filter(x => !x.dir).slice(0, most).map(x => this.item(x.name, x.size, () => x.get())).filter(Boolean);
     if (h[0] === 0x50 && h[1] === 0x4B) return this.zip(new Uint8Array(await file.arrayBuffer()), most);
     const b = new Uint8Array(await file.arrayBuffer()); if (this.tarred(b)) return this.tar(b); throw new Error('That file is not a readable archive.');
   },
@@ -261,7 +262,7 @@ const OpenFile = {
   /* What opens, in the words people use. */
   OPENS: [['i-doc', 'Documents', 'Word (new and old), Pages, OpenDocument, RTF, text, Markdown, web pages'], ['i-pdf', 'PDF', 'With or without a password'], ['i-sheet', 'Spreadsheets', 'Excel (.xlsx, .xls, .xlsb), OpenDocument, CSV'], ['i-deck', 'Presentations', 'PowerPoint (new and old), OpenDocument'],
     ['i-image', 'Pictures', 'JPG, PNG, WebP, GIF, SVG, TIFF scans, iPhone (HEIC), Photoshop, camera RAW'], ['i-book', 'Books', 'EPUB, Kindle (MOBI, AZW3) without a lock, FB2, comics (CBZ)'], ['i-mention', 'Emails', 'Gmail, Outlook and others, with their attachments, and winmail.dat'], ['i-people', 'Contacts and calendars', 'VCF and ICS, as a table'],
-    ['i-comment', 'Chats and subtitles', 'A saved WhatsApp chat, SRT and VTT'], ['i-chart', 'Data', 'JSON, bank files (OFX, QIF), DBF, notebooks'], ['i-organise', 'Packed files', 'ZIP (with a password too), TAR, GZ'], ['i-speaker', 'Sound, video and fonts', 'To play, or to look at']],
+    ['i-comment', 'Chats and subtitles', 'A saved WhatsApp chat, SRT and VTT'], ['i-chart', 'Data', 'JSON, bank files (OFX, QIF), DBF, notebooks'], ['i-organise', 'Packed files', 'ZIP (with a password too), 7z, TAR, GZ, BZ2, XZ'], ['i-speaker', 'Sound, video and fonts', 'To play, or to look at']],
 
   /** The file under the name it should have had. */
   async right(f) {
@@ -270,7 +271,7 @@ const OpenFile = {
     // A PDF may have a little before it. A packed file with a PDF near its beginning is still a packed file.
     if (/%PDF-/.test(String.fromCharCode(...b.subarray(0, 1024))) && !at(0, 'PK') && !at(257, 'ustar') && !at(0, 'Rar!') && b[0] !== 0xD0 && b[0] !== 0x1F) return pick('pdf'); if (at(0, '\x89PNG')) return pick('png'); if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return pick('jpg', 'jpeg', 'jfif', 'jpe'); if (at(0, 'GIF8')) return pick('gif'); if (at(0, 'RIFF') && at(8, 'WEBP')) return pick('webp');
     if (at(4, 'ftyp')) { if (/^(heic|heix|hevc|heim|heis|mif1|msf1)$/.test(s.slice(8, 12))) return pick('heic', 'heif'); if (/^avi[fs]$/.test(s.slice(8, 12))) return pick('avif'); return dot ? f : as('mp4'); }
-    if ((at(0, 'II*\0') || at(0, 'MM\0*')) && !OpenMore.RAW.test(f.name)) return pick('tiff', 'tif'); if (at(0, '8BPS')) return pick('psd', 'psb'); if (at(0, '\x78\x9F\x3E\x22')) return new File([f], 'winmail.dat'); if (at(60, 'BOOKMOBI')) return pick('mobi', 'azw', 'azw3', 'prc'); if (at(0, '{\\rtf')) return pick('rtf', 'doc', 'dot'); if (b[0] === 0x1F && b[1] === 0x8B) return pick('gz', 'tgz', 'svgz');
+    if ((at(0, 'II*\0') || at(0, 'MM\0*')) && !OpenMore.RAW.test(f.name)) return pick('tiff', 'tif'); if (at(0, '8BPS')) return pick('psd', 'psb'); if (at(0, '\x78\x9F\x3E\x22')) return new File([f], 'winmail.dat'); if (at(60, 'BOOKMOBI')) return pick('mobi', 'azw', 'azw3', 'prc'); if (at(0, '{\\rtf')) return pick('rtf', 'doc', 'dot'); if (b[0] === 0x1F && b[1] === 0x8B) return pick('gz', 'tgz', 'svgz'); if (at(0, '7z\xBC\xAF\x27\x1C')) return pick('7z'); if (at(0, '\xFD7zXZ\0')) return pick('xz', 'txz');
     if (at(0, 'PK\x03\x04') && (!this.known(ext) || !dot || ext === 'zip')) {
       let names = []; try { names = Packs.zip(new Uint8Array(await f.arrayBuffer())).map(x => `${x.path}/${x.name}`); } catch { return f; } const has = re => names.some(n => re.test(n));
       const e = has(/^word\/document/) ? 'docx' : has(/^xl\/workbook\.xml/) ? 'xlsx' : has(/^xl\/workbook\.bin/) ? 'xlsb' : has(/^ppt\/presentation/) ? 'pptx' : has(/^META-INF\/container\.xml/) ? 'epub' : ''; if (e) return is(e) ? f : as(e);
@@ -281,7 +282,7 @@ const OpenFile = {
     if (!dot && (at(0, 'OTTO') || at(0, 'wOFF') || at(0, 'wOF2') || at(0, '\0\x01\0\0\0'))) return as(at(0, 'OTTO') ? 'otf' : s[0] === 'w' ? 'woff' : 'ttf');
     if (!dot && /^\s*(<!doctype html|<html)/i.test(s)) return as('html'); return f;
   },
-  known(ext) { return Boolean(Formats.READABLE[ext] || Formats.KEPT[ext] || Formats.NATIVE.test(`.${ext}`) || Formats.PLAIN.test(`.${ext}`) || OpenMore.RAW.test(`.${ext}`) || OpenMore.FONT.test(`.${ext}`) || /^(psd|psb|pdf|png|jpe?g|webp|gif|bmp|avif|svg|ico|jfif|tiff?|csv|tsv|zip|gz|tgz|tar|cbz|heic|heif)$/.test(ext)); },
+  known(ext) { return Boolean(Formats.READABLE[ext] || Formats.KEPT[ext] || Formats.NATIVE.test(`.${ext}`) || Formats.PLAIN.test(`.${ext}`) || OpenMore.RAW.test(`.${ext}`) || OpenMore.FONT.test(`.${ext}`) || /^(psd|psb|pdf|png|jpe?g|webp|gif|bmp|avif|svg|ico|jfif|tiff?|csv|tsv|zip|gz|tgz|tar|cbz|7z|xz|txz|bz2|tbz2?|heic|heif)$/.test(ext)); },
 
   /** Pictures the browser cannot show, as ones it can. @returns null when the phone cannot either */
   async heic(f) {

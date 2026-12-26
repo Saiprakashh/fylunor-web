@@ -12,21 +12,20 @@
 const DocQr = {
   MAX: 480,                 // letters, as bytes. More makes squares too fine to scan from paper
   EDGE: 4,                  // empty squares kept all round
-  /* Repair bytes in each block, and how many blocks, for sizes 1 to 20. */
-  EC: { M: [[10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26], [1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16]],
-        Q: [[13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30], [1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20]] },
+  EC: CodeRead.EC,          // repair bytes in each block, and how many blocks
+  BITS: { L: 1, M: 0, Q: 3, H: 2 },
 
   bytes(t) { return new TextEncoder().encode(t); },
   room(v) { let r = (16 * v + 128) * v + 64; if (v > 1) { const n = (v / 7 | 0) + 2; r -= (25 * n - 10) * n - 55; if (v > 6) r -= 36; } return r >> 3; },
   holds(v, level) { const [e, b] = this.EC[level]; return this.room(v) - e[v - 1] * b[v - 1]; },
 
   /** The squares: { n, at(x, y) }. The same words always give the same ones. */
-  make(text, { mask = -1, level = '' } = {}) {
-    const key = `${text}|${mask}|${level}`, kept = (this.seen ||= new Map()).get(key);
+  make(text, { mask = -1, level = '', max = 20 } = {}) {
+    const key = `${text}|${mask}|${level}|${max}`, kept = (this.seen ||= new Map()).get(key);
     if (kept) return kept;
     const data = this.bytes(text), need = v => 4 + (v < 10 ? 8 : 16) + data.length * 8;
     let v = 1, lv = level || 'M';
-    while (v < 20 && need(v) > this.holds(v, lv) * 8) v++;
+    while (v < max && need(v) > this.holds(v, lv) * 8) v++;
     if (need(v) > this.holds(v, lv) * 8) return null;
     if (!level && need(v) <= this.holds(v, 'Q') * 8) lv = 'Q';     // no bigger, and it survives more damage
 
@@ -48,7 +47,7 @@ const DocQr = {
       for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
     }
     const form = m => {
-      const d = (lv === 'M' ? 0 : 3) << 3 | m; let r = d;
+      const d = this.BITS[lv] << 3 | m; let r = d;
       for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 0x537;
       const f = (d << 10 | r) ^ 0x5412, b = i => f >> i & 1;
       for (let i = 0; i <= 5; i++) set(8, i, b(i));

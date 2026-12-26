@@ -137,33 +137,8 @@ ToolKit.add({
 FileTools.moved = (t, tabs, names) => t.split(/("(?:[^"]|"")*")/).map((p, i) => i % 2 ? p : p.replace(/'((?:[^']|'')+)'!|([\p{L}_][\p{L}\p{N}_.]*)(!|(?![\p{L}\p{N}_.(!]))/gu, (m, a, b, e) => { if (a || e === '!') { const to = tabs.get((a || b).replace(/''/g, "'")); return to ? `'${to.replace(/'/g, "''")}'!` : m; } return names.get(b.toLowerCase()) || m; })).join('');
 FileTools.one = (book, i, c, y) => { const was = SheetCalc.book; SheetCalc.use(book); try { return String(SheetCalc.show(refOf(c, y), i)); } finally { if (was) SheetCalc.use(was); } };
 
-/* =========================================================
-   Files of any kind
-   ========================================================= */
+/* The ZIP tools are in js/ziptools.js, the codes in js/codetools.js. */
 ToolKit.add({
-  'zip-make': {
-    title: 'Make a ZIP file', sub: 'Many files as one, to send or to keep.', takes: 'any', many: true, sample: 0, go: 'Make the ZIP file',
-    fields: job => [{ id: 'name', type: 'text', label: 'Name', value: job.files.length === 1 ? ToolKit.base(job.files[0].name) : 'Files' }],
-    async run(files, v) { const name = `${v.name.replace(/[\\/:*?"<>|]/g, ' ').replace(/\.zip$/i, '').trim() || 'Files'}.zip`, was = files.reduce((n, f) => n + f.blob.size, 0), blob = await Zip.write(files.map(f => ({ name: f.name, blob: f.blob })), { squeeze: /\.(txt|csv|tsv|html?|md|json|xml|svg|bmp|rtf|doc|xls|ppt|log|css|js|pdf)$/i }); return { files: [{ name, kind: null, blob }], note: `${files.length} file${files.length === 1 ? '' : 's'}, ${humanSize(was)} before.` }; }
-  },
-  'zip-open': {
-    title: 'Open a ZIP file', sub: 'Takes the files out, so they can be opened and edited.', takes: 'zip', sample: 0,
-    async run([f]) {
-      const all = (await Unzip.read(f.blob)).filter(e => !/\/$|(^|\/)(__MACOSX\/|\.DS_Store|Thumbs\.db)/i.test(e.name)); if (!all.length) return { files: [], note: 'There are no files in this ZIP file.' };
-      return { files: all.slice(0, 300).map(e => { const name = e.name.split(/[\\/]/).pop(); return { name, kind: kindFromName(name), bring: true, blob: new Blob([e.bytes], { type: FileTools.mime(name) }) }; }), note: all.length > 300 ? `Only the first 300 of ${all.length} files are shown.` : '' };
-    }
-  },
-  'qr-make': {
-    title: 'QR code', sub: 'For a payment, a website, Wi-Fi, a contact or a few words.', takes: 'none', sample: 1, go: 'Make the picture',
-    fields: [{ id: 'kind', type: 'pick', label: 'What it opens', options: [...Object.entries(DocQr.KINDS).map(([k, [a]]) => [k, a]), ['card', 'Contact']] }, ...Object.entries(DocQr.KINDS).flatMap(([k, [, list]]) => list.map(([id, label, placeholder]) => ({ id: `${k}_${id}`, type: 'text', label, placeholder, when: v => v.kind === k }))), ...[['n', 'Name', 'Full name'], ['p', 'Phone', '+91 98765 43210'], ['e', 'Email', 'name@example.com'], ['o', 'Company', ''], ['a', 'Address', '']].map(([id, label, placeholder]) => ({ id: `card_${id}`, type: 'text', label, placeholder, when: v => v.kind === 'card' })), { id: 'under', type: 'text', label: 'Words under it', placeholder: 'Scan to pay' }, { id: 'ink', type: 'colour', label: 'Colour', options: [['#000000', 'Black'], ['#0B4F47', 'Dark green'], ['#1E3A8A', 'Dark blue'], ['#7F1D1D', 'Dark red']] }],
-    async run(_, v, { sample }) {
-      const f = Object.fromEntries(Object.entries(v).filter(([k]) => k.startsWith(`${v.kind}_`)).map(([k, x]) => [k.slice(v.kind.length + 1), x])), s = t => t.trim().replace(/([\\;,])/g, '\\$1');
-      const got = v.kind !== 'card' ? DocQr.write(v.kind, f) : f.n.trim() && (f.p.trim() || f.e.trim()) ? { text: ['BEGIN:VCARD', 'VERSION:3.0', `FN:${s(f.n)}`, `N:${s(f.n)};;;;`, f.p.trim() && `TEL;TYPE=CELL:${f.p.replace(/[^\d+]/g, '')}`, f.e.trim() && `EMAIL:${f.e.trim()}`, f.o.trim() && `ORG:${s(f.o)}`, f.a.trim() && `ADR:;;${s(f.a)};;;;`, 'END:VCARD'].filter(Boolean).join('\n') } : { wrong: 'Type a name, and a phone number or an email address' };
-      if (got.wrong) { if (sample) return { files: [], note: `${got.wrong}.` }; throw new Error(`${got.wrong}.`); } const code = DocQr.make(got.text); if (!code) throw new Error('That is too much for one code. Make it shorter.');
-      const W = sample ? 420 : 1200, t = v.under.trim(), c = Pic.canvas(W, W * (t ? 1.13 : 1)), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = v.ink; g.fill(new Path2D(DocQr.path(code, W))); if (t) { let z = W * .07; const face = z => `700 ${z}px "Manrope","Noto Sans Devanagari","Noto Sans Telugu","Nirmala UI",sans-serif`; g.font = face(z); const w = g.measureText(t).width; if (w > W * .9) g.font = face(z *= W * .9 / w); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, W / 2, W * 1.045); }
-      return { files: [{ name: `QR code ${(v.under.trim() || (v.kind === 'card' ? f.n : DocQr.about(got.text))).replace(/[\\/:*?"<>|]/g, ' ').trim().slice(0, 40)}.png`, kind: 'image', blob: await canvasBlob(c, 'image/png') }], note: 'Scan it once with your phone before you print it.' };
-    }
-  },
   'file-open': { title: 'Open any file', sub: '', open: () => OpenFile.start() },
   'text-new': { title: 'Plain text', sub: '', open: () => Editor.open('text') }
 });

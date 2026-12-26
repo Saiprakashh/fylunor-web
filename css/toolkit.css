@@ -32,7 +32,7 @@
 .tk-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
 .tk-line output { flex: none; white-space: nowrap; font-size: var(--fs-sm); font-weight: var(--w-value); color: var(--accent); font-variant-numeric: tabular-nums; }
 .tk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.tk-chips .chip { min-height: 40px; }
+.tk-chips .chip { min-height: 40px; min-width: 44px; justify-content: center; }
 #tk .opt-row { margin-top: var(--s2); }
 #tk .num-input { width: 104px; }
 

@@ -264,11 +264,27 @@ const TOOL_CATEGORIES = [
   },
   {
     id: 'files', label: 'Codes and ZIP files', icon: 'i-qr',
-    short: 'Codes and ZIP', say: 'QR codes, and files packed together',
+    short: 'Codes and ZIP', say: 'QR codes, barcodes, and files packed together',
     tools: [
-      { id: 'qr-make',  label: 'QR code',       icon: 'i-qr', find: 'upi payment wifi contact link barcode' },
-      { id: 'zip-make', label: 'Make a ZIP file', icon: 'i-compress', find: 'archive pack many' },
-      { id: 'zip-open', label: 'Open a ZIP file', icon: 'i-extract', find: 'unzip extract archive' }
+      { id: 'qr-make',      label: 'QR code',       icon: 'i-qr', find: 'upi payment wifi contact link website event place logo colour svg create generate' },
+      { id: 'zip-make',     label: 'Make a ZIP file', icon: 'i-compress', find: 'archive pack many password compress folder' },
+      { id: 'zip-open',     label: 'Open a ZIP file', icon: 'i-extract', find: 'unzip extract archive 7z tar gz bz2 xz unpack look inside' },
+      { id: 'code-scan',    label: 'Scan a code',   icon: 'i-camera', find: 'qr barcode reader camera scanner upi wifi isbn' },
+      { id: 'code-read',    label: 'Read codes in a file', icon: 'i-search', find: 'qr barcode photo screenshot gallery pdf decode' },
+      { id: 'bar-make',     label: 'Barcode',       icon: 'i-hash', find: 'ean 13 upc isbn code 128 39 itf codabar gs1 product carton create generate' },
+      { id: 'code-list',    label: 'Codes from a list', icon: 'i-rows', find: 'bulk many qr barcode excel csv batch upi fees' },
+      { id: 'code-labels',  label: 'Price labels',  icon: 'i-tag', find: 'barcode sticker mrp shop product a4 sheet 65 40 24 print' },
+      { id: 'code-poster',  label: 'Code poster',   icon: 'i-board', find: 'upi standee counter table tent wifi menu review shop sign qr' },
+      { id: 'code-stamp',   label: 'Code on a PDF', icon: 'i-pdf', find: 'qr barcode stamp invoice bill running number document' },
+      { id: 'code-stock',   label: 'Count stock',   icon: 'i-sum', find: 'inventory barcode scan shop audit items spreadsheet' },
+      { id: 'zip-change',   label: 'Change a ZIP file', icon: 'i-write', find: 'zip add remove delete rename files edit archive' },
+      { id: 'zip-lock',     label: 'Lock a ZIP file', icon: 'i-lock', find: 'password protect encrypt aes 256 zip' },
+      { id: 'zip-unlock',   label: 'Unlock a ZIP file', icon: 'i-shield', find: 'zip unlock remove password decrypt' },
+      { id: 'zip-split',    label: 'Split a ZIP',   icon: 'i-split', find: 'parts email 25 mb pieces 001 cut large file' },
+      { id: 'zip-unsplit',  label: 'Join the pieces', icon: 'i-merge', find: '001 002 z01 parts combine split file' },
+      { id: 'zip-fix',      label: 'Check and mend a ZIP', icon: 'i-autofix', find: 'repair damaged corrupt test crc broken zip' },
+      { id: 'zip-merge',    label: 'Join ZIP files', icon: 'i-organise', find: 'merge combine several zip archives' },
+      { id: 'zip-convert',  label: 'Change to ZIP', icon: 'i-convert', find: '7z tar gz bz2 xz convert tar.gz archive' }
     ]
   }
 ];
@@ -568,6 +584,19 @@ const GUIDE_TOPICS = [
       'Charts draws bars, a line or a pie from a sheet you have. Save a copy gives you Excel, PDF or CSV.'
     ],
     act: 'cat-jump', arg: 'sheets', cta: 'Open spreadsheet tools'
+  },
+  {
+    id: 'codes', icon: 'i-qr', title: 'QR codes, barcodes and ZIP files',
+    lede: 'Scan them, make them, print them. And files packed together, with or without a password.',
+    steps: [
+      'Tools → Codes and ZIP files.',
+      'Scan a code shows what a QR code or barcode says before anything opens, with a warning when money leaves your account or an address hides where it leads. It works with no internet. Read codes in a file does the same for photos, screenshots and PDFs.',
+      'QR code makes one for a UPI payment, a website, Wi-Fi, a contact, an event and more, with your colours and logo. Each code is read back before you save it. It has no end date.',
+      'Codes from a list and Price labels make one for each row of a spreadsheet, on sticker sheets if you like. Code poster makes a sign for the counter. Count stock scans items one after another into a spreadsheet.',
+      'Open a ZIP file looks inside first, so you take out only what you need. It opens 7z, TAR, GZ, BZ2 and XZ too. RAR files cannot be opened.',
+      'Lock a ZIP file puts a strong password on it. Nobody can get that password back, so keep it safe. Split a ZIP makes parts small enough for email, and Check and mend a ZIP saves what is good in a damaged one.'
+    ],
+    act: 'cat-jump', arg: 'files', cta: 'Open code and ZIP tools'
   },
   {
     id: 'find', icon: 'i-search', title: 'Find anything again',
@@ -879,7 +908,9 @@ const ROW_ART = {
   'pic-pad': 'tools/shape', 'pic-tiles': 'tools/tiles', 'pic-private': 'tools/hidden',
   'sheet-csv': 'home/import', 'sheet-join': 'tools/sheets', 'sheet-saveas': 'home/convert',
   'sheet-khata': 'tools/book', 'sheet-bank': 'tools/wallet', 'sheet-loan': 'tools/piggy', 'sheet-bills': 'tools/receipt', 'sheet-marks': 'tools/report', 'sheet-attend': 'tools/board',
-  'sheet-form': 'kinds/form', 'sheet-summary': 'tools/chart', 'sheet-tidy': 'tools/broom', 'sheet-match': 'tools/compare', 'sheet-split': 'tools/apart'
+  'sheet-form': 'kinds/form', 'sheet-summary': 'tools/chart', 'sheet-tidy': 'tools/broom', 'sheet-match': 'tools/compare', 'sheet-split': 'tools/apart',
+  'code-scan': 'home/scan', 'code-read': 'tools/ocr', 'code-list': 'tools/many', 'code-labels': 'tools/labels', 'code-poster': 'tools/poster', 'code-stamp': 'tools/rubber', 'code-stock': 'tools/counter',
+  'zip-change': 'tools/tweezers', 'zip-lock': 'tools/protect', 'zip-unlock': 'tools/unlock', 'zip-split': 'tools/split', 'zip-unsplit': 'tools/join', 'zip-fix': 'tools/repair', 'zip-merge': 'tools/merge', 'zip-convert': 'home/convert'
 };
 const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
@@ -889,7 +920,9 @@ const TOOL_SAY = {
   'scan-more': 'New pages from the camera, put where you want them', 'scan-bills': 'Date, shop, tax and total, a row for each',
   'sheet-new': '109 ready-made sheets, or an empty one', 'sheet-khata': 'What each customer took and paid', 'sheet-bank': 'A bank statement, added up by kind',
   'sheet-loan': 'Every instalment, and what paying extra saves', 'sheet-bills': 'Who owes whom, in the fewest payments', 'sheet-marks': 'Totals, grades and places by themselves', 'sheet-attend': 'A month at a time, counted for you',
-  'sheet-form': 'One row at a time, with big boxes', 'sheet-summary': 'Totals for each name, kind or month', 'sheet-tidy': 'Repeats, spaces, empty rows and dates', 'sheet-match': 'What is in both, and what is missing', 'sheet-split': 'One file or tab for each name or month'
+  'sheet-form': 'One row at a time, with big boxes', 'sheet-summary': 'Totals for each name, kind or month', 'sheet-tidy': 'Repeats, spaces, empty rows and dates', 'sheet-match': 'What is in both, and what is missing', 'sheet-split': 'One file or tab for each name or month',
+  'code-scan': 'With the camera. Nothing opens by itself', 'code-read': 'In photos, screenshots and PDFs', 'bar-make': 'For goods, books, parcels and stock', 'code-list': 'One for each row of a spreadsheet', 'code-labels': 'Sticker sheets with name, price and barcode', 'code-poster': 'Pay, Wi-Fi, menu or review, for the counter', 'code-stamp': 'With a running number if you like', 'code-stock': 'Scan and count into a spreadsheet',
+  'zip-change': 'Add, take out or rename, without unpacking', 'zip-lock': 'A strong password on a ZIP you have', 'zip-unlock': 'When you know the password', 'zip-split': 'Parts small enough to send', 'zip-unsplit': '.001, .002 or .z01 back into one', 'zip-fix': 'Tests every file, saves what is good', 'zip-merge': 'Several ZIPs as one', 'zip-convert': '7z, TAR, GZ, BZ2 or XZ as a ZIP'
 };
 
 /* The picture over each group of templates. The first that matches. */

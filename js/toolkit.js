@@ -41,7 +41,7 @@ const ToolKit = {
   },
 
   /** The sheet has gone: open pages take a lot of memory, so they are let go. */
-  rest() { PdfStage.close(); for (let j = this.job; j; j = j.prev || j.inside) { if (j.board) PdfBoard.close(j); this.shut(j); } },
+  rest() { PdfStage.close(); for (let j = this.job; j; j = j.prev || j.inside) { j.def.rest?.(j); if (j.board) PdfBoard.close(j); this.shut(j); } },
   shut(j) { if (j.pdf) { PdfView.close(j.pdf); j.pdf = null; j.opening = null; } if (j.made?.pdf) { PdfView.close(j.made.pdf); j.made.pdf = null; j.made.of = -1; } },
   /** A tool opened from one file. */
   on(id, rec) { return this.start(id, [rec]).catch(err => { console.warn(err); toast(err.message || 'That did not work'); }); },
@@ -296,11 +296,12 @@ const ToolKit = {
     if ($('#tk-made')) this.glance(this.job);
   },
   async keep(open) {
-    const { out, files, home } = this.job, from = files[0]?.id && State.files.find(f => f.id === files[0].id); let rec;
-    for (const f of out.files) if (f.bring) rec = (await bringIn(new File([f.blob], f.name, { type: f.blob.type }))).rec; else rec = await Storage.save({ name: f.name, kind: f.kind, bucket: 'recent', folderId: from?.folderId ?? home, ...(f.props ? { props: f.props } : {}) }, f.content ?? f.blob);
+    const { out, files, home } = this.job, from = files[0]?.id && State.files.find(f => f.id === files[0].id); let rec, dir = null;
+    if (out.folder) { const taken = new Set((await Storage.listFolders()).map(d => String(d.name).toLowerCase())); dir = (await Storage.saveFolder({ name: Work.unique(out.folder, taken) })).id; }
+    for (const f of out.files) if (f.bring) { const got = await bringIn(new File([f.blob], f.name, { type: f.blob.type })); rec = got.rec || got.kept || rec; if (dir) for (const r of [got.rec, got.kept]) if (r?.id) await Storage.moveToFolder(r.id, dir); } else rec = await Storage.save({ name: f.name, kind: f.kind, bucket: 'recent', folderId: from?.folderId ?? home, ...(f.props ? { props: f.props } : {}) }, f.content ?? f.blob);
     Sheet.close(); await Workspace.reload(); App.refresh();
     if (open && rec) return Editor.open(rec.kind, rec.id);
-    toast(out.files.length === 1 ? `Saved ${out.files[0].name}` : `Saved ${out.files.length} files`);
+    toast(`${out.files.length === 1 ? `Saved ${out.files[0].name}` : `Saved ${out.files.length} files`}${out.folder ? ` in the folder ${out.folder}` : ''}`);
   },
 
   /* ---------- the sheet ---------- */

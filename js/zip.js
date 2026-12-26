@@ -16,6 +16,8 @@
  *     produces, and a truncated archive that looks fine is worse than an error.
  *   - Names are written as UTF-8 with the language-encoding flag set, so
  *     non-ASCII filenames survive.
+ *   - An entry may come ready packed from another ZIP file ({ name, raw }), and is
+ *     then copied as it is. A `lock` word locks each file with AES-256 (js/unpack.js).
  *   - Stored, unless the caller names files worth squeezing. A PowerPoint file
  *     is mostly XML, and left as it is would come back many times larger than it
  *     went in, so `squeeze` presses those with the browser's own compressor.
@@ -55,7 +57,7 @@ const Zip = {
    * @param entries [{ name, blob }] — name may contain '/' for folders
    * @returns Blob  a stored (uncompressed) zip
    */
-  async write(entries, { onProgress, squeeze } = {}) {
+  async write(entries, { onProgress, squeeze, lock = '' } = {}) {
     if (!entries.length) throw new Error('There is nothing to put in the archive');
     if (entries.length > this.MAX_ENTRIES) {
       throw new Error(`An archive here holds at most ${this.MAX_ENTRIES} files`);
@@ -72,7 +74,7 @@ const Zip = {
 
       /* Two files with one name makes an archive that different tools unpack
          differently. Suffix rather than overwrite. */
-      let name = this.clean(entry.name);
+      let name = this.clean(entry.name) + (entry.dir ? '/' : '');
       if (seen.has(name.toLowerCase())) {
         const dot = name.lastIndexOf('.');
         const base = dot > 0 ? name.slice(0, dot) : name;
@@ -84,46 +86,53 @@ const Zip = {
       seen.add(name.toLowerCase());
 
       const nameBytes = enc.encode(name);
-      const data = new Uint8Array(await entry.blob.arrayBuffer());
-      const crc = crc32(data);
+      const from = entry.raw, data = from ? from.body : entry.dir ? new Uint8Array(0) : new Uint8Array(await entry.blob.arrayBuffer());
+      let crc = from ? from.crc : crc32(data);
       const { time, date } = dosStamp(entry.date);
       let body = data;
-      if (squeeze?.test(name) && data.length > 200 && typeof CompressionStream === 'function') {
+      if (!from && squeeze?.test(name) && data.length > 200 && typeof CompressionStream === 'function') {
         const small = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
         if (small.length < data.length) body = small;
       }
-      const method = body === data ? 0 : 8;
+      let method = from ? from.method : body === data ? 0 : 8, flag = 0x0800 | (from ? from.flag & ~0x0808 : 0), extra = from?.extra || new Uint8Array(0);
+      const size = from ? from.size : data.length;
+      if (lock && !entry.dir && !(flag & 1)) {
+        extra = new Uint8Array([1, 0x99, 7, 0, 2, 0, 65, 69, 3, method, method >> 8]);
+        body = await ZipLock.on(body, lock); method = 99; flag |= 1; crc = 0;
+      }
 
-      const local = new Uint8Array(30 + nameBytes.length);
+      const local = new Uint8Array(30 + nameBytes.length + extra.length);
       const lv = new DataView(local.buffer);
       lv.setUint32(0, 0x04034B50, true);   // local file header
-      lv.setUint16(4, 20, true);           // version needed
-      lv.setUint16(6, 0x0800, true);       // flag: names are UTF-8
+      lv.setUint16(4, method === 99 ? 51 : 20, true);  // version needed
+      lv.setUint16(6, flag, true);       // flag: names are UTF-8
       lv.setUint16(8, method, true);       // 0 stored, 8 deflated
       lv.setUint16(10, time, true);
       lv.setUint16(12, date, true);
       lv.setUint32(14, crc, true);
       lv.setUint32(18, body.length, true); // compressed size
-      lv.setUint32(22, data.length, true); // uncompressed size
+      lv.setUint32(22, size, true);        // uncompressed size
       lv.setUint16(26, nameBytes.length, true);
-      lv.setUint16(28, 0, true);           // no extra field
-      local.set(nameBytes, 30);
+      lv.setUint16(28, extra.length, true);
+      local.set(nameBytes, 30); local.set(extra, 30 + nameBytes.length);
 
-      const dir = new Uint8Array(46 + nameBytes.length);
+      const dir = new Uint8Array(46 + nameBytes.length + extra.length);
       const dv = new DataView(dir.buffer);
       dv.setUint32(0, 0x02014B50, true);   // central directory header
       dv.setUint16(4, 20, true);           // version made by
-      dv.setUint16(6, 20, true);           // version needed
-      dv.setUint16(8, 0x0800, true);
+      dv.setUint16(6, method === 99 ? 51 : 20, true);  // version needed
+      dv.setUint16(8, flag, true);
       dv.setUint16(10, method, true);
       dv.setUint16(12, time, true);
       dv.setUint16(14, date, true);
       dv.setUint32(16, crc, true);
       dv.setUint32(20, body.length, true);
-      dv.setUint32(24, data.length, true);
+      dv.setUint32(24, size, true);
       dv.setUint16(28, nameBytes.length, true);
+      dv.setUint16(30, extra.length, true);
+      if (entry.dir) dv.setUint32(38, 16, true);
       dv.setUint32(42, offset, true);      // where the local header sits
-      dir.set(nameBytes, 46);
+      dir.set(nameBytes, 46); dir.set(extra, 46 + nameBytes.length);
 
       locals.push(local, body);
       central.push(dir);
