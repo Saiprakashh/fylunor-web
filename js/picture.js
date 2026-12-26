@@ -145,6 +145,9 @@ const Pic = {
     }
     let left = 0;
     for (let i = 0, p = 3; i < n; i++, p += 4) { d[p] = gone[i] ? 0 : 255; left += !gone[i]; }
+    /* Little left is right for a signature: what went was plain paper. It is wrong
+       when a part of what went did not look like the background it was taken for. */
+    let odd = 0; if (left < n * .04) for (let i = 0; i < n; i++) if (gone[i]) { const x = i % w / w, y = ((i / w) | 0) / h, o = (a, f) => a[i] - f[0] - f[1] * x - f[2] * y; odd += o(Y, wall[0]) ** 2 + o(U, wall[1]) ** 2 + o(V, wall[2]) ** 2 > 30; }
     g.clearRect(0, 0, w, h); g.putImageData(img, 0, 0);
     // A soft edge that sits just inside the old one, so no wall shows round it.
     const soft = this.canvas(w, h), q = soft.getContext('2d', { willReadFrequently: true });
@@ -152,7 +155,7 @@ const Pic = {
     const m = q.getImageData(0, 0, w, h);
     for (let p = 3; p < m.data.length; p += 4) m.data[p] = Math.max(0, Math.min(255, (m.data[p] - 118) * 2.1));
     q.putImageData(m, 0, 0);
-    soft.left = left / n;
+    soft.left = left / n; soft.odd = odd / n;
     return soft;
   },
   cut(src, mask) { const c = this.canvas(src.width, src.height), g = c.getContext('2d'); g.drawImage(src, 0, 0); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingQuality = 'high'; g.drawImage(mask, 0, 0, c.width, c.height); return c; },

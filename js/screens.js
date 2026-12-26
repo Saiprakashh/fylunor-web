@@ -245,7 +245,7 @@ const Dashboard = {
         ${fileThumb(f, sel ? `<span class="tick${picked ? ' on' : ''}" aria-hidden="true">${picked ? icon('i-check') : ''}</span>` : '')}
         <div class="file-meta">
           <div class="name">${esc(f.name)}</div>
-          <div class="sub"><span>${esc([f.type, f.edited, f.size ? humanSize(f.size) : ''].filter(Boolean).join(' · '))}</span>${bk}${
+          <div class="sub"><span>${f.type ? `${esc(f.type)} · ` : ''}<span data-ago="${+f.updatedAt || 0}">${esc(f.edited)}</span>${f.size ? ` · ${humanSize(f.size)}` : ''}</span>${bk}${
             folder ? `<span class="in">${icon('i-files')}${esc(folder.name)}</span>` : ''}</div>
           ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="tag is-static">${esc(t)}</span>`).join('')}</div>` : ''}
           ${f.where ? `<div class="sub" style="color:var(--accent)">${esc(this.fileMatchNote(f))}</div>` : ''}
@@ -325,7 +325,7 @@ const Dashboard = {
             <button class="shelf-card" data-act="file" data-id="${f.id}">
               ${fileThumb(f, f.thumb ? `<span class="type">${esc(f.type)}</span>` : '')}
               <span class="shelf-name">${esc(f.name)}</span>
-              <span class="shelf-meta"><span>${esc(f.edited)}</span>${f.backup === 'synced'
+              <span class="shelf-meta"><span data-ago="${+f.updatedAt || 0}">${esc(f.edited)}</span>${f.backup === 'synced'
                 ? `${icon('i-cloud')}<span class="sr-only">Backed up</span>` : ''}</span>
             </button>`).join('')}
         </div>

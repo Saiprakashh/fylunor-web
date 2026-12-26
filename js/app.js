@@ -1600,6 +1600,7 @@ async function runSearch(query) {
 async function importFiles(dropped = null) {
   const files = dropped?.length ? dropped : await pickFile('*/*', true);
   if (!files?.length) return;
+  if (files.length === 1 && Packs.is(files[0].name) && await ArchiveBack.is(files[0])) return OpenFile.inside(files[0]);
   let n = 0;
   const said = [];
   for (const f of files) {

@@ -292,7 +292,7 @@ const Workspace = {
       favourite: f.favourite === true,
       vault: f.vault === true,
       tags: f.tags || [],
-      edited: relativeTime(f.updatedAt),
+      get edited() { return relativeTime(f.updatedAt); },
       updatedAt: f.updatedAt,
       size: f.size,
       backup: f.backup,
@@ -315,7 +315,7 @@ const Workspace = {
     State.data.vaultCount = all.filter(f => f.vault).length;
     State.data.vaultLocked = Vault.isLocked;
     State.data.files = files.map(view);
-    State.data.trash = trash.map(f => ({ ...view(f), deleted: relativeTime(f.deletedAt) }));
+    State.data.trash = trash.map(f => Object.defineProperty(view(f), 'deleted', { enumerable: true, get: () => relativeTime(f.deletedAt) }));
     State.data.folders = folders.map(d => ({
       id: d.id,
       name: d.name,

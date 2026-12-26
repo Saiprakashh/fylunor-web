@@ -49,7 +49,7 @@ const Packs = {
   NAME: /\.(zip|cbz|tar|tgz|gz|jar)$|^winmail\.dat$/i, MOST: 2000,
   is(name) { return this.NAME.test(name); },
   /** @returns [{ name, path, size, locked, get(password) }] */
-  async list(file) {
+  async list(file, most = this.MOST) {
     const h = new Uint8Array(await file.slice(0, 4).arrayBuffer());
     if (h[0] === 0x1F && h[1] === 0x8B) {
       if (!Unzip.canInflate) throw new Error('This device cannot unpack that file.');
@@ -57,7 +57,7 @@ const Packs = {
       const inner = file.name.replace(/\.tgz$/i, '.tar').replace(/\.gz$/i, ''); return this.tarred(b) ? this.tar(b) : [{ name: inner.split('/').pop() || 'File', path: '', size: b.length, get: async () => b }];
     }
     if (h[0] === 0x78 && h[1] === 0x9F && h[2] === 0x3E) return OpenMore.winmail(new Uint8Array(await file.arrayBuffer())).map(x => this.item(x.name || 'File', x.bytes.length, async () => x.bytes)).filter(Boolean);
-    if (h[0] === 0x50 && h[1] === 0x4B) return this.zip(new Uint8Array(await file.arrayBuffer()));
+    if (h[0] === 0x50 && h[1] === 0x4B) return this.zip(new Uint8Array(await file.arrayBuffer()), most);
     const b = new Uint8Array(await file.arrayBuffer()); if (this.tarred(b)) return this.tar(b); throw new Error('That file is not a readable archive.');
   },
   tarred(b) { return b.length > 512 && String.fromCharCode(...b.subarray(257, 262)) === 'ustar'; },
@@ -71,10 +71,10 @@ const Packs = {
     return out.filter(Boolean);
   },
   item(full, size, get, locked = false) { const p = full.replace(/\\/g, '/').split('/').filter(x => x && x !== '..' && x !== '.'), name = p.pop(); return !name || p[0] === '__MACOSX' || /^(\.DS_Store|Thumbs\.db|\._.*)$/i.test(name) ? null : { name, path: p.join('/'), size, locked, get }; },
-  zip(b) {
+  zip(b, most = this.MOST) {
     const v = new DataView(b.buffer, b.byteOffset, b.byteLength), end = Unzip._findEocd(b, v); if (!end) return this.saved(b, v);
     const out = []; let p = end.cdOffset;
-    for (let i = 0; i < end.count && out.length < this.MOST && p + 46 <= b.length && v.getUint32(p, true) === 0x02014b50; i++) {
+    for (let i = 0; i < end.count && out.length < most && p + 46 <= b.length && v.getUint32(p, true) === 0x02014b50; i++) {
       const flag = v.getUint16(p + 8, true), how = v.getUint16(p + 10, true), stamp = v.getUint16(p + 12, true), crc = v.getUint32(p + 16, true), cs = v.getUint32(p + 20, true), size = v.getUint32(p + 24, true), n = v.getUint16(p + 28, true), e = v.getUint16(p + 30, true), c = v.getUint16(p + 32, true), at = v.getUint32(p + 42, true), raw = b.subarray(p + 46, p + 46 + n), extra = b.subarray(p + 46 + n, p + 46 + n + e); p += 46 + n + e + c;
       let name; try { name = new TextDecoder('utf-8', { fatal: true }).decode(raw); } catch { name = new TextDecoder('windows-1252').decode(raw); } if (/[\\/]$/.test(name)) continue;
       const it = this.item(name, size, async pass => this.unpack(b, v, { flag, how, stamp, crc, cs, size, at, extra }, pass), Boolean(flag & 1)); if (it) out.push(it);
@@ -333,11 +333,13 @@ const OpenFile = {
 
   /** What is inside a packed file. Anything in it can be opened by itself. */
   async inside(f, items = null, title = '') {
-    if (!items) { DocEdit.busy('Looking inside', f.name); const here = Sheet.still(); try { items = await Packs.list(f); } catch (err) { if (!here()) return; Sheet.close(); return toast(err.message); } if (!here()) return; }
+    let ours = null;
+    if (!items) { DocEdit.busy('Looking inside', f.name); const here = Sheet.still(); try { items = await Packs.list(f, 0xFFFF); ours = await ArchiveBack.read(items); if (ours) { const from = `${ours.root}fylunor`; items = items.filter(x => x.path !== from); } if (items.length > Packs.MOST) items = items.slice(0, Packs.MOST); } catch (err) { if (!here()) return; Sheet.close(); return toast(err.message); } if (!here()) return; }
     if (!items.length) { if (Sheet.isOpen) Sheet.close(); return toast('There is nothing inside'); }
     const short = items.short; items = PackJoin.sorted(items);
     let pass = this.pass?.of === f ? this.pass.word : null; const locked = items.some(i => i.locked), pics = items.filter(x => PackJoin.PIC.test(x.name)), pdfs = items.filter(x => /\.pdf$/i.test(x.name)), picked = new Set(), urls = []; let find = '', choose = false;
     Sheet.open(`<div id="of-in"><h2 id="sheet-title">${esc(title || f.name)}</h2><p class="sheet-sub">${items.length} file${items.length === 1 ? '' : 's'} inside${locked ? ', with a password' : ''}. ${short ? 'The file was cut short, so only what came whole is here.' : 'Tap one to open it.'}</p>
+      ${ours ? `<div class="of-ours"><p><b>An archive made by Fylunor</b>${ours.files.length === 1 ? 'One file' : `${ours.files.length} files`}, with ${ours.old ? 'names, folders, tags and dates' : 'names, folders, tags and page settings'}. Nothing you have now is replaced.</p><button type="button" class="btn btn-primary" data-back>${icon('i-import')} Bring everything back</button></div>` : ''}
       ${items.length > 8 ? `<label class="fq-find" style="margin-top:var(--s4)">${icon('i-search')}<input id="of-find" type="search" placeholder="Find a file" aria-label="Find a file" autocomplete="off"></label>` : ''}
       ${items.length > 1 ? `<div class="dp-row is-scroll of-do"><button type="button" class="dp-chip" data-choose aria-pressed="false">Choose some</button>${pics.length > 1 ? `<button type="button" class="dp-chip" data-join="pictures">Pictures as one PDF</button>` : ''}${pdfs.length > 1 ? '<button type="button" class="dp-chip" data-join="pdfs">Join the PDFs</button>' : ''}</div>` : ''}
       <div class="of-list" id="of-rows"></div><p class="tiny" id="of-more"></p>
@@ -360,6 +362,7 @@ const OpenFile = {
     const find1 = $('#of-find'); if (find1) find1.oninput = () => { find = find1.value.trim().toLowerCase(); draw(); };
     el.onclick = async e => {
       const one = e.target.closest('[data-i]'), all = e.target.closest('[data-all]'), join = e.target.closest('[data-join]')?.dataset.join;
+      if (ours && e.target.closest('[data-back]')) return ArchiveBack.run(ours);
       if (e.target.closest('[data-choose]')) { choose = !choose; picked.clear(); return draw(); }
       if (one && choose) { const i = +one.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i); const y = one.closest('.sheet-body, .sheet')?.scrollTop; draw(); void y; return; }
       if (!one && !all && !join) return; const some = [...picked].map(i => items[i]);

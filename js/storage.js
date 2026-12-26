@@ -811,6 +811,9 @@ function relativeTime(ts) {
   if (new Date(ts).toDateString() === y.toDateString()) return 'Yesterday';
   return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
+/* What is on the screen moves on too: every half minute, and on coming back to the app. */
+const agoTick = () => { if (!document.hidden) for (const n of document.querySelectorAll('[data-ago]')) { const t = relativeTime(+n.dataset.ago); if (n.textContent !== t) n.textContent = t; } };
+setInterval(agoTick, 30000); document.addEventListener('visibilitychange', agoTick);
 
 /* Files leaving the app inside the Android shell.
  *

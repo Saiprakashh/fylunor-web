@@ -3114,7 +3114,11 @@ const ArchiveFlow = {
       <div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s4)">
         <div class="opt-row"><div style="flex:1">
           <div class="t">The documents</div>
-          <div class="d">Exactly as they are, in their folders. Nothing is compressed or converted.</div>
+          <div class="d">In their folders. What you made here goes in as Word, Excel or PDF, so it opens anywhere. The rest goes in just as it is.</div>
+        </div></div>
+        <div class="opt-row"><div style="flex:1">
+          <div class="t">A way back</div>
+          <div class="d">Import this ZIP in Fylunor later and everything returns, ready to edit, with its folders, tags and page settings.</div>
         </div></div>
         <div class="opt-row"><div style="flex:1">
           <div class="t">MANIFEST.csv</div>

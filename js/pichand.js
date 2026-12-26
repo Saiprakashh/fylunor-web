@@ -303,7 +303,7 @@ ToolKit.add({
         up: () => { if (hold?.s) PicHand.keep(job, was); hold = null; }, stop: () => { if (hold?.s) { job.s.rub.pop(); this.mask(job); } hold = null; },
         tap: async p => { if (job.v.tool !== 'tap' || p.x < 0 || p.y < 0 || p.x > f.w || p.y > f.h) return; PicHand.keep(job); job.s.taps.push({ x: +(p.x / f.w).toFixed(4), y: +(p.y / f.h).toFixed(4) }); await this.mask(job); PicStage.buttons(); PicStage.draw(); }
       } });
-      await new Promise(r => setTimeout(r, 30)); await this.mask(job); PicStage.draw(); const left = job.flat.left; if (!job.told) { job.told = true; if (left > .97) toast('No plain background was found at the edges. Tap it in the picture.'); else if (left < .04) toast('Nearly everything went. Lower “How much goes”.'); }
+      await new Promise(r => setTimeout(r, 30)); await this.mask(job); PicStage.draw(); const left = job.flat.left; if (!job.told) { job.told = true; if (left > .97) toast('No plain background was found at the edges. Tap it in the picture.'); else if (left < .002 || (left < .04 && job.flat.odd > .06)) toast('Nearly everything went. Lower “How much goes”.'); }
     },
     /** Only the last bit of a stroke is drawn, so it keeps up with the finger. */
     touch(job, s) { const m = PicCut.rub(job.live, [{ ...s, p: s.p.slice(-4) }]); job.live = m; job.look = Pic.cut(job.small, m); },

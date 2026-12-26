@@ -14,7 +14,15 @@
  *   README.txt        what this is, when it was made, how to check it
  *   MANIFEST.csv      one row per document: name, size, type, dates, tags, hash
  *   CHECKSUMS.txt     sha256sum format, so the standard tool verifies it
- *   files/…           the documents, in their folders, byte for byte
+ *   files/…           the documents, in their folders, as files any program opens
+ *   fylunor/…         only when needed: what Fylunor wants to have them back as
+ *                     they were, and the list of names, folders, tags and settings
+ *
+ * A document made in Fylunor is web text, a form or an invoice is JSON. Until v146
+ * those went in as they were, without a file ending: no program knew them, this app
+ * included. Now a document goes in as Word, a sheet as Excel, a form, invoice or
+ * resume as PDF, and beside each lies the original it was made from. ArchiveBack
+ * (below) brings a whole archive back, the older ones too.
  *
  * THE CHECKSUM FILE IS NEVER A GUESS. `crypto.subtle` only exists in a secure
  * context, and Storage's shared `digestHex` quietly falls back to a much weaker
@@ -78,13 +86,11 @@ const Archive = {
    * here instead means the manifest, the checksums and the zip all agree,
    * because by the time Zip sees them there is nothing left to resolve.
    */
-  paths(files, folderName) {
+  paths(files, folderName, names = null) {
     const seen = new Set();
-    return files.map(f => {
+    return files.map((f, i) => {
       const folder = f.folderId ? folderName(f.folderId) : '';
-      // Sheets go in as Excel files, which keep the formulas and open anywhere.
-      const name = f.kind === 'sheet' && !f.kept && !f.props?.preservedOriginal ? `${SheetOut.base(f.name)}.xlsx` : f.name;
-      const base = Zip.clean(`files/${folder ? `${folder}/` : ''}${name}`);
+      const base = Zip.clean(`files/${folder ? `${folder}/` : ''}${names?.[i] || f.name}`);
       let path = base;
       if (seen.has(path.toLowerCase())) {
         const dot = base.lastIndexOf('.');
@@ -97,6 +103,36 @@ const Archive = {
       seen.add(path.toLowerCase());
       return { file: f, path };
     });
+  },
+
+  /** Made in Fylunor, and kept in a form only Fylunor reads. */
+  OWN: { doc: 'html', sheet: 'csv', form: 'json', invoice: 'json', resume: 'json' },
+
+  /** The ending a file should have, from its first bytes. */
+  async ending(blob, kind) {
+    const b = new Uint8Array(await blob.slice(0, 12).arrayBuffer()), s = String.fromCharCode(...b);
+    if (s.startsWith('%PDF')) return 'pdf'; if (s.startsWith('\x89PNG')) return 'png'; if (s.startsWith('\xFF\xD8')) return 'jpg'; if (s.startsWith('GIF8')) return 'gif'; if (s.startsWith('RIFF') && s.slice(8, 12) === 'WEBP') return 'webp';
+    if (s.startsWith('PK')) return { deck: 'pptx', doc: 'docx', sheet: 'xlsx' }[kind] || 'zip'; return kind === 'text' ? 'txt' : '';
+  },
+
+  /** One file as it leaves: { name, blob, own } where `own` says the original has to go beside it. */
+  async leave(rec, blob) {
+    if (!this.OWN[rec.kind] || rec.props?.preservedOriginal) {
+      const end = /\.[a-z0-9]{1,8}$/i.test(rec.name) ? '' : await this.ending(blob, rec.kind);
+      return { name: end ? `${rec.name}.${end}` : rec.name, blob, own: false };
+    }
+    const base = rec.kind === 'sheet' ? SheetOut.base(rec.name) : rec.name.replace(/\.(docx?|html?|json|pdf)$/i, ''), text = await blob.text(), pdf = b => ({ name: `${base}.pdf`, blob: new Blob([b], { type: 'application/pdf' }), own: true });
+    try {
+      if (rec.kind === 'sheet') return { name: `${base}.xlsx`, blob: (await SheetOut.make('xlsx', rec.name, text, rec.props?.formulas)).blob, own: true };
+      if (rec.kind === 'doc') return { name: `${base}.docx`, blob: new Blob([await Office.docx(text, { title: base, page: rec.props?.page })], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), own: true };
+      if (rec.kind === 'form') return pdf(await formToPdf(base, parseForm(text)));
+      if (rec.kind === 'invoice') return pdf(await invoiceToPdf(parseInvoice(text)));
+      return pdf(await resumeToPdf(parseResume(text)));
+    } catch (err) {
+      // It still goes in, as a page any browser shows or as plain text.
+      console.warn('Kept in the archive as it is stored', rec.name, err);
+      return rec.kind === 'doc' ? { name: `${base}.html`, blob: new Blob([`<!doctype html><meta charset="utf-8"><title>${esc(base)}</title>\n${text}`], { type: 'text/html' }), own: true } : { name: `${base}.${rec.kind === 'sheet' ? 'csv' : 'txt'}`, blob: new Blob([text], { type: 'text/plain' }), own: true };
+    }
   },
 
   /**
@@ -122,17 +158,17 @@ const Archive = {
       naming = id => folders.get(id) || '';
     }
 
-    const rows = this.paths(included, naming);
+    const rows = [], back = [];
     const entries = [];
     const manifest = [];
     const sums = [];
     const unreadable = [];
     let hashed = 0;
 
-    for (const [i, { file, path }] of rows.entries()) {
-      onProgress?.({ stage: 'Reading', index: i, total: rows.length, name: file.name });
+    for (const [i, file] of included.entries()) {
+      onProgress?.({ stage: 'Reading', index: i, total: included.length, name: file.name });
 
-      let blob = await Storage.blob(file.id);
+      const blob = await Storage.blob(file.id);
       /* A file whose bytes cannot be read is named in the report rather than
          dropped in silence — see the note on plan(). */
       if (!blob) { unreadable.push(file.name); continue; }
@@ -143,8 +179,18 @@ const Archive = {
          also means this works the same whether it is handed view objects or
          real records. */
       const full = (await Storage.get(file.id)) || file;
+      rows.push({ full, raw: blob, ...await this.leave(full, blob) });
+    }
 
-      if (full.kind === 'sheet' && !full.props?.preservedOriginal) blob = (await SheetOut.make('xlsx', full.name, await blob.text(), full.props?.formulas)).blob;
+    /* Names are settled only now, because a name can change on the way out:
+       "Letter" and "Letter.docx" both leave as Letter.docx. */
+    const settled = this.paths(rows.map(r => r.full), naming, rows.map(r => r.name));
+    for (const [i, { full, raw, blob, own }] of rows.entries()) {
+      onProgress?.({ stage: 'Checking', index: i, total: rows.length, name: full.name });
+      const { path } = settled[i];
+      const at = own ? `fylunor/${String(i + 1).padStart(4, '0')}.${this.OWN[full.kind]}` : path;
+      back.push({ id: full.id, name: full.name, kind: full.kind, at, folder: full.folderId ? naming(full.folderId) : '', tags: full.tags || [], favourite: full.favourite === true, created: full.createdAt || 0, updated: full.updatedAt || 0, props: full.props || {}, ...(full.thumb ? { thumb: full.thumb } : {}) });
+      if (own) { const h = await this.sha256(await raw.arrayBuffer()); if (h) sums.push(`${h}  ${at}`); entries.push({ name: at, blob: raw }); }
 
       const hash = await this.sha256(await blob.arrayBuffer());
       if (hash) { hashed++; sums.push(`${hash}  ${path}`); }
@@ -161,7 +207,10 @@ const Archive = {
     if (!entries.length) throw new Error('None of those files could be read.');
 
     const stamp = new Date();
-    const complete = hashed === entries.length;
+    const complete = hashed === rows.length;
+    const list = new Blob([JSON.stringify({ app: 'Fylunor', v: 1, made: stamp.toISOString(), files: back })], { type: 'application/json' });
+    if (complete) sums.push(`${await this.sha256(await list.arrayBuffer())}  ${ArchiveBack.LIST}`);
+    entries.push({ name: ArchiveBack.LIST, blob: list });
 
     entries.unshift({
       name: 'MANIFEST.csv',
@@ -218,12 +267,21 @@ const Archive = {
     lines.push(
       'WHAT IS IN HERE',
       '',
-      '  files/         the documents, exactly as they were, in their folders',
+      '  files/         the documents, in their folders',
       '  MANIFEST.csv   one row per document, with its size, dates and tags',
-      complete ? '  CHECKSUMS.txt  a SHA-256 for every document' : null,
+      complete ? '  CHECKSUMS.txt  a SHA-256 for every file in here' : null,
+      '  fylunor/       what Fylunor needs to bring everything back as it was',
       '',
-      'These are ordinary files. You do not need Fylunor, or any other',
-      'particular program, to open them.',
+      'What is in files/ are ordinary files, and you do not need Fylunor to',
+      'open them. Documents made in Fylunor are saved as Word, spreadsheets as',
+      'Excel, and forms, invoices and resumes as PDF. Everything else is byte',
+      'for byte as it was.',
+      '',
+      'BRINGING IT BACK INTO FYLUNOR',
+      '',
+      'Choose Import in Fylunor, pick this ZIP file as it is, and tap',
+      '"Bring everything back". Names, folders, tags and page settings come too.',
+      'Templates, quick text and the Vault are not part of an archive.',
       ''
     );
 
@@ -281,5 +339,97 @@ const Archive = {
     /* Only the conditional entries are dropped — every '' in the list above is
        a blank line that is meant to be there. */
     return lines.filter(l => l !== null).join('\r\n');
+  }
+};
+
+/* =========================================================
+   Bringing an archive back
+
+   An archive can come from anywhere, so nothing in it is believed: documents
+   are cleaned as anything pasted is, the kind must be one this app has, and what
+   is already here is never written over.
+   ========================================================= */
+const ArchiveBack = {
+  LIST: 'fylunor/restore.json',
+  HEAD: 'path,name,type,bytes,created,modified,tags,favourite,sha256',
+
+  /** @param items from Packs.list. @returns { root, item, old } or null */
+  find(items) {
+    const full = x => (x.path ? `${x.path}/` : '') + x.name, by = (end, x) => full(x) === end || full(x).endsWith(`/${end}`);
+    const now = items.find(x => by(this.LIST, x)); if (now) return { item: now, old: false, root: full(now).slice(0, -this.LIST.length) };
+    const was = items.find(x => by('MANIFEST.csv', x)); if (!was) return null; const root = full(was).slice(0, -12);
+    return items.some(x => full(x).startsWith(`${root}files/`)) ? { item: was, old: true, root } : null;
+  },
+  /** Is this ZIP one of ours? */
+  async is(file) { try { return Boolean(await this.read(await Packs.list(file, 0xFFFF))); } catch { return false; } },
+
+  /** What it holds: { root, old, files: [{ name, kind, item, … }] } or null. */
+  async read(items) {
+    const at = this.find(items); if (!at || at.item.locked) return null; const text = new TextDecoder().decode(await at.item.get()).replace(/^\uFEFF/, ''), map = new Map(items.map(x => [(x.path ? `${x.path}/` : '') + x.name, x]));
+    const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '', when = v => { const t = typeof v === 'number' ? v : Date.parse(v); return Number.isFinite(t) && t > 0 ? Math.min(t, Date.now()) : Date.now(); };
+    let rows;
+    if (at.old) {
+      if (!text.startsWith(this.HEAD)) return null; const kind = Object.fromEntries(Object.entries(KIND_LABEL).map(([k, v]) => [v, k]));
+      rows = parseCsv(text).slice(1).filter(r => r.length >= 8).map(([path, name, type, , created, updated, tags, fav]) => ({ at: path, name, kind: kind[type], created, updated, tags: tags ? tags.split(' ') : [], favourite: fav === 'yes', folder: path.split('/').slice(1, -1).join('/'), props: {} }));
+    } else {
+      let j; try { j = JSON.parse(text); } catch { return null; } if (j?.app !== 'Fylunor' || !Array.isArray(j.files)) return null; if (j.v > 1) throw new Error('This archive was made by a newer Fylunor. Update the app first.'); rows = j.files;
+    }
+    const files = rows.filter(r => r && typeof r === 'object' && Object.hasOwn(KIND_LABEL, r.kind)).map(r => ({ id: str(r.id, 80), name: str(r.name, 200) || 'Untitled', kind: r.kind, item: map.get(at.root + r.at), folder: str(r.folder, 120), tags: Array.isArray(r.tags) ? r.tags.filter(t => typeof t === 'string').slice(0, 50) : [], favourite: r.favourite === true, created: when(r.created), updated: when(r.updated), props: r.props && typeof r.props === 'object' && !Array.isArray(r.props) ? r.props : {}, thumb: /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(r.thumb || '') && r.thumb.length < 4e5 ? r.thumb : null }));
+    return files.length ? { root: at.root, old: at.old, files } : null;
+  },
+
+  /** What the app stores for one of them: { content, props }. */
+  async made(f, old) {
+    const bytes = await f.item.get(), blob = new Blob([bytes], { type: MIME[f.kind] || '' }), text = () => new TextDecoder().decode(bytes), props = { ...f.props };
+    if (props.preservedOriginal) return { content: blob, props };
+    if (old && (f.kind === 'doc' || f.kind === 'sheet' || f.kind === 'image')) {
+      // An older archive does not say which files were kept as they came. Their names do.
+      const known = /\.[a-z0-9]{1,8}$/i.test(f.name) && (Formats.canRead(f.name) || Formats.KEPT[Formats.ext(f.name)] || OpenFile.MEDIA.test(f.name) || OpenMore.RAW.test(f.name) || OpenFile.HEIC.test(f.name) || Packs.is(f.name));
+      if (known && !(f.kind === 'sheet' && /\.csv$/i.test(f.name))) return { content: blob, props: { preservedOriginal: true, format: Formats.ext(f.name) } };
+      if (f.kind === 'sheet') { const got = await Formats.read(new File([bytes], 'sheet.xlsx')); if (got.kind !== 'sheet') throw new Error('Not a spreadsheet'); return { content: got.content, props: got.page ? { page: got.page } : {} }; }
+    }
+    if (f.kind === 'doc') return { content: DocHtml.clean(text()), props, also: bytes };
+    if (f.kind === 'form' || f.kind === 'invoice' || f.kind === 'resume') { const t = text(), j = JSON.parse(t); if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('Not readable'); return { content: t, props }; }
+    return { content: f.kind === 'sheet' || f.kind === 'text' ? text() : blob, props };
+  },
+
+  /**
+   * Everything back into the workspace. Never replaces anything: what is here
+   * already, with the same name and the same contents, is left alone.
+   * @returns { back, here, missing: [names] }
+   */
+  async all(plan, onProgress, still = () => true) {
+    const live = (await Storage.list()).filter(f => !f.vault), folders = new Map((await Storage.listFolders()).map(d => [d.name, d.id])), ids = new Map(), links = [], out = { back: 0, here: 0, missing: [] };
+    const same = async (id, b) => { const a = new Uint8Array(await (await Storage.blob(id)).arrayBuffer()); return a.length === b.length && a.every((x, i) => x === b[i]); };
+    for (const [i, f] of plan.files.entries()) {
+      if (!still()) break; onProgress?.(i, plan.files.length, f.name);
+      try {
+        if (!f.item) throw new Error('Not in the archive'); const { content, props, also } = await this.made(f, plan.old), b = new Uint8Array(await new Blob([content]).arrayBuffer());
+        let twin = null; for (const x of live) if (x.kind === f.kind && x.name === f.name && ((x.size === b.length && await same(x.id, b)) || (also && x.size === also.length && await same(x.id, also)))) { twin = x; break; }
+        if (twin) { out.here++; ids.set(f.id, twin.id); continue; }
+        let folderId = null; if (f.folder) { folderId = folders.get(f.folder); if (!folderId) { folderId = (await Storage.saveFolder({ name: f.folder })).id; folders.set(f.folder, folderId); } }
+        // With an id of its own, so that Auto filing does not sort it again.
+        const rec = await Storage.save({ id: Storage.newId(), name: f.name, kind: f.kind, bucket: 'recent', folderId, tags: f.tags, favourite: f.favourite, createdAt: f.created, thumb: f.thumb, props }, content);
+        await Storage.patch(rec.id, { updatedAt: f.updated }, { silent: true }); ids.set(f.id, rec.id); if (props.convertedTo) links.push([rec.id, props]); out.back++;
+      } catch (err) { console.warn('Could not bring back', f.name, err); if (err?.name === 'QuotaExceededError') throw new Error('There is no room left on this device.'); out.missing.push(f.name); }
+    }
+    // An original points at the copy made from it, which has a new id now.
+    for (const [id, props] of links) { const { convertedTo, ...rest } = props, to = ids.get(convertedTo); const rec = await Storage.get(id); await Storage.patch(id, { props: to ? { ...rest, convertedTo: to } : rest, updatedAt: rec.updatedAt }, { silent: true }); }
+    return out;
+  },
+
+  /** The same with a progress line, and what came of it. */
+  async run(plan) {
+    Sheet.open('<h2 id="sheet-title">Bringing everything back</h2><p class="sheet-sub" id="ab-say">Starting…</p><div class="ocr-bar" style="margin-top:var(--s5)"><i id="ab-bar" style="width:4%"></i></div><p class="tiny" style="margin-top:var(--s4)">Closing this stops it. What has come back so far stays.</p>');
+    const here = Sheet.still(); let r;
+    try { r = await this.all(plan, (i, n, name) => { const b = $('#ab-bar'), s = $('#ab-say'); if (b) b.style.width = `${Math.max(4, Math.round(i / n * 100))}%`; if (s) s.textContent = `${i + 1} of ${n}: ${name}`; }, here); }
+    catch (err) { await Workspace.reload(); App.refresh(); if (here()) Sheet.close(); return toast(err.message); }
+    await Workspace.reload(); App.refresh(); const s = (n, a) => `${n} file${n === 1 ? '' : 's'} ${n === 1 ? a[0] : a[1]}`;
+    if (!here()) return toast(`Stopped. ${s(r.back, ['came back', 'came back'])}`);
+    Sheet.open(`<h2 id="sheet-title">${r.back ? s(r.back, ['is back', 'are back']) : 'Nothing new to bring back'}</h2>
+      <p class="sheet-sub">${r.here ? `${s(r.here, ['was', 'were'])} here already and stayed as ${r.here === 1 ? 'it is' : 'they are'}.` : 'They are in Files, with their names, folders and tags.'}</p>
+      ${r.missing.length ? `<p class="dp-label">Could not be brought back</p><p class="tiny">${esc(r.missing.slice(0, 40).join(', '))}${r.missing.length > 40 ? ` and ${r.missing.length - 40} more` : ''}. They are still in the ZIP file.</p>` : ''}
+      ${plan.old && r.back ? '<p class="tiny" style="margin-top:var(--s3)">This archive is from before version 147, which did not keep page settings such as paper, header and footer.</p>' : ''}
+      <button class="btn btn-primary" style="margin-top:var(--s5)" data-act="close-sheet">Done</button>`);
   }
 };

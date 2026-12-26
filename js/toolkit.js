@@ -275,7 +275,7 @@ const ToolKit = {
     const { out, def } = this.job, fs = out.files || [], many = fs.length > 1, total = fs.reduce((n, f) => n + f.blob.size, 0);
     if (!fs.length) return this.show(`${this.head(def.title, out.note || 'There was nothing to do.')}<div class="tk-foot">${def.fields || def.own ? '<button class="btn btn-ghost" data-tk="back">Change the settings</button>' : ''}<button class="btn btn-quiet" data-act="close-sheet">Close</button></div>`);
     this.show(`
-      ${this.head('Ready', `${many ? `${fs.length} files · ` : ''}${humanSize(total)}.${this.job.files?.some(f => !f.pasted) ? ' The file you started with is unchanged.' : ''}`)}
+      ${this.head('Ready', `${many ? `${fs.length} files · ` : ''}${humanSize(total)}.${(n => n > 1 ? ' The files you started with are unchanged.' : n ? ' The file you started with is unchanged.' : '')((this.job.files || []).filter(f => !f.pasted).length)}`)}
       ${out.note ? `<p class="tiny tk-said">${esc(out.note)}</p>` : ''}
       ${fs.some(this.seen) ? `<div class="tk-view tk-made" id="tk-made" data-tk="big" role="button" tabindex="0" aria-label="Make it larger"><div class="tk-wait"></div></div><div class="ps-bar tk-pager" id="tk-turn" hidden><button type="button" data-tk="leaf" data-v="-1" aria-label="The one before">${icon('i-chev')}</button><span role="status"></span><button type="button" data-tk="leaf" data-v="1" aria-label="The next one">${icon('i-chev')}</button></div>` : ''}
       <div class="section" style="margin-top:var(--s4)">
