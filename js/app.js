@@ -1383,7 +1383,7 @@ const TOOL_ROUTES = {
   invoice: ['invoice-new'],
   resume: ['resume'],
   sheet: ['sheet-new', 'sheet-csv', 'sheet-expense', 'sheet-budget', 'sheet-charts'],
-  image: ['img-resize', 'img-compress', 'img-convert', 'img-bg', 'img-passport'],
+  image: ['img-passport'],
   scan: ['scan-doc', 'scan-receipt', 'scan-id', 'scan-book', 'scan-board', 'scan-ocr', 'scan-table']
 };
 
@@ -1414,23 +1414,12 @@ function runTool(id) {
   if (id === 'letter' || id === 'report') return Library.open(id);
   if (Gallery.SETS[kind]) return Gallery.open(kind);
   // Conversion tools share the one Convert panel
-  if (id === 'img-convert') return ConvertFlow.open();
   if (id === 'sheet-csv') return openSheetFile();
   if (id === 'sheet-charts') return openChart();
   if (id === 'img-passport') return PhotoMaker.start();
-  if (IMAGE_PANELS[id]) return openImageAt(IMAGE_PANELS[id]);
   if (id === 'doc-edit') return DocEdit.start();
 
   Editor.open(kind, null, seeds[id] || null);
-}
-
-/** The image editor, with a picture in it and the right tools showing. */
-const IMAGE_PANELS = { 'img-resize': 'size', 'img-compress': 'save', 'img-bg': 'back' };
-async function openImageAt(panel) {
-  const got = await Pic.choose(panel === 'back' ? 'Remove the background of which picture?' : 'Which picture?');
-  if (!got) return;
-  await Editor.open('image', got.rec?.id || null, got.rec ? null : { name: got.name, content: got.blob });
-  Editor.active?.start?.(panel);
 }
 
 /** Choose which of the PDFs kept here to open. */

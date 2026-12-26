@@ -92,7 +92,7 @@ textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflo
 
 /* Turning through the pages of the picture (js/toolkit.js), and the PDF pages tools (js/pdfpages.js). */
 #tk .tk-pager { margin-top: 6px; border-top: 0; }
-.tk-pager::before { content: none; }
+#tk .tk-pager::before { content: none; }
 #tk .tk-pager[hidden], .tk-pager button[hidden] { display: none; }
 .tk-pager span { min-width: 0; flex: 1; text-align: center; font-size: var(--fs-sm); color: var(--text-2); font-variant-numeric: tabular-nums; min-height: 44px; display: grid; place-items: center; }
 .tk-crop.is-still { cursor: default; pointer-events: none; touch-action: auto; }
@@ -127,3 +127,48 @@ textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflo
   #tk .st-row button:not(.st-open) { width: 46px; }
 }
 .pp-tools.pg-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Any other colour (js/toolkit.js). */
+.tk-any { display: grid; overflow: hidden; background: conic-gradient(#EF4444, #FACC15, #22C55E, #06B6D4, #3B82F6, #D946EF, #EF4444); cursor: pointer; }
+.tk-any.on { background: var(--c); overflow: visible; }
+.tk-any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.tk-any:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* A picture that is worked on with a finger (js/pichand.js), and squares behind what can be seen through. */
+.px { margin-top: var(--s4); }
+.px-view { position: relative; overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, #000 12%); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+:root[data-theme="light"] .px-view { background: #DDEBE8; }
+.px-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tk-view.is-see .tk-page { background: repeating-conic-gradient(#C9D3D1 0 25%, #F4F7F6 0 50%) 0 0 / 18px 18px; }
+.px-bar { display: flex; align-items: center; margin-top: 6px; }
+.px-bar button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--accent); }
+.px-bar button[hidden] { display: none; }
+.px-bar button:disabled { opacity: .3; }
+.px-bar button svg { width: 20px; height: 20px; }
+.px-bar span { flex: 1; min-width: 0; text-align: center; font-size: var(--fs-sm); color: var(--text-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 360px) { .px-bar button { width: 40px; } .px-bar span { font-size: var(--fs-xs); } }
+.px-chip svg { width: 16px; height: 16px; }
+.px-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.px-tools button { min-height: 58px; padding: 6px 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border-radius: 12px; border: 1px solid var(--line-strong); color: var(--text); font-size: var(--fs-xs); }
+.px-tools svg { width: 20px; height: 20px; color: var(--accent); }
+.px-tools button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.px-tools button.on svg { color: inherit; }
+.px-lays { display: flex; flex-wrap: wrap; gap: 8px; }
+.px-lays button { width: 54px; height: 54px; padding: 6px; border-radius: 12px; border: 1px solid var(--line-strong); color: var(--text-2); }
+.px-lays svg { width: 100%; height: 100%; fill: currentColor; }
+.px-lays button.on { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.px-colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.px-colour { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 6px 10px 6px 6px; border: 1px solid var(--line-strong); border-radius: 12px; text-align: left; }
+.px-colour i { width: 40px; height: 40px; flex: none; border-radius: 9px; border: 1px solid var(--line-strong); }
+.px-colour span { flex: 1; min-width: 0; display: grid; }
+.px-colour b { font-weight: var(--w-value); }
+.px-colour small { font-size: var(--fs-xs); color: var(--text-2); }
+.px-colour svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.px-facts { margin-top: var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); }
+.px-facts > b { display: block; overflow-wrap: anywhere; font-weight: var(--w-value); }
+.px-facts p { margin-top: 4px; font-size: var(--fs-sm); color: var(--text-2); }
+.px-facts dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+.px-facts dl > div:first-child { margin-top: 8px; }
+.px-facts dt { color: var(--text-2); }
+.px-facts dd { margin: 0; overflow-wrap: anywhere; }
+.px-facts .is-place dd { color: var(--danger, #F87171); font-weight: var(--w-value); }

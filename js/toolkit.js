@@ -114,7 +114,7 @@ const ToolKit = {
         f.bytes = got; f.wasLocked = true;
       }
       if (!def.raw) { f.doc = await PdfMark.load(f.bytes); f.pages = f.doc.getPageCount(); }
-    } else if (def.takes === 'image') { f.img = await this.decode(blob); f.w = f.img.width; f.h = f.img.height; }
+    } else if (def.takes === 'image') { f.seen = await Pix.usual(blob, name); f.img = await this.decode(f.seen); f.w = f.img.width; f.h = f.img.height; Pix.free(f, this.job.files.length + 1); }
     else if (def.takes === 'doc' || def.takes === 'sheet') {
       const text = id && kind === def.takes, rec = text && await Storage.get(id); let raw;
       if (text) { raw = await blob.text(); f.page = rec.props?.page || null; }
@@ -140,7 +140,7 @@ const ToolKit = {
     this.setting = true; const last = this.last(), sample = def.sample && !self, act = job.inside ? ['step', job.step ? 'Keep the changes' : 'Add this job'] : ['make', (self && def.autoGo) || def.go || 'Make it'];
     this.show(`
       ${this.head(def.title, this.about())}
-      ${job.batch && job.files.length > 1 ? `<p class="tk-hint tk-note">${sample ? `The picture shows ${esc(job.files[0].name)}. ` : ''}The same is done to ${job.files.length === 2 ? 'both files' : `all ${job.files.length} files`}.</p>` : ''}
+      ${job.batch && job.files.length > 1 ? `<p class="tk-hint tk-note">${sample && !def.views ? `The picture shows ${esc(job.files[0].name)}. ` : ''}The same is done to ${job.files.length === 2 ? 'both files' : `all ${job.files.length} files`}.</p>` : ''}
       ${sample ? '<div class="tk-view" id="tk-view" aria-live="polite"><div class="tk-wait"></div></div>' : ''}${sample && def.views ? '<div class="ps-bar tk-pager" id="tk-pager" hidden></div>' : ''}
       ${last ? `<button class="chip tk-last" data-tk="last">${icon('i-clock')} Same settings as last time</button>` : ''}
       <div id="tk-fields">${this.form()}</div>
@@ -156,7 +156,7 @@ const ToolKit = {
       switch (f.type) {
         case 'pick': return `<div class="tk-row">${f.label ? `<span class="tk-label" id="${id}">${esc(f.label)}</span>` : ''}<div class="tk-chips" role="group" ${f.label ? `aria-labelledby="${id}"` : ''}>${f.options.map(([o, say]) => `<button class="chip${String(o) === String(val) ? ' on' : ''}" data-tk="set" data-k="${f.id}" data-v="${esc(String(o))}" aria-pressed="${String(o) === String(val)}">${esc(say)}</button>`).join('')}</div>${hint}</div>`;
         case 'place': return `<div class="tk-row"><span class="tk-label">${esc(f.label)}</span><div class="tk-place">${f.options.map(([o, say]) => `<button class="${o === val ? 'on' : ''}" data-tk="set" data-k="${f.id}" data-v="${o}" aria-label="${esc(say)}" aria-pressed="${o === val}"><i></i></button>`).join('')}</div></div>`;
-        case 'colour': return `<div class="tk-row"><span class="tk-label">${esc(f.label)}</span><div class="tk-chips">${f.options.map(([o, say]) => `<button class="tk-ink${o === val ? ' on' : ''}" style="--c:${o}" data-tk="set" data-k="${f.id}" data-v="${o}" aria-label="${esc(say)}" aria-pressed="${o === val}"></button>`).join('')}</div></div>`;
+        case 'colour': return `<div class="tk-row"><span class="tk-label">${esc(f.label)}</span><div class="tk-chips">${f.options.map(([o, say]) => `<button class="tk-ink${o === val ? ' on' : ''}" style="--c:${o}" data-tk="set" data-k="${f.id}" data-v="${o}" aria-label="${esc(say)}" aria-pressed="${o === val}"></button>`).join('')}${f.any ? `<label class="tk-ink tk-any${val && f.options.every(([o]) => o !== val) ? ' on' : ''}"${val ? ` style="--c:${esc(val)}"` : ''}><input type="color" data-k="${f.id}" value="${/^#[0-9a-f]{6}$/i.test(val) ? val : '#14B892'}" aria-label="Another colour"></label>` : ''}</div></div>`;
         case 'switch': return `<div class="opt-row"><div style="flex:1"><div class="t">${esc(f.label)}</div>${f.hint ? `<div class="d">${esc(f.hint)}</div>` : ''}</div><button class="switch${val ? ' on' : ''}" role="switch" aria-checked="${Boolean(val)}" aria-label="${esc(f.label)}" data-tk="flip" data-k="${f.id}"><i></i></button></div>`;
         case 'range': return `<div class="tk-row"><div class="tk-line">${lab}<output id="${id}-o">${esc(f.say ? f.say(val) : String(val))}</output></div><input class="range no-swipe" type="range" id="${id}" data-k="${f.id}" min="${f.min}" max="${f.max}" step="${f.step || 1}" value="${val}"></div>`;
         case 'number': return `<div class="opt-row"><div style="flex:1"><label class="t" for="${id}">${esc(f.label)}</label>${f.hint ? `<div class="d">${esc(f.hint)}</div>` : ''}</div><input class="num-input" type="number" inputmode="numeric" id="${id}" data-k="${f.id}" ${f.min !== undefined ? `min="${f.min}"` : ''} ${f.max !== undefined ? `max="${f.max}"` : ''} step="${f.step || 1}" value="${esc(String(val))}"></div>`;
@@ -173,7 +173,7 @@ const ToolKit = {
 
   /** The picture of what will be made. Only the last one asked for is shown. */
   look(wait = 260) {
-    const job = this.job; if (!job?.def.sample) return; clearTimeout(this.timer); const turn = ++job.turn;
+    const job = this.job; if (!job?.def.sample) { if (job?.def.redo && job.s && $('#tk-fields')) job.def.redo(job); return; } clearTimeout(this.timer); const turn = ++job.turn;
     this.timer = setTimeout(async () => {
       const box = $('#tk-view'); if (!box || job !== this.job) return; box.classList.add('is-busy');
       try {
@@ -184,7 +184,7 @@ const ToolKit = {
     }, wait);
   },
   pager(job) {
-    const el = $('#tk-pager'); if (!el) return; const n = job.def.views(job), i = job.at = Math.max(0, Math.min(job.at || 0, n - 1)), say = job.def.named?.(job); el.hidden = n < 2 && !say;
+    const el = $('#tk-pager'); if (!el || job !== this.job || !job.def.views) return; const n = job.def.views(job), i = job.at = Math.max(0, Math.min(job.at || 0, n - 1)), say = job.def.named?.(job); el.hidden = n < 2 && !say;
     if (!el.firstChild) el.innerHTML = `<button type="button" data-tk="turn" data-v="-1" aria-label="The one before">${icon('i-chev')}</button><span role="status"></span><button type="button" data-tk="turn" data-v="1" aria-label="The next one">${icon('i-chev')}</button>`;
     const [a, t, b] = el.children; a.disabled = !i; b.disabled = i >= n - 1; a.hidden = b.hidden = n < 2; t.textContent = say || `Page ${i + 1} of ${n}`;
   },
@@ -221,18 +221,18 @@ const ToolKit = {
       if (def.auto) { const got = await def.auto(f, one.v, ctx); return mine() ? (Array.isArray(got) ? { files: got } : got) : null; }
       if (def.prepare && await def.prepare(one) === false) throw new Error('This file cannot be done here.');
       if (!mine()) return null; const got = await def.run([f], one.v, ctx); return mine() ? (Array.isArray(got) ? { files: got } : got) : null;
-    } finally { this.shut(one); if (this.job === one) this.job = job; }
+    } finally { this.shut(one); if (f.img) Pix.free(f, job.files.length); if (this.job === one) this.job = job; }
   },
   /** A tool made for one file, done to many. One that fails does not stop the others. */
   async each(job, say, here) {
     const out = [], notes = [], n = job.files.length;
     for (const [i, f] of job.files.entries()) {
-      await say(f.name, i / n);
+      f.nth = i; await say(f.name, i / n);
       try { const got = await this.alone(job, job.id, f, job.v, { sample: false, say: (t, p = 0) => say(`${f.name}: ${t}`, (i + Math.min(1, p)) / n) }, here); if (!got) return { files: [] }; out.push(...(got.files || [])); notes.push([f.name, got.note || '', Boolean(got.files?.length)]); }
       catch (err) { console.warn(err); notes.push([f.name, `not done. ${err.message}`, false]); }
     }
-    const did = notes.filter(x => x[2]).length, left = notes.filter(x => !x[2]);
-    return { files: out, note: [`${did} of ${n} files done.`, ...left.slice(0, 4).map(([name, t]) => `${name}: ${t}`), left.length > 4 ? `And ${left.length - 4} more.` : '', !left.length && new Set(notes.map(x => x[1])).size === 1 ? notes[0][1] : ''].filter(Boolean).join(' ') };
+    const did = notes.filter(x => x[2]).length, left = notes.filter(x => !x[2]), sum = did ? job.def.total?.(job, out) : '';
+    return { files: out, note: [`${did} of ${n} files done.`, sum, ...left.slice(0, 4).map(([name, t]) => `${name}: ${t}`), left.length > 4 ? `And ${left.length - 4} more.` : '', !sum && !left.length && new Set(notes.map(x => x[1])).size === 1 ? notes[0][1] : ''].filter(Boolean).join(' ') };
   },
 
   /* ---------- the settings used last time ---------- */
@@ -264,7 +264,7 @@ const ToolKit = {
   /** The tools that can go on with what was just made. */
   onward(job) {
     const fs = job.out?.files || [], kind = fs[0]?.kind; if (!['pdf', 'image', 'doc', 'sheet'].includes(kind) || fs.some(f => f.kind !== kind || f.locked)) return [];
-    return this.forFile({ kind, name: fs[0].name }).filter(t => { const d = this.T[t.id]; return t.id !== job.id && t.id !== 'pdf-steps' && (!d.pro || State.can(d.pro)) && (fs.length === 1 || d.many || d.each); });
+    return this.forFile({ kind, name: fs[0].name }).filter(t => { const d = this.T[t.id]; return t.id !== job.id && !d.steps && (!d.pro || State.can(d.pro)) && (fs.length === 1 || d.many || d.each); });
   },
   async goOn(id) {
     const from = this.job, fs = []; try { for (const f of from.out.files) { const x = await this.leave(f); fs.push(new File([x.blob], x.name, { type: x.blob.type })); } this.shut(from); await this.start(id, fs, from); State.noteToolUsed(id); }
@@ -308,6 +308,7 @@ const ToolKit = {
     if (up && !/id="tk-bar"/.test(html)) { const b = document.createElement('button'); b.className = 'tk-up'; b.dataset.tk = 'up-one'; b.innerHTML = `${icon('i-chev')}<span>${this.job.inside ? 'Back to the list of jobs' : 'Back to what was made before'}</span>`; (el.querySelector('.sheet-sub') || el.querySelector('#sheet-title'))?.after(b); }
     el.addEventListener('click', e => { const b = e.target.closest('[data-tk]'); if (b && !b.disabled) this.act(b.dataset.tk, b).catch(err => { console.warn(err); toast(err.message || 'That did not work'); }); });
     el.addEventListener('keydown', e => { if (e.target.id === 'tk-made' && /^(Enter| )$/.test(e.key)) { e.preventDefault(); e.target.click(); } });
+    el.addEventListener('change', e => { const k = e.target.type === 'color' && e.target.dataset.k; if (!k) return; this.job.def.changed?.(this.job, k); this.redraw(); this.look(60); });
     el.addEventListener('input', e => {
       if (e.target.matches('.tk-find')) { const q = e.target.value.trim().toLowerCase(); for (const r of $$('#tk .tk-files .rec')) r.hidden = Boolean(q) && !r.querySelector('.t').textContent.toLowerCase().includes(q); return; }
       if (e.target.dataset?.own !== undefined) { this.job.def.typed?.(this.job, e.target); return this.look(); }
@@ -348,7 +349,7 @@ const ToolKit = {
       case 'made': return this.done();
       case 'on-with': b.classList.add('is-busy'); return this.goOn(k);
       case 'up-one': { const j = this.job, back = j.prev; this.shut(j); if (back) { this.job = back; return this.done(); } this.job = j.inside; return this.job.def.own(this.job); }
-      case 'step': return PdfSteps.put(this.job);
+      case 'step': return this.job.inside.def.steps.put(this.job);
       case 'own': return def.act?.(this.job, b.dataset.o, b);
       case 'more': return this.choose();
       case 'paste': {

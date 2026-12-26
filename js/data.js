@@ -192,19 +192,28 @@ const TOOL_CATEGORIES = [
     id: 'images', label: 'Images', icon: 'i-image',
     short: 'Images', say: 'Smaller, cleaner, in the right shape',
     tools: [
-      { id: 'img-resize',   label: 'Resize',            icon: 'i-resize' },
-      { id: 'img-compress', label: 'Compress',          icon: 'i-compress' },
-      { id: 'img-convert',  label: 'Convert',           icon: 'i-convert' },
-      { id: 'img-bg',       label: 'Remove background', icon: 'i-erase' },
-      { id: 'img-pdf',      label: 'Image to PDF',      icon: 'i-pdf' },
+      { id: 'img-compress', label: 'Compress',          icon: 'i-compress', find: 'smaller kb mb size reduce shrink' },
+      { id: 'img-resize',   label: 'Resize',            icon: 'i-resize', find: 'pixels dots cm inch dpi enlarge bigger dimensions' },
+      { id: 'pic-crop',     label: 'Crop and straighten', icon: 'i-crop', find: 'cut trim rotate turn flip mirror tilt level perspective square circle' },
+      { id: 'img-convert',  label: 'Convert',           icon: 'i-convert', find: 'jpg jpeg png webp gif bmp tiff ico heic svg format' },
+      { id: 'img-bg',       label: 'Remove background', icon: 'i-erase', find: 'cut out transparent see-through white eraser' },
+      { id: 'pic-light',    label: 'Light and colour',  icon: 'i-sun', find: 'brightness contrast filter enhance fix sharpen black white grey sepia sketch effects' },
+      { id: 'pic-hide',     label: 'Hide a part',       icon: 'i-redact', find: 'blur black out pixelate censor face number plate aadhaar mask redact' },
+      { id: 'pic-mark',     label: 'Draw and write on it', icon: 'i-marker', find: 'arrow circle text annotate markup screenshot pen numbers' },
+      { id: 'pic-words',    label: 'Words on pictures', icon: 'i-type', find: 'watermark date stamp copyright logo text' },
+      { id: 'pic-join',     label: 'Join pictures',     icon: 'i-merge', find: 'collage merge combine stitch long screenshot grid' },
+      { id: 'img-pdf',      label: 'Image to PDF',      icon: 'i-pdf', find: 'photos jpg to pdf' },
       { id: 'img-passport', label: 'Photo and signature', icon: 'i-id', find: 'passport visa exam form' },
-      { id: 'pic-many',     label: 'Many at once', icon: 'i-copy', find: 'change pictures batch bulk resize convert compress rotate' },
-      { id: 'pic-join',     label: 'Join pictures',     icon: 'i-merge', find: 'collage merge combine stitch long' },
       { id: 'pic-id',       label: 'ID card on one page', icon: 'i-id', find: 'aadhaar pan front back photocopy' },
-      { id: 'pic-words',    label: 'Words on pictures', icon: 'i-type', find: 'watermark date stamp copyright' },
-      { id: 'pic-pad',      label: 'Fit to a shape',    icon: 'i-frame', find: 'square instagram story blur background' },
-      { id: 'pic-tiles',    label: 'Cut into pieces',   icon: 'i-split', find: 'grid split tiles carousel' },
-      { id: 'pic-private',  label: 'Hidden details', icon: 'i-shield', find: 'remove exif location gps metadata privacy' }
+      { id: 'pic-print',    label: 'Print photos at real size', icon: 'i-print', find: 'passport copies sheet cm inch 4x6 wallet' },
+      { id: 'pic-many',     label: 'Several jobs at once', icon: 'i-copy', find: 'change many pictures batch bulk resize convert compress steps list' },
+      { id: 'pic-pad',      label: 'Fit to a shape',    icon: 'i-frame', find: 'square instagram story blur background no crop' },
+      { id: 'pic-frame',    label: 'Frames and corners', icon: 'i-square', find: 'border round corners circle polaroid shadow film stamp' },
+      { id: 'pic-tiles',    label: 'Cut into pieces',   icon: 'i-split', find: 'grid split tiles carousel slides long screenshot' },
+      { id: 'pic-gif',      label: 'Moving picture',    icon: 'i-play', find: 'gif animation animated frames slideshow' },
+      { id: 'pic-compare',  label: 'Compare two pictures', icon: 'i-compare', find: 'before after difference slider' },
+      { id: 'pic-colours',  label: 'Colours of a picture', icon: 'i-brush', find: 'colour color picker palette hex code' },
+      { id: 'pic-private',  label: 'Hidden details', icon: 'i-shield', find: 'remove exif location gps metadata privacy camera' }
     ]
   },
   {
@@ -512,12 +521,14 @@ const GUIDE_TOPICS = [
   },
   {
     id: 'images', icon: 'i-image', title: 'Fix up images',
-    lede: 'Resizing, shrinking, converting, and the two jobs people actually need.',
+    lede: 'Smaller, straighter, clearer or joined up. One picture or many at once.',
     steps: [
-      'Tools → Images.',
-      'Resize and Compress are for when something is too big to send or upload.',
-      'Remove background takes away a plain background, such as a wall, and can put white behind instead. Image to PDF turns one or many pictures into a single document.',
-      'Photo and signature makes both at the exact size and KB a form asks for, and lays out passport photos to print.'
+      'Tools → Images. Nearly every tool there can do many pictures at once: tap “Do many files at once” when you choose them.',
+      'Compress gets a picture under the KB you need. Resize sets it in dots, per cent or centimetres. Crop and straighten also squares up a photo of paper.',
+      'Remove background takes away a plain background, such as a wall. Your finger rubs away or brings back the rest.',
+      'Hide a part blacks out a number, a face or a name for good. Hidden details shows what a photo says about where and when it was taken, and takes it out.',
+      'Several jobs at once does a whole list, such as straighten, lighten and make smaller, to every picture you choose.',
+      'Photo and signature makes both at the exact size and KB a form asks for.'
     ],
     act: 'cat-jump', arg: 'images', cta: 'Open image tools'
   },

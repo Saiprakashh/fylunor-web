@@ -1,4 +1,5 @@
-/* Fylunor — quick tools for pictures, documents, spreadsheets and ZIP files.
+/* Fylunor — quick tools for documents, spreadsheets and ZIP files, and the hidden
+ * details of a picture (the picture tools are in js/pictools.js).
  * Each is a description and one `run`; the sheet itself is js/toolkit.js.
  */
 
@@ -80,86 +81,6 @@ const FileTools = {
 /* =========================================================
    Pictures
    ========================================================= */
-ToolKit.add({
-  'pic-join': {
-    title: 'Join pictures', sub: 'Side by side, one under another, or in a grid.', takes: 'image', many: true, min: 2, sample: 1, go: 'Join them',
-    fields: [{ id: 'way', type: 'pick', label: 'Arrange', options: [['col', 'One under another'], ['row', 'Side by side'], ['grid', 'Grid']] }, { id: 'per', type: 'pick', label: 'In each row', options: [[2, '2'], [3, '3'], [4, '4']], when: v => v.way === 'grid' }, { id: 'crop', type: 'switch', label: 'Fill every square', hint: 'Cuts a little from the edges', when: v => v.way === 'grid' }, { id: 'gap', type: 'range', label: 'Space between', min: 0, max: 100, value: 0, say: n => n ? String(n) : 'None' }, { id: 'edge', type: 'switch', label: 'The same space around the outside' }, { id: 'back', type: 'colour', label: 'Behind them', options: FileTools.BACK }, { type: 'order', label: 'Order' }, { id: 'type', type: 'pick', label: 'Save as', options: FileTools.TYPES }],
-    async run(files, v, { sample }) {
-      const ims = files.map(f => f.img), n = ims.length, per = v.way === 'row' ? n : v.way === 'col' ? 1 : +v.per, box = []; let W, H; const top = f => [...f].sort((a, b) => a - b)[f.length >> 1];
-      if (v.way === 'grid') { const w = top(ims.map(i => i.width)), h = Math.round(w * top(ims.map(i => i.height / i.width))), g = v.gap * w / 1000 * 2, e = v.edge ? g : 0; ims.forEach((_, i) => box.push([e + (i % per) * (w + g), e + Math.floor(i / per) * (h + g), w, h])); W = per * w + (per - 1) * g + 2 * e; H = Math.ceil(n / per) * h + (Math.ceil(n / per) - 1) * g + 2 * e; }
-      else { const row = v.way === 'row', side = top(ims.map(i => row ? i.height : i.width)), g = v.gap * side / 1000 * 2, e = v.edge ? g : 0; let at = e; for (const i of ims) { const long = side * (row ? i.width / i.height : i.height / i.width); box.push(row ? [at, e, long, side] : [e, at, side, long]); at += long + g; } W = row ? at - g + e : side + 2 * e; H = row ? side + 2 * e : at - g + e; }
-      const k = sample ? Math.min(1, 900 / Math.max(W, H)) : FileTools.room(W, H), c = Pic.canvas(W * k, H * k), g = c.getContext('2d'); g.fillStyle = v.back; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high';
-      box.forEach(([x, y, w, h], i) => { const im = ims[i], z = Math[v.crop ? 'max' : 'min'](w / im.width, h / im.height); g.save(); g.beginPath(); g.rect(x * k, y * k, Math.ceil(w * k), Math.ceil(h * k)); g.clip(); g.drawImage(im, (x + (w - im.width * z) / 2) * k, (y + (h - im.height * z) / 2) * k, im.width * z * k, im.height * z * k); g.restore(); });
-      return { files: [await FileTools.picture(c, v.type, `${ToolKit.base(files[0].name)} joined`)], note: k < 1 && !sample ? 'Made a little smaller, because a picture that large would not open on most phones.' : '' };
-    }
-  },
-  'pic-id': {
-    title: 'ID card on one page', sub: 'Both sides at their real size, ready to print.', takes: 'image', two: ['First, the front of the card.', 'Now the back of it.'], min: 2, sample: 1, go: 'Make the page',
-    fields: [{ id: 'size', type: 'pick', label: 'Size', options: [['card', 'Card, 8.6 × 5.4 cm'], ['pass', 'Passport page, 12.5 × 8.8 cm'], ['wide', 'Large']] }, { id: 'way', type: 'pick', label: 'Arrange', options: [['', 'One under another'], ['1', 'Side by side']], when: v => v.size === 'card' }, { id: 'line', type: 'switch', label: 'A thin line around each', value: true }, { id: 'grey', type: 'switch', label: 'Grey, like a photocopy' }, { id: 'say', type: 'text', label: 'Write across it', placeholder: 'Given to ABC Bank for KYC only', hint: 'So this copy cannot easily be used for something else.' }],
-    async run(files, v) {
-      const doc = await PdfOps.lib.PDFDocument.create(), p = doc.addPage(PdfDraw.A4), [W, H] = PdfDraw.A4, cm = PdfDraw.cm, [w, h] = { card: [cm(8.56), cm(5.398)], pass: [cm(12.5), cm(8.8)], wide: [cm(16), cm(10.1)] }[v.size], side = v.size === 'card' && v.way, gap = cm(1);
-      for (const [i, f] of files.slice(0, 2).entries()) {
-        const turn = f.h > f.w * 1.1, iw = turn ? f.h : f.w, ih = turn ? f.w : f.h, z = Math.min(1, 2000 / iw), c = Pic.canvas(iw * z, ih * z), g = c.getContext('2d'); if (v.grey) g.filter = 'grayscale(1)'; if (turn) { g.translate(0, c.height); g.rotate(-Math.PI / 2); } g.drawImage(f.img, 0, 0, f.w * z, f.h * z);
-        const im = await doc.embedJpg(await (await canvasBlob(c, 'image/jpeg', .92)).arrayBuffer()), k = Math.min(w / iw, h / ih), x = side ? W / 2 + (i ? gap / 2 : -gap / 2 - w) : (W - w) / 2, y = cm(2.5) + (side ? 0 : i * (h + gap)), bw = iw * k, bh = ih * k, X = x + (w - bw) / 2, Y = y + (h - bh) / 2;
-        p.drawImage(im, { x: X, y: H - Y - bh, width: bw, height: bh }); if (v.line) PdfDraw.line(p, X, Y, bw, bh, .55);
-        if (v.say.trim()) { const t = v.say.trim(), a = Math.atan2(h, w) * .75, size = Math.min(16, w * .92 / Math.max(6, t.length * .52)); await PdfDraw.words(doc, p, t, { x: x + w / 2, y: y + h / 2, size, colour: '#1D4ED8', opacity: .62, angle: -a * 180 / Math.PI, bold: true }); }
-      }
-      return [PdfDraw.pdf(await doc.save(), `${ToolKit.base(files[0].name)} both sides.pdf`)];
-    }
-  },
-  'pic-tiles': {
-    title: 'Cut into pieces', sub: 'One picture as several, for a wall or a long post.', takes: 'image', sample: 1, go: 'Cut it',
-    fields: [{ id: 'c', type: 'range', label: 'Across', min: 1, max: 8, value: 3, say: n => String(n) }, { id: 'r', type: 'range', label: 'Down', min: 1, max: 8, value: 1, say: n => String(n) }, { id: 'sq', type: 'switch', label: 'Make every piece square', hint: 'Cuts a little from the edges first' }, { id: 'type', type: 'pick', label: 'Save as', options: FileTools.TYPES }],
-    part(f, v) { const C = +v.c, R = +v.r; if (!v.sq) return [0, 0, f.w / C, f.h / R]; const s = Math.min(f.w / C, f.h / R); return [(f.w - s * C) / 2, (f.h - s * R) / 2, s, s]; },
-    async show({ files: [f], v }) { const k = FileTools.scale(f, true), c = Pic.canvas(f.w * k, f.h * k), g = c.getContext('2d'), [x, y, w, h] = this.part(f, v).map(n => n * k); g.globalAlpha = .3; g.drawImage(f.img, 0, 0, c.width, c.height); g.globalAlpha = 1; g.save(); g.beginPath(); g.rect(x, y, w * v.c, h * v.r); g.clip(); g.drawImage(f.img, 0, 0, c.width, c.height); g.restore(); g.fillStyle = '#fff'; for (let i = 1; i < v.c; i++) g.fillRect(x + i * w - 1.5, y, 3, h * v.r); for (let i = 1; i < v.r; i++) g.fillRect(x, y + i * h - 1.5, w * v.c, 3); return c; },
-    async run([f], v, { say }) { const [x, y, w, h] = this.part(f, v), out = [], all = v.c * v.r; if (all < 2) return { files: [], note: 'One piece is the whole picture. Choose more across or down.' }; for (let r = 0; r < v.r; r++) for (let i = 0; i < v.c; i++) { await say(`Piece ${out.length + 1} of ${all}`, out.length / all); const c = Pic.canvas(w, h); c.getContext('2d').drawImage(f.img, x + i * w, y + r * h, w, h, 0, 0, c.width, c.height); out.push(await FileTools.picture(c, v.type, `${ToolKit.base(f.name)} ${String(out.length + 1).padStart(2, '0')}`, .94)); } return { files: out, note: 'Numbered from the top left, row by row.' }; }
-  },
-  'pic-words': {
-    title: 'Words on pictures', sub: 'Your name, a date or a note, on many pictures at once.', takes: 'image', many: true, sample: 1, go: 'Write it on them',
-    fields: [{ id: 'text', type: 'text', label: 'Words', value: '', placeholder: '© Your name', hint: '{date} is today and {n} counts the pictures.' }, { id: 'at', type: 'place', label: 'Where', options: [['tl', 'Top left'], ['tc', 'Top middle'], ['tr', 'Top right'], ['ml', 'Middle left'], ['mc', 'Middle'], ['mr', 'Middle right'], ['bl', 'Bottom left'], ['bc', 'Bottom middle'], ['br', 'Bottom right']], value: 'br' }, { id: 'all', type: 'switch', label: 'All over the picture', hint: 'Hard to cut off or paint out' }, { id: 'size', type: 'range', label: 'Size', min: 2, max: 20, value: 5, say: n => `${n}%` }, { id: 'op', type: 'range', label: 'How strong', min: 10, max: 100, value: 85, say: n => `${n}%` }, { id: 'ink', type: 'colour', label: 'Colour', options: [['#FFFFFF', 'White'], ['#111827', 'Black'], ['#FACC15', 'Yellow'], ['#DC2626', 'Red'], ['#14B892', 'Green']] }, { id: 'band', type: 'switch', label: 'A dark strip behind the words', when: v => !v.all }],
-    async run(files, v, { say, sample }) {
-      if (!v.text.trim()) { if (sample) return { files: [], note: 'Type the words to see them here.' }; throw new Error('Type the words first.'); } const out = [];
-      for (const [n, f] of (sample ? files.slice(0, 1) : files).entries()) {
-        await say(f.name, n / files.length); const k = sample ? FileTools.scale(f, true) : FileTools.room(f.w, f.h), c = Pic.canvas(f.w * k, f.h * k), g = c.getContext('2d'), W = c.width, H = c.height, t = v.text.trim().replace(/\{date\}/gi, PdfDraw.day()).replace(/\{n\}/gi, n + 1); g.drawImage(f.img, 0, 0, W, H);
-        let s = Math.min(W, H) * v.size / 100 * 1.4; const face = z => `700 ${z}px "Manrope","Noto Sans Devanagari","Noto Sans Telugu","Nirmala UI",sans-serif`; g.font = face(s); let w = g.measureText(t).width; if (!v.all && w > W * .94) { s *= W * .94 / w; g.font = face(s); w = g.measureText(t).width; } g.textBaseline = 'middle'; g.fillStyle = v.ink; g.globalAlpha = v.op / 100;
-        const dark = parseInt(v.ink.slice(1, 3), 16) + parseInt(v.ink.slice(3, 5), 16) + parseInt(v.ink.slice(5), 16) < 300; g.shadowColor = dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.55)'; g.shadowBlur = s * .14;
-        if (v.all) { g.translate(W / 2, H / 2); g.rotate(-Math.PI / 6); const far = Math.hypot(W, H) / 2; for (let y = -far, r = 0; y < far; y += s * 3.2, r++) for (let x = -far - (r % 2 ? w * .6 : 0); x < far; x += w + s * 2.4) g.fillText(t, x, y); }
-        else { const e = Math.min(W, H) * .035, x = v.at[1] === 'l' ? e : v.at[1] === 'c' ? (W - w) / 2 : W - e - w, y = v.at[0] === 't' ? e + s * .6 : v.at[0] === 'm' ? H / 2 : H - e - s * .6; if (v.band) { g.save(); g.shadowBlur = 0; g.globalAlpha = .55; g.fillStyle = dark ? '#fff' : '#000'; g.fillRect(0, y - s * .95, W, s * 1.9); g.restore(); g.shadowBlur = 0; } g.fillText(t, x, y); }
-        const png = /png$/.test(f.blob.type); out.push(await FileTools.picture(c, png ? 'png' : 'jpeg', `${ToolKit.base(f.name)} marked`, .92));
-      } return out;
-    }
-  },
-  'pic-many': {
-    title: 'Change many pictures', sub: 'Size, kind, weight and colour, all at once.', takes: 'image', many: true, sample: 1, go: 'Change them',
-    fields: [{ id: 'by', type: 'pick', label: 'Size', options: [['', 'As it is'], ['side', 'Longest side'], ['pc', 'Per cent']] }, { id: 'side', type: 'number', label: 'Longest side, in dots', min: 16, max: 12000, value: 1600, when: v => v.by === 'side' }, { id: 'pc', type: 'range', label: 'Of the size it is now', min: 5, max: 200, value: 50, say: n => `${n}%`, when: v => v.by === 'pc' }, { id: 'type', type: 'pick', label: 'Kind', options: FileTools.TYPES }, { id: 'kb', type: 'number', label: 'Largest file, in KB', hint: 'Leave at 0 for no limit', min: 0, max: 50000, value: 0, when: v => v.type !== 'png' }, { id: 'turn', type: 'pick', label: 'Turn', options: [[0, 'No'], [90, 'Right'], [270, 'Left'], [180, 'Upside down']] }, { id: 'ink', type: 'pick', label: 'Colour', options: [['', 'As it is'], ['grey', 'Grey'], ['warm', 'Warm'], ['strong', 'Stronger']] }],
-    async run(files, v, { say, sample }) {
-      const out = []; let was = 0, big = 0; const type = `image/${v.type}`;
-      for (const [n, f] of (sample ? files.slice(0, 1) : files).entries()) {
-        await say(f.name, n / files.length); let k = v.by === 'side' ? Math.max(16, v.side) / Math.max(f.w, f.h) : v.by === 'pc' ? v.pc / 100 : 1; if (sample) k = Math.min(k, FileTools.scale(f, true)); k *= FileTools.room(f.w * k, f.h * k);
-        const w = Math.max(1, Math.round(f.w * k)), h = Math.max(1, Math.round(f.h * k)), side = v.turn % 180, c = Pic.canvas(side ? h : w, side ? w : h), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (v.type === 'jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.filter = { grey: 'grayscale(1)', warm: 'sepia(.35) saturate(1.1)', strong: 'contrast(1.18) saturate(1.15)' }[v.ink] || 'none'; g.translate(c.width / 2, c.height / 2); g.rotate(v.turn * Math.PI / 180); g.drawImage(f.img, -w / 2, -h / 2, w, h);
-        let blob = null, d = c; if (v.kb > 0 && v.type !== 'png' && !sample) for (let i = 0; i < 6; i++) { const r = await Pic.fit(d, { max: +v.kb, type }); blob = r.blob; if (r.ok) break; const s = Pic.canvas(d.width * .75, d.height * .75), q = s.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(d, 0, 0, s.width, s.height); d = s; if (i === 5) big++; }
-        blob ||= await Pic.encode(c, type, .9); was += f.blob.size; out.push({ name: `${ToolKit.base(f.name)}.${v.type === 'jpeg' ? 'jpg' : v.type}`, kind: 'image', blob });
-      }
-      const now = out.reduce((n, f) => n + f.blob.size, 0); return { files: out, note: big ? `${big} could not be made that small.` : `They were ${humanSize(was)} together and are ${humanSize(now)} now.` };
-    }
-  },
-  'pic-pad': {
-    title: 'Fit to a shape', sub: 'Square, tall or wide, with nothing cut off.', takes: 'image', many: true, sample: 1, go: 'Fit them',
-    fields: [{ id: 'shape', type: 'pick', label: 'Shape', options: [['1:1', 'Square'], ['4:5', '4 by 5'], ['9:16', 'Phone screen'], ['16:9', 'Wide'], ['210:297', 'A4 page'], ['3:2', '3 by 2']] }, { id: 'fill', type: 'pick', label: 'Around it', options: [['blur', 'The picture, blurred'], ['ink', 'A colour']] }, { id: 'ink', type: 'colour', label: 'Colour', options: FileTools.BACK, when: v => v.fill === 'ink' }, { id: 'edge', type: 'range', label: 'Edge around the picture', min: 0, max: 20, value: 0, say: n => n ? `${n}%` : 'None' }],
-    async run(files, v, { say, sample }) {
-      const out = [], [a, b] = v.shape.split(':').map(Number);
-      for (const [n, f] of (sample ? files.slice(0, 1) : files).entries()) { await say(f.name, n / files.length); let W = Math.max(f.w, f.h * a / b), H = W * b / a; const k = sample ? Math.min(1, 700 / Math.max(W, H)) : FileTools.room(W, H); W *= k; H *= k; const c = Pic.canvas(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (v.fill === 'ink') { g.fillStyle = v.ink; g.fillRect(0, 0, W, H); } else { const z = Math.max(W / f.w, H / f.h) * 1.15; g.filter = `blur(${Math.max(W, H) / 40}px) brightness(.85)`; g.drawImage(f.img, (W - f.w * z) / 2, (H - f.h * z) / 2, f.w * z, f.h * z); g.filter = 'none'; } const z = Math.min(W / f.w, H / f.h) * (1 - v.edge / 100); g.drawImage(f.img, (W - f.w * z) / 2, (H - f.h * z) / 2, f.w * z, f.h * z); out.push(await FileTools.picture(c, 'jpeg', `${ToolKit.base(f.name)} fitted`, .92)); }
-      return out;
-    }
-  },
-  'pic-private': {
-    title: 'Remove hidden details', sub: 'A photo can say where and when it was taken. This takes that out.', takes: 'image', many: true, sample: 0, go: 'Remove them',
-    async prepare(job) { job.said = []; for (const f of job.files) { f.clean = FileTools.strip(new Uint8Array(await f.blob.arrayBuffer())); job.said.push(...f.clean?.found || []); } },
-    fields: job => [{ type: 'note', label: job.said.length ? `Found in ${job.files.length === 1 ? 'this picture' : 'these pictures'}: ${FileTools.say(job.said)}.` : `Nothing about the place, the time or the phone was found in ${job.files.length === 1 ? 'this picture' : 'these pictures'}.` }, { type: 'note', label: 'The picture itself stays exactly the same.' }],
-    async run(files) { const out = []; let n = 0; for (const f of files) { if (f.clean) { if (!f.clean.found.length) continue; n++; out.push({ name: f.name.replace(/(\.[a-z0-9]+)?$/i, ' clean$1'), kind: 'image', blob: new Blob([f.clean.bytes], { type: f.blob.type }) }); } else { const c = Pic.canvas(f.w, f.h); c.getContext('2d').drawImage(f.img, 0, 0); n++; out.push(await FileTools.picture(c, 'jpeg', `${ToolKit.base(f.name)} clean`, .95)); } } return { files: out, note: n ? `${n} picture${n === 1 ? '' : 's'} cleaned.${n < files.length ? ` ${files.length - n} had nothing to remove.` : ''}` : 'There was nothing to remove.' }; }
-  }
-});
-
 /* =========================================================
    Documents and spreadsheets
    ========================================================= */
