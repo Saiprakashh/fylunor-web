@@ -967,7 +967,13 @@ const ROW_ART = {
   'sheet-khata': 'tools/book', 'sheet-bank': 'tools/wallet', 'sheet-loan': 'tools/piggy', 'sheet-bills': 'tools/receipt', 'sheet-marks': 'tools/report', 'sheet-attend': 'tools/board',
   'sheet-form': 'kinds/form', 'sheet-summary': 'tools/chart', 'sheet-tidy': 'tools/broom', 'sheet-match': 'tools/compare', 'sheet-split': 'tools/apart',
   'code-scan': 'home/scan', 'code-read': 'tools/ocr', 'code-list': 'tools/many', 'code-labels': 'tools/labels', 'code-poster': 'tools/poster', 'code-stamp': 'tools/rubber', 'code-stock': 'tools/counter',
-  'zip-change': 'tools/tweezers', 'zip-lock': 'tools/protect', 'zip-unlock': 'tools/unlock', 'zip-split': 'tools/split', 'zip-unsplit': 'tools/join', 'zip-fix': 'tools/repair', 'zip-merge': 'tools/merge', 'zip-convert': 'home/convert'
+  'zip-change': 'tools/tweezers', 'zip-lock': 'tools/protect', 'zip-unlock': 'tools/unlock', 'zip-split': 'tools/split', 'zip-unsplit': 'tools/join', 'zip-fix': 'tools/repair', 'zip-merge': 'tools/merge', 'zip-convert': 'home/convert',
+  'doc-calendar': 'tools/calendar', 'doc-exam': 'tools/exam', 'doc-practice': 'tools/practice', 'doc-lock': 'tools/officelock', 'doc-unlock': 'tools/officeopen',
+  'doc-private': 'tools/findhidden', 'file-rename': 'tools/rename', 'doc-oldhindi': 'tools/oldhindi',
+  'pdf-archive': 'tools/archive', 'pdf-cert': 'tools/certify', 'pdf-measure': 'tools/measure', 'pdf-labels': 'tools/pagenames',
+  'pic-sheet': 'tools/contact', 'pic-trace': 'tools/trace', 'pic-count': 'tools/counting', 'pic-erase': 'tools/erase', 'pic-proof': 'tools/place',
+  'sheet-gst': 'tools/gst', 'sheet-pay': 'tools/payslip', 'sheet-report': 'tools/onepage', 'sheet-columns': 'tools/columns',
+  'code-tickets': 'tools/tickets', 'code-gate': 'tools/gate'
 };
 const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
