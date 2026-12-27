@@ -52,7 +52,9 @@ const AnswerSheet = {
   /** Solid dark squares in a grey picture. */
   squares({ g, w, h }) {
     const I = new Float64Array((w + 1) * (h + 1)); for (let y = 0, k = w + 1; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) { s += g[y * w + x]; I[(y + 1) * k + x + 1] = I[y * k + x + 1] + s; } } const R = Math.round(Math.max(w, h) / 14), K = w + 1, dark = new Uint8Array(w * h);
-    for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - R), y1 = Math.min(h, y + R + 1); for (let x = 0; x < w; x++) { const x0 = Math.max(0, x - R), x1 = Math.min(w, x + R + 1), m = (I[y1 * K + x1] - I[y0 * K + x1] - I[y1 * K + x0] + I[y0 * K + x0]) / ((x1 - x0) * (y1 - y0)); if (g[y * w + x] < m * .68) dark[y * w + x] = 1; } }
+    // Dark against the brightest of the four sides round it. A corner square has the table on two sides and the paper on the others, and on a screen black is only grey.
+    const box = (x0, y0, x1, y1) => { x0 = x0 < 0 ? 0 : x0; y0 = y0 < 0 ? 0 : y0; x1 = x1 > w ? w : x1; y1 = y1 > h ? h : y1; const n = (x1 - x0) * (y1 - y0); return n < R * R * .2 ? 0 : (I[y1 * K + x1] - I[y0 * K + x1] - I[y1 * K + x0] + I[y0 * K + x0]) / n; };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = g[y * w + x], m = Math.max(box(x - R, y - R, x, y), box(x + 1, y - R, x + R + 1, y), box(x - R, y + 1, x, y + R + 1), box(x + 1, y + 1, x + R + 1, y + R + 1)); if (v < m * .62) dark[y * w + x] = 1; }
     const out = [], stack = new Int32Array(w * h), lo = Math.min(w, h) * .008, hi = Math.min(w, h) * .075; for (let i = 0; i < dark.length; i++) {
       if (dark[i] !== 1) continue; let n = 0, sp = 0, sx = 0, sy = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; stack[sp++] = i; dark[i] = 2; while (sp) { const p = stack[--sp], x = p % w, y = p / w | 0; n++; sx += x; sy += y; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (x && dark[p - 1] === 1) { dark[p - 1] = 2; stack[sp++] = p - 1; } if (x < w - 1 && dark[p + 1] === 1) { dark[p + 1] = 2; stack[sp++] = p + 1; } if (y && dark[p - w] === 1) { dark[p - w] = 2; stack[sp++] = p - w; } if (y < h - 1 && dark[p + w] === 1) { dark[p + w] = 2; stack[sp++] = p + w; } }
       const bw = x1 - x0 + 1, bh = y1 - y0 + 1; if (bw < lo || bh < lo || bw > hi || bh > hi || bw / bh > 1.75 || bh / bw > 1.75) continue; if (n / (bw * bh) < .5) continue; out.push({ x: sx / n, y: sy / n, s: Math.sqrt(n), fill: n / (bw * bh) });
@@ -68,17 +70,29 @@ const AnswerSheet = {
   find(im) {
     // Squares are as easily found in a smaller picture, and much sooner.
     const side = Math.max(im.w, im.h); if (side > 1700) { const n = this.less(im, 1500 / side), f = this.find(n), kx = im.w / n.w, ky = im.h / n.h; return f && { at: (x, y) => { const p = f.at(x, y); return [p[0] * kx, p[1] * ky]; } }; }
-    const sq = this.squares(im).sort((a, b) => b.s - a.s).slice(0, 60), from = [[this.X0, this.Y0], [this.X1, this.Y0], [this.X1, this.Y1], [this.X0, this.Y1]]; if (sq.length < 4) return null; let best = null; const tries = [];
+    const every = this.squares(im).sort((a, b) => b.s - a.s), sq = every.slice(0, 60), from = [[this.X0, this.Y0], [this.X1, this.Y0], [this.X1, this.Y1], [this.X0, this.Y1]]; if (sq.length < 4) return null; let best = null; const tries = [];
     // The corners are the four that lie farthest out among squares of about the same size.
     const ex = [p => p.x + p.y, p => p.y - p.x, p => -p.x - p.y, p => p.x - p.y], big = Math.max(...sq.map(p => p.s)); for (const cut of [.72, .58, .45, .3]) for (const top of [1.01, .8, .62]) { const l = sq.filter(p => p.s >= big * top * cut && p.s <= big * top); if (l.length >= 4) tries.push(ex.map(f => l.reduce((a, p) => f(p) < f(a) ? p : a))); }
+    const weigh = (Q, turns) => { for (const r of turns) {
+      const to = [0, 1, 2, 3].map(i => { const p = Q[(i + r) % 4]; return [p.x, p.y]; }), at = this.onto(from, to); if (!at) continue; const bar = (x, y) => this.mean(im, at, x, y, 14), here = Math.max(bar(this.X0 + 110, this.Y0), bar(this.X0 + 175, this.Y0), bar(this.X0 + 240, this.Y0)), other = Math.min(bar(this.X1 - 175, this.Y1), bar(this.X0 + 175, this.Y1), bar(this.X1 - 175, this.Y0)), k = other - here; if (k <= Math.max(16, Math.min(34, other * .3))) continue;
+      // A side square is much darker than the paper right above and below it. Paper elsewhere says nothing: it may lie in a shadow, or be striped by a screen.
+      let mids = 0; for (const x of [this.X0, this.X1]) for (const y of this.MID) { const by = Math.min(this.mean(im, at, x, y - 130, 34), this.mean(im, at, x, y + 130, 34)); let m = 255; for (const a of [0, -32, 32]) for (const c of [0, -32, 32]) m = Math.min(m, this.mean(im, at, x + a, y + c, 20)); if (m < by * .78 && m < by - 12) mids++; } const score = k + mids * 12; if (mids >= 3 && (!best || score > best.score)) best = { score, at, mids };
+    } };
     for (const Q of tries) {
-      if (new Set(Q).size < 4) continue; const len = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), ar = .5 * Math.abs((Q[0].x - Q[2].x) * (Q[1].y - Q[3].y) - (Q[1].x - Q[3].x) * (Q[0].y - Q[2].y)); if (ar < im.w * im.h * .12) continue; const e = [len(Q[0], Q[1]), len(Q[1], Q[2]), len(Q[2], Q[3]), len(Q[3], Q[0])]; if (e[0] / e[2] > 1.9 || e[2] / e[0] > 1.9 || e[1] / e[3] > 1.9 || e[3] / e[1] > 1.9) continue;
-      for (let r = 0; r < 4; r++) { const to = [0, 1, 2, 3].map(i => { const p = Q[(i + r) % 4]; return [p.x, p.y]; }), at = this.onto(from, to); if (!at) continue; const bar = (x, y) => this.mean(im, at, x, y, 14), here = Math.max(bar(this.X0 + 110, this.Y0), bar(this.X0 + 175, this.Y0), bar(this.X0 + 240, this.Y0)), other = Math.min(bar(this.X1 - 175, this.Y1), bar(this.X0 + 175, this.Y1), bar(this.X1 - 175, this.Y0)), k = other - here; let mids = 0; for (const x of [this.X0, this.X1]) for (const y of this.MID) if (this.mean(im, at, x, y, 60) < other - 14) mids++; const score = k + mids * 12; if (k > 34 && mids >= 3 && (!best || score > best.score)) best = { score, at }; }
+      if (new Set(Q).size < 4) continue; const len = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), ar = .5 * Math.abs((Q[0].x - Q[2].x) * (Q[1].y - Q[3].y) - (Q[1].x - Q[3].x) * (Q[0].y - Q[2].y)); if (ar < im.w * im.h * .06) continue; const e = [len(Q[0], Q[1]), len(Q[1], Q[2]), len(Q[2], Q[3]), len(Q[3], Q[0])]; if (e[0] / e[2] > 1.9 || e[2] / e[0] > 1.9 || e[1] / e[3] > 1.9 || e[3] / e[1] > 1.9) continue; weigh(Q, [0, 1, 2, 3]);
     }
+    if (!best || best.mids < 5) this.fours(every.slice(0, 160), im, Q => weigh(Q, [0]));
     if (!best) return null;
     // The small squares on the sides: how far each really is from where it should be.
     const off = [this.X0, this.X1].map(x => [this.Y0, ...this.MID, this.Y1].map((y, i) => { if (i === 0 || i === 4) return [0, 0]; let sx = 0, sy = 0, sw = 0, lo = 255, hi = 0; const v = []; for (let a = -52; a <= 52; a += 4) for (let b = -52; b <= 52; b += 4) { const [X, Y] = best.at(x + a, y + b), k = X >= 0 && Y >= 0 && X < im.w && Y < im.h ? im.g[Math.round(Y) * im.w + Math.round(X)] ?? 255 : 255; v.push([a, b, k]); lo = Math.min(lo, k); hi = Math.max(hi, k); } if (hi - lo < 50) return null; const m = lo + (hi - lo) * .45; for (const [a, b, k] of v) if (k < m) { sx += a; sy += b; sw++; } return sw && Math.abs(sw * 16 - 2304) < 1500 ? [sx / sw, sy / sw] : null; })), ys = [this.Y0, ...this.MID, this.Y1]; for (const s of off) for (let i = 1; i < 4; i++) if (!s[i]) s[i] = [0, 1].map(k => ((s[i - 1] || [0, 0])[k] + (s.slice(i + 1).find(Boolean) || [0, 0])[k]) / 2);
     const bend = (s, y) => { let i = 0; while (i < 3 && y > ys[i + 1]) i++; const t = Math.max(0, Math.min(1, (y - ys[i]) / (ys[i + 1] - ys[i]))); return [0, 1].map(k => s[i][k] * (1 - t) + s[i + 1][k] * t); }; return { at: (x, y) => { const a = bend(off[0], y), b = bend(off[1], y), t = (x - this.X0) / (this.X1 - this.X0); return best.at(x + a[0] * (1 - t) + b[0] * t, y + a[1] * (1 - t) + b[1] * t); } };
+  },
+  /** Other dark things may lie round the sheet: keys, pictures, a screen. So every two squares are tried as its top edge, and two more must stand where the bottom corners would be. */
+  fours(sq, im, use) {
+    const least = Math.min(im.w, im.h) * .22, tall = (this.Y1 - this.Y0) / (this.X1 - this.X0); let n = 0; for (const a of sq) for (const b of sq) {
+      if (a === b) continue; const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), s = (a.s + b.s) / 2 / L; if (L < least || s < .024 || s > .08 || a.s / b.s > 1.7 || b.s / a.s > 1.7) continue; const near = (x, y) => sq.filter(p => p !== a && p !== b && p.s / a.s < 2 && a.s / p.s < 2 && Math.hypot(p.x - x, p.y - y) < L * .42).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y)).slice(0, 6), X = -dy * tall, Y = dx * tall, c = near(b.x + X, b.y + Y); if (!c.length) continue; const d = near(a.x + X, a.y + Y);
+      for (const p of c) for (const q of d) { if (p === q) continue; const low = Math.hypot(p.x - q.x, p.y - q.y) / L, l = Math.hypot(q.x - a.x, q.y - a.y), r = Math.hypot(p.x - b.x, p.y - b.y); if (low < .6 || low > 1.7 || l / r > 1.5 || r / l > 1.5) continue; use([a, b, p, q]); if (++n > 6000) return; }
+    }
   },
   /** The page laid flat, `wide` dots across. */
   flat(c, at, wide = 1050) {
@@ -91,6 +105,8 @@ const AnswerSheet = {
     for (const [more, n] of quick ? [[0, 420]] : [[0, 420], [0, 360], [20, 480], [0, 300]]) { t = mine(await CodeRead.run('quick', CodeRead.grey(cut(more, n)), 0).catch(() => [])); if (t) break; }
     if (!t && !quick) t = mine(await CodeRead.look(cut(0, 420)).catch(() => [])); t = t?.split('|'); return t ? { id: t[1], n: +t[2], o: +t[3], sets: +t[4], roll: +t[5] } : null;
   },
+  /** The four corners of the sheet, 0 to 1 across and down the picture. */
+  edges: (at, c) => [[0, 0], [2100, 0], [2100, 2970], [0, 2970]].map(([x, y]) => { const p = at(x, y); return [p[0] / c.width, p[1] / c.height]; }),
   FIT: .012,
   /** Do the printed circles stand where they should? About 0 when the page was placed wrongly, and then nothing on it may be believed. */
   fits(im, at, P) {
@@ -113,9 +129,11 @@ const AnswerSheet = {
 
   /** Reads a sheet out of a large picture: the page laid flat first, then the picture as it is. @param q where the page is, 0 to 1, when that is known  @returns { s, c }: what was read and the picture it was read from, { lost: true } when only the code could not be read, or null */
   async shot(src, q = null, as = null) {
-    const k = Math.min(1, 2400 / Math.max(src.width, src.height)), whole = () => { const c = Pic.canvas(src.width * k, src.height * k), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height); return c; }; let lost = false;
-    const flat = async () => { const p = q || await ScanKit.paper(src).catch(() => null); if (!p) return null; const wide = (await ScanKit.shape(p, src.width, src.height)) > 1; return ScanKit.canvas(await ScanKit.run('warp', ScanKit.dots(src, 3000), p, wide ? 2263 : 1600, wide ? 1600 : 2263)); };
-    for (const make of q ? [flat, whole] : [whole, flat]) { const c = await make(); if (!c) continue; const s = await this.read(c, as, lost); if (s && !s.lost) return { s, c }; lost ||= Boolean(s); } return lost ? { lost } : null;
+    const k = Math.min(1, 2400 / Math.max(src.width, src.height)), whole = () => { const c = Pic.canvas(src.width * k, src.height * k), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height); return c; }; let lost = false, seen = null;
+    const flat = async (p = q) => { p ||= await ScanKit.paper(src).catch(() => null); if (!p) return null; const wide = (await ScanKit.shape(p, src.width, src.height)) > 1; return ScanKit.canvas(await ScanKit.run('warp', ScanKit.dots(src, ScanWork.area(p) < .45 ? 4000 : 3000), p, wide ? 2263 : 1600, wide ? 1600 : 2263)); };
+    // Where the squares are says best where the sheet is. A sheet small in the picture is then cut out of the picture as large as it was taken.
+    const again = () => seen && flat(seen.map(p => p.map(v => Math.max(0, Math.min(1, v)))));
+    for (const make of q ? [flat, whole, again] : [whole, again, flat]) { const c = await (make === flat ? flat() : make()); if (!c) continue; const s = await this.read(c, as, lost && make !== again); if (s && !s.lost) return { s, c }; if (s) { lost = true; if (make === whole) seen = this.edges(s.at, c); } } return lost ? { lost } : null;
   },
 
   /* ================= marks ================= */
@@ -157,7 +175,7 @@ ToolKit.add({
       const turn = CodeCam.turn, here = () => ToolKit.job === job && CodeCam.turn === turn && CodeCam.stream, frame = ScanEye.frame(1100), low = ScanKit.dots(frame, 300); let sum = 0; for (let i = 0; i < low.d.length; i += 16) sum += ScanWork.lum(low.d, i); const dark = sum / (low.d.length / 16) < 38;
       let q = null, rims = false, small = false; const got = dark ? null : await ScanKit.run('find', low).catch(() => null); if (!here()) return; if (got && ScanWork.area(got.q) >= .2) { q = got.q; rims = Boolean(got.rims); } else small = Boolean(got);
       // White paper on a white table has no edges. Its four black squares are there all the same.
-      if ((!q || rims) && !dark) { const f = AnswerSheet.find(AnswerSheet.grey(frame)); if (f) { q = [[0, 0], [2100, 0], [2100, 2970], [0, 2970]].map(([x, y]) => { const p = f.at(x, y); return [p[0] / frame.width, p[1] / frame.height]; }); rims = false; } }
+      if ((!q || rims) && !dark) { const f = AnswerSheet.find(AnswerSheet.grey(frame)); if (f) { q = AnswerSheet.edges(f.at, frame); rims = false; } }
       const now = performance.now(), take = job.take; job.take = false; if (!q && S.quad && now - S.seen < 380 && !take) return; CodeCam.page(video, q); if (take) return this.shot(job, S, q, here, frame);
       if (!q) { S.quad = null; S.had = S.n = 0; if (now - S.lost > 700) { job.on = null; S.was = null; } if (now - S.lost > 2200 && now - S.told > 3200) { S.told = now; CodeCam.say(small ? 'Come closer, or zoom in' : this.tip(dark, S.turn++, job.list.length), dark ? 'warn' : ''); } return; }
       const moved = S.quad ? Math.max(...q.map((p, i) => Math.hypot(p[0] - S.quad[i][0], p[1] - S.quad[i][1]))) : 1, step = Math.min(260, now - S.seen); S.seen = S.lost = now; S.quad = q;
@@ -166,7 +184,7 @@ ToolKit.add({
       }
       if (now < S.wait) return; if (rims) { S.had = S.n = 0; return CodeCam.say('Fit all four corners in the picture'); }
       ScanEye.quick(ScanEye.felt && ScanEye.hand.rate > 7); if (ScanEye.shaking || moved > (ScanEye.felt ? .05 : .03)) { S.had = Math.max(0, S.had - step); S.n = 0; return CodeCam.say(ScanEye.shaking ? 'The phone is shaking. Hold it with both hands.' : 'Hold still'); }
-      S.had += step; S.n++; CodeCam.say('Hold still', 'ok'); if (S.had >= this.LONG && S.n >= 2) return this.shot(job, S, q, here, frame);
+      S.had += step; S.n++; CodeCam.say('Hold still', 'ok'); if (S.had >= this.LONG && S.n >= 2) { const f = AnswerSheet.find(AnswerSheet.grey(frame)), c = f && AnswerSheet.edges(f.at, frame); if (c) { q = c; CodeCam.page(video, q); } return this.shot(job, S, q, here, frame); }
     },
     /** Takes the picture and reads it. */
     async shot(job, S, q, here, frame) {
