@@ -176,7 +176,7 @@ ToolKit.add({
       let q = null, rims = false, small = false; const got = dark ? null : await ScanKit.run('find', low).catch(() => null); if (!here()) return; if (got && ScanWork.area(got.q) >= .2) { q = got.q; rims = Boolean(got.rims); } else small = Boolean(got);
       // White paper on a white table has no edges. Its four black squares are there all the same.
       if ((!q || rims) && !dark) { const f = AnswerSheet.find(AnswerSheet.grey(frame)); if (f) { q = AnswerSheet.edges(f.at, frame); rims = false; } }
-      const now = performance.now(), take = job.take; job.take = false; if (!q && S.quad && now - S.seen < 380 && !take) return; CodeCam.page(video, q); if (take) return this.shot(job, S, q, here, frame);
+      const now = performance.now(), take = job.take; job.take = false; if (!q && S.quad && now - S.seen < 380 && !take) return; CodeCam.page(video, q, S.had / this.LONG); if (take) return this.shot(job, S, q, here, frame);
       if (!q) { S.quad = null; S.had = S.n = 0; if (now - S.lost > 700) { job.on = null; S.was = null; } if (now - S.lost > 2200 && now - S.told > 3200) { S.told = now; CodeCam.say(small ? 'Come closer, or zoom in' : this.tip(dark, S.turn++, job.list.length), dark ? 'warn' : ''); } return; }
       const moved = S.quad ? Math.max(...q.map((p, i) => Math.hypot(p[0] - S.quad[i][0], p[1] - S.quad[i][1]))) : 1, step = Math.min(260, now - S.seen); S.seen = S.lost = now; S.quad = q;
       if (S.was) { // this one is done: wait for the next, and look now and then whether it is another one after all
@@ -184,7 +184,7 @@ ToolKit.add({
       }
       if (now < S.wait) return; if (rims) { S.had = S.n = 0; return CodeCam.say('Fit all four corners in the picture'); }
       ScanEye.quick(ScanEye.felt && ScanEye.hand.rate > 7); if (ScanEye.shaking || moved > (ScanEye.felt ? .05 : .03)) { S.had = Math.max(0, S.had - step); S.n = 0; return CodeCam.say(ScanEye.shaking ? 'The phone is shaking. Hold it with both hands.' : 'Hold still'); }
-      S.had += step; S.n++; CodeCam.say('Hold still', 'ok'); if (S.had >= this.LONG && S.n >= 2) { const f = AnswerSheet.find(AnswerSheet.grey(frame)), c = f && AnswerSheet.edges(f.at, frame); if (c) { q = c; CodeCam.page(video, q); } return this.shot(job, S, q, here, frame); }
+      S.had += step; S.n++; CodeCam.say('Hold still', 'ok'); if (S.had >= this.LONG && S.n >= 2) { const f = AnswerSheet.find(AnswerSheet.grey(frame)), c = f && AnswerSheet.edges(f.at, frame); if (c) q = c; CodeCam.page(video, q, 1); return this.shot(job, S, q, here, frame); }
     },
     /** Takes the picture and reads it. */
     async shot(job, S, q, here, frame) {

@@ -21,11 +21,11 @@ const ScanKit = {
   },
   lens: '',            // the main camera at the back, once it is known
   MODES: {
-    doc: { label: 'Document', name: 'Scan', look: 'colour', say: 'Point the camera at a page' },
-    receipt: { label: 'Receipt', name: 'Receipt', look: 'grey', say: 'Fit the whole receipt in the picture' },
-    id: { label: 'ID card', name: 'ID card', look: 'even', say: 'The front of the card first' },
-    book: { label: 'Book', name: 'Book', look: 'colour', flat: true, fingers: true, halves: true, say: 'Open the book flat, both pages in the picture' },
-    board: { label: 'Whiteboard', name: 'Whiteboard', look: 'board', say: 'Fit the whole board in the picture' },
+    doc: { r: .72, label: 'Document', name: 'Scan', look: 'colour', say: 'Point the camera at a page' },
+    receipt: { r: .46, label: 'Receipt', name: 'Receipt', look: 'grey', say: 'Fit the whole receipt in the picture' },
+    id: { r: 1.586, label: 'ID card', name: 'ID card', look: 'even', say: 'The front of the card first' },
+    book: { r: 1.36, label: 'Book', name: 'Book', look: 'colour', flat: true, fingers: true, halves: true, say: 'Open the book flat, both pages in the picture' },
+    board: { r: 1.5, label: 'Whiteboard', name: 'Whiteboard', look: 'board', say: 'Fit the whole board in the picture' },
     photo: { label: 'Photo', name: 'Photo', look: 'photo', plain: true, say: 'Kept just as the camera sees it' }
   },
   LOOKS: [['colour', 'True colour'], ['clean', 'White paper'], ['even', 'Soft'], ['grey', 'Grey'], ['bw', 'Black'], ['board', 'Board'], ['photo', 'As it is']],
@@ -80,9 +80,11 @@ const ScanKit = {
   /** The page as it should look. */
   async make(p, side = 2500) {
     const src = await this.open(p.raw), im = this.dots(src); src.close?.(); const pens = Object.values(p.marks || {}).some(Boolean);
-    const [out] = await this.run('page', im, { q: p.q, r: p.r, side, turn: p.turn, look: p.look, more: p.more, flat: p.flat, fingers: p.fingers, marks: pens ? p.marks : null, halves: p.half ? { x: p.fold } : null, only: p.half === 'r' ? 1 : 0 });
+    const [out] = await this.run('page', im, { q: p.q, hug: p.hug, r: p.r, side, turn: p.turn, look: p.look, more: p.more, flat: p.flat, fingers: p.fingers, marks: pens ? p.marks : null, halves: p.half ? { x: p.fold } : null, only: p.half === 'r' ? 1 : 0 });
     return { canvas: this.canvas(out.im), note: out.note };
   },
+  /** The same page small, to be looked at while the real one is made. @param im the open photo */
+  async quick(p, im) { const [o] = await this.run('page', this.dots(im, 1500), { q: p.q, hug: p.hug, r: p.r, side: 1100, turn: p.turn, look: p.look, more: p.more, flat: p.flat, fingers: p.fingers, halves: p.half ? { x: p.fold } : null, only: p.half === 'r' ? 1 : 0, quick: true }); return { c: this.canvas(o.im), sharp: o.note.sharp }; },
   async blobOf(c, look, q = .86) { return canvasBlob(c, 'image/jpeg', look === 'bw' ? Math.min(q, .8) : q); },
 
   /* ================= on paper ================= */

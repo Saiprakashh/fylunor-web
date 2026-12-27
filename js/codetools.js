@@ -68,7 +68,7 @@ const CodeCam = {
     this.stop(); this.look = look; const turn = ++this.turn, box = $('#cq-cam'), video = $('video', box), none = $('.cam-none', box), gone = () => turn !== this.turn || !box.isConnected; this.box = box; this.found = found; none.hidden = true; const page = box.matches('.is-page'); this.pinch(box);
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('none'); const ask = lens => navigator.mediaDevices.getUserMedia({ audio: false, video: { ...(lens ? { deviceId: { exact: lens } } : { facingMode: { ideal: 'environment' } }), width: { ideal: page ? 2560 : 1920 }, height: { ideal: page ? 1920 : 1440 } } });
-      let s = await (ScanKit.lens ? ask(ScanKit.lens).catch(() => ask()) : ask()); const main = ScanKit.lens || gone() ? null : await ScanKit.mainLens(s); if (main && !gone()) { s.getTracks().forEach(t => t.stop()); s = await ask(main).then(x => { ScanKit.lens = main; return x; }, () => ask()); } if (gone()) return s.getTracks().forEach(t => t.stop()); this.stream = s; video.srcObject = s; const track = s.getVideoTracks()[0]; ScanEye.at = 1; ScanEye.open(track, video); if (!page) ScanEye.rest(); await video.play().catch(() => {}); box.classList.add('is-on');
+      let s = await (ScanKit.lens ? ask(ScanKit.lens).catch(() => ask()) : ask()); const main = ScanKit.lens || gone() ? null : await ScanKit.mainLens(s); if (main && !gone()) { s.getTracks().forEach(t => t.stop()); s = await ask(main).then(x => { ScanKit.lens = main; return x; }, () => ask()); } if (gone()) return s.getTracks().forEach(t => t.stop()); this.stream = s; video.srcObject = s; const track = s.getVideoTracks()[0]; ScanEye.at = 1; ScanEye.open(track, video); if (!page) ScanEye.rest(); await video.play().catch(() => {}); box.classList.add('is-on'); if (page) this.beam(video, gone);
       setTimeout(() => { if (!gone()) ScanEye.again(); }, 700); ScanKit.light(track, () => !gone()).then(on => { if (on && !gone()) $('[data-o="torch"]', box).hidden = false; }); this.watch(turn, video, gone);
     } catch (err) { if (gone()) return; box.classList.remove('is-on'); none.hidden = false; const more = this.look ? 'use photos or a PDF' : $('#cg-now') ? 'type the code or find the name' : 'read a code from a photo'; $('p', none).textContent = err.name === 'NotAllowedError' ? `The camera is not allowed for Fylunor. You can allow it in the phone’s settings, or ${more}.` : err.name === 'NotReadableError' ? `Another app is using the camera. Close it, or ${more}.` : `No camera was found here. You can ${more}.`; this.say(''); }
   },
@@ -87,14 +87,19 @@ const CodeCam = {
     }
   },
   /** Nearer or further, with the button or with two fingers. */
-  zoom(k) { const z = +ScanEye.zoom(k).toFixed(1), v = $('video', this.box), b = $('.cq-zoom', this.box); v.style.transform = ScanEye.cut > 1 ? `scale(${ScanEye.cut})` : ''; b.textContent = `${z}×`; b.setAttribute('aria-label', `Zoom ${z} ${z === 1 ? 'time' : 'times'}. Tap for the next step.`); },
+  zoom(k) { this.quad = null; const z = +ScanEye.zoom(k).toFixed(1), v = $('video', this.box), b = $('.cq-zoom', this.box); v.style.transform = ScanEye.cut > 1 ? `scale(${ScanEye.cut})` : ''; b.textContent = `${z}×`; b.setAttribute('aria-label', `Zoom ${z} ${z === 1 ? 'time' : 'times'}. Tap for the next step.`); },
   pinch(box) {
     if (box.dataset.pinch) return; box.dataset.pinch = 'on'; let far = 0, from = 1; const gap = ({ touches: [a, b] }) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     box.addEventListener('touchstart', e => { far = e.touches.length === 2 && this.stream ? gap(e) : 0; from = ScanEye.at; }, { passive: true }); for (const t of ['touchend', 'touchcancel']) box.addEventListener(t, () => { far = 0; });
     box.addEventListener('touchmove', e => { if (e.touches.length !== 2 || far < 10 || !this.stream) return; e.preventDefault(); const k = from * gap(e) / far; if (Math.abs(k - ScanEye.at) > .03) this.zoom(k); }, { passive: false });
   },
-  /** Draws round the sheet that was found. @param q its corners, 0 to 1 across and down, or null */
-  page(video, q) { if (!this.box) return; this.box.classList.toggle('is-found', Boolean(q)); this.draw($('canvas', this.box), q ? [{ box: q }] : [], ([x, y]) => [((x - .5) / ScanEye.cut + .5) * video.videoWidth, ((y - .5) / ScanEye.cut + .5) * video.videoHeight], video); },
+  /** The sheet that was found. @param q its corners, 0 to 1 across and down, or null @param hold how long it has been held still, 0 to 1 */
+  page(video, q, hold = 0) { if (!this.box) return; this.box.classList.toggle('is-found', Boolean(q)); this.quad = q; this.hold = q ? Math.min(1, hold) : 0; },
+  /** The beam of the scanner, over a whole sheet (js/scanbeam.js). */
+  beam(video, gone) {
+    const over = $('canvas', this.box); this.quad = null; this.hold = 0;
+    ScanBeam.run(over, () => { if (gone()) return null; const W = over.clientWidth, H = over.clientHeight, ready = Boolean(video.videoWidth), k = ready ? Math.min(W / video.videoWidth, H / video.videoHeight) : 0, w = video.videoWidth * k, h = video.videoHeight * k, x = (W - w) / 2, y = (H - h) / 2; return { box: { x, y, w, h }, q: this.quad && this.quad.map(c => [x + c[0] * w, y + c[1] * h]), hold: this.hold, off: !ready, r: 210 / 297 }; });
+  },
   draw(cv, list, at, video) {
     const b = cv.getBoundingClientRect(), W = video.videoWidth, H = video.videoHeight, z = Math[this.box.matches('.is-page') ? 'min' : 'max'](b.width / W, b.height / H) * ScanEye.cut, g = cv.getContext('2d'); cv.width = b.width * 2; cv.height = b.height * 2; g.scale(2, 2); video.style.transform = ScanEye.cut > 1 ? `scale(${ScanEye.cut})` : ''; if (!list.length) return; g.strokeStyle = '#55E2C1'; g.lineWidth = 4; g.lineJoin = 'round';
     for (const r of list) { g.beginPath(); r.box.map(at).forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo']((x - W / 2) * z + b.width / 2, (y - H / 2) * z + b.height / 2)); g.closePath(); g.stroke(); }

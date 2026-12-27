@@ -7,6 +7,9 @@
 .cq-aim { position: absolute; inset: 60px 20%; border-radius: 20px; pointer-events: none; opacity: 0;
   background: linear-gradient(#F7FFFC, #F7FFFC) 0 0 / 26px 3px, linear-gradient(#F7FFFC, #F7FFFC) 0 0 / 3px 26px, linear-gradient(#F7FFFC, #F7FFFC) 100% 0 / 26px 3px, linear-gradient(#F7FFFC, #F7FFFC) 100% 0 / 3px 26px, linear-gradient(#F7FFFC, #F7FFFC) 0 100% / 26px 3px, linear-gradient(#F7FFFC, #F7FFFC) 0 100% / 3px 26px, linear-gradient(#F7FFFC, #F7FFFC) 100% 100% / 26px 3px, linear-gradient(#F7FFFC, #F7FFFC) 100% 100% / 3px 26px; background-repeat: no-repeat; border-radius: 0; }
 .cq-cam.is-on .cq-aim { opacity: .85; }
+.cq-aim::after { content: ''; position: absolute; left: 0; right: 0; height: 3px; margin-top: -1.5px; border-radius: 3px; background: #EBFFF9; box-shadow: 0 0 9px 3px #55E2C1, 0 0 26px 9px rgba(85, 226, 193, .5); animation: cam-beam 1.7s ease-in-out infinite alternate; }
+.is-page .cq-aim::after { content: none; }
+@media (prefers-reduced-motion: reduce) { .cq-aim::after { animation: none; top: 50%; } }
 .cq-cam .cam-pill { min-width: 44px; justify-content: center; }
 .cq-zoom { position: absolute; right: 12px; bottom: 12px; font-variant-numeric: tabular-nums; }
 .cq-cam .cq-say { max-width: calc(100% - 136px); }
@@ -74,7 +77,7 @@
 .cq-cam.is-page video { object-fit: contain; }
 .is-page .cq-aim { inset: 0; margin: auto; height: 86%; aspect-ratio: 210 / 297; box-sizing: border-box; border: 2px solid rgba(247, 255, 252, .6); border-radius: 6px;
   background: linear-gradient(#F7FFFC, #F7FFFC) 10px 10px / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) calc(100% - 10px) 10px / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) 10px calc(100% - 10px) / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) calc(100% - 10px) calc(100% - 10px) / 16px 16px; background-repeat: no-repeat; }
-.cq-cam.is-page.is-found .cq-aim { opacity: 0; }
+.cq-cam.is-page.is-on .cq-aim { opacity: 0; } /* the beam draws the frame (js/scanbeam.js) */
 /* In the middle, so that no corner square is covered. */
 .cq-cam.is-page .cam-top { justify-content: center; flex-wrap: wrap; }
 .cq-take { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; white-space: nowrap; }
