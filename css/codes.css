@@ -69,8 +69,20 @@
 .zk-way svg { width: 13px; height: 13px; color: var(--text-3); }
 .zk-text { max-height: 52dvh; margin-top: var(--s4); padding: var(--s4); overflow: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 500 var(--fs-sm)/1.55 ui-monospace, "Roboto Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* A tool that looks at a whole sheet: nothing the camera sees is cut off, and the frame has the shape and the corner squares of the paper. */
+.cq-cam.is-page { height: auto; aspect-ratio: 3 / 4; max-height: 64dvh; width: 100%; }
+.cq-cam.is-page video { object-fit: contain; }
+.is-page .cq-aim { inset: 0; margin: auto; height: 86%; aspect-ratio: 210 / 297; box-sizing: border-box; border: 2px solid rgba(247, 255, 252, .6); border-radius: 6px;
+  background: linear-gradient(#F7FFFC, #F7FFFC) 10px 10px / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) calc(100% - 10px) 10px / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) 10px calc(100% - 10px) / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) calc(100% - 10px) calc(100% - 10px) / 16px 16px; background-repeat: no-repeat; }
+.cq-cam.is-page.is-found .cq-aim { opacity: 0; }
+.is-page .cq-zoom { display: none; }
+/* In the middle, so that no corner square is covered. */
+.cq-cam.is-page .cam-top { justify-content: center; }
+.cq-cam.is-page .cam-top [data-cam="torch"] { margin-left: 0; }
+.cq-cam.is-page .cq-say { max-width: calc(100% - 32px); }
+
 /* Sideways there is little height, so the camera and what it read sit side by side. */
-@media (orientation: landscape) and (max-height: 520px) { .cq-cam { height: 62dvh; min-height: 190px; } .cq-aim { inset: 54px 24%; } }
+@media (orientation: landscape) and (max-height: 520px) { .cq-cam { height: 62dvh; min-height: 190px; } .cq-aim { inset: 54px 24%; } .cq-cam.is-page { height: 54dvh; aspect-ratio: auto; max-height: none; } .is-page .cq-aim { inset: 0; } .cq-cam.is-page .cam-top { justify-content: flex-start; } .cq-cam.is-page .cq-say { left: 12px; transform: none; max-width: 30%; text-align: left; } }
 
 /* ---------- answer sheets ---------- */
 .as-mark { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--accent); }
