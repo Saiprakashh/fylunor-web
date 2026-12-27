@@ -14,7 +14,7 @@ const XlsxRead = {
 
   async read(file) {
     const list = await Unzip.read(file), dec = new TextDecoder();
-    const files = new Map(list.map(e => [e.name.replace(/^\//, ''), e.bytes]));
+    const files = new Map(list.map(e => [e.name.replace(/^\//, ''), e.bytes])), hindi = OldHindi.fresh(files);
     const xml = path => {
       const b = files.get(path);
       if (!b) return null;
@@ -72,7 +72,7 @@ const XlsxRead = {
     const left = [j.charts && `${j.charts} chart${j.charts === 1 ? '' : 's'}`, j.pics && 'pictures', j.rules && 'some colour rules'].filter(Boolean);
     return {
       kind: 'sheet', content: SheetBook.save(book),
-      note: `${sheets.length === 1 ? `${rows} row${rows === 1 ? '' : 's'}` : `${sheets.length} sheets`} opened, with formulas, dates, colours, lists and charts.${
+      note: `${sheets.length === 1 ? `${rows} row${rows === 1 ? '' : 's'}` : `${sheets.length} sheets`} opened, with formulas, dates, colours, lists and charts.${hindi ? OldHindi.TOLD : ''}${
         j.lost ? ` ${j.lost} formula${j.lost === 1 ? ' was' : 's were'} kept as the answer Excel had, because Fylunor does not have ${j.lost === 1 ? 'its' : 'their'} function.` : ''}${
         hidden ? ` ${hidden} hidden sheet${hidden === 1 ? '' : 's'} kept hidden. Show ${hidden === 1 ? 'it' : 'them'} from the tab menu.` : ''}${
         left.length ? ` Not brought across: ${left.join(', ')}.` : ''}${

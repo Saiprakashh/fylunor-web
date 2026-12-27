@@ -170,7 +170,13 @@ const Ads = {
   },
 
   watch() {
-    if (this.isNative) window.visualViewport?.addEventListener('resize', () => this.sync());
+    if (!this.isNative) return;
+    window.visualViewport?.addEventListener('resize', () => this.sync());
+    // A banner is as wide as the phone was when it was asked for. Turned, it is asked for again.
+    let wide = innerWidth, wait; addEventListener('resize', () => {
+      if (Math.abs(innerWidth - wide) < 80) return; wide = innerWidth; clearTimeout(wait);
+      wait = setTimeout(() => { this._queue = this._queue.then(async () => { if (this._state === 'none') return; this._state = 'none'; await this.plugin.removeBanner(); }).catch(err => console.warn('Banner failed', err)); this.sync(); }, 500);
+    });
   },
 
   /**

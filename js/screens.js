@@ -263,14 +263,15 @@ const Dashboard = {
 
     /* In selection mode the whole row is a checkbox, so it does not swipe.
        Two actions, not three: favourite and trash are the two worth a shortcut;
-       everything else stays one tap away in the file menu. */
+       everything else stays one tap away in the file menu. Both are on the card
+       as well, so a screen reader and the Tab key are not sent under it. */
     if (sel) return card;
     return `
       <div class="swipe-row" data-swipe-id="${f.id}">
-        <div class="swipe-acts">
-          <button class="swipe-act" data-act="file-do" data-do="favourite" data-id="${f.id}"
+        <div class="swipe-acts" aria-hidden="true">
+          <button class="swipe-act" tabindex="-1" data-act="file-do" data-do="favourite" data-id="${f.id}"
                   aria-label="${f.favourite ? 'Remove' : 'Add'} ${esc(f.name)} ${f.favourite ? 'from' : 'to'} favourites">${icon('i-star')}</button>
-          <button class="swipe-act" data-act="file-do" data-do="delete" data-id="${f.id}"
+          <button class="swipe-act" tabindex="-1" data-act="file-do" data-do="delete" data-id="${f.id}"
                   aria-label="Move ${esc(f.name)} to the trash">${icon('i-erase')}</button>
         </div>
         ${card}
@@ -854,7 +855,10 @@ const Dashboard = {
         <span class="tl-art${t.id === 'scan-table' ? ' is-long' : ''}">${art(TOOL_ART[t.id])}</span>
         <span class="tl-words"><span class="tl-name">${esc(t.label)}</span>${say ? `<span class="tl-say">${esc(say)}</span>` : ''}</span></button>`;
     };
+    const late = (State.data.lateTools || []).map(id => State.toolById(id)).filter(t => t && cats.some(c => c.id === t.category)).slice(0, 6);
     $('#tools-full').innerHTML = `
+      ${late.length > 1 ? `<section class="tl-late" aria-labelledby="tl-late-h"><h2 id="tl-late-h">Used lately</h2><div class="tl-late-row no-swipe">${late.map(t => { const is = TOOL_ART[t.id]?.at(-1) || ROW_ART[t.id]; return `<button type="button" class="tl-mini" data-act="tool" data-id="${t.id}">${is ? `<span class="tl-art">${img(is)}</span>` : `<span class="b-icon">${icon(t.icon)}</span>`}<span class="tl-name">${esc(t.label)}</span></button>`; }).join('')}</div></section>` : ''}
+      <p class="tools-near" id="tools-near" role="status" hidden></p>
       <i id="tl-top"></i><div class="tl-under"></div>
       <div class="tl-jump no-swipe" id="tl-jump" role="navigation" aria-label="Groups of tools">
         ${cats.map((c, i) => `<button type="button" class="tl-chip${i ? '' : ' on'}" data-act="tools-jump" data-id="${c.id}">${esc(c.short)}</button>`).join('')}
@@ -874,6 +878,7 @@ const Dashboard = {
       </div>
       <i id="tl-end"></i>
       <p class="tools-none" id="tools-none" hidden>No tool has that name. Try another word, like “join”, “sign” or “Excel”.</p>`;
+    this.toolWords = null;
     const find = $('#tools-find'); find.oninput = () => this.findTool(find.value); if (find.value) this.findTool(find.value);
     this.watchTools();
   },
@@ -900,6 +905,15 @@ const Dashboard = {
     });
     this.toolTop.observe($('#tl-top')); this.toolTop.observe(end);
     box.ontouchmove = box.onwheel = e => { if (!e.target.closest('.tl-jump')) this.toolPin = null; };
+    /* Turned sideways the page is laid out again and is another length. The tool
+       that was at the top is put back there. */
+    if (!this.toolRest) {
+      let wide = innerWidth, held = false; const mark = () => { if (held || innerWidth !== wide || !$('#tools-full').offsetParent) return; const el = $$('#tools-full .tl-group button').find(b => b.offsetParent && b.getBoundingClientRect().top > 110); this.toolAt = el && scrollY > 40 ? { id: el.dataset.id, cat: el.closest('.tl-group').id, top: el.getBoundingClientRect().top } : null; };
+      // Turned there and back again, it is still the same place, until a finger moves it.
+      for (const x of ['pointerdown', 'wheel', 'keydown']) addEventListener(x, () => { held = false; }, { passive: true });
+      addEventListener('scroll', () => { clearTimeout(this.markWait); this.markWait = setTimeout(mark, 120); }, { passive: true });
+      addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; held = true; clearTimeout(this.markWait); const a = this.toolAt; if (a) requestAnimationFrame(() => requestAnimationFrame(() => { const el = $$(`#${a.cat} [data-id]`).find(b => b.dataset.id === a.id && b.offsetParent); if (!el) return; this.toolPin = null; let n = 4; const put = () => { const by = el.getBoundingClientRect().top - Math.min(a.top, innerHeight * .5); if (Math.abs(by) > 2) scrollBy({ top: by, behavior: 'instant' }); if (--n && innerWidth === wide) requestAnimationFrame(put); }; put(); })); });
+    }
     if (!this.toolRest) addEventListener('scroll', this.toolRest = () => {
       const to = this.toolPin && this.pinAt === null && $(`#cat-${this.toolPin}`);
       // A slow phone can pause on the way: only at the group, or at the foot of the page, has a jump ended.
@@ -921,16 +935,26 @@ const Dashboard = {
     bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: Gesture.reduced() ? 'auto' : 'smooth' });
   },
   jumpTool(id) { this.toolPin = id; this.pinAt = null; this.toolRest(); this.lightChip($(`#tl-jump [data-id="${id}"]`)); $(`#cat-${id}`)?.scrollIntoView({ behavior: Gesture.reduced() ? 'auto' : 'smooth', block: 'start' }); },
-  /** Every word typed has to be somewhere in the tool's name, its group or its other names. */
+  /** Every word typed has to be somewhere in the tool's name, its group or its other names. When nothing has them all, small slips are put right, and then the closest are shown. */
   findTool(q) {
     $('#tools-full').classList.toggle('is-finding', Boolean(q.trim()));
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
+    const typed = q.toLowerCase().replace(/[^\p{L}\p{M}\p{N}.]+/gu, ' ').trim().split(' ').filter(Boolean).map(w => TOOL_WORDS.other[w] || w), near = $('#tools-near'), all = $$('#tools-full .tl-group [data-find]');
+    const has = (b, w) => b.dataset.find.includes(` ${w}`), pass = (l, need = l.length) => new Set(all.filter(b => l.filter(w => has(b, w)).length >= need)); let words = typed, on = pass(words), say = '';
+    if (!on.size) { const main = typed.filter(w => !TOOL_WORDS.small.has(w)); if (main.length) { words = main; on = pass(words); } }
+    if (!on.size) { const put = words.map(w => this.nearWord(w)); if (put.some((w, i) => w !== words[i])) { const got = pass(put); if (got.size) { on = got; say = `Showing tools for “${put.join(' ')}”.`; } words = put; } }
+    if (!on.size && words.length > 1) for (let n = words.length - 1; n && !on.size; n--) { on = pass(words, n); if (on.size) say = 'No tool has all of those words. These come closest.'; }
     for (const s of $$('#tools-full .tl-group')) {
       let n = 0;
-      for (const box of s.querySelectorAll('.tl-pics, .tl-rows')) { let m = 0; for (const b of box.children) { b.hidden = !words.every(w => b.dataset.find.includes(` ${w}`)); m += !b.hidden; } box.hidden = !m; n += m; }
-      s.hidden = !n; s.querySelector('.cat-count').textContent = n; any ||= n > 0;
+      for (const box of s.querySelectorAll('.tl-pics, .tl-rows')) { let m = 0; for (const b of box.children) { b.hidden = !on.has(b); m += !b.hidden; } box.hidden = !m; n += m; }
+      s.hidden = !n; s.querySelector('.cat-count').textContent = n;
     }
-    $('#tools-none').hidden = any; if (!words.length) this.seeChip();
+    near.hidden = !say; near.textContent = say; $('#tools-none').hidden = on.size > 0; if (!typed.length) this.seeChip();
+  },
+  /** A word that was meant, for one with a slip in it. One slip is let go in a short word, two in a long one. */
+  nearWord(w) {
+    const L = this.toolWords ||= [...new Set($$('#tools-full .tl-group [data-find]').flatMap(b => b.dataset.find.split(/\s+/)))].filter(x => x.length > 2); if (w.length < 3 || L.some(x => x.startsWith(w))) return w;
+    const most = w.length < 4 ? 0 : w.length < 7 ? 1 : 2, far = (a, b) => { let p2 = null, p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (p2 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p[b.length]; };
+    let best = w, d = most + 1; for (const x of L) { if (Math.abs(x.length - w.length) > most && x.length < w.length) continue; const n = Math.min(far(w, x), x.length > w.length ? far(w, x.slice(0, w.length)) + .4 : 99) + (x[0] === w[0] ? 0 : .5); if (n < d) { d = n; best = x; } } return best;
   },
 
   /* ---- profile tab ----

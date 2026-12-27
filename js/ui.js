@@ -226,7 +226,8 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+  // Emptied once it has faded, so that a screen reader does not come upon old news.
+  toastTimer = setTimeout(() => { t.classList.remove('on'); toastTimer = setTimeout(() => { t.textContent = ''; }, 600); }, 2400);
 }
 
 /* =========================================================

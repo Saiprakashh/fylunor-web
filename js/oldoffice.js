@@ -23,7 +23,7 @@ const XlsOld = {
       throw bad();
     }
     let disk; try { disk = DocOld.disk(raw); } catch { throw bad(); }
-    if (disk.has('EncryptedPackage')) throw new Error('This Excel file is locked with a password. Take the password off in Excel, then bring it in again.');
+    if (disk.has('EncryptedPackage')) throw new Error('This Excel file is locked with a password. Use “Take a password off” in Tools first.');
     const b = disk.get('Workbook') || disk.get('Book'); if (!b) throw bad();
     const v = DocOld.view(b); if (v.getUint16(4, true) < 0x600) throw new Error('This is from Excel 95 or before. Open it in Excel, save it as .xlsx, and bring that in.');
     this.b = b; this.v = v;
@@ -65,7 +65,7 @@ const XlsOld = {
     for (const r of this.recs(0)) {
       const a = r.at;
       if (r.type === 0x809) depth++; else if (r.type === 0x0A) { if (!--depth) break; }
-      else if (r.type === 0x2F) throw new Error('This Excel file is locked with a password. Take the password off in Excel, then bring it in again.');
+      else if (r.type === 0x2F) throw new Error('This Excel file is locked with a password. Use “Take a password off” in Tools first.');
       else if (r.type === 0x85) { const t = this.reader(r.parts); const at = t.u32(), hid = t.u8() & 3, kind = t.u8(); tabs.push({ at, hid, kind, name: t.str(t.u8()) }); }
       else if (r.type === 0x22) g.day = v.getUint16(a, true) ? 1462 : 0;
       else if (r.type === 0x31) { const f = v.getUint16(a + 2, true); fonts.push({ b: v.getUint16(a + 6, true) >= 600, i: f & 2, u: v.getUint8(a + 10), c: v.getUint16(a + 4, true) }); }

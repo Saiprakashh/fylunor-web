@@ -92,8 +92,23 @@
 /* Pinned: a shape as well as a colour. */
 :is(.tl-pic, .tl-row).is-pinned::after { content: ''; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
+/* ---------- Used lately ---------- */
+.tl-late { margin-top: var(--s4); }
+.tl-late h2 { font-size: var(--fs-sm); font-weight: 680; color: var(--text-2); }
+.tl-late-row { display: flex; gap: var(--s2); margin: var(--s2) calc(-1 * var(--s5)) 0; padding: 0 var(--s5) 2px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.tl-late-row::-webkit-scrollbar { display: none; }
+.tl-mini { flex: 0 0 84px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 5px 8px; border-radius: var(--r-card-md); border: 1px solid var(--tile-line); background: var(--surface); color: var(--text); text-align: center; scroll-snap-align: start; scroll-margin-left: var(--s5); transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast); }
+.tl-mini:active { transform: scale(.97); }
+.tl-mini .tl-art { width: 34px; }
+.tl-mini .b-icon { width: 34px; height: 34px; }
+.tl-mini .b-icon svg { width: 18px; height: 18px; }
+.tl-mini .tl-name { font-size: var(--fs-xs); font-weight: 640; line-height: 1.2; overflow-wrap: anywhere; }
+@media (hover: hover) { .tl-mini:hover { border-color: var(--accent-line); } }
+:root[data-text="larger"] .tl-mini { flex-basis: 104px; }
+.tools-near { margin-top: var(--s4); font-size: var(--fs-sm); color: var(--text-2); }
+
 /* ---------- While a word is being looked for ---------- */
-.is-finding :is(.tl-jump, .tl-under, .tl-sub) { display: none; }
+.is-finding :is(.tl-jump, .tl-under, .tl-sub, .tl-late) { display: none; }
 /* What is found is one even list, each with its picture small. */
 .is-finding .tl-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); }
 .is-finding .tl-pic.tl-pic { grid-column: auto; flex-direction: row; gap: 9px; min-height: 50px; padding: var(--s2) var(--s3) var(--s2) 10px; border-radius: var(--r-card-md); background: var(--tile); text-align: left; }

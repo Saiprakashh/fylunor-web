@@ -88,24 +88,67 @@ const OCR = {
     try {
       if (typeof ScanKit === 'undefined') return null; const src = source instanceof Blob ? await createImageBitmap(source) : source; if (!(src.width > 60)) return null; // Most pages have no table: a small copy tells that quickly.
       const none = Math.max(src.width, src.height) > 1500 && !await ScanKit.run('grid', ScanKit.dots(src, 1250)), dots = none ? null : ScanKit.dots(src, 1e9); if (source instanceof Blob) src.close?.(); if (none) return null;
-      const got = await ScanKit.run('grid', dots); return got && { canvas: ScanKit.canvas(got.im), im: got.im, grids: got.grids };
+      const got = await ScanKit.run('grid', dots); if (got) this.crossings(got.im, got.grids); return got && { canvas: ScanKit.canvas(got.im), im: got.im, grids: got.grids };
     } catch (err) { console.warn('The lines of a table could not be looked for', err); return null; }
+  },
+
+  /** Where two lines crossed, a dot of them can stay behind, and it would be read as a full stop. Only one that touches nothing is taken out. */
+  crossings(im, grids) {
+    const { d, w, h } = im, r = Math.max(5, Math.round(Math.max(w, h) / 330)), lum = i => (d[i] * 77 + d[i + 1] * 151 + d[i + 2] * 28) >> 8;
+    for (const g of grids) for (const X of g.xs) for (const Y of g.ys) {
+      const x0 = Math.round(X) - r, y0 = Math.round(Y) - r, n = 2 * r; if (x0 < 0 || y0 < 0 || x0 + n >= w || y0 + n >= h) continue; const ring = []; for (let k = 0; k <= n; k++) ring.push((y0 * w + x0 + k) * 4, ((y0 + n) * w + x0 + k) * 4, ((y0 + k) * w + x0) * 4, ((y0 + k) * w + x0 + n) * 4);
+      ring.sort((p, q) => lum(p) - lum(q)); const mid = ring[ring.length >> 1], bed = lum(mid); if (lum(ring[0]) < bed - 45) continue; const c = [d[mid], d[mid + 1], d[mid + 2]];
+      for (let y = y0; y <= y0 + n; y++) for (let x = x0; x <= x0 + n; x++) { const i = (y * w + x) * 4; if (lum(i) < bed - 20) { d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; } }
+    }
+  },
+  /** The paper round what is in a cell, so that a piece cut out has no frame of another white. */
+  paperAt({ d, w, h }, c) { const l = []; for (let k = 0; k <= 12; k++) for (const [x, y] of [[c.x0 + (c.x1 - c.x0) * k / 12, c.y0 - 2], [c.x0 + (c.x1 - c.x0) * k / 12, c.y1 + 2]]) { const X = Math.max(0, Math.min(w - 1, Math.round(x))), Y = Math.max(0, Math.min(h - 1, Math.round(y))), i = (Y * w + X) * 4; l.push([d[i], d[i + 1], d[i + 2]]); } l.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]); return `rgb(${l[Math.floor(l.length * .6)].join()})`; },
+
+  /** White words on a dark strip, as many tables have for their headings, turned into dark words on white. Null when there is no such strip. */
+  async strips(source) {
+    try {
+      const src = source instanceof Blob ? await createImageBitmap(source) : source, W = src.width, H = src.height; if (!(W > 60 && H > 40)) return null; const k = Math.min(1, 700 / Math.max(W, H)), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k)), s = document.createElement('canvas'); s.width = w; s.height = h; const sg = s.getContext('2d', { willReadFrequently: true }); sg.imageSmoothingQuality = 'high'; sg.drawImage(src, 0, 0, w, h); const d = sg.getImageData(0, 0, w, h).data, L = new Uint8Array(w * h); let light = 0; for (let i = 0; i < L.length; i++) { L[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8; if (L[i] > 140) light++; }
+      const found = []; if (light > L.length * .45) {
+        // A strip is a run of rows in which one long stretch is dark at both its top and its foot.
+        const run = y => { let best = null, a = -1, gap = 0; for (let x = 0; x <= w; x++) { const dark = x < w && L[y * w + x] < 125; if (dark) { if (a < 0) a = x; gap = 0; } else if (a >= 0 && (++gap > 2 || x === w)) { const b = x - gap + 1; if (b - a > w * .18 && (!best || b - a > best[1] - best[0])) best = [a, b]; a = -1; gap = 0; } } return best; };
+        for (let y = 0; y < h; y++) { const top = run(y); if (!top) continue; const [a, b] = top; let foot = y, off = 0; for (let q = y + 1; q < h && off <= Math.max(14, h * .05); q++) { let n = 0; for (let x = a; x < b; x++) if (L[q * w + x] < 125) n++; const part = n / (b - a); if (part > .93) { foot = q; off = 0; } else if (part < .3) break; else off++; } if (foot - y >= 7 && foot - y < h * .3) found.push([a, y, b, foot + 1]); y = Math.max(y, foot); }
+      }
+      if (!found.length) { if (source instanceof Blob) src.close?.(); return null; } const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0); if (source instanceof Blob) src.close?.(); let done = 0;
+      for (const [a, y, b, z] of found) {
+        const x0 = Math.max(0, Math.floor(a / k)), y0 = Math.max(0, Math.floor(y / k)), pw = Math.min(W, Math.ceil(b / k)) - x0, ph = Math.min(H, Math.ceil(z / k)) - y0, im = g.getImageData(x0, y0, pw, ph), p = im.data, n = new Uint32Array(256); for (let i = 0; i < p.length; i += 4) n[(p[i] * 77 + p[i + 1] * 151 + p[i + 2] * 28) >> 8]++; const at = f => { let q = 0; for (let v = 0; v < 256; v++) { q += n[v]; if (q >= pw * ph * f) return v; } return 255; }; let bed = 0; for (let v = 0; v < 150; v++) if (n[v] > n[bed]) bed = v; const ink = at(.985); if (ink - bed < 70) continue; done++;
+        // The lines drawn on the strip stay lines, the strip becomes paper, the words become ink.
+        for (let i = 0; i < p.length; i += 4) { const v = (p[i] * 77 + p[i + 1] * 151 + p[i + 2] * 28) >> 8; p[i] = p[i + 1] = p[i + 2] = v < bed - 12 ? 0 : 255 - Math.max(0, Math.min(255, (v - bed - 8) * 255 / (ink - bed - 8))); } g.putImageData(im, x0, y0);
+      } return done ? c : null;
+    } catch (err) { console.warn('Dark strips could not be looked for', err); return null; }
   },
 
   /** What is written in a cell and was passed over is read again by itself, larger. */
   async missedCells(worker, ruled, words) {
     let left = 90; const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2;
     for (const g of ruled.grids) for (const c of ScanWork.filled(ruled.im, g)) {
-      const inside = words.filter(w => cx(w) > g.xs[c.c] && cx(w) < g.xs[c.c + 1] && cy(w) > g.ys[c.r] && cy(w) < g.ys[c.r + 1]), poor = inside.length && inside.reduce((s, w) => s + w.confidence, 0) / inside.length < 55; if ((inside.length && !poor) || left-- <= 0) continue;
-      const W = c.x1 - c.x0, H = c.y1 - c.y0, k = Math.max(1, Math.min(4, 44 / H)), pad = 16, t = document.createElement('canvas'); t.width = Math.round(W * k) + pad * 2; t.height = Math.round(H * k) + pad * 2; const x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, t.width, t.height); x.imageSmoothingQuality = 'high'; x.drawImage(ruled.canvas, c.x0, c.y0, W, H, pad, pad, W * k, H * k);
-      const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(b => b.paragraphs || []).flatMap(p => p.lines || []).flatMap(l => l.words || []).filter(w => w.text?.trim()); if (!got.length || (poor && data.confidence < 55)) continue;
+      const inside = words.filter(w => cx(w) > g.xs[c.c] && cx(w) < g.xs[c.c + 1] && cy(w) > g.ys[c.r] && cy(w) < g.ys[c.r + 1]), poor = inside.length && inside.reduce((s, w) => s + w.confidence, 0) / inside.length < 55;
+      // Ink beside the words that belongs to none of them: a letter or a digit was missed. A number in two halves is no better.
+      const tall = c.y1 - c.y0, said = inside.map(w => w.text).join(''), few = /^[\d.,]+$/.test(said) && c.x1 - c.x0 > tall * (.8 * said.replace(/\D/g, '').length + .4 * said.replace(/\d/g, '').length + .3), cut = !poor && inside.length && (few || Math.min(...inside.map(w => w.bbox.x0)) - c.x0 > tall * .32 || c.x1 - Math.max(...inside.map(w => w.bbox.x1)) > tall * .32), torn = !poor && inside.length === 2 && inside.every(w => /^[\d.,]+$/.test(w.text)) && !inside.some(w => /\d{3}/.test(w.text)); if ((inside.length && !poor && !cut && !torn) || left-- <= 0) continue;
+      const W = c.x1 - c.x0, H = c.y1 - c.y0, k = Math.max(1, Math.min(4, 44 / H)), pad = 16, t = document.createElement('canvas'); t.width = Math.round(W * k) + pad * 2; t.height = Math.round(H * k) + pad * 2; const x = t.getContext('2d'); x.fillStyle = this.paperAt(ruled.im, c); x.fillRect(0, 0, t.width, t.height); x.imageSmoothingQuality = 'high'; x.drawImage(ruled.canvas, c.x0, c.y0, W, H, pad, pad, W * k, H * k);
+      const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(b => b.paragraphs || []).flatMap(p => p.lines || []).flatMap(l => l.words || []).filter(w => w.text?.trim()); if (!got.length || (poor && data.confidence < 55)) continue; if ((cut || torn) && (data.confidence < 50 || got.map(w => w.text).join('').length < said.length)) continue;
       for (const w of inside) words.splice(words.indexOf(w), 1); for (const w of got) words.push({ text: w.text, confidence: w.confidence, bbox: { x0: c.x0 + (w.bbox.x0 - pad) / k, y0: c.y0 + (w.bbox.y0 - pad) / k, x1: c.x0 + (w.bbox.x1 - pad) / k, y1: c.y0 + (w.bbox.y1 - pad) / k } });
     }
+    await this.oddNumbers(worker, ruled, words);
+  },
+
+  /** In a column of numbers, a doubtful cell with letters in it ("liz" for 12) is read once more, as a number. */
+  async oddNumbers(worker, ruled, words) {
+    const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2, odd = [];
+    for (const g of ruled.grids) { const cells = ScanWork.filled(ruled.im, g).map(c => ({ c, on: words.filter(w => cx(w) > g.xs[c.c] && cx(w) < g.xs[c.c + 1] && cy(w) > g.ys[c.r] && cy(w) < g.ys[c.r + 1]) })).filter(x => x.on.length), num = x => /^[₹$\d.,%\s-]+$/.test(x.on.map(w => w.text).join('')); for (let k = 0; k < g.xs.length - 1; k++) { const l = cells.filter(x => x.c.c === k && x.c.r > 0), n = l.filter(num).length; if (n > 2 ? n >= l.length * .6 : n === 2 && l.length <= 4) odd.push(...l.filter(x => !num(x) && x.on.map(w => w.text).join('').length < 7 && Math.min(...x.on.map(w => w.confidence)) < 80)); } }
+    if (!odd.length) return; try {
+      await worker.setParameters({ tessedit_char_whitelist: '0123456789.,-%' });
+      for (const { c, on } of odd.slice(0, 30)) { const W = c.x1 - c.x0, H = c.y1 - c.y0, k = Math.min(4, 36 / H), pad = 18, t = document.createElement('canvas'); t.width = Math.round(W * k) + pad * 2; t.height = Math.round(H * k) + pad * 2; const x = t.getContext('2d'); x.fillStyle = this.paperAt(ruled.im, c); x.fillRect(0, 0, t.width, t.height); x.imageSmoothingQuality = 'high'; x.drawImage(ruled.canvas, c.x0, c.y0, W, H, pad, pad, W * k, H * k); const { data } = await worker.recognize(t), s = (data.text || '').trim(); if (data.confidence < 70 || !/^-?\d[\d.,]*%?$/.test(s)) continue; for (const w of on) words.splice(words.indexOf(w), 1); words.push({ text: s, confidence: data.confidence, bbox: { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } }); }
+    } finally { await worker.setParameters({ tessedit_char_whitelist: '' }); }
   },
 
   async recognize(source, onProgress) {
-    const worker = await this.getWorker(onProgress), ruled = await this.tableLines(source);
-    const { data } = await worker.recognize(ruled ? ruled.canvas : source, {}, { blocks: true });
+    const worker = await this.getWorker(onProgress), plain = await this.strips(source) || source, ruled = await this.tableLines(plain);
+    const { data } = await worker.recognize(ruled ? ruled.canvas : plain, {}, { blocks: true });
 
     const words = [];
     for (const block of data.blocks || []) {

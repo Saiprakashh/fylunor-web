@@ -71,3 +71,20 @@
 
 /* Sideways there is little height, so the camera and what it read sit side by side. */
 @media (orientation: landscape) and (max-height: 520px) { .cq-cam { height: 62dvh; min-height: 190px; } .cq-aim { inset: 54px 24%; } }
+
+/* ---------- answer sheets ---------- */
+.as-mark { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+.as-view canvas { display: block; width: 100%; height: auto; }
+
+[id^="as-k_"], [id^="tk-k_"] { white-space: pre-wrap; }
+
+/* What the door says: a colour, a sign and a word, so none of them stands alone. */
+.cg-now { --tone: var(--accent); display: flex; align-items: center; gap: 14px; margin-top: var(--s4); padding: 14px 16px; border-radius: 16px; border: 2px solid var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--surface)); }
+.cg-now[hidden] { display: none; }
+.cg-now[data-tone="twice"] { --tone: var(--warning); }
+.cg-now[data-tone="no"] { --tone: var(--danger); }
+.cg-now > svg { flex: none; width: 34px; height: 34px; color: var(--tone); }
+.cg-now div { min-width: 0; }
+.cg-now b, .cg-now span { display: block; overflow-wrap: anywhere; }
+.cg-now b { font-size: 1.375rem; line-height: 1.2; }
+.cg-now span { margin-top: 2px; font-size: var(--fs-sm); color: var(--text-2); }

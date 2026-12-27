@@ -10,7 +10,7 @@
  * There is no refunds page and none should be added.
  */
 const LEGAL_CONTACT = 'support@lyvorianstudio.co.in';
-const LEGAL_DATE = '26 December 2026';
+const LEGAL_DATE = '27 December 2026';
 const LEGAL_DELETE = 'https://fylunor.lyvorianstudio.co.in/delete-account.html';
 
 const LEGAL = {
@@ -110,7 +110,8 @@ const LEGAL = {
         'They stay on your device unless you turn on backup or share them yourself. Backup writes only to your own Google Drive, never to a Fylunor server.',
         'On a phone, Fylunor keeps a second copy of them in its own private folder, so the phone cannot lose them when it runs short of space. Other apps cannot open that folder. A file you erase for good is erased from it too, and removing the app removes it.',
         'Fylunor asks Android to leave your files out of the phone’s own cloud backup. Moving your apps straight to a new phone can still bring them across.',
-        'The camera is used only while the scanner or a code reader is open, and only if you allow it. The picture is looked at on your device to find the page or the code. Only the pages that are taken are kept, with your other files. The pictures from reading a code are not kept. What the code says is shown to you, and is kept only if you save it. While the camera is on, the motion sensor of your device tells the scanner when it is held still. What it says is used at once, on your device, and is not kept or sent.',
+        'The camera is used only while the scanner or a code reader is open, and only if you allow it. The picture is looked at on your device to find the page or the code. Only the pages that are taken are kept, with your other files. The pictures from reading a code, a ticket or an answer sheet are not kept. What the code says is shown to you, and is kept only if you save it. While the camera is on, the motion sensor of your device tells the scanner when it is held still. What it says is used at once, on your device, and is not kept or sent.',
+        'Some tools remember a little so you can carry on later: the right answers of a test, and which ticket codes came in and when. This stays on your device with your other work. A certificate file and its password are used on your device to sign, and are not kept.',
         'Scanning, reading text and every PDF tool run on your device, so Fylunor holds no copy of your files.'
       ]],
       ['If you sign in with Google', [

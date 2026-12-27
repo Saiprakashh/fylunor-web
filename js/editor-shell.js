@@ -302,7 +302,8 @@ const Workspace = {
          every page, and this projection is persisted to localStorage —
          carrying it here would risk the quota to answer a yes/no question. */
       hasOcr: Boolean(f.props?.ocrPages?.length),
-      kept: f.props?.preservedOriginal === true
+      kept: f.props?.preservedOriginal === true,
+      sealed: f.props?.preservedOriginal === true && (f.props.locked === true || /password/i.test(f.props.why || ''))      // came with a password, and still has it
     });
 
     const [all, trash, folders] = await Promise.all([

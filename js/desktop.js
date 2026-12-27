@@ -82,7 +82,13 @@ const Desktop = {
       if (!files.length) return;
       e.preventDefault();
       this.hideDropHint();
+      if (ToolKit.waiting()) return ToolKit.bring(files.filter(f => f.type || f.size)).catch(err => toast(err.message || 'That file could not be used'));
       await this.importDropped(files);
+    });
+    /* A picture or a file copied somewhere else, pasted while a tool is waiting for one. */
+    document.addEventListener('paste', e => {
+      const files = [...(e.clipboardData?.files || [])]; if (!files.length || !ToolKit.waiting() || e.target.closest?.('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault(); ToolKit.bring(files).catch(err => toast(err.message || 'That file could not be used'));
     });
 
     /* ---- the whole-window hint for files from the desktop ---- */
@@ -147,7 +153,7 @@ const Desktop = {
     el.id = 'drop-hint';
     el.className = 'drop-hint';
     el.setAttribute('aria-hidden', 'true');       // decorative; the drop is the action
-    el.innerHTML = `<div class="drop-hint-card">${icon('i-import')}<span>Drop to import</span></div>`;
+    el.innerHTML = `<div class="drop-hint-card">${icon('i-import')}<span>${ToolKit.waiting() ? 'Drop it to use it here' : 'Drop to import'}</span></div>`;
     document.body.append(el);
   },
 

@@ -58,7 +58,7 @@ const ToolKit = {
     return this.choose();
   },
   /** The tools that can work on one file by itself, as they are listed on the Tools screen. */
-  forFile(f) { return TOOL_CATEGORIES.flatMap(c => c.tools).filter(t => { const d = this.T[t.id]; return d && !d.open && !d.then && !d.two && (!d.own || d.one) && (d.min || 1) < 2 && d.takes !== 'none' && d.takes !== 'any' && (d.of || this.KIND[d.takes].of)(f); }); },
+  forFile(f) { return TOOL_CATEGORIES.flatMap(c => c.tools).filter(t => { const d = this.T[t.id]; return d && !d.open && !d.then && !d.two && (!d.own || d.one) && (d.min || 1) < 2 && d.takes !== 'none' && (d.takes !== 'any' || d.kept) && (d.of || this.KIND[d.takes].of)(f) && this.usable(d, f); }); },
   offer(rec) {
     this.show(`${this.head('More tools', rec.name)}<div class="create-grid" style="margin-top:var(--s4)">${this.forFile(rec).map(t => `<button class="create-item" data-tk="with" data-k="${t.id}"><span class="glyph">${icon(t.icon)}</span><span>${esc(t.label)}</span></button>`).join('')}</div>`);
     this.job = { files: [], v: {}, def: {}, rec };
@@ -69,26 +69,48 @@ const ToolKit = {
   many() { const { def, batch } = this.job; return Boolean(def.many || (def.each && batch)); },
   /** Whether an own() or prepared tool works by itself here, with nobody looking at the pages. */
   bySelf: job => Boolean(job.def.auto && (job.inside || job.files.length > 1)),
+  /** A file kept as it came (a .docx, say) is not text or cells to work on. The copy made from it is. */
+  usable: (def, f) => !f.kept || def.kept || !def.of && !/^(doc|sheet|work)$/.test(def.takes),
   ready() { const { def, files } = this.job; return files.length >= (def.min || 1); },
 
   /* ---------- 1. the files ---------- */
+  /** Held in a hand: there is a camera to take a photo with, and it is a phone that files are on. */
+  held: () => matchMedia('(pointer: coarse)').matches || Boolean(window.Capacitor?.isNativePlatform?.()),
+  /** Whether a tool is waiting for files, so that some dropped or pasted now are meant for it. */
+  waiting() { return Boolean(Sheet.isOpen && this.job && $('#tk [data-tk="phone"], #tk [data-tk="more"]')); },
+  /** Photos and files chosen just now, which are not in the list of the files kept here. */
+  got() {
+    const { files } = this.job, fresh = files.filter(f => !f.id && !f.pasted); if (!fresh.length) return ''; for (const f of fresh) if (f.look === undefined) f.look = /^image\//.test((f.seen || f.blob)?.type || '') ? URL.createObjectURL(f.seen || f.blob) : '';
+    return `<div class="tk-got" role="group" aria-label="Chosen just now">${files.map((f, i) => fresh.includes(f) ? `<button type="button" data-tk="drop" data-i="${i}" aria-label="Take ${esc(f.name)} out">${f.look ? `<img src="${f.look}" alt="">` : `<span class="glyph">${icon(this.KIND[this.job.def.takes].icon)}</span>`}<span>${esc(f.name)}</span><i>${icon('i-close')}</i></button>` : '').join('')}</div>`;
+  },
   choose() {
-    const { def, files } = this.job, k = this.KIND[def.takes], several = this.many(), many = several || def.two, list = State.files.filter(f => (def.of ? def.of(f) && !f.kept : k.of(f)) && !f.vault && !f.deletedAt).slice(0, 200), mixed = k === this.KIND.any || k === this.KIND.work;
+    const { def, files } = this.job, k = this.KIND[def.takes], several = this.many(), many = several || def.two, held = this.held(), snap = held && def.takes === 'image', where = held ? 'this phone' : 'this computer', list = State.files.filter(f => (def.of || k.of)(f) && this.usable(def, f) && !f.vault && !f.deletedAt).slice(0, 200), mixed = k === this.KIND.any || k === this.KIND.work;
     this.show(`
       ${this.head(def.title, def.sub)}
       ${def.two ? `<p class="tk-step">${files.length ? esc(def.two[1]) : esc(def.two[0])}</p>` : ''}
-      <button class="btn btn-ghost tk-phone" data-tk="phone">${icon('i-plus')} Choose from this phone</button>
+      ${snap ? `<div class="tk-ways"><button class="btn btn-ghost" data-tk="snap">${icon('i-camera')} ${several && files.some(f => f.snap) ? 'Take another' : 'Take a photo'}</button><button class="btn btn-ghost" data-tk="phone">${icon('i-plus')} From this phone</button></div>` : `<button class="btn btn-ghost tk-phone" data-tk="phone">${icon('i-plus')} Choose from ${where}</button>`}
+      ${held ? '' : `<p class="tk-hint tk-drop">Or drop ${several ? k.many : `a ${k.one}`} here.</p>`}
+      ${several ? this.got() : ''}
       ${def.paste ? `<button class="btn btn-quiet tk-paste" data-tk="paste">${icon('i-write')} ${esc(def.paste)}</button>` : ''}
       ${def.each && !several ? `<button class="btn btn-quiet tk-paste" data-tk="batch">${icon('i-files')} Do many files at once</button>` : ''}
       ${list.length ? `<p class="tk-or">${several && def.each ? 'Or tap the ones to do' : 'Or from your files'}</p>${list.length > 8 ? '<input class="tk-text tk-find" type="search" placeholder="Find a file by name" aria-label="Find a file by name" autocomplete="off">' : ''}<div class="tk-files">${list.map(f => {
         const n = files.findIndex(x => x.id === f.id);
         return `<button class="rec${n >= 0 ? ' on' : ''}" data-tk="file" data-id="${f.id}"${many ? ` aria-pressed="${n >= 0}"` : ''}>
-          <span class="glyph">${icon(mixed ? this.ICON[f.kind] || k.icon : k.icon)}</span>
+          ${Peek.face(f, mixed ? this.ICON[f.kind] || k.icon : k.icon)}
           <span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${esc(f.edited)} · ${humanSize(f.size)}</span></span>
           ${many ? `<span class="tk-n">${n >= 0 ? n + 1 : ''}</span>` : `<span class="go">${icon('i-chev')}</span>`}
         </button>`;
       }).join('')}</div>` : ''}
       ${several ? `<div class="tk-foot is-held"><button class="btn btn-primary" data-tk="next" ${this.ready() ? '' : 'disabled'}>${this.count()}</button></div>` : ''}`);
+    Peek.watch($('#tk'));
+  },
+  /** Files from the phone, the camera, the clipboard, or dropped on the window. */
+  async bring(list) {
+    const { def, files } = this.job, had = files.length; let bad = ''; list = list.filter(Boolean); if (!list.length) return; if (!def.many && !def.each && !def.two) list = list.slice(0, 1);
+    if (def.then) { const r = await bringIn(list[0]); await Workspace.reload(); App.refresh(); if (!r.rec || !(def.of?.(State.files.find(f => f.id === r.rec.id) || r.rec) ?? true)) return toast(r.note || 'That kind of file cannot be used here'); return def.then(await Storage.get(r.rec.id)); }
+    for (const f of list) try { await this.take(f); } catch (err) { bad = err.message; }
+    if (def.each && files.length > 1) this.job.batch = true; if (bad) toast(bad); if (!files.length) return $('#tk') ? undefined : this.choose(); if (files.length === had) return;
+    return def.two && files.length < 2 ? this.choose() : this.ready() ? this.setUp() : this.choose();
   },
   count() { const { def, files } = this.job, k = this.KIND[def.takes], n = files.length, min = def.min || 1; return n < min ? `Choose ${min === 1 ? `a ${k.one}` : `${min} or more ${k.many}`}` : `Continue with ${n} ${n === 1 ? k.one : k.many}`; },
 
@@ -101,7 +123,7 @@ const ToolKit = {
       this.job.files.push(f); return true;
     }
     let name, blob, id = null, kind = null;
-    if (src instanceof Blob) { blob = src; name = src.name || 'File'; } else { const rec = await Storage.get(src.id || src); blob = await Storage.blob(rec.id); name = rec.name; id = rec.id; kind = rec.kind; if (def.takes === 'any') { const p = await Share.payload(rec); blob = p.blob; name = p.filename; } }
+    if (src instanceof Blob) { blob = src; name = src.name || 'File'; } else { const rec = await Storage.get(src.id || src); blob = await Storage.blob(rec.id); name = rec.name; id = rec.id; kind = rec.kind; if (def.takes === 'any' && !def.asis) { const p = await Share.payload(rec); blob = p.blob; name = p.filename; } }
     if (!blob?.size) throw new Error('That file is empty.');
     const f = { id, name, kind, blob };
     if (def.takes === 'pdf') {
@@ -283,22 +305,31 @@ const ToolKit = {
       ${out.note ? `<p class="tiny tk-said">${esc(out.note)}</p>` : ''}
       ${fs.some(this.seen) ? `<div class="tk-view tk-made" id="tk-made" data-tk="big" role="button" tabindex="0" aria-label="Make it larger"><div class="tk-wait"></div></div><div class="ps-bar tk-pager" id="tk-turn" hidden><button type="button" data-tk="leaf" data-v="-1" aria-label="The one before">${icon('i-chev')}</button><span role="status"></span><button type="button" data-tk="leaf" data-v="1" aria-label="The next one">${icon('i-chev')}</button></div>` : ''}
       <div class="section" style="margin-top:var(--s4)">
-        ${fs.slice(0, 5).map(f => `<div class="rec" style="cursor:default"><span class="glyph">${icon(this.ICON[f.kind] || (/^audio/.test(f.blob.type) ? 'i-play' : 'i-files'))}</span><span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${humanSize(f.blob.size)}</span></span></div>`).join('')}
+        ${fs.slice(0, 5).map((f, i) => `<div class="rec" style="cursor:default"><span class="glyph">${icon(this.ICON[f.kind] || (/^audio/.test(f.blob.type) ? 'i-play' : 'i-files'))}</span><span class="rec-body"><span class="t">${esc(f.name)}</span><span class="d">${humanSize(f.blob.size)}</span></span><button type="button" class="tk-pen" data-tk="name" data-i="${i}" aria-label="Change the name of ${esc(f.name)}">${icon('i-pencil')}</button></div>`).join('')}
         ${fs.length > 5 ? `<p class="tiny" style="margin-top:var(--s2)">And ${fs.length - 5} more.</p>` : ''}
       </div>
       <div class="tk-foot">
         ${fs.every(f => f.kind) ? `<button class="btn btn-primary" data-tk="keep">Save ${many ? 'all of them' : 'it'} in Fylunor</button>` : ''}
-        ${!many && fs[0].kind ? '<button class="btn btn-ghost" data-tk="open">Save and open it</button>' : ''}
-        ${many ? '<button class="btn btn-ghost" data-tk="zip">Download as one ZIP file</button>' : `<div class="${Share.supported ? 'md-two' : ''}"><button class="btn btn-ghost" data-tk="get">Download</button>${Share.supported ? '<button class="btn btn-ghost" data-tk="share">Share</button>' : ''}</div>`}
-        ${this.onward(this.job).length ? '<button class="btn btn-ghost" data-tk="onward">Use another tool on it</button>' : ''}
+        ${(l => `<div class="tk-acts">${l.map(([o, ic, say], i) => `<button type="button" class="tk-act" style="--n:${l.length % 3 === 0 || (l.length === 5 && i > 1) ? 2 : l.length === 1 ? 6 : 3}" data-tk="${o}">${icon(ic)}<span>${say}</span></button>`).join('')}</div>`)([
+          !many && fs[0].kind && ['open', 'i-write', 'Save and open'], many ? ['zip', 'i-organise', 'As one ZIP'] : ['get', 'i-import', 'Download'], !many && Share.supported && ['share', 'i-share', 'Share'],
+          this.job.id !== 'file-print' && this.prints(fs) && ['print', 'i-print', 'Print'], this.onward(this.job).length && ['onward', 'i-tools', 'Another tool'], this.repeats() && ['again', 'i-plus', 'Do another']].filter(Boolean))}
         ${def.fields || def.own ? `<button class="btn btn-quiet" data-tk="back">${def.own ? 'Go back' : 'Change the settings'}</button>` : ''}
       </div>`);
     if ($('#tk-made')) this.glance(this.job);
   },
+  prints: fs => fs.length <= 30 && fs.every(f => !f.locked && (/^(pdf|image|doc|sheet)$/.test(f.kind) || /^image\/(png|jpe?g|webp)/.test(f.blob.type))),
+  /** Whether the same can be done to another file, set up as it was. */
+  repeats() { const { def, prev } = this.job; return Boolean(!prev && def.fields && !def.own && !def.finish && def.takes !== 'none' && !def.two); },
+  /** A new name for one of the files made. Its ending stays, since that says what kind of file it is. */
+  rename(i, b) {
+    const f = this.job.out.files[i], t = b.closest('.rec').querySelector('.t'), end = /\.[a-z0-9]{1,5}$/i.exec(f.name)?.[0] || '', box = Object.assign(document.createElement('input'), { type: 'text', className: 'tk-text tk-rename', value: f.name.slice(0, f.name.length - end.length), maxLength: 120, autocomplete: 'off' }); box.setAttribute('aria-label', 'Name of the file'); box.setAttribute('enterkeyhint', 'done');
+    box.onblur = () => { const n = box.value.replace(/[\\/:*?"<>|\n\r]/g, ' ').replace(/\s+/g, ' ').trim(); if (n) f.name = n + end; t.textContent = f.name; b.setAttribute('aria-label', `Change the name of ${f.name}`); box.replaceWith(t); b.hidden = false; };
+    box.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); box.blur(); } }; b.hidden = true; t.replaceWith(box); box.focus(); box.select();
+  },
   async keep(open) {
     const { out, files, home } = this.job, from = files[0]?.id && State.files.find(f => f.id === files[0].id); let rec, dir = null;
     if (out.folder) { const taken = new Set((await Storage.listFolders()).map(d => String(d.name).toLowerCase())); dir = (await Storage.saveFolder({ name: Work.unique(out.folder, taken) })).id; }
-    for (const f of out.files) if (f.bring) { const got = await bringIn(new File([f.blob], f.name, { type: f.blob.type })); rec = got.rec || got.kept || rec; if (dir) for (const r of [got.rec, got.kept]) if (r?.id) await Storage.moveToFolder(r.id, dir); } else rec = await Storage.save({ name: f.name, kind: f.kind, bucket: 'recent', folderId: from?.folderId ?? home, ...(f.props ? { props: f.props } : {}) }, f.content ?? f.blob);
+    for (const f of out.files) if (f.bring) { const got = await bringIn(new File([f.blob], f.name, { type: f.blob.type })); rec = got.rec || got.kept || rec; if (dir) for (const r of [got.rec, got.kept]) if (r?.id) await Storage.moveToFolder(r.id, dir); } else rec = await Storage.save({ name: f.name, kind: f.kind, bucket: 'recent', folderId: from?.folderId ?? home, ...(out.files.length < 25 && f.blob?.size < 3e7 && !f.locked ? { thumb: await Peek.make(f.blob, f.kind, f.name) || null } : {}), ...(f.props ? { props: f.props } : {}) }, f.content ?? f.blob);
     Sheet.close(); await Workspace.reload(); App.refresh();
     if (open && rec) return Editor.open(rec.kind, rec.id);
     toast(`${out.files.length === 1 ? `Saved ${out.files[0].name}` : `Saved ${out.files.length} files`}${out.folder ? ` in the folder ${out.folder}` : ''}`);
@@ -328,10 +359,12 @@ const ToolKit = {
     switch (a) {
       case 'with': return this.start(k, [this.job.rec]);
       case 'phone': {
-        const got = await pickFile(def.accept || this.KIND[def.takes].accept, Boolean(def.many || def.each)); let bad = '';
-        if (def.then) { if (!got) return; const r = await bringIn(got); await Workspace.reload(); App.refresh(); if (!r.rec || !(def.of?.(State.files.find(f => f.id === r.rec.id) || r.rec) ?? true)) return toast(r.note || 'That kind of file cannot be used here'); return def.then(await Storage.get(r.rec.id)); }
-        for (const f of [got].flat().filter(Boolean)) try { await this.take(f); } catch (err) { bad = err.message; }
-        if (def.each && files.length > 1) this.job.batch = true; if (bad) toast(bad); if (!files.length) return $('#tk') ? undefined : this.choose(); return def.two && files.length < 2 ? this.choose() : this.ready() ? this.setUp() : this.choose();
+        const got = await pickFile(def.accept || this.KIND[def.takes].accept, Boolean(def.many || def.each)); return this.bring([got].flat());
+      }
+      case 'snap': {
+        const got = await ScanKit.own(); if (!got) return; const at = new Date(), f = new File([got], `Photo ${at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} ${at.toTimeString().slice(0, 8).replace(/:/g, '.')}.jpg`, { type: got.type || 'image/jpeg' });
+        await this.take(f); files.at(-1).snap = true;       // one that takes many may want the next one, so it waits here
+        return this.many() ? this.choose() : def.two && files.length < 2 ? this.choose() : this.ready() ? this.setUp() : this.choose();
       }
       case 'file': {
         if (def.then) return def.then(await Storage.get(b.dataset.id));
@@ -363,7 +396,7 @@ const ToolKit = {
       }
       case 'pasted': { const t = $('#tk-paste').value; if (!t.trim()) return toast('Paste or type some words first'); files.push(Work.typed(t, files.length ? 'Pasted words 2' : 'Pasted words')); return this.ready() ? this.setUp() : this.choose(); }
       case 'sort': if (b.dataset.v === 'turn') files.reverse(); else files.sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })); this.redraw(); return this.look(60);
-      case 'drop': files.splice(i, 1); if (!this.ready()) return this.choose(); def.changed?.(this.job, 'files'); this.redraw(); { const s = $('#tk .sheet-sub'); if (s) s.textContent = this.about(); } return this.look(60);
+      case 'drop': files.splice(i, 1); if (!this.ready() || !$('#tk-fields')) return this.choose(); def.changed?.(this.job, 'files'); this.redraw(); { const s = $('#tk .sheet-sub'); if (s) s.textContent = this.about(); } return this.look(60);
       case 'set': v[k] = b.dataset.v; def.changed?.(this.job, k); this.redraw(); return this.look(60);
       case 'flip': v[k] = !v[k]; def.changed?.(this.job, k); this.redraw(); return this.look(60);
       case 'up': case 'down': { const j = a === 'up' ? i - 1 : i + 1; [files[i], files[j]] = [files[j], files[i]]; this.redraw(); return this.look(60); }
@@ -375,6 +408,9 @@ const ToolKit = {
       case 'open': return this.keep(true);
       case 'get': { const f = await this.leave(this.job.out.files[0]); return downloadBlob(f.blob, f.name); }
       case 'share': { const f = await this.leave(this.job.out.files[0]); return Share.send(f.blob, f.name); }
+      case 'name': return this.rename(i, b);
+      case 'print': return this.goOn('file-print');
+      case 'again': { const { id, v: was } = this.job, keep = {}; for (const f of this.every()) if (f.id && !/^(file|order)$/.test(f.type)) keep[f.id] = was[f.id]; this.shut(this.job); await this.start(id); Object.assign(this.job.v, keep); this.job.lasted = true; return; }
       case 'zip': { const all = []; for (const f of this.job.out.files) all.push(await this.leave(f)); return downloadBlob(await Zip.write(all), `${this.base(files[0]?.name || def.title)}.zip`); }
     }
   },

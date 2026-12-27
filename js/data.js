@@ -80,7 +80,10 @@ const TOOL_CATEGORIES = [
       { id: 'letter',    label: 'Letter',          icon: 'i-form', find: 'application request complaint bank job leave notice resignation invitation' },
       { id: 'report',    label: 'Report',          icon: 'i-summarise', find: 'daily weekly monthly project sales incident accident lab site visit inspection' },
       { id: 'text-new',  label: 'Plain text',      icon: 'i-type', find: 'txt notepad code note' },
-      { id: 'templates', label: 'Templates',       icon: 'i-template', find: 'planner checklist certificate card invitation poster notice agreement register label worksheet' }
+      { id: 'templates', label: 'Templates',       icon: 'i-template', find: 'planner checklist certificate card invitation poster notice agreement register label worksheet' },
+      { id: 'doc-calendar', label: 'Calendar', icon: 'i-clock', find: 'year month planner photo wall print 2027 festivals dates hindi telugu' },
+      { id: 'doc-exam',  label: 'Question paper sets', icon: 'i-todo', find: 'exam test quiz mcq shuffle set a b answer key teacher school coaching' },
+      { id: 'doc-practice', label: 'Practice sheets', icon: 'i-pencil', find: 'worksheet handwriting tracing alphabet varnamala sums maths word search flash cards kids children school' }
     ]
   },
   {
@@ -99,7 +102,12 @@ const TOOL_CATEGORIES = [
       { id: 'doc-tidy',     label: 'Tidy up documents', icon: 'i-brush', find: 'clean extra spaces empty lines formatting fix' },
       { id: 'doc-dress',    label: 'One look for many', icon: 'i-pagesetup', find: 'header footer font margins paper watermark letterhead page numbers batch style' },
       { id: 'doc-labels',   label: 'Labels and envelopes', icon: 'i-tag', find: 'address stickers name badges tags mailing print' },
-      { id: 'doc-count',    label: 'Count words',      icon: 'i-hash', find: 'word count characters letters pages reading time limit' }
+      { id: 'doc-count',    label: 'Count words',      icon: 'i-hash', find: 'word count characters letters pages reading time limit' },
+      { id: 'doc-lock',     label: 'Lock Word and Excel files', icon: 'i-lock', find: 'password protect encrypt secure docx xlsx pptx powerpoint office' },
+      { id: 'doc-unlock',   label: 'Take a password off', icon: 'i-shield', find: 'remove password unlock decrypt open locked docx xlsx pptx word excel powerpoint' },
+      { id: 'doc-private',  label: 'Remove hidden details', icon: 'i-redact', find: 'metadata author name comments tracked changes hidden sheet tabs clean privacy inspect document' },
+      { id: 'file-rename',  label: 'Rename many files', icon: 'i-pencil', find: 'batch bulk rename names number date file title order' },
+      { id: 'doc-oldhindi', label: 'Old Hindi font to normal', icon: 'i-textbox', find: 'kruti dev krutidev devlys unicode mangal converter convert hindi typing legacy' }
     ]
   },
   {
@@ -163,11 +171,14 @@ const TOOL_CATEGORIES = [
       { id: 'pdf-letterhead', label: 'Put on letterhead', icon: 'i-letterhead', find: 'background overlay stationery' },
       { id: 'pdf-redact',     label: 'Black out words', icon: 'i-erase', find: 'redact hide censor remove private aadhaar pan phone account number' },
       { id: 'pdf-hidden',     label: 'Remove hidden things', icon: 'i-shield', find: 'sanitize clean metadata comments scripts layers private' },
+      { id: 'pdf-cert',       label: 'Sign with a certificate', icon: 'i-fingerprint', find: 'digital signature dsc pfx p12 certificate class 3' },
+      { id: 'pdf-measure',    label: 'Measure on a plan', icon: 'i-adjust', find: 'ruler scale area square feet house drawing map length' },
       { id: 'pdf-signed',     label: 'Check signatures', icon: 'i-check', find: 'digital signature verify dsc certificate valid changed' },
       { id: 'pdf-flat',       label: 'Flatten',        icon: 'i-bucket', find: 'forms annotations lock' },
       { id: 'pdf-colours',    label: 'Black and white', icon: 'i-sun', find: 'grayscale grey dark mode invert colour ink cream night' },
       { id: 'pdf-details',    label: 'Details',        icon: 'i-tag', find: 'metadata title author properties fonts version how it opens' },
       { id: 'pdf-bookmarks',  label: 'Bookmarks',      icon: 'i-contents', find: 'outline contents table headings automatic' },
+      { id: 'pdf-labels',     label: 'Page names',     icon: 'i-hash', find: 'labels roman numerals cover appendix numbering' },
       { id: 'pdf-attach',     label: 'Files inside',   icon: 'i-files', find: 'attachments attach embed' },
       { id: 'pdf-unlock',     label: 'Remove password', icon: 'i-lock', find: 'unlock lock decrypt open' },
       { id: 'pdf-repair',     label: 'Repair',         icon: 'i-settings', find: 'fix damaged broken corrupt' }
@@ -185,7 +196,8 @@ const TOOL_CATEGORIES = [
       { id: 'pdf-to-text',   label: 'PDF to text',     icon: 'i-type', find: 'txt markdown md extract copy words' },
       { id: 'pdf-to-web',    label: 'E-book or web page', icon: 'i-book', find: 'epub html kindle reader reflow convert' },
       { id: 'pdf-notes',     label: 'Comments to a list', icon: 'i-marker', find: 'highlights annotations notes summary export review' },
-      { id: 'pdf-links',     label: 'Links to a list', icon: 'i-link', find: 'urls web addresses emails extract' }
+      { id: 'pdf-links',     label: 'Links to a list', icon: 'i-link', find: 'urls web addresses emails extract' },
+      { id: 'pdf-archive',   label: 'For keeping (PDF/A)', icon: 'i-shield', find: 'pdfa archive court long term fonts embedded e-filing convert' }
     ]
   },
   {
@@ -213,7 +225,12 @@ const TOOL_CATEGORIES = [
       { id: 'pic-gif',      label: 'Moving picture',    icon: 'i-play', find: 'gif animation animated frames slideshow' },
       { id: 'pic-compare',  label: 'Compare two pictures', icon: 'i-compare', find: 'before after difference slider' },
       { id: 'pic-colours',  label: 'Colours of a picture', icon: 'i-brush', find: 'colour color picker palette hex code' },
-      { id: 'pic-private',  label: 'Hidden details', icon: 'i-shield', find: 'remove exif location gps metadata privacy camera' }
+      { id: 'pic-private',  label: 'Hidden details', icon: 'i-shield', find: 'remove exif location gps metadata privacy camera' },
+      { id: 'pic-erase',    label: 'Rub something out', icon: 'i-erase', find: 'remove object person wire stain heal retouch clean eraser date unwanted' },
+      { id: 'pic-proof',    label: 'Date and place',    icon: 'i-clock', find: 'gps camera stamp timestamp geotag site proof location map' },
+      { id: 'pic-count',    label: 'Count things',      icon: 'i-hash', find: 'counter how many pieces pipes coins tablets boxes stock' },
+      { id: 'pic-sheet',    label: 'Contact sheet',     icon: 'i-columns', find: 'thumbnails index album many photos page names catalogue' },
+      { id: 'pic-trace',    label: 'Picture to SVG',    icon: 'i-shapes', find: 'vector trace logo signature cut plotter illustrator scale' }
     ]
   },
   {
@@ -235,7 +252,11 @@ const TOOL_CATEGORIES = [
       { id: 'scan-bills',   label: 'Receipts to a spreadsheet', icon: 'i-budget', find: 'bills expenses total gst rows excel' },
       { id: 'scan-pass',    label: 'Passport details', icon: 'i-user', find: 'mrz visa number date of birth expiry read' },
       { id: 'scan-old',     label: 'Old photos', icon: 'i-image', find: 'album prints cut apart restore faded several' },
-      { id: 'scan-table',   label: 'Photo to sheet', icon: 'i-sheet', find: 'table excel spreadsheet cells' }
+      { id: 'scan-table',   label: 'Photo to sheet', icon: 'i-sheet', find: 'table excel spreadsheet cells' },
+      { id: 'omr-make',     label: 'Make answer sheets', icon: 'i-form', find: 'omr bubble circles test exam mcq teacher roll number' },
+      { id: 'scan-omr',     label: 'Check answer sheets', icon: 'i-check', find: 'omr bubble circles marks test exam mcq teacher correct grade results' },
+      { id: 'pdf-divider',  label: 'Divider sheets', icon: 'i-qr', find: 'separator split pile batch scan stack' },
+      { id: 'pdf-stack',    label: 'Split a pile', icon: 'i-split', find: 'separator divider batch scan stack barcode many papers' }
     ]
   },
   {
@@ -259,6 +280,10 @@ const TOOL_CATEGORIES = [
       { id: 'sheet-match',   label: 'Match two lists', icon: 'i-columns', find: 'vlookup compare missing common reconcile' },
       { id: 'sheet-split',   label: 'Split spreadsheet', icon: 'i-split', find: 'separate tabs files by class month' },
       { id: 'sheet-join',    label: 'Join spreadsheets', icon: 'i-merge', find: 'merge combine excel' },
+      { id: 'sheet-pay',     label: 'Payslips',       icon: 'i-people', find: 'salary slip staff payroll wages pf esi employees month' },
+      { id: 'sheet-gst',     label: 'GST summary',    icon: 'i-receipt', find: 'gstr-1 hsn b2b b2c igst cgst sgst sales tax return rate' },
+      { id: 'sheet-columns', label: 'Split or join columns', icon: 'i-columns', find: 'text to columns first last name concatenate extract phone email pin' },
+      { id: 'sheet-report',  label: 'One-page report', icon: 'i-chart', find: 'sales summary chart total average top month owner' },
       { id: 'sheet-saveas',  label: 'Change file kind', icon: 'i-convert', find: 'convert excel xlsx csv pdf html json' }
     ]
   },
@@ -277,6 +302,8 @@ const TOOL_CATEGORIES = [
       { id: 'code-poster',  label: 'Code poster',   icon: 'i-board', find: 'upi standee counter table tent wifi menu review shop sign qr' },
       { id: 'code-stamp',   label: 'Code on a PDF', icon: 'i-pdf', find: 'qr barcode stamp invoice bill running number document' },
       { id: 'code-stock',   label: 'Count stock',   icon: 'i-sum', find: 'inventory barcode scan shop audit items spreadsheet' },
+      { id: 'code-tickets', label: 'Tickets with codes', icon: 'i-tag', find: 'event entry pass ticket raffle coupon numbered qr stub print function' },
+      { id: 'code-gate',    label: 'Check tickets', icon: 'i-check', find: 'gate door entry scan pass guest list attendance used twice event' },
       { id: 'zip-change',   label: 'Change a ZIP file', icon: 'i-write', find: 'zip add remove delete rename files edit archive' },
       { id: 'zip-lock',     label: 'Lock a ZIP file', icon: 'i-lock', find: 'password protect encrypt aes 256 zip' },
       { id: 'zip-unlock',   label: 'Unlock a ZIP file', icon: 'i-shield', find: 'zip unlock remove password decrypt' },
@@ -538,6 +565,29 @@ const GUIDE_TOPICS = [
     act: 'tool', arg: 'scan-ocr', cta: 'Open OCR'
   },
   {
+    id: 'office', icon: 'i-lock', title: 'Lock, tidy and rename your files',
+    lede: 'For Word, Excel and PowerPoint files, and for many files at once.',
+    steps: [
+      'Tools → Work on documents.',
+      'Lock Word and Excel files puts a password on them that Word, Excel and PowerPoint ask for. Nobody can get it back, so keep it safe. Take a password off needs the password.',
+      'Remove hidden details shows who wrote a file, the comments and the changes kept inside, and takes out what you choose.',
+      'Rename many files shows every new name before anything changes.',
+      'Old Hindi font to normal changes Kruti Dev text into Hindi that works everywhere. Read it once afterwards.'
+    ],
+    act: 'cat-jump', arg: 'docwork', cta: 'Open document tools'
+  },
+  {
+    id: 'exam', icon: 'i-check', title: 'Make a test and check it with the camera',
+    lede: 'Question papers, answer sheets and marks, without a special machine.',
+    steps: [
+      'Tools → Documents → Question paper sets mixes your questions into sets A, B, C and D, with the answers to each. Practice sheets makes sums, word games and handwriting lines.',
+      'Tools → Scanner → Make answer sheets. Print them on plain paper at full size.',
+      'Tools → Scanner → Check answer sheets. Hold a filled sheet flat in view and it is read by itself, or choose photos or a PDF.',
+      'Anything doubtful, such as two circles or a faint one, is shown for you to decide. Save the marks makes a spreadsheet.'
+    ],
+    act: 'tool', arg: 'omr-make', cta: 'Make answer sheets'
+  },
+  {
     id: 'table', icon: 'i-sheet', title: 'Turn a printed table into a spreadsheet',
     lede: 'For a statement, a price list, a bill — anything laid out in columns.',
     steps: [
@@ -550,12 +600,14 @@ const GUIDE_TOPICS = [
   },
   {
     id: 'pdf', icon: 'i-pdf', title: 'Work with PDFs',
-    lede: 'Ten tools, none of which upload your file anywhere.',
+    lede: 'Mark, sign, protect, turn into something else. No file is uploaded.',
     steps: [
       'Tools → PDF.',
       'Merge joins files; Split pulls pages out; Organise reorders, rotates and deletes pages.',
       'Compress makes a file smaller to send. Convert moves it to another format.',
-      'Sign places your signature. Protect sets a password that is needed to open the file.'
+      'Sign places your signature. Protect sets a password that is needed to open the file.',
+      'Sign with a certificate uses a certificate file you already have (.pfx or .p12) and its password. Both are used on this device and not kept.',
+      'Measure on a plan gives lengths and areas once you say how long one line really is. Page names shows i, ii, iii or A-1 in other PDF apps. For keeping makes a PDF/A, the kind some offices ask for.'
     ],
     act: 'cat-jump', arg: 'pdf', cta: 'Open PDF tools'
   },
@@ -568,7 +620,9 @@ const GUIDE_TOPICS = [
       'Remove background takes away a plain background, such as a wall. Your finger rubs away or brings back the rest.',
       'Hide a part blacks out a number, a face or a name for good. Hidden details shows what a photo says about where and when it was taken, and takes it out.',
       'Several jobs at once does a whole list, such as straighten, lighten and make smaller, to every picture you choose.',
-      'Photo and signature makes both at the exact size and KB a form asks for.'
+      'Photo and signature makes both at the exact size and KB a form asks for.',
+      'Rub something out fills a small thing with what is around it. It works best on walls, sky, grass and paper. Count things puts a number on each item, and you correct it with a tap.',
+      'Date and place prints when and where on site photos. Contact sheet puts many small pictures on a page. Picture to SVG turns a logo into lines that stay sharp at any size.'
     ],
     act: 'cat-jump', arg: 'images', cta: 'Open image tools'
   },
@@ -581,7 +635,9 @@ const GUIDE_TOPICS = [
       'In a sheet, the bar at the bottom has colours, borders, lists to choose from, rules that colour cells, sorting, filters, charts and about 250 functions with an example for each.',
       'Summary table adds up a list for each name or month. Clean up a list, Match two lists and Split spreadsheet work on any Excel or CSV file.',
       'Where money went reads a bank statement, Loan plan lists every instalment, and Split bills says who pays whom.',
-      'Charts draws bars, a line or a pie from a sheet you have. Save a copy gives you Excel, PDF or CSV.'
+      'Charts draws bars, a line or a pie from a sheet you have. Save a copy gives you Excel, PDF or CSV.',
+      'Payslips makes one for each row of a salary list, each with its own password if you like. GST summary adds up your sales bills by kind, rate and HSN, and lists what needs a second look. Check it before you file anything.',
+      'Split or join columns takes one column apart, or puts several together. One-page report makes a PDF with the totals and a chart.'
     ],
     act: 'cat-jump', arg: 'sheets', cta: 'Open spreadsheet tools'
   },
@@ -594,7 +650,8 @@ const GUIDE_TOPICS = [
       'QR code makes one for a UPI payment, a website, Wi-Fi, a contact, an event and more, with your colours and logo. Each code is read back before you save it. It has no end date.',
       'Codes from a list and Price labels make one for each row of a spreadsheet, on sticker sheets if you like. Code poster makes a sign for the counter. Count stock scans items one after another into a spreadsheet.',
       'Open a ZIP file looks inside first, so you take out only what you need. It opens 7z, TAR, GZ, BZ2 and XZ too. RAR files cannot be opened.',
-      'Lock a ZIP file puts a strong password on it. Nobody can get that password back, so keep it safe. Split a ZIP makes parts small enough for email, and Check and mend a ZIP saves what is good in a damaged one.'
+      'Lock a ZIP file puts a strong password on it. Nobody can get that password back, so keep it safe. Split a ZIP makes parts small enough for email, and Check and mend a ZIP saves what is good in a damaged one.',
+      'Tickets with codes makes tickets that are all different. At the door, Check tickets reads each one with the camera and says if it was used already. It knows only what this phone has checked, so use one phone for each door.'
     ],
     act: 'cat-jump', arg: 'files', cta: 'Open code and ZIP tools'
   },
@@ -923,6 +980,12 @@ const TOOL_SAY = {
   'sheet-form': 'One row at a time, with big boxes', 'sheet-summary': 'Totals for each name, kind or month', 'sheet-tidy': 'Repeats, spaces, empty rows and dates', 'sheet-match': 'What is in both, and what is missing', 'sheet-split': 'One file or tab for each name or month',
   'code-scan': 'With the camera. Nothing opens by itself', 'code-read': 'In photos, screenshots and PDFs', 'bar-make': 'For goods, books, parcels and stock', 'code-list': 'One for each row of a spreadsheet', 'code-labels': 'Sticker sheets with name, price and barcode', 'code-poster': 'Pay, Wi-Fi, menu or review, for the counter', 'code-stamp': 'With a running number if you like', 'code-stock': 'Scan and count into a spreadsheet',
   'zip-change': 'Add, take out or rename, without unpacking', 'zip-lock': 'A strong password on a ZIP you have', 'zip-unlock': 'When you know the password', 'zip-split': 'Parts small enough to send', 'zip-unsplit': '.001, .002 or .z01 back into one', 'zip-fix': 'Tests every file, saves what is good', 'zip-merge': 'Several ZIPs as one', 'zip-convert': '7z, TAR, GZ, BZ2 or XZ as a ZIP'
+};
+
+/* Finding a tool: words that say nothing about which one, and what people call things in Hindi and Telugu. */
+const TOOL_WORDS = {
+  small: new Set('a an the my me to of in on for from into and or with how do i can want need make please online free app tool tools file files document'.split(' ')),
+  other: Object.fromEntries('फोटो photo|तस्वीर picture|पीडीएफ pdf|पासवर्ड password|कैलेंडर calendar|पंचांग calendar|बिल bill|रसीद receipt|चालान invoice|पत्र letter|चिट्ठी letter|फॉर्म form|हिसाब khata|खाता khata|जोड़ें join|जोड़ना join|काटें cut|छोटा smaller|हस्ताक्षर sign|दस्तखत sign|स्कैन scan|प्रिंट print|अनुवाद hindi|वेतन salary|प्रश्नपत्र question|परीक्षा exam|ఫోటో photo|చిత్రం picture|పీడీఎఫ్ pdf|పాస్‌వర్డ్ password|క్యాలెండర్ calendar|బిల్లు bill|రసీదు receipt|లేఖ letter|ఫారం form|ఖాతా khata|కలపండి join|కత్తిరించండి cut|చిన్నది smaller|సంతకం sign|స్కాన్ scan|ప్రింట్ print|జీతం salary|పరీక్ష exam|photu photo|foto photo|pic picture|pics picture|xerox photocopy|zerox photocopy|hisab khata|chota smaller|chhota smaller|jodo join|kato cut|bill bill|sallary salary|exel excel|passwrd password|pasword password'.split('|').map(p => p.split(' ')))
 };
 
 /* The picture over each group of templates. The first that matches. */

@@ -21,6 +21,7 @@ const DEFAULT_STATE = {
   recentSearches: [],
   tourSeen: false,          // the first-run walkthrough has been finished or skipped
   usedTools: [],            // tool ids that have actually been run — see noteToolUsed
+  lateTools: [],            // the same, newest first: the row at the top of Tools
   /* What the trash retention sweep last erased, until the person has seen it.
      null once acknowledged. See State.notePurge. */
   lastPurge: null,
@@ -67,7 +68,7 @@ const State = {
 
   reset() {
     try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
-    for (const k of ['fylunor.tpl.lang', 'fylunor.session.v1']) try { localStorage.removeItem(k); } catch { /* ignore */ }
+    for (const k of ['fylunor.tpl.lang', 'fylunor.session.v1', 'fylunor.gate']) try { localStorage.removeItem(k); } catch { /* ignore */ }
     DocFill.forget();                        // names and addresses kept for blanks
     Listen.forget();                         // where each file was being read
     this.load();
@@ -110,8 +111,7 @@ const State = {
   noteToolUsed(id) {
     if (!id) return;
     const used = this.data.usedTools || [];
-    if (used.includes(id)) return;
-    this.set({ usedTools: [...used, id].slice(-24) });
+    this.set({ lateTools: [id, ...(this.data.lateTools || []).filter(x => x !== id)].slice(0, 8), ...(used.includes(id) ? {} : { usedTools: [...used, id].slice(-24) }) });
   },
 
   /* The single gate. Callers ask about a named capability rather than testing

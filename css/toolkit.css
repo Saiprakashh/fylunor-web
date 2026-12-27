@@ -172,3 +172,46 @@ textarea.tk-text { resize: vertical; line-height: 1.5; white-space: pre; overflo
 .px-facts dt { color: var(--text-2); }
 .px-facts dd { margin: 0; overflow-wrap: anywhere; }
 .px-facts .is-place dd { color: var(--danger, #F87171); font-weight: var(--w-value); }
+
+/* Two ways to bring a picture in: the camera, or one that is here already. */
+.tk-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: var(--s2); margin-top: var(--s4); }
+.tk-ways .btn { width: 100%; padding-inline: var(--s2); white-space: normal; line-height: 1.2; font-size: min(1rem, 4.05vw); }
+.tk-drop { text-align: center; }
+/* What was chosen just now and is not in the list of files. A tap takes it out again. */
+.tk-got { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+.tk-got button { position: relative; min-width: 0; padding: 4px 4px 6px; border-radius: 12px; border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--text); }
+.tk-got img, .tk-got .glyph { display: grid; width: 100%; height: 64px; border-radius: 9px; object-fit: cover; background: #F6FBFA; }
+.tk-got span:not(.glyph) { display: block; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
+.tk-got i { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(1, 20, 18, .72); color: #fff; }
+.tk-got i svg { width: 14px; height: 14px; }
+/* The first page of the file itself, where the picture of its kind would be. */
+.sheet .rec .glyph.is-seen { width: 38px; height: 46px; border-radius: 7px; overflow: hidden; background: #F6FBFA; border: 1px solid var(--tile-line); }
+.glyph.is-seen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* A long path or web address in a hint breaks where it has to. */
+#tk .opt-row > div { min-width: 0; }
+#tk .opt-row .d, .tk-hint, .tk-said { overflow-wrap: anywhere; }
+
+/* What can be done with what was made. */
+.tk-acts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s2); }
+.tk-act { grid-column: span var(--n); min-width: 0; min-height: 62px; display: grid; justify-items: center; align-content: center; gap: 5px; padding: 8px 4px; border-radius: var(--r-card-md); border: 1px solid var(--tile-line); background: var(--tile); color: var(--text); font-size: var(--fs-sm); font-weight: 620; line-height: 1.2; text-align: center; transition: transform var(--t-fast) var(--ease-out); }
+.tk-act:active { transform: scale(.97); }
+.tk-act svg { width: 20px; height: 20px; color: var(--accent); }
+@media (hover: hover) { .tk-act:hover { border-color: var(--accent-line); } }
+.tk-pen { flex: none; width: 44px; height: 44px; margin: -4px -6px -4px 0; display: grid; place-items: center; border-radius: 12px; color: var(--accent); }
+.tk-pen[hidden] { display: none; }
+.tk-pen svg { width: 18px; height: 18px; }
+.tk-text.tk-rename { min-height: 40px; padding: 7px 10px; }
+@media (max-width: 440px) { :root[data-text="larger"] .tk-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } :root[data-text="larger"] .tk-act { grid-column: auto; } :root[data-text="larger"] .tk-act:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- new names, old Hindi ---------- */
+.rn-old { display: block; font-size: var(--fs-xs); color: var(--text-2); overflow-wrap: anywhere; }
+.rn-new { display: block; font-weight: var(--w-value); overflow-wrap: anywhere; }
+.wk-pre.oh-hindi { font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif; font-size: 1rem; line-height: 1.7; }
+
+/* A few rows, as they will be. */
+.tk-rows { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.tk-rows table { border-collapse: collapse; width: 100%; font-size: .8125rem; }
+.tk-rows th, .tk-rows td { padding: 9px 12px; text-align: start; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.tk-rows th { font-weight: 700; }
+.tk-rows td { border-top: 1px solid var(--line); }

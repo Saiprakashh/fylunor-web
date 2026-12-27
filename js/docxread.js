@@ -34,13 +34,14 @@ const DocxRead = {
 
   async read(file) {
     const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-    if (head[0] === 0xD0 && head[1] === 0xCF) throw new Error('That Word file is locked with a password. Remove the password in Word first, then bring it in again.');
+    if (head[0] === 0xD0 && head[1] === 0xCF) throw new Error('That Word file is locked with a password. Use “Take a password off” in Tools first.');
     let entries;
     try { entries = await Unzip.read(file); } catch { throw new Error('That file could not be opened. It may be damaged, or not really a Word file.'); }
     const j = {
       parts: new Map(entries.map(e => [e.name.replace(/^\//, ''), e.bytes])), xml: new Map(),
       lost: new Set(), fields: [], styles: new Map(), nums: new Map(), abs: new Map(), count: new Map(), notes: 0, ends: false, open: new Set(), seen: new Set(), cm: new Map(), cuts: new Map(), sect: new Map(), pics: new Map(), changed: false, toc: false, bk: new Map()
     };
+    j.old = OldHindi.fresh(j.parts);
     const top = this.rels(j, '_rels/.rels').find(r => /\/officeDocument$/.test(r.type));
     j.main = top?.path || 'word/document.xml';
     const doc = this.part(j, j.main), body = doc && this.kid(doc.documentElement, 'body');
@@ -80,6 +81,7 @@ const DocxRead = {
     const list = lost.length > 1 ? `${lost.slice(0, -1).join(', ')} and ${lost[lost.length - 1]}` : lost[0];
     return 'Opened as a copy you can edit.' +
       (lost.length ? ` Not brought across: ${list}.` : '') +
+      (j.old ? OldHindi.TOLD : '') +
       (j.ends ? ' Endnotes became footnotes.' : '') +
       (j.changed ? ' Its tracked changes came too: accept or reject them under More, Track changes.' : '') +
       ' A complicated layout can look a little different from Word.';

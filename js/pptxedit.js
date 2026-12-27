@@ -444,6 +444,8 @@ Object.assign(Pptx.prototype, {
   dropSlide(at) {
     const part = this.slides[at], file = 'ppt/presentation.xml', e = this.sldId(part), rid = PtRid(e, 'id'), notes = this.linked(part, 'notesSlide');
     this.sections(e.getAttribute('id')); e.remove();
+    // Links to it on other slides lead nowhere now, and PowerPoint would call the file damaged.
+    for (const s of this.slides) if (s !== part) for (const r of [...this.rels(s).values()]) if (r.type === 'slide' && r.target === part) { for (const h of [...PtDeep(this.xml(s), 'hlinkClick'), ...PtDeep(this.xml(s), 'hlinkHover'), ...PtDeep(this.xml(s), 'hlinkMouseOver')]) if (PtRid(h, 'id') === r.id) h.remove(); this.keep(s); this.unlink(s, r.id); }
     for (const s of PtDeep(this.xml(file), 'custShowLst').flatMap(c => PtDeep(c, 'sld'))) if (PtRid(s, 'id') === rid) s.remove();
     this.unlink(file, rid); this.keep(file); this.drop(part); if (notes) this.drop(notes);
     this.slides.splice(at, 1);

@@ -49,7 +49,7 @@ const DocFromPdf = {
       if (faces.has(name)) return faces.get(name);
       let real = '';
       try { real = p.commonObjs.get(name)?.name || ''; } catch { /* not needed to read the words */ }
-      const clean = real.replace(/^[A-Z]{6}\+/, ''), f = { b: /bold|black|heavy|semibold|demi/i.test(clean), i: /italic|oblique/i.test(clean), key: DocHtml.fontKey(clean.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-,]/g, ' ')), face: this.family(clean) };
+      const clean = real.replace(/^[A-Z]{6}\+/, ''), f = { b: /bold|black|heavy|semibold|demi/i.test(clean), i: /italic|oblique/i.test(clean), key: DocHtml.fontKey(clean.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-,]/g, ' ')), face: this.family(clean), old: OldHindi.FONT.test(clean) };
       faces.set(name, f);
       return f;
     };
@@ -66,9 +66,12 @@ const DocFromPdf = {
       // Words written up the side of a page, or a slanted watermark, are not part of the text.
       if (Math.abs(b) > Math.abs(a) * .1) continue;
       const own = face(it.fontName), mc = [...stack].reverse().find(s => s.id);
-      const x = { str: it.str, x: e, y: f, w: Math.abs(it.width) || 0, size: Math.round((Math.abs(d) || it.height || 10) * 2) / 2, b: own.b, i: own.i, key: own.key, face: own.face, mc: mc?.id || null, art: stack.some(s => s.art), eol: it.hasEOL };
+      const x = { str: it.str, x: e, y: f, w: Math.abs(it.width) || 0, size: Math.round((Math.abs(d) || it.height || 10) * 2) / 2, b: own.b, i: own.i, key: own.key, face: own.face, mc: mc?.id || null, art: stack.some(s => s.art), eol: it.hasEOL }, was = items.at(-1);
+      // An old Hindi font: a word can be cut between two pieces, so they are one again before the letters are changed.
+      if (own.old) { x.old = true; if (was?.old && !was.eol && was.mc === x.mc && Math.abs(was.y - x.y) < 1 && was.size === x.size && was.b === x.b && x.x - was.x - was.w < x.size * .15) { was.str += x.str; was.w = Math.max(was.w, x.x + x.w - was.x); was.eol = x.eol; continue; } }
       items.push(x);
     }
+    for (const t of items) if (t.old) { t.str = OldHindi.uni(t.str); t.key = 'sans'; t.face = OldHindi.NEW; }
     const { pics, rules, covered, fills, shows, late } = await this.drawn(lib, p, ops, vp, items, keep);
     items = this.dress(items, { shows, fills, rules });
     for (const l of links) { items = this.mark(items, ...l.box, t => { t.url = l.url; }); }

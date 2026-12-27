@@ -92,7 +92,7 @@ const CodeMake = {
   onto(g, D) {
     const fill = p => { if (!p.ink2) return p.ink; const s = g.createLinearGradient(0, 0, D.w, D.w); s.addColorStop(0, p.ink); s.addColorStop(1, p.ink2); return s; }; for (const p of D.paths) { g.fillStyle = fill(p); g.fill(new Path2D(p.d), p.odd ? 'evenodd' : 'nonzero'); }
     for (const p of D.pics) { g.save(); g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, p.r); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(p.im, p.x, p.y, p.w, p.h); g.restore(); }
-    for (const w of D.words) { g.fillStyle = w.ink; g.textAlign = w.al || 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = `${w.wide || 0}px`; this.fits(g, w); g.fillText(w.t, w.x, w.y); } if ('letterSpacing' in g) g.letterSpacing = '0px';
+    for (const w of D.words) { g.fillStyle = w.ink || '#14201F'; g.textAlign = w.al || 'center'; g.textBaseline = w.base || 'middle'; if ('letterSpacing' in g) g.letterSpacing = `${w.wide || 0}px`; this.fits(g, w); if (w.dots) { g.strokeStyle = '#8A9A97'; g.lineWidth = w.size * .02; g.setLineDash([w.size * .025, w.size * .04]); g.lineCap = 'round'; g.strokeText(w.t, w.x, w.y); g.setLineDash([]); } else g.fillText(w.t, w.x, w.y); } if ('letterSpacing' in g) g.letterSpacing = '0px';
   },
   /** For a printing press: lines, not dots, so it can be made as large as a wall. */
   svg(D) {
@@ -112,8 +112,19 @@ const CodeMake = {
   async pdf(doc, page, D, x, y, wide, high = page.getHeight()) {
     const L = PDFLib, k = wide / D.w, rgb = c => { const n = parseInt(c.slice(1), 16); return L.rgb((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); }, top = high - y;
     if (D.paper && D.paper !== '#FFFFFF') page.drawRectangle({ x, y: top - D.h * k, width: wide, height: D.h * k, color: rgb(D.paper) });
-    const flat = D.paths.every(p => !p.ink2); if (flat) for (const p of D.paths) this.fillPath(page, p, x, top, k); const rest = flat ? { ...D, paths: [] } : D;
+    const flat = D.paths.every(p => !p.ink2); if (flat) for (const p of D.paths) this.fillPath(page, p, x, top, k); const apart = flat && !D.words.some(w => w.dots), rest = flat ? { ...D, paths: [], ...(apart ? { words: [] } : {}) } : D;
     if (rest.words.length || rest.pics.length || !flat) { const px = Math.min(3000, Math.max(300, wide / 72 * 400)), c = this.paint(rest, px, ''), im = await doc.embedPng(await (await canvasBlob(c, 'image/png')).arrayBuffer()); page.drawImage(im, { x, y: top - D.h * k, width: wide, height: D.h * k }); }
+    if (apart) for (const w of D.words) if (w.t) this.word(doc, page, w, x, top, k);
+  },
+  /** One line of words as a small picture of its own. The same words are kept once in the file, however many labels carry them. */
+  word(doc, page, w, x, top, k) {
+    const had = (this.kept ||= new WeakMap()).get(doc) || this.kept.set(doc, new Map()).get(doc), q = Math.min(4, 400 / 72 * k), key = [w.t, w.size, w.bold ? 1 : 0, w.ink, w.most || 0, w.wide || 0, w.base || '', q.toFixed(3)].join('\u0001'); let e = had.get(key);
+    if (!e) {
+      const g = (this.rule ||= Pic.canvas(1, 1).getContext('2d')), set = z => { z.textAlign = 'left'; z.textBaseline = w.base || 'middle'; if ('letterSpacing' in z) z.letterSpacing = `${w.wide || 0}px`; this.fits(z, w); }; set(g); const m = g.measureText(w.t), pad = 3, l = m.actualBoundingBoxLeft + pad, u = m.actualBoundingBoxAscent + pad, W = Math.max(1, Math.ceil((l + m.actualBoundingBoxRight + pad) * q)), H = Math.max(1, Math.ceil((u + m.actualBoundingBoxDescent + pad) * q));
+      const c = Pic.canvas(W, H), z = c.getContext('2d', { willReadFrequently: true }); z.scale(q, q); set(z); z.fillStyle = '#000000'; z.fillText(w.t, l, u); const d = z.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3]; const n = parseInt((w.ink || '#14201F').slice(1), 16), C = doc.context, pic = { Type: 'XObject', Subtype: 'Image', BitsPerComponent: 8 }, mask = C.register(C.flateStream(a, { ...pic, Width: W, Height: H, ColorSpace: 'DeviceGray' }));
+      e = { l, u, w: W / q, h: H / q, across: m.width, ref: C.register(C.stream(new Uint8Array([n >> 16, n >> 8 & 255, n & 255]), { ...pic, Width: 1, Height: 1, ColorSpace: 'DeviceRGB', SMask: mask })) }; had.set(key, e);
+    }
+    const L = PDFLib, O = L.PDFOperatorNames, f = v => L.PDFNumber.of(Math.round(v * 1000) / 1000), at = w.x - (w.al === 'left' ? 0 : w.al === 'right' ? e.across : e.across / 2) - e.l, name = page.node.newXObject('W', e.ref); page.pushOperators(L.PDFOperator.of(O.PushGraphicsState), L.PDFOperator.of(O.ConcatTransformationMatrix, [f(e.w * k), f(0), f(0), f(e.h * k), f(x + at * k), f(top - (w.y - e.u + e.h) * k)]), L.PDFOperator.of(O.DrawObject, [name]), L.PDFOperator.of(O.PopGraphicsState));
   },
   /** pdf-lib fills by the winding rule only, and rings need the other one. */
   fillPath(page, p, x, top, k) {

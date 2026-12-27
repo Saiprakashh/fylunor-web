@@ -1671,7 +1671,7 @@ async function bringIn(f, old = null, reader = null, wait = null) {
   if (Formats.NATIVE.test(f.name)) {
     let plain = null, macros = false;
     try { const p = await Pptx.open(f); if (!/\.pptx$/i.test(f.name)) { macros = p.ordinary(); plain = await p.save(); } p.close(); }
-    catch (err) { console.warn(err); return keep(new Uint8Array(await f.slice(0, 1).arrayBuffer())[0] === 0xD0 ? 'This presentation is locked with a password. Take the password off in PowerPoint, then bring it in again.' : err.message); }
+    catch (err) { console.warn(err); return keep(new Uint8Array(await f.slice(0, 1).arrayBuffer())[0] === 0xD0 ? 'This presentation is locked with a password. Use “Take a password off” in Tools first.' : err.message); }
     if (!plain) return { rec: await save({}, f), n: 1 };
     const rec = await save({ name: f.name.replace(/\.[^.]+$/, '.pptx'), kind: 'deck' }, plain);
     if (!macros) return { rec, n: 1 };

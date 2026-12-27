@@ -107,6 +107,8 @@ const PageKit = {
     const from = (a, len, back) => { const at = i => a[back ? a.length - 1 - i : i] || 0; let i = 0; const strip = a.length * .05; for (let k = 0; k < strip; k++) if (at(k) > len * .6) i = k + 1; for (; i < a.length; i++) if (at(i) && at(i) + at(i + 1) + at(i + 2) + at(i + 3) + at(i + 4) > 5) return i / a.length; return null; };
     const e = [from(cols, h), from(rows, w), from(cols, h, true), from(rows, w, true)]; return e.some(x => x === null) || e[0] + e[2] >= 1 || e[1] + e[3] >= 1 ? null : e;
   },
+  /** Nothing to read and nothing drawn, but for specks. A short line, a stamp or a signature is not nothing. */
+  async empty(pdf, i) { if ((await PdfView.wordsOn(await pdf.getPage(i + 1))).items.some(t => t.str?.trim())) return false; return this.full((await PdfView.renderPage(pdf, i + 1, { targetWidth: 420, own: true })).canvas) < .0006; },
   /** The share of a page that has ink, leaving out its very edge. */
   full(c) { const { d, w, h } = this.ink(c), mx = Math.round(w * .04), my = Math.round(h * .04); let n = 0; for (let y = my; y < h - my; y++) for (let x = mx; x < w - mx; x++) { const i = y * w + x; if (d[i] && d[i - 1] + d[i + 1] + d[i - w] + d[i + w] > 0) n++; } return n / (w * h); },
   fine: null,

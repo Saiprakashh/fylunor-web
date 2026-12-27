@@ -93,10 +93,10 @@ const PptOld = {
     if (b[0] === 0x50 && b[1] === 0x4B) return { kind: 'deck', content: file, note: 'Opened as the PowerPoint file it really is.' };
     if (!DocOld.is(b)) throw new Error('That is not a PowerPoint file, or it is damaged.');
     let disk; try { disk = DocOld.disk(b); } catch { throw new Error('That PowerPoint file could not be opened. It may be damaged.'); }
-    if (disk.has('EncryptedPackage')) throw new Error('This presentation is locked with a password. Take the password off in PowerPoint, then bring it in again.');
+    if (disk.has('EncryptedPackage')) throw new Error('This presentation is locked with a password. Use “Take a password off” in Tools first.');
     const doc = disk.get('PowerPoint Document'), user = disk.get('Current User');
     if (!doc || !user) throw new Error('That is not a PowerPoint file, or it is from before PowerPoint 97.');
-    if (DocOld.view(user).getUint32(12, true) === 0xF3D1C4DF) throw new Error('This presentation is locked with a password. Take the password off in PowerPoint, then bring it in again.');
+    if (DocOld.view(user).getUint32(12, true) === 0xF3D1C4DF) throw new Error('This presentation is locked with a password. Use “Take a password off” in Tools first.');
     this.b = doc; this.v = DocOld.view(doc); this.pics = disk.get('Pictures'); this.lost = 0;
     const m = this.model(DocOld.view(user).getUint32(16, true));
     return SlideBuild.done(m, ` Movement and sounds stay in the original.${this.lost ? ` ${this.lost} picture${this.lost === 1 ? '' : 's'} of an old kind could not be shown.` : ''}`);
