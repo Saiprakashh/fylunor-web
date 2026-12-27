@@ -12,7 +12,7 @@
  * That is not hypothetical: an update once put a new sync.js next to a stale
  * app.js, and the feature's own entry point was missing because it lived in the
  * file that did not update. */
-const CACHE = 'fylunor-v159';
+const CACHE = 'fylunor-v160';
 
 /* WHAT GETS PRECACHED IS READ OUT OF index.html, NOT LISTED HERE.
  *
@@ -190,6 +190,29 @@ const EXTRAS = [
   'assets/tools/exam.webp',
   'assets/tools/calendar.webp',
   'assets/tools/practice.webp',
+  'assets/tools/joblist.webp',
+  'assets/tools/ebook.webp',
+  'assets/tools/notes.webp',
+  'assets/tools/links.webp',
+  'assets/tools/straighten.webp',
+  'assets/tools/light.webp',
+  'assets/tools/cover.webp',
+  'assets/tools/drawon.webp',
+  'assets/tools/photosize.webp',
+  'assets/tools/frames.webp',
+  'assets/tools/moving.webp',
+  'assets/tools/beforeafter.webp',
+  'assets/tools/dropper.webp',
+  'assets/tools/cleanup.webp',
+  'assets/tools/addpages.webp',
+  'assets/tools/flatten.webp',
+  'assets/tools/penoff.webp',
+  'assets/tools/longbill.webp',
+  'assets/tools/visiting.webp',
+  'assets/tools/billrows.webp',
+  'assets/tools/booklet-id.webp',
+  'assets/tools/oldphotos.webp',
+  'assets/tools/barcode.webp',
   /* Reached from @font-face inside the CSS, so there is no tag to find them by.
      Precached rather than left to the runtime because a display serif that
      arrives late reflows every heading — and offline it would never arrive. */

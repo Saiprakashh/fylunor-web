@@ -973,7 +973,11 @@ const ROW_ART = {
   'pdf-archive': 'tools/archive', 'pdf-cert': 'tools/certify', 'pdf-measure': 'tools/measure', 'pdf-labels': 'tools/pagenames',
   'pic-sheet': 'tools/contact', 'pic-trace': 'tools/trace', 'pic-count': 'tools/counting', 'pic-erase': 'tools/erase', 'pic-proof': 'tools/place',
   'sheet-gst': 'tools/gst', 'sheet-pay': 'tools/payslip', 'sheet-report': 'tools/onepage', 'sheet-columns': 'tools/columns',
-  'code-tickets': 'tools/tickets', 'code-gate': 'tools/gate'
+  'code-tickets': 'tools/tickets', 'code-gate': 'tools/gate',
+  'pdf-steps': 'tools/joblist', 'pdf-to-web': 'tools/ebook', 'pdf-notes': 'tools/notes', 'pdf-links': 'tools/links',
+  'pic-crop': 'tools/straighten', 'pic-light': 'tools/light', 'pic-hide': 'tools/cover', 'pic-mark': 'tools/drawon', 'pic-print': 'tools/photosize', 'pic-frame': 'tools/frames', 'pic-gif': 'tools/moving', 'pic-compare': 'tools/beforeafter', 'pic-colours': 'tools/dropper',
+  'scan-fix': 'tools/cleanup', 'scan-more': 'tools/addpages', 'scan-flat': 'tools/flatten', 'scan-pen': 'tools/penoff', 'scan-long': 'tools/longbill', 'scan-card': 'tools/visiting', 'scan-bills': 'tools/billrows', 'scan-pass': 'tools/booklet-id', 'scan-old': 'tools/oldphotos',
+  'bar-make': 'tools/barcode'
 };
 const TOOL_SAY = {
   'pdf-crop': 'Drag the corners to what should stay', 'doc-join': 'Any files into one, in your order',
