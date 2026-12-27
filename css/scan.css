@@ -63,15 +63,14 @@
 .is-done[data-tone="warn"] .cam-got-page { box-shadow: 0 0 0 3px #F0B429, 0 10px 34px rgba(0, 0, 0, .5); }
 @keyframes cam-beam { from { top: 0; } to { top: 100%; } }
 @keyframes cam-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-.cam-got-end { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(440px, 100%); justify-self: center; }
-.cam-got-end .cam-pill { justify-content: center; }
-.cam-got-end .btn { position: relative; overflow: hidden; min-width: 0; padding-inline: 10px; }
+.cam-got-end { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; width: min(440px, 100%); justify-self: center; }
+.cam-got-end .cam-pill { grid-column: span 2; justify-content: center; min-width: 0; padding-inline: 6px; gap: 6px; white-space: nowrap; font-size: min(var(--fs-sm), 3.7vw); }
+.cam-got-end .cam-pill svg { flex: none; }
+@media (max-width: 379px), (orientation: landscape) and (max-height: 520px) { .cam-got-end .cam-pill svg { display: none; } }
+.cam-got-end .btn { grid-column: span 3; min-width: 0; padding-inline: 10px; }
 .cam-got-end .btn-ghost { color: #F7FFFC; border-color: rgba(200, 255, 241, .34); background: rgba(200, 255, 241, .06); }
 .cam-got-end .btn-primary { background: #55E2C1; color: #042827; }
 .cam-got-end .btn-primary:only-of-type, .cam-got-end [hidden] + .btn-primary { grid-column: 1 / -1; }
-.cam-got-end .btn-primary span { position: relative; }
-.is-going .btn-primary::before { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, .5); transform-origin: left; animation: cam-count var(--shown, 2.6s) linear both; }
-@keyframes cam-count { from { transform: scaleX(0); } }
 .cam-fly { inset: auto; margin: 0; z-index: 4; pointer-events: none; }
 .cam-fly .cam-got-new { clip-path: none; }
 .cam-fly .cam-got-beam { display: none; }
@@ -138,7 +137,7 @@
   .cam-panel:not([hidden]) ~ .cam-strip { display: none; }
 }
 @media (min-width: 900px) and (min-height: 521px) { .cam-page { margin-top: 18px; } .cam-end { justify-content: center; } .cam-end .btn { flex: 0 1 240px; } }
-@media (prefers-reduced-motion: reduce) { .is-flash .cam-flash, .cam-got, .cam-got .cam-got-new { animation: none; } .cam-got-beam { display: none; } .is-new .cam-got-new { clip-path: none; } .is-going .btn-primary::before { animation: none; transform: none; opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .is-flash .cam-flash, .cam-got, .cam-got .cam-got-new { animation: none; } .cam-got-beam { display: none; } .is-new .cam-got-new { clip-path: none; } }
 
 /* ---------- in the tools (js/scantools.js) ---------- */
 .cam-seen { display: block; width: auto; max-width: 100%; max-height: 190px; margin: var(--s4) auto 0; border-radius: 6px; box-shadow: 0 4px 16px rgba(1, 20, 18, .3); }

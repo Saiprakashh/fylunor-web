@@ -15,6 +15,7 @@ EDITORS.scan = () => ({
   mode: 'doc',
   pages: [],
   faces: new WeakMap(), // what each page taken with the camera looks like, small
+  prints: new WeakMap(), // the same of the finished pages
   at: 0,
   view: 'camera',
   size: '',             // '' as each page is, a4, letter
@@ -54,7 +55,7 @@ EDITORS.scan = () => ({
             <p class="cam-got-say" role="status">${icon('i-check')}${icon('i-warn')}<b></b><span></span></p>
             <div class="cam-got-room"><div class="cam-got-page"><canvas></canvas><div class="cam-got-new"></div><i class="cam-got-beam" aria-hidden="true"></i></div></div>
             <div class="cam-got-end">
-              <button type="button" class="cam-pill" data-cam="retake">${icon('i-camera')}<span>Take again</span></button><button type="button" class="cam-pill" data-cam="fix-edges">${icon('i-crop')}<span>Corners</span></button>
+              <button type="button" class="cam-pill" data-cam="retake">${icon('i-camera')}<span>Take again</span></button><button type="button" class="cam-pill" data-cam="fix-edges">${icon('i-crop')}<span>Corners</span></button><button type="button" class="cam-pill" data-cam="bin">${icon('i-trash')}<span>Remove</span></button>
               <button type="button" class="btn btn-ghost" data-cam="done">Done</button><button type="button" class="btn btn-primary" data-cam="next"><span>Next page</span></button>
             </div>
           </div>
@@ -78,7 +79,7 @@ EDITORS.scan = () => ({
       const b = e.target.closest('[data-cam]'); if (b && !b.disabled) Promise.resolve(this.act(b.dataset.cam, b)).catch(err => { console.warn(err); toast(err.message || 'That did not work'); });
     });
     this.el.addEventListener('input', e => { if (e.target.dataset.more === undefined) return; const p = this.pages[this.at]; p.more = +e.target.value; clearTimeout(this.slide); this.slide = setTimeout(() => this.redo(p), 220); });
-    this.ui.card.addEventListener('pointerdown', e => { if (!e.target.closest('button')) this.live?.stop(); }); this.pinch(); this.hold(); this.flick(); this.showAuto(); this.say(ScanKit.MODES[this.mode].say); this.showLast();
+    this.pinch(); this.hold(); this.flick(); this.showAuto(); this.say(ScanKit.MODES[this.mode].say); this.showLast();
     this.seen = () => { if (document.hidden) { if (this.stream) { this.stop(); this.slept = true; } } else if (this.slept) { this.slept = false; if (this.view === 'camera') this.start(); } }; document.addEventListener('visibilitychange', this.seen);
     ScanKit.side(); await this.start();
   },
@@ -132,8 +133,10 @@ EDITORS.scan = () => ({
     return ScanKit.run('face', { d: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }, q).catch(() => null);
   },
   async again(q) {
-    if (this.swap !== null) return false; const list = this.pages.slice(this.mode === 'id' ? -1 : -8).map(p => this.faces.get(p)).filter(Boolean); if (!list.length) return false;
-    const f = await this.face(q); return Boolean(f) && ScanKit.run('known', f, list).catch(() => false);
+    if (this.swap !== null) return false; const list = this.pages.slice(this.mode === 'id' ? -1 : -8).filter(p => this.faces.has(p)); if (!list.length) return false;
+    const f = await this.face(q), like = []; if (!f) return false; for (const p of list) if (await ScanKit.run('known', f, [this.faces.get(p)]).catch(() => false)) like.push(p); if (!like.length) return false;
+    // Two letters or two copies of a form look alike to the camera. Before a page is refused, it is made ready small and compared line by line.
+    this.say('Checking that this page is new', 'ok'); const c = ScanEye.frame(1200), g = c.getContext('2d', { willReadFrequently: true }); try { const [o] = await ScanKit.run('page', { d: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }, { q, side: 1100, look: like[0].look, quick: true }), z = await ScanKit.run('face', o.im, ScanKit.WHOLE); for (const p of like) if (this.prints.has(p) && await ScanKit.run('same', z, this.prints.get(p))) return true; } catch (err) { console.warn(err); } return false;
   },
   LONG: 520, // how long a page must be in view, in milliseconds
   async watch() {
@@ -170,21 +173,20 @@ EDITORS.scan = () => ({
     if (this.taking) return; if (!this.stream || !this.ui.video.videoWidth) return toast('The camera is not ready yet'); this.taking = true; const turn = this.turn, p = this.peek(), at = this.quad && this.quad.map(c => [...c]), flash = () => { this.el.classList.remove('is-flash'); void this.el.offsetWidth; this.el.classList.add('is-flash'); navigator.vibrate?.(18); }; if (!self) flash(); this.say('Taking the picture', 'ok');
     try {
       const face = at ? await this.face(at) : null, got = await ScanEye.best(at, { wait: self ? 900 : 350, tries: ScanKit.MODES[this.mode].plain ? 1 : 3, go: () => turn === this.turn, say: t => this.say(t) }); if (!got || turn !== this.turn) { got?.im.close?.(); return; } if (self) flash();
-      const { blob, im } = got, again = this.swap !== null, back = again && !this.stay, n = again ? this.swap : this.pages.length, second = this.mode === 'id' && !again && this.pages.filter(x => x.mode === 'id').length % 2 === 1, card = back || second ? null : this.card(im, got.same ? at : null, n);
-      if (card) await card.made; const list = await (this.adding = this.add(blob, im, this.mode, got.same ? at : null, card && (l => card.quick(l, im)))); if (face && this.pages[n]) this.faces.set(this.pages[n], face); this.was = p.tiny; this.wasAt = at; this.next = got.sharp < .3 ? 'Got it, but it is a little blurred. Press the button to take it again.' : 'Got it. Turn to the next page.'; if (this.mode === 'id' && !again) { const n = this.pages.filter(x => x.mode === 'id').length; this.next = n % 2 ? 'Now turn the card over' : 'Both sides are done'; if (n % 2 === 0) { this.at = this.pages.length - 2; this.show('desk'); } }
+      const { blob, im } = got, again = this.swap !== null, back = again && !this.stay, n = again ? this.swap : this.pages.length, card = back ? null : this.card(im, got.same ? at : null, n);
+      if (card) await card.made; const list = await (this.adding = this.add(blob, im, this.mode, got.same ? at : null, card && (l => card.quick(l, im)))); if (face && this.pages[n]) this.faces.set(this.pages[n], face); this.was = p.tiny; this.wasAt = at; this.next = got.sharp < .3 ? 'Got it, but it is a little blurred. Press the button to take it again.' : 'Got it. Turn to the next page.'; if (this.mode === 'id') this.next = this.pages.filter(x => x.mode === 'id').length % 2 ? 'Now turn the card over' : 'Both sides are done';
       if (card && list) await card.done(list, im, got.sharp < .3); im.close?.(); if (this.view === 'camera') this.say(this.next, 'ok');
     } catch (err) { this.shut(); throw err; } finally { this.taking = false; this.still = null; ScanEye.quick(false); }
   },
 
   /* ================= the page just taken ================= */
-  SHOWN: 2600, // how long a finished page is shown before the camera goes on by itself
   /**
    * The picture stands still at once, the beam runs over it while the page is cut and cleaned, and wipes the finished page into view.
-   * Then the camera goes on by itself. A finger on the page stops that, so there is all the time wanted to read it.
+   * Then it waits. Nothing more is taken until the user has said yes to this page: one after another, and never by itself.
    */
   card(im, q, n) {
-    this.shut(); const c = this.ui.card, at = s => c.querySelector(s), page = at('.cam-got-page'), raw = at('canvas'), out = at('.cam-got-new'), rest = ms => new Promise(r => setTimeout(r, ms)), id = this.mode === 'id'; let over = null, pause = false; const closed = new Promise(r => { over = r; });
-    const live = { n, stop: () => { pause = true; c.classList.remove('is-going'); }, close: how => { if (this.live !== live) return; this.live = null; over(how); this.rest(false); if (how === 'fly') { this.fly(page); this.say(id ? 'Now turn the card over' : 'Turn to the next page', 'ok'); } c.hidden = true; c.className = 'cam-got'; out.textContent = ''; raw.width = raw.height = 1; }, fit: () => fit() }; this.live = live;
+    this.shut(); const c = this.ui.card, at = s => c.querySelector(s), page = at('.cam-got-page'), raw = at('canvas'), out = at('.cam-got-new'), rest = ms => new Promise(r => setTimeout(r, ms)), id = this.mode === 'id', back = id && this.pages.slice(0, n).filter(x => x.mode === 'id').length % 2 === 1; let over = null; const closed = new Promise(r => { over = r; });
+    const live = { n, back, close: how => { if (this.live !== live) return; this.live = null; over(how); this.rest(false); if (how === 'fly') { this.fly(page); this.say(id ? 'Now turn the card over' : 'Turn to the next page', 'ok'); } c.hidden = true; c.className = 'cam-got'; out.textContent = ''; raw.width = raw.height = 1; }, fit: () => fit() }; this.live = live;
     let shape = 1; const fit = (r = shape) => { shape = r; const b = at('.cam-got-room'), W = b.clientWidth, H = b.clientHeight, w = Math.min(W, H * r); page.style.width = `${Math.round(w)}px`; page.style.height = `${Math.round(w / r)}px`; };
     /* The photo as it is, only laid straight: what the page is made from. */
     const cut = async (im, q) => {
@@ -192,17 +194,21 @@ EDITORS.scan = () => ({
       const k = Math.min(1, 900 / Math.max(im.width, im.height)); raw.width = Math.round(im.width * k); raw.height = Math.round(im.height * k); raw.getContext('2d').drawImage(im, 0, 0, raw.width, raw.height); fit(im.width / im.height);
     };
     const say = (t, d, tone = '') => { at('.cam-got-say b').textContent = t; at('.cam-got-say span').textContent = d; c.dataset.tone = tone; };
-    c.hidden = false; c.className = 'cam-got is-busy'; at('[data-cam="next"]').firstElementChild.textContent = id ? 'Other side' : 'Next page'; at('[data-cam="done"]').hidden = id; this.rest(true); say(id ? 'Taken' : `Page ${n + 1} is taken`, 'Finding every edge and cleaning the words'); const made = live.made = cut(im, null).then(() => q && cut(im, q)).catch(() => {});
-    live.quick = async (list, im) => { if (this.live === live) { const got = await Promise.all(list.map(p => ScanKit.quick(p, im))); live.soft = got.some(g => g.sharp < .3); live.seen = got.map(g => g.c); got.forEach(({ c }, i) => { const s = 160 / Math.max(c.width, c.height); list[i].tiny ||= Pix.size(c, c.width * s, c.height * s).toDataURL('image/jpeg', .6); if (!list[i].url) list[i].early = c.toDataURL('image/jpeg', .85); }); if (this.view === 'camera') this.showLast(); else this.draw(); } };
+    c.hidden = false; c.className = 'cam-got is-busy'; at('[data-cam="next"]').firstElementChild.textContent = back ? 'Done' : id ? 'Other side' : 'Next page'; at('[data-cam="done"]').hidden = id; this.rest(true); say(id ? 'Taken' : `Page ${n + 1} is taken`, 'Finding every edge and cleaning the words'); const made = live.made = cut(im, null).then(() => q && cut(im, q)).catch(() => {});
+    live.quick = async (list, im) => { if (this.live === live) { const got = await Promise.all(list.map(p => ScanKit.quick(p, im))); live.soft = got.some(g => g.sharp < .3); live.seen = got.map(g => g.c); live.list = list; await this.twin(live, list); got.forEach(({ c }, i) => { const s = 160 / Math.max(c.width, c.height); list[i].tiny ||= Pix.size(c, c.width * s, c.height * s).toDataURL('image/jpeg', .6); if (!list[i].url) list[i].early = c.toDataURL('image/jpeg', .85); }); if (this.view === 'camera') this.showLast(); else this.draw(); } };
     live.done = async (list, im, soft) => {
       const p = list[0]; await made; if (this.live !== live) return; if (p.q && !(q && p.q.every((v, i) => Math.hypot(v[0] - q[i][0], v[1] - q[i][1]) < .012))) await cut(im, p.q).catch(() => {}); while (this.live === live && !live.seen && list.some(x => !x.out && x.ready !== x.v)) await rest(50); if (this.live !== live) return;
       const kept = live.seen || await Promise.all(list.filter(x => x.blob).map(x => createImageBitmap(x.blob).then(b => { const c = Pic.canvas(b.width, b.height); c.getContext('2d').drawImage(b, 0, 0); b.close(); return c; }))); if (!kept.length) return live.close(); if (this.live !== live) return; fit(kept.reduce((s, x) => s + x.width / x.height, 0));
       out.replaceChildren(...kept.map((x, i) => { x.setAttribute('role', 'img'); x.setAttribute('aria-label', `Page ${this.pages.indexOf(list[i]) + 1}`); x.style.flex = `${Math.round(x.width / x.height * 1000)} 1 0`; return x; }));
-      const blur = (soft || live.soft) && !/photo|board/.test(p.mode), plain = ScanKit.MODES[p.mode].plain, no = this.pages.indexOf(p) + 1, name = id ? 'The front is taken' : kept.length > 1 ? `Pages ${no} and ${no + 1} are taken` : `Page ${no} is taken`;
+      const blur = (soft || live.soft) && !/photo|board/.test(p.mode), plain = ScanKit.MODES[p.mode].plain, no = this.pages.indexOf(p) + 1, name = id ? back ? 'The back is taken' : 'The front is taken' : kept.length > 1 ? `Pages ${no} and ${no + 1} are taken` : `Page ${no} is taken`;
       c.classList.replace('is-busy', 'is-new'); await rest(ScanBeam.calm() ? 60 : 1000); if (this.live !== live) return; c.classList.replace('is-new', 'is-done'); navigator.vibrate?.(12);
-      if (blur) return say(name, 'It looks blurred. Take it again, or keep it as it is.', 'warn'), closed; say(name, id ? 'Now turn the card over.' : plain ? 'Kept just as the camera saw it.' : p.q ? 'Cut along the paper’s own edges.' : 'The edges were not clear, so the whole photo is kept. Tap Corners to set them.', 'ok');
-      if (!pause && (p.q || plain)) { c.style.setProperty('--shown', `${this.SHOWN}ms`); c.classList.add('is-going'); setTimeout(() => { if (!pause) live.close('fly'); }, this.SHOWN); } return closed;
+      if (blur) return say(name, 'It looks blurred. Take it again, or keep it as it is.', 'warn'), closed; if (live.twin) return say(name, `It looks the same as page ${live.twin}. Remove it, or keep both.`, 'warn'), closed;
+      say(name, p.q || plain ? 'Is it good? Nothing more is taken until you choose.' : 'The edges were not clear, so the whole photo is kept. Tap Corners to set them.', 'ok'); return closed;
     }; return live;
+  },
+  /** Is this page in already? The finished pages are compared, for they lie straight and clean, however the phone was held. */
+  async twin(live, list) {
+    for (const [i, p] of list.entries()) { const c = live.seen[i], f = await ScanKit.run('face', ScanKit.dots(c), ScanKit.WHOLE).catch(() => null); if (!f) continue; for (const x of this.pages.slice(0, live.n).slice(-20)) if (!live.twin && this.prints.has(x) && !list.includes(x) && await ScanKit.run('same', f, this.prints.get(x)).catch(() => false)) live.twin = this.pages.indexOf(x) + 1; this.prints.set(p, f); }
   },
   /** While a page is shown, what lies under it cannot be reached. */
   rest(on) { for (const s of ['.cam-see', '.cam-modes', '.cam-bar']) this.el.querySelector(s).inert = on; },
@@ -283,8 +289,13 @@ EDITORS.scan = () => ({
       case 'import': { const fs = [await pickFile('image/*', true)].flat().filter(Boolean); return this.bring(fs); }
       case 'phone': { const f = await ScanKit.own(); return f && this.bring([f]); }
       case 'desk': return this.show('desk');
-      case 'next': return this.shut('fly');
-      case 'done': await this.adding; if (!this.live) return; this.at = this.live?.n ?? this.pages.length - 1; this.shut(); return this.show('desk');
+      case 'next': if (!this.live?.back) return this.shut('fly'); // the back of a card is the last one
+      case 'done': await this.adding; if (!this.live) return; this.at = Math.max(0, this.live.n - (this.live.back ? 1 : 0)); this.shut(); return this.show('desk');
+      case 'bin': {
+        await this.adding; const l = this.live, out = l && (l.list || [this.pages[l.n]]).filter(x => this.pages.includes(x)); if (!out?.length) return;
+        if (!await Dialog.confirm({ title: out.length > 1 ? 'Remove these pages?' : `Remove page ${l.n + 1}?`, message: 'It is taken out of this scan and cannot be brought back.', ok: 'Remove', danger: true }) || this.live !== l) return;
+        for (const x of out) { this.free(x); this.pages.splice(this.pages.indexOf(x), 1); } for (const x of this.pages) x.kept = false; this.at = Math.max(0, this.pages.length - 1); Editor.markDirty(); this.shut(); this.showLast(); return this.say(this.next = 'Removed. Turn to the next page.');
+      }
       case 'retake': { await this.adding; const n = this.live?.n; this.shut(); if (!this.pages[n]) return; this.swap = n; this.stay = true; this.was = null; return this.say(this.next = 'Take it again. The first one stays until then.'); }
       case 'fix-edges': { await this.adding; const n = this.live?.n; this.shut(); if (!this.pages[n]) return; this.at = n; this.show('desk'); return this.corners(true); }
       case 'more': this.swap = null; return this.show('camera');

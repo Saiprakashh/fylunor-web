@@ -34,14 +34,16 @@ const ScanWork = {
     const near = this.blur(a, W, H, 9), f = new Float32Array(W * H); for (let i = 0; i < f.length; i++) f[i] = Math.max(-50, Math.min(25, (a[i] / Math.max(12, near[i]) - 1) * 100)); return f;
   },
   /** How alike two of them are, 1 being the same. Piece by piece, each allowed to be a little out of place, since the corners are never found to the dot. */
-  alike(f, g, S = 7) {
+  parts(f, g, S = 7) {
     const [W, H] = this.FACE, B = 26, X0 = 10, Y0 = 7, all = []; for (let by = Y0; by + B <= H - Y0; by += B) for (let bx = X0; bx + B <= W - X0; bx += B) {
       let a = 0, aa = 0; for (let y = by; y < by + B; y++) for (let x = bx; x < bx + B; x++) { const u = f[y * W + x]; a += u; aa += u * u; } const n = B * B, va = aa - a * a / n, one = (dx, dy) => { let b = 0, ab = 0, bb = 0; for (let y = by; y < by + B; y++) for (let x = bx; x < bx + B; x++) { const v = g[(y + dy) * W + x + dx]; b += v; ab += f[y * W + x] * v; bb += v * v; } return [(ab - a * b / n), bb - b * b / n]; };
       let top = -1, most = 0; for (let dy = -S; dy <= S; dy++) for (let dx = -S; dx <= S; dx++) { if (bx + dx < 0 || by + dy < 0 || bx + dx + B > W || by + dy + B > H) continue; const [ab, vb] = one(dx, dy); if (vb > most) most = vb; const c = ab / Math.sqrt(Math.max(n * 6, va) * Math.max(n * 6, vb)); if (c > top) top = c; } const ink = Math.max(va, most) / n; if (ink > 12) all.push(top);
     }
-    if (all.length < 3) return null; /* too little on it to tell */ return all.reduce((s, x) => s + x, 0) / all.length;
+    return all;
   },
+  alike(f, g) { const all = this.parts(f, g); return all.length < 3 ? null /* too little on it to tell */ : all.reduce((s, x) => s + x, 0) / all.length; },
   /** Is this sheet one of those? The line lies between what the same sheet gives from other sides (.58 to .77) and what other sheets give (.59 at most, also forms with the same print). */
+  same(f, g) { const all = this.parts(f, g).sort((a, b) => a - b); return all.length > 5 && all[all.length * .3 | 0] >= .77; }, // finished pages, straight and clean: two copies of one form differ where they were filled in, so the weaker third decides (.78 and more against .73)
   known(f, list) { return list.some(g => (this.alike(f, g) ?? 0) >= .6); },
   solve(A, b) {
     const n = b.length; for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; if (Math.abs(A[p][i]) < 1e-11) return null; [A[i], A[p]] = [A[p], A[i]]; [b[i], b[p]] = [b[p], b[i]]; for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; if (!f) continue; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; } }
