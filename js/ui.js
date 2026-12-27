@@ -111,7 +111,9 @@ const Sheet = {
     Face.once = wear; this.turn++; this.under = null;
     // Opened while someone is writing, the keyboard would cover its buttons.
     if (document.activeElement?.isContentEditable) document.activeElement.blur();
+    if (!this.isOpen) this.from = document.activeElement?.closest?.('button, a, [role="button"], [role="tab"]') || null;
     $('#sheet-content').innerHTML = html;
+    this.modal(true);
     $('#sheet').classList.add('on');
     $('#scrim').classList.add('on');
     document.body.style.overflow = 'hidden';
@@ -124,6 +126,7 @@ const Sheet = {
     if ($('#sp-now')) Speech.stop();         // however it was closed, the voice goes with it
     $('#sheet').classList.remove('on');
     $('#scrim').classList.remove('on');
+    this.modal(false);
     document.body.style.overflow = '';
     Ads.sync();
     // Drop the content once it's off screen: a closed sheet's markup would
@@ -132,6 +135,16 @@ const Sheet = {
       if (!this.isOpen) { $('#sheet-content').innerHTML = ''; ToolKit.rest(); }
     }, 400);
   },
+  /** A screen reader on a phone reads nothing but the pop-up that says it is modal, and it goes on
+      doing so after the pop-up has slid away. So a closed one must not say it, and must not keep the
+      focus: that goes back to the button it was opened with, unless something else has taken it. */
+  modal(on) {
+    const el = $('#sheet'); el.inert = !on;
+    if (on) return el.setAttribute('aria-modal', 'true');
+    el.removeAttribute('aria-modal'); if (el.contains(document.activeElement)) document.activeElement.blur(); const from = this.from; this.from = null;
+    setTimeout(() => { const now = document.activeElement; if (!this.isOpen && from?.isConnected && from.offsetParent && (!now || now === document.body)) from.focus({ preventScroll: true }); }, 0);
+  },
+  from: null,
   get isOpen() { return $('#sheet').classList.contains('on'); }
 };
 
