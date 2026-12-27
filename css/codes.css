@@ -75,14 +75,15 @@
 .is-page .cq-aim { inset: 0; margin: auto; height: 86%; aspect-ratio: 210 / 297; box-sizing: border-box; border: 2px solid rgba(247, 255, 252, .6); border-radius: 6px;
   background: linear-gradient(#F7FFFC, #F7FFFC) 10px 10px / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) calc(100% - 10px) 10px / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) 10px calc(100% - 10px) / 16px 16px, linear-gradient(#F7FFFC, #F7FFFC) calc(100% - 10px) calc(100% - 10px) / 16px 16px; background-repeat: no-repeat; }
 .cq-cam.is-page.is-found .cq-aim { opacity: 0; }
-.is-page .cq-zoom { display: none; }
 /* In the middle, so that no corner square is covered. */
-.cq-cam.is-page .cam-top { justify-content: center; }
+.cq-cam.is-page .cam-top { justify-content: center; flex-wrap: wrap; }
+.cq-take { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; white-space: nowrap; }
+.cq-cam:not(.is-on) .cq-take { display: none; }
 .cq-cam.is-page .cam-top [data-cam="torch"] { margin-left: 0; }
-.cq-cam.is-page .cq-say { max-width: calc(100% - 32px); }
+.cq-cam.is-page .cq-say { bottom: 66px; max-width: calc(100% - 32px); }
 
 /* Sideways there is little height, so the camera and what it read sit side by side. */
-@media (orientation: landscape) and (max-height: 520px) { .cq-cam { height: 62dvh; min-height: 190px; } .cq-aim { inset: 54px 24%; } .cq-cam.is-page { height: 54dvh; aspect-ratio: auto; max-height: none; } .is-page .cq-aim { inset: 0; } .cq-cam.is-page .cam-top { justify-content: flex-start; } .cq-cam.is-page .cq-say { left: 12px; transform: none; max-width: 30%; text-align: left; } }
+@media (orientation: landscape) and (max-height: 520px) { .cq-cam { height: 62dvh; min-height: 190px; } .cq-aim { inset: 54px 24%; } .cq-cam.is-page { height: 54dvh; aspect-ratio: auto; max-height: none; } .is-page .cq-aim { inset: 0; } .cq-cam.is-page .cam-top { justify-content: flex-start; } .cq-take { left: auto; right: 12px; translate: none; } .is-page .cq-zoom { bottom: auto; top: 12px; } .cq-cam.is-page .cq-say { left: 12px; bottom: 12px; transform: none; max-width: 30%; text-align: left; } }
 
 /* ---------- answer sheets ---------- */
 .as-mark { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--accent); }

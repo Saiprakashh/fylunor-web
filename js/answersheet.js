@@ -47,6 +47,8 @@ const AnswerSheet = {
 
   /* ================= reading a sheet ================= */
   grey(c) { const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, g = new Uint8Array(c.width * c.height); for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8; return { g, w: c.width, h: c.height }; },
+  /** A grey picture made smaller, each dot the mean of those it stands for. */
+  less({ g, w, h }, k) { const W = Math.round(w * k), H = Math.round(h * k), o = new Uint8Array(W * H); for (let y = 0; y < H; y++) { const y0 = Math.floor(y * h / H), y1 = Math.max(y0 + 1, Math.floor((y + 1) * h / H)); for (let x = 0; x < W; x++) { const x0 = Math.floor(x * w / W), x1 = Math.max(x0 + 1, Math.floor((x + 1) * w / W)); let s = 0; for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) s += g[j * w + i]; o[y * W + x] = s / ((y1 - y0) * (x1 - x0)); } } return { g: o, w: W, h: H }; },
   /** Solid dark squares in a grey picture. */
   squares({ g, w, h }) {
     const I = new Float64Array((w + 1) * (h + 1)); for (let y = 0, k = w + 1; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) { s += g[y * w + x]; I[(y + 1) * k + x + 1] = I[y * k + x + 1] + s; } } const R = Math.round(Math.max(w, h) / 14), K = w + 1, dark = new Uint8Array(w * h);
@@ -64,6 +66,8 @@ const AnswerSheet = {
   mean(im, at, x, y, r) { let s = 0, n = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { if (a * a + b * b > 10) continue; const [X, Y] = at(x + a / 3.2 * r, y + b / 3.2 * r), i = Math.round(Y) * im.w + Math.round(X); if (X >= 0 && Y >= 0 && X < im.w - 1 && Y < im.h - 1) { s += im.g[i]; n++; } } return n ? s / n : 255; },
   /** Finds the sheet in a picture. @returns { at } a function from the sheet to the picture, or null */
   find(im) {
+    // Squares are as easily found in a smaller picture, and much sooner.
+    const side = Math.max(im.w, im.h); if (side > 1700) { const n = this.less(im, 1500 / side), f = this.find(n), kx = im.w / n.w, ky = im.h / n.h; return f && { at: (x, y) => { const p = f.at(x, y); return [p[0] * kx, p[1] * ky]; } }; }
     const sq = this.squares(im).sort((a, b) => b.s - a.s).slice(0, 60), from = [[this.X0, this.Y0], [this.X1, this.Y0], [this.X1, this.Y1], [this.X0, this.Y1]]; if (sq.length < 4) return null; let best = null; const tries = [];
     // The corners are the four that lie farthest out among squares of about the same size.
     const ex = [p => p.x + p.y, p => p.y - p.x, p => -p.x - p.y, p => p.x - p.y], big = Math.max(...sq.map(p => p.s)); for (const cut of [.72, .58, .45, .3]) for (const top of [1.01, .8, .62]) { const l = sq.filter(p => p.s >= big * top * cut && p.s <= big * top); if (l.length >= 4) tries.push(ex.map(f => l.reduce((a, p) => f(p) < f(a) ? p : a))); }
@@ -81,19 +85,37 @@ const AnswerSheet = {
     const s = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height), h = Math.round(wide * 2970 / 2100), o = Pic.canvas(wide, h), g = o.getContext('2d'), d = g.createImageData(wide, h), k = 2100 / wide, step = 15; for (let y = 0; y < h; y += step) for (let x = 0; x < wide; x += step) { const a = at(x * k, y * k), b = at((x + step) * k, y * k), e = at(x * k, (y + step) * k), f = at((x + step) * k, (y + step) * k); for (let j = 0; j < step && y + j < h; j++) for (let i = 0; i < step && x + i < wide; i++) { const u = i / step, v = j / step, X = Math.round((a[0] * (1 - u) + b[0] * u) * (1 - v) + (e[0] * (1 - u) + f[0] * u) * v), Y = Math.round((a[1] * (1 - u) + b[1] * u) * (1 - v) + (e[1] * (1 - u) + f[1] * u) * v), q = ((y + j) * wide + x + i) * 4; if (X < 0 || Y < 0 || X >= c.width || Y >= c.height) { d.data[q] = d.data[q + 1] = d.data[q + 2] = 255; } else { const p = (Y * c.width + X) * 4; d.data[q] = s.data[p]; d.data[q + 1] = s.data[p + 1]; d.data[q + 2] = s.data[p + 2]; } d.data[q + 3] = 255; } } g.putImageData(d, 0, 0); return o;
   },
   /** What the code at the top says: { id, n, o, sets, roll } */
-  async code(c, at) {
-    const b = Pic.canvas(420, 420), s = this.flat(c, (x, y) => at(1590 + x / 2100 * 350, 170 + y / 2100 * 350), 420); b.getContext('2d').drawImage(s, 0, 0, 420, 420, 0, 0, 420, 420); const got = await CodeRead.run('quick', CodeRead.grey(b), 0).catch(() => []), t = got.find(r => /^FYAS1\|/.test(r.text))?.text.split('|'); return t ? { id: t[1], n: +t[2], o: +t[3], sets: +t[4], roll: +t[5] } : null;
+  async code(c, at, quick = false) {
+    const cut = (more, n) => { const x0 = 1590 - more, y0 = 170 - more, side = 350 + more * 2, s = this.flat(c, (x, y) => at(x0 + x / 2100 * side, y0 + y / 2100 * side), n), b = Pic.canvas(n, n); b.getContext('2d', { willReadFrequently: true }).drawImage(s, 0, 0, n, n, 0, 0, n, n); return b; }, mine = got => got.find(r => /^FYAS1\|/.test(r.text))?.text; let t = '';
+    // A soft code is often read at one size and not at another. Larger ones do not help.
+    for (const [more, n] of quick ? [[0, 420]] : [[0, 420], [0, 360], [20, 480], [0, 300]]) { t = mine(await CodeRead.run('quick', CodeRead.grey(cut(more, n)), 0).catch(() => [])); if (t) break; }
+    if (!t && !quick) t = mine(await CodeRead.look(cut(0, 420)).catch(() => [])); t = t?.split('|'); return t ? { id: t[1], n: +t[2], o: +t[3], sets: +t[4], roll: +t[5] } : null;
+  },
+  FIT: .012,
+  /** Do the printed circles stand where they should? About 0 when the page was placed wrongly, and then nothing on it may be believed. */
+  fits(im, at, P) {
+    const all = P.q.flatMap(q => q.dots), step = Math.max(1, Math.floor(all.length / 90)), ring = (x, y, r) => { let s = 0, n = 0; for (let i = 0; i < 12; i++) { const [X, Y] = at(x + r * Math.cos(i * .5236), y + r * Math.sin(i * .5236)), v = X >= 0 && Y >= 0 && X < im.w && Y < im.h ? im.g[Math.round(Y) * im.w + Math.round(X)] : undefined; if (v !== undefined) { s += v; n++; } } return n ? s / n : NaN; };
+    const v = []; for (let i = 0; i < all.length; i += step) { const [x, y] = all[i], a = ring(x, y, P.r - 1.3), b = ring(x, y, P.r * 1.3), k = (b - a) / Math.max(30, b); if (!Number.isNaN(k)) v.push(k); } if (v.length < 8) return 0; v.sort((a, b) => a - b); const mid = v.slice(v.length >> 2, Math.ceil(v.length * .75)); return mid.reduce((a, b) => a + b, 0) / mid.length;
   },
   /** One row of circles: which are filled. @returns { on: [..], sure } */
   row(im, at, dots, r) {
     const paper = dots.map(([x, y]) => { const s = r * 1.42; return Math.max(this.mean(im, at, x - s, y - s, r * .16), this.mean(im, at, x + s, y - s, r * .16), this.mean(im, at, x - s, y + s, r * .16), this.mean(im, at, x + s, y + s, r * .16)); }), k = dots.map(([x, y], i) => Math.max(0, 1 - this.mean(im, at, x, y, r * .68) / Math.max(40, paper[i]))), top = Math.max(...k), low = [...k].sort((a, b) => a - b)[Math.floor((k.length - 1) / 2)]; const on = k.map((x, i) => [x, i]).filter(([x]) => x > .3 && x > low + .16 && x > top * .62).map(([, i]) => i); if (dots.length === 1) return { on, k, sure: true };
+    // With most of a row filled there is no empty circle to compare with. That is not a blank row: a teacher has to look at it.
+    if (!on.length && top > .3) return { on: k.map((x, i) => [x, i]).filter(([x]) => x > .3 && x > top * .62).map(([, i]) => i), k, sure: false };
     const rest = k.filter((_, i) => !on.includes(i)), high = Math.max(0, ...rest); return { on, k, sure: on.length ? on.length === 1 && high < k[on[0]] * .55 : top < low + .1 || top < .2 };
   },
   /** Reads a whole sheet out of a picture. `as` is the test, when the code cannot be read. */
-  async read(c, as = null) {
-    const im = this.grey(c), f = this.find(im); if (!f) return null; const t = await this.code(c, f.at) || as; if (!t) return { lost: true, at: f.at }; if (!(t.n > 0 && t.n < 400 && t.o > 1 && t.o < 9 && t.sets < 9 && t.roll < 13)) return null; const P = this.plan(t);
+  async read(c, as = null, quick = false) {
+    const im = this.grey(c), f = this.find(im); if (!f) return null; const t = await this.code(c, f.at, quick) || as; if (!t) return { lost: true, at: f.at }; if (!(t.n > 0 && t.n < 400 && t.o > 1 && t.o < 9 && t.sets < 9 && t.roll < 13)) return null; const P = this.plan(t); if (this.fits(im, f.at, P) < this.FIT) return null;
     let roll = '', rollSure = true; for (const col of P.R) { const r = this.row(im, f.at, col, 21); if (r.on.length === 1) { roll += r.on[0]; if (!r.sure) rollSure = false; } else { roll += r.on.length ? '?' : ' '; if (r.on.length) rollSure = false; } } roll = roll.trimEnd(); if (/\S/.test(roll)) { const lead = roll.trimStart(); if (/ /.test(lead)) rollSure = false; roll = lead.replace(/ /g, '?'); }
     let set = 0; if (P.S.length) { const r = this.row(im, f.at, P.S, 24); set = r.on.length === 1 ? r.on[0] : -1; } const ans = P.q.map(q => { const r = this.row(im, f.at, q.dots, P.r); return { a: r.on.map(i => this.L[i]).join(''), sure: r.sure }; }); return { t, roll, rollSure, set, ans, at: f.at };
+  },
+
+  /** Reads a sheet out of a large picture: the page laid flat first, then the picture as it is. @param q where the page is, 0 to 1, when that is known  @returns { s, c }: what was read and the picture it was read from, { lost: true } when only the code could not be read, or null */
+  async shot(src, q = null, as = null) {
+    const k = Math.min(1, 2400 / Math.max(src.width, src.height)), whole = () => { const c = Pic.canvas(src.width * k, src.height * k), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, c.width, c.height); return c; }; let lost = false;
+    const flat = async () => { const p = q || await ScanKit.paper(src).catch(() => null); if (!p) return null; const wide = (await ScanKit.shape(p, src.width, src.height)) > 1; return ScanKit.canvas(await ScanKit.run('warp', ScanKit.dots(src, 3000), p, wide ? 2263 : 1600, wide ? 1600 : 2263)); };
+    for (const make of q ? [flat, whole] : [whole, flat]) { const c = await make(); if (!c) continue; const s = await this.read(c, as, lost); if (s && !s.lost) return { s, c }; lost ||= Boolean(s); } return lost ? { lost } : null;
   },
 
   /* ================= marks ================= */
@@ -127,25 +149,43 @@ ToolKit.add({
     async own(job) {
       job.list ||= []; if (job.view === 'key') return this.keys(job); if (job.view === 'one') return this.one(job); CodeCam.stop();
       ToolKit.show(`${ToolKit.head(this.title, 'For sheets made with “Make answer sheets” or “Question paper sets”.')}${CodeCam.html('Fit the whole sheet inside the frame', true)}<div class="cq-pair"><button type="button" class="btn btn-ghost" data-tk="own" data-o="files">${icon('i-image')} Photos or a PDF</button><button type="button" class="btn btn-ghost" data-tk="own" data-o="keys">${icon('i-check')} Right answers</button></div><div id="as-list" aria-live="polite"></div>`); this.list(job);
-      const c = Pic.canvas(4, 4), past = []; let wait = 0, none = 0, lost = 0, since = performance.now(), told = 0, turn = 0; await CodeCam.start(() => {}, async video => {
-        const W = video.videoWidth, H = video.videoHeight, k = Math.min(1, 1500 / Math.max(W, H)); if (performance.now() < wait) return; c.width = W * k; c.height = H * k; c.getContext('2d', { willReadFrequently: true }).drawImage(video, 0, 0, c.width, c.height); const s = await AnswerSheet.read(c, job.t).catch(err => { console.warn(err); return null; }); if (ToolKit.job !== job || !CodeCam.stream) return; const now = performance.now(); CodeCam.page(video, s?.at, k);
-        if (!s) { if (++none > 3) { past.length = 0; job.on = null; } if (now - since > 2600 && now - told > 3200) { told = now; CodeCam.say(this.tip(c, turn++, job.list.length)); } return; } none = 0; since = now;
-        if (s.lost) { if (++lost > 5) CodeCam.say(AnswerSheet.all().length ? 'Choose the test under “Right answers” first' : 'Come closer, so the code at the top can be read', 'warn'); else CodeCam.say('Hold still'); return; } lost = 0;
-        const key = JSON.stringify([s.t.id, s.roll, s.set, s.ans.map(a => a.a)]), differ = o => s.ans.reduce((n, a, i) => n + (a.a !== o.ans[i]?.a ? 1 : 0), 0), n = s.ans.length;
-        // The same sheet is still lying there, or the teacher has already put it right by hand.
-        if (job.seen === key || (job.on && job.on.t.id === s.t.id && job.on.roll === s.roll && job.on.set === s.set && differ(job.on) <= Math.max(2, n * .05)) || (s.roll && job.list.some(x => x.hand && x.roll === s.roll && x.t.id === s.t.id))) { if (now - (job.saidAt || 0) > 2800) CodeCam.say('Marked. Next sheet.', 'ok'); return; }
-        const before = past.at(-1); if (before && (before.s.t.id !== s.t.id || differ(before.s) > Math.max(3, n * .25))) past.length = 0; const twice = past.some(p => p.key === key); past.push({ key, s }); if (!twice && past.length < 7) return CodeCam.say('Hold still'); if (!twice) this.agree(past.map(p => p.s), s);
-        past.length = 0; job.saidAt = now; job.seen = key; job.on = { t: s.t, roll: s.roll, set: s.set, ans: s.ans.map(a => ({ ...a })) }; this.add(job, s, c); wait = performance.now() + 700;
-      });
+      const S = { had: 0, n: 0, seen: 0, lost: performance.now(), told: 0, turn: 0, quad: null, was: null, looked: 0, bad: 0, none: 0, wait: 0, next: '' }; await CodeCam.start(() => {}, video => this.look(job, video, S));
     },
-    /** A hand that shakes gives a slightly different reading each time. What most of them say is taken, and what they do not agree on is shown to the teacher. */
-    agree(all, s) {
-      const most = list => { const m = new Map(); list.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1])[0]; }, enough = all.length * .7;
-      s.ans.forEach((a, i) => { const [v, n] = most(all.map(x => x.ans[i].a)); a.sure = n >= enough && all.some(x => x.ans[i].a === v && x.ans[i].sure); a.a = v; }); const [roll, n] = most(all.map(x => x.roll)); s.rollSure = n >= enough && all.some(x => x.roll === roll && x.rollSure); s.roll = roll; const [set, m] = most(all.map(x => x.set)); s.set = m >= enough ? set : -1;
+    LONG: 420, // how long a sheet must lie still in view, in milliseconds
+    /** One look through the camera. As in the scanner: the paper is found by its edges, and once the hand is calm a sharp picture is taken by itself. Only that picture is read. */
+    async look(job, video, S) {
+      const turn = CodeCam.turn, here = () => ToolKit.job === job && CodeCam.turn === turn && CodeCam.stream, frame = ScanEye.frame(1100), low = ScanKit.dots(frame, 300); let sum = 0; for (let i = 0; i < low.d.length; i += 16) sum += ScanWork.lum(low.d, i); const dark = sum / (low.d.length / 16) < 38;
+      let q = null, rims = false, small = false; const got = dark ? null : await ScanKit.run('find', low).catch(() => null); if (!here()) return; if (got && ScanWork.area(got.q) >= .2) { q = got.q; rims = Boolean(got.rims); } else small = Boolean(got);
+      // White paper on a white table has no edges. Its four black squares are there all the same.
+      if ((!q || rims) && !dark) { const f = AnswerSheet.find(AnswerSheet.grey(frame)); if (f) { q = [[0, 0], [2100, 0], [2100, 2970], [0, 2970]].map(([x, y]) => { const p = f.at(x, y); return [p[0] / frame.width, p[1] / frame.height]; }); rims = false; } }
+      const now = performance.now(), take = job.take; job.take = false; if (!q && S.quad && now - S.seen < 380 && !take) return; CodeCam.page(video, q); if (take) return this.shot(job, S, q, here, frame);
+      if (!q) { S.quad = null; S.had = S.n = 0; if (now - S.lost > 700) { job.on = null; S.was = null; } if (now - S.lost > 2200 && now - S.told > 3200) { S.told = now; CodeCam.say(small ? 'Come closer, or zoom in' : this.tip(dark, S.turn++, job.list.length), dark ? 'warn' : ''); } return; }
+      const moved = S.quad ? Math.max(...q.map((p, i) => Math.hypot(p[0] - S.quad[i][0], p[1] - S.quad[i][1]))) : 1, step = Math.min(260, now - S.seen); S.seen = S.lost = now; S.quad = q;
+      if (S.was) { // this one is done: wait for the next, and look now and then whether it is another one after all
+        if (ScanEye.alike(S.was, ScanEye.tiny(frame)) < .7) S.was = null; else { if (now - (job.saidAt || 0) > 2800) CodeCam.say(S.next, 'ok'); if (now - S.looked < 1500) return; S.looked = now; const s = await AnswerSheet.read(frame, job.t, true).catch(() => null); if (!here()) return; if (s && (s.lost || this.same(job, s, .2))) { S.none = 0; return; } if (!s && ++S.none < 2) return; S.none = 0; S.was = null; }
+      }
+      if (now < S.wait) return; if (rims) { S.had = S.n = 0; return CodeCam.say('Fit all four corners in the picture'); }
+      ScanEye.quick(ScanEye.felt && ScanEye.hand.rate > 7); if (ScanEye.shaking || moved > (ScanEye.felt ? .05 : .03)) { S.had = Math.max(0, S.had - step); S.n = 0; return CodeCam.say(ScanEye.shaking ? 'The phone is shaking. Hold it with both hands.' : 'Hold still'); }
+      S.had += step; S.n++; CodeCam.say('Hold still', 'ok'); if (S.had >= this.LONG && S.n >= 2) return this.shot(job, S, q, here, frame);
+    },
+    /** Takes the picture and reads it. */
+    async shot(job, S, q, here, frame) {
+      const seen = ScanEye.tiny(frame); S.had = S.n = 0; CodeCam.say('Taking the picture', 'ok'); const got = await ScanEye.best(q, { wait: 900, tries: 3, go: here, say: t => CodeCam.say(t) }); ScanEye.quick(false); if (!got || !here()) return got?.im.close?.();
+      CodeCam.say('Reading the sheet', 'ok'); const r = await AnswerSheet.shot(got.im, got.same ? q : null, job.t).catch(err => { console.warn(err); return null; }); got.im.close?.(); if (!here()) return; const now = performance.now(); S.seen = S.lost = S.looked = now; S.wait = now + 900;
+      if (!r || r.lost) {
+        S.bad++; S.wait = now + 1500; S.told = now + 1500; navigator.vibrate?.([40, 60, 40]);
+        return CodeCam.say(r ? S.bad > 1 && AnswerSheet.all().length ? 'The code at the top cannot be read. Choose the test under “Right answers”.' : 'The code at the top was not clear. Come a little closer.' : got.sharp < .3 ? 'The picture was blurred. Hold the phone still.' : S.bad > 1 ? 'No black corner squares were found. Only sheets made in Fylunor can be marked.' : 'Not read yet. Keep all four black corner squares in view.', 'warn');
+      }
+      S.bad = 0; S.was = seen; S.next = 'Marked. Next sheet.'; if (this.same(job, r.s)) return CodeCam.say(S.next, 'ok'); job.saidAt = now; job.on = { t: r.s.t, roll: r.s.roll, set: r.s.set, ans: r.s.ans.map(a => ({ ...a })) }; this.add(job, r.s, r.c);
+    },
+    /** Is that the sheet that was marked last, or one that the teacher has already put right by hand? */
+    same(job, s, slack = .05) {
+      const o = job.on; if (s.roll && job.list.some(x => x.hand && x.roll === s.roll && x.t.id === s.t.id)) return true; if (!o || o.t.id !== s.t.id || (o.roll !== s.roll && slack < .1) || (o.set !== s.set && slack < .1)) return false;
+      if (o.roll !== s.roll && o.roll && s.roll && !/\?/.test(o.roll + s.roll)) return false; return s.ans.reduce((n, a, i) => n + (a.a !== o.ans[i]?.a ? 1 : 0), 0) <= Math.max(2, s.ans.length * slack);
     },
     /** What to do when no sheet is seen. */
-    tip(c, i, had) {
-      const t = Pic.canvas(24, 24), g = t.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data; let sum = 0; for (let k = 0; k < d.length; k += 4) sum += d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11; if (sum / 576 < 34) return 'It is dark. Hold the phone above the sheet, or turn on the light.';
+    tip(dark, i, had) {
+      if (dark) return 'It is dark. Hold the phone above the sheet, or turn on the light.';
       const l = ['Fit the whole sheet inside the frame', 'Keep all four black corner squares in view', 'Hold the phone straight above the sheet']; return !i && had ? 'Ready for the next sheet' : l[i % 3];
     },
     /** A sheet goes on the list. The same student again takes the place of the first. */
@@ -172,8 +212,8 @@ ToolKit.add({
         <div class="tk-foot">${job.every ? '' : `<button class="btn btn-ghost" data-tk="own" data-o="every">Change any answer</button>`}<button class="btn btn-ghost" data-tk="own" data-o="drop">Take this sheet out</button><button class="btn btn-primary" data-tk="own" data-o="back">Done</button></div>`); const c = AnswerSheet.marked(s, t, 1050); c.className = 'tk-page'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'The sheet with its marks'); $('#as-pic').append(c);
     },
     async act(job, o, b) {
-      if (CodeCam.press(o, b)) return; const s = job.list[job.at], roll = () => { const el = $('#as-roll'); if (el && s && el.value.trim() !== s.roll) { s.hand = true; s.roll = el.value.trim(); s.rollSure = Boolean(s.roll); } };
-      if (o === 'open') { job.view = 'one'; job.at = +b.dataset.i; job.every = false; return this.one(job); } if (o === 'set') { roll(); s.hand = true; s.set = +b.dataset.v; return this.one(job); } if (o === 'ans') { roll(); s.hand = true; s.ans[+b.dataset.i] = { a: b.dataset.v, sure: true }; const y = $('#sheet').scrollTop; this.one(job); $('#sheet').scrollTop = y; return; } if (o === 'every') { roll(); job.every = true; return this.one(job); } if (o === 'drop') { job.list.splice(job.at, 1); job.view = ''; job.seen = ''; job.on = null; return this.own(job); }
+      if (CodeCam.press(o, b)) return; if (o === 'take') { job.take = true; return; } const s = job.list[job.at], roll = () => { const el = $('#as-roll'); if (el && s && el.value.trim() !== s.roll) { s.hand = true; s.roll = el.value.trim(); s.rollSure = Boolean(s.roll); } };
+      if (o === 'open') { job.view = 'one'; job.at = +b.dataset.i; job.every = false; return this.one(job); } if (o === 'set') { roll(); s.hand = true; s.set = +b.dataset.v; return this.one(job); } if (o === 'ans') { roll(); s.hand = true; s.ans[+b.dataset.i] = { a: b.dataset.v, sure: true }; const y = $('#sheet').scrollTop; this.one(job); $('#sheet').scrollTop = y; return; } if (o === 'every') { roll(); job.every = true; return this.one(job); } if (o === 'drop') { job.list.splice(job.at, 1); job.view = ''; job.on = null; return this.own(job); }
       if (o === 'back') { if (job.view === 'one') { roll(); if (s.roll) s.rollSure = true; if (s.set >= 0) for (const a of s.ans) a.sure = true; } job.view = ''; return this.own(job); } if (o === 'keys') { job.view = 'key'; return this.keys(job); }
       if (o === 'keep') { const t = job.t, v = {}; for (const el of $$('#tk [id^="as-k_"], #as-plus, #as-minus')) v[el.id.slice(3)] = el.value; let k; try { k = AnswerSheet.keyed(v, t.n, t.sets); } catch (err) { return toast(err.message); } Object.assign(t, k); AnswerSheet.keep({ ...t }); for (const x of job.list) if (x.t.id === t.id) x.t = t; job.view = ''; toast('The right answers are kept on this device'); return this.own(job); }
       if (o === 'fromsheet') { const f = await pickFile('image/*'); if (!f || ToolKit.job !== job) return; const got = await AnswerSheet.photo(f, job.t).catch(() => null); if (!got || got.lost) return toast('No answer sheet was found in that photo'); const key = got.ans.map(a => a.a).join(','), at = got.t.sets > 1 ? Math.max(0, got.set) : 0, box = $(`#as-k_${AnswerSheet.L[at]}`); if (box) { box.value = AnswerSheet.say(key); toast(`${got.ans.filter(a => a.a).length} answers read${got.t.sets > 1 ? ` for set ${AnswerSheet.L[at]}` : ''}. Check them.`); } return; }
@@ -183,7 +223,7 @@ ToolKit.add({
     },
     async files(job, list) {
       if (!list.length || ToolKit.job !== job) return; CodeCam.stop(); ToolKit.wait(this.title, 'Reading the sheets'); const bad = [], say = t => { const e = $('#tk .sheet-sub'); if (e) e.textContent = t; };
-      for (const f of list) { try { if (/%PDF-/.test(await f.slice(0, 1024).text())) { const pdf = await PdfView.open(new Uint8Array(await f.arrayBuffer())); try { for (let i = 1; i <= Math.min(300, pdf.numPages); i++) { say(`${f.name}, page ${i} of ${pdf.numPages}`); const { canvas } = await PdfView.renderPage(pdf, i, { targetWidth: 1300 }), s = await AnswerSheet.read(canvas, job.t); if (s && !s.lost) this.add(job, s, canvas); else bad.push(`${f.name}, page ${i}`); } } finally { PdfView.close(pdf); } } else { say(f.name); const c = await AnswerSheet.pic(f), s = await AnswerSheet.read(c, job.t); if (s && !s.lost) this.add(job, s, c); else bad.push(f.name); } } catch (err) { console.warn(err); bad.push(f.name); } if (ToolKit.job !== job) return; }
+      for (const f of list) { try { if (/%PDF-/.test(await f.slice(0, 1024).text())) { const pdf = await PdfView.open(new Uint8Array(await f.arrayBuffer())); try { for (let i = 1; i <= Math.min(300, pdf.numPages); i++) { say(`${f.name}, page ${i} of ${pdf.numPages}`); const { canvas } = await PdfView.renderPage(pdf, i, { targetWidth: 1500 }), r = await AnswerSheet.shot(canvas, null, job.t); if (r?.s) this.add(job, r.s, r.c); else bad.push(`${f.name}, page ${i}`); } } finally { PdfView.close(pdf); } } else { say(f.name); const r = await AnswerSheet.shot(await AnswerSheet.pic(f, 2400), null, job.t); if (r?.s) this.add(job, r.s, r.c); else bad.push(f.name); } } catch (err) { console.warn(err); bad.push(f.name); } if (ToolKit.job !== job) return; }
       await this.own(job); if (bad.length) toast(`No answer sheet was found in ${bad.slice(0, 2).join(', ')}${bad.length > 2 ? ` and ${bad.length - 2} more` : ''}`);
     },
     async result(job) {
@@ -204,5 +244,5 @@ Object.assign(AnswerSheet, {
   keyFields(sets, o, t = {}) { const had = i => t.keys?.[this.L[i]] ? this.say(t.keys[this.L[i]]) : ''; return [...Array.from({ length: sets }, (_, i) => ({ id: `k_${this.L[i]}`, type: 'area', rows: 3, label: sets > 1 ? `Right answers of set ${this.L[i]}` : 'Right answers', placeholder: 'ABDCA BCADB', hint: i ? '' : 'Letters in order, or “1 A  2 C”. Two right ones: A/C. A star * gives everyone the mark.', value: had(i) })), { id: 'plus', type: 'number', label: 'Marks for a right answer', value: t.plus ?? 1, min: 0, step: .25 }, { id: 'minus', type: 'number', label: 'Taken off for a wrong one', value: t.minus ?? 0, min: 0, step: .25 }]; },
   keyed(v, n, sets) { const keys = {}; for (let i = 0; i < sets; i++) { const k = this.key(v[`k_${this.L[i]}`], n); if (k.some(Boolean)) keys[this.L[i]] = k.join(','); } return { keys, plus: Math.max(0, +v.plus || 0) || 1, minus: Math.max(0, +v.minus || 0) }; },
   async pic(f, most = 1900) { const im = await ToolKit.decode(f), k = Math.min(1, most / Math.max(im.width, im.height)), c = Pic.canvas(im.width * k, im.height * k); c.getContext('2d', { willReadFrequently: true }).drawImage(im, 0, 0, c.width, c.height); im.close?.(); return c; },
-  async photo(f, as) { return this.read(await this.pic(f), as); }
+  async photo(f, as) { const r = await this.shot(await this.pic(f, 2400), null, as); return r?.s || r; }
 });
