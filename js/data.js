@@ -977,6 +977,7 @@ const ROW_ART = {
   'pdf-steps': 'tools/joblist', 'pdf-to-web': 'tools/ebook', 'pdf-notes': 'tools/notes', 'pdf-links': 'tools/links',
   'pic-crop': 'tools/straighten', 'pic-light': 'tools/light', 'pic-hide': 'tools/cover', 'pic-mark': 'tools/drawon', 'pic-print': 'tools/photosize', 'pic-frame': 'tools/frames', 'pic-gif': 'tools/moving', 'pic-compare': 'tools/beforeafter', 'pic-colours': 'tools/dropper',
   'scan-fix': 'tools/cleanup', 'scan-more': 'tools/addpages', 'scan-flat': 'tools/flatten', 'scan-pen': 'tools/penoff', 'scan-long': 'tools/longbill', 'scan-card': 'tools/visiting', 'scan-bills': 'tools/billrows', 'scan-pass': 'tools/booklet-id', 'scan-old': 'tools/oldphotos',
+  'omr-make': 'tools/answersheet', 'scan-omr': 'tools/answercheck', 'pdf-divider': 'tools/divider', 'pdf-stack': 'tools/pile',
   'bar-make': 'tools/barcode'
 };
 const TOOL_SAY = {
