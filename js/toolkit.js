@@ -160,7 +160,7 @@ const ToolKit = {
     if (job.files.length > 1 && def.each) job.batch = true;
     for (const f of this.every()) if (f.id && !(f.id in v)) v[f.id] = f.value ?? (f.type === 'switch' ? false : f.options ? f.options[0][0] : '');
     if (!def.fields && !self && !def.sample) return this.make();
-    this.setting = true; const last = this.last(), sample = def.sample && !self, act = def.stuck?.(job) ? ['own', 'Choose another photo', 'other'] : job.inside ? ['step', job.step ? 'Keep the changes' : 'Add this job'] : ['make', (self && def.autoGo) || def.go || 'Make it'];
+    this.setting = true; const last = this.last(), sample = def.sample && !self, no = def.stuck?.(job), act = no ? ['own', no === true ? 'Choose another photo' : no, 'other'] : job.inside ? ['step', job.step ? 'Keep the changes' : 'Add this job'] : ['make', (self && def.autoGo) || def.go || 'Make it'];
     this.show(`
       ${this.head(def.title, this.about())}
       ${job.batch && job.files.length > 1 ? `<p class="tk-hint tk-note">${sample && !def.views ? `The picture shows ${esc(job.files[0].name)}. ` : ''}The same is done to ${job.files.length === 2 ? 'both files' : `all ${job.files.length} files`}.</p>` : ''}

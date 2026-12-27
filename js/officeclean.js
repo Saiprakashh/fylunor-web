@@ -183,6 +183,9 @@ const OfficeHidden = {
         const got = job.files[0].got, list = Object.entries(H.KINDS).filter(([k]) => got[k]); if (!list.length) return [{ type: 'note', label: 'Nothing hidden was found in this file.' }];
         return list.map(([k, label]) => { const r = got[k], say = r.say.slice(0, k === 'who' ? 9 : 4).join(' · '); return { id: k, type: 'switch', label, value: H.start(k), hint: `${/^(who|macros|photos)$/.test(k) ? '' : `${r.n}${say ? ': ' : ''}`}${say}${H.DOES[k] ? `${say || !/^(who|macros)$/.test(k) ? '. ' : ''}${H.DOES[k]}.` : ''}`.slice(0, 260) }; });
       },
+      // Nothing to take out: the button offers another file, not work that does nothing.
+      stuck: job => !job.inside && job.files.length === 1 && !Object.keys(H.KINDS).some(k => job.files[0].got?.[k]) && 'Choose another file',
+      act(job, o) { if (o === 'other') return ToolKit.start('doc-private'); },
       async auto(f, v) { if (!f.file) { const got = await L.plain(f); if (!got) return { files: [], note: 'It is still locked.' }; f.file = got.file; f.name = got.file.name; } f.got = await H.report(await H.open(f.file)); return this.take(f, v); },
       async take(f, v) {
         const on = Object.fromEntries(Object.keys(H.KINDS).filter(k => f.got[k] && v[k]).map(k => [k, true])), names = l => PdfJobs.list(l.map(k => H.KINDS[k].toLowerCase())); if (!Object.keys(on).length) return { files: [], note: Object.keys(f.got).length ? 'Nothing was chosen.' : 'Nothing hidden was found.' };
