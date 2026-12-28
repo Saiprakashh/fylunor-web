@@ -107,7 +107,7 @@ const FormFill = {
 
   /** A photo, small enough that a form with many of them stays quick. */
   async snap(f, camera) {
-    const file = await new Promise(done => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (camera) i.capture = 'environment'; i.onchange = () => done(i.files[0] || null); i.addEventListener('cancel', () => done(null)); i.click(); });
+    const file = camera ? await ScanIn.photo({ title: FormKit.tr(this.d, 'Take a photo'), place: 'form' }) : await new Promise(done => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => done(i.files[0] || null); i.addEventListener('cancel', () => done(null)); i.click(); });
     if (!file) return;
     try { const v = [].concat(this.a[f.id] || []); v.push(await FormFill.shrink(file)); this.set(f, v.slice(0, f.top)); const box = $(`[data-photos="${f.id}"]`, this.host); if (box) box.innerHTML = this.photos(f); }
     catch (err) { console.warn(err); toast(FormKit.tr(this.d, 'That picture could not be read')); }

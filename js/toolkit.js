@@ -73,6 +73,9 @@ const ToolKit = {
   usable: (def, f) => !f.kept || def.kept || !def.of && !/^(doc|sheet|work)$/.test(def.takes),
   ready() { const { def, files } = this.job; return files.length >= (def.min || 1); },
 
+  /** What the camera looks for first, for the tools that work on paper. The others take a plain photo. */
+  PAPER: { 'scan-fix': 'doc', 'scan-flat': 'doc', 'scan-pen': 'doc', 'scan-card': 'id', 'scan-pass': 'doc', 'scan-bills': 'receipt', 'img-pdf': 'doc', 'pic-id': 'id' },
+
   /* ---------- 1. the files ---------- */
   /** Held in a hand: there is a camera to take a photo with, and it is a phone that files are on. */
   held: () => matchMedia('(pointer: coarse)').matches || Boolean(window.Capacitor?.isNativePlatform?.()),
@@ -362,8 +365,8 @@ const ToolKit = {
         const got = await pickFile(def.accept || this.KIND[def.takes].accept, Boolean(def.many || def.each)); return this.bring([got].flat());
       }
       case 'snap': {
-        const got = await ScanKit.own(); if (!got) return; const at = new Date(), f = new File([got], `Photo ${at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} ${at.toTimeString().slice(0, 8).replace(/:/g, '.')}.jpg`, { type: got.type || 'image/jpeg' });
-        await this.take(f); files.at(-1).snap = true;       // one that takes many may want the next one, so it waits here
+        const f = await ScanIn.photo({ title: def.two ? def.two[files.length] || def.title : def.title, mode: this.PAPER[this.job.id] || 'photo', place: `tool-${this.job.id}` }); if (!f) return;
+        await this.take(f); files.at(-1).snap = true; if (f.cut) files.at(-1).quad = files.at(-1).side = ScanKit.WHOLE;       // one that takes many may want the next one, so it waits here
         return this.many() ? this.choose() : def.two && files.length < 2 ? this.choose() : this.ready() ? this.setUp() : this.choose();
       }
       case 'file': {

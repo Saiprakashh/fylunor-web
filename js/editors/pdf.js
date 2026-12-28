@@ -110,6 +110,7 @@ EDITORS.pdf = () => ({
         <div class="pe-open">
           <button class="btn btn-primary" data-pdf="open">Choose a file</button>
           ${stored ? '<button class="btn btn-ghost" data-pdf="stored">From my files</button>' : ''}
+          <button class="btn btn-ghost" data-pdf="scan">Scan paper</button>
           <button class="btn btn-ghost" data-pdf="images">Make from pictures</button>
         </div>
       </div>
@@ -672,7 +673,7 @@ EDITORS.pdf = () => ({
       const tile = (act, ic, label) => `<button type="button" class="dp-tile" data-pdf="${act}">${icon(ic)}${label}</button>`;
       return `<div class="dp-tiles">
         ${tile('find', 'i-search', 'Find words')}${tile('words', 'i-write', 'Change words')}${tile('photo', 'i-camera', 'Put a photo on')}${tile('rubber', 'i-track', 'Stamp')}${tile('sign', 'i-sign', 'Sign')}${tile('numbers', 'i-hash', 'Page numbers')}
-        ${tile('merge', 'i-merge', 'Add a PDF')}${tile('images', 'i-image', 'Pictures as pages')}${tile('final', 'i-lock', 'Fixed copy')}
+        ${tile('scan', 'i-scan', 'Scan pages')}${tile('merge', 'i-merge', 'Add a PDF')}${tile('images', 'i-image', 'Pictures as pages')}${tile('final', 'i-lock', 'Fixed copy')}
         ${tile('compress', 'i-compress', 'Make smaller')}${tile('protect', 'i-shield', 'Password')}${tile('ocr', 'i-ocr', 'Read the text')}
         ${tile('open', 'i-import', 'Open another')}</div>`;
     },
@@ -710,9 +711,9 @@ EDITORS.pdf = () => ({
 
   /* ================= buttons ================= */
   async act(a, val) {
-    const needs = !['open', 'images', 'stored', 'unlock', 'panel', 'merge'].includes(a);
+    const needs = !['open', 'images', 'scan', 'stored', 'unlock', 'panel', 'merge'].includes(a);
     if (needs && !this.bytes) return toast('Open a PDF first');
-    const changes = ['tool', 'photo', 'words', 'rubber', 'pages', 'sign', 'numbers', 'merge', 'compress', 'final'].includes(a) || (a === 'images' && this.bytes);
+    const changes = ['tool', 'photo', 'words', 'rubber', 'pages', 'sign', 'numbers', 'merge', 'compress', 'final'].includes(a) || (/^(images|scan)$/.test(a) && this.bytes);
     if (changes && this.locked) return toast('Unlock this PDF first, with Password in More');
     if (this.busy) return;
     try {
@@ -756,6 +757,7 @@ EDITORS.pdf = () => ({
         case 'open': return await this.openFile();
         case 'stored': return pickPdf();
         case 'merge': this.closePanel(); return this.bytes ? await this.mergeIn() : await this.openFile();
+        case 'scan': return await ScanIn.into.pdf(this);
         case 'images': this.closePanel(); return await this.pictures();
         case 'pages': this.closePanel(); return await PdfPages.open(this);
         case 'numbers': return this.askNumbers();

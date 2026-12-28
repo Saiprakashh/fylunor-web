@@ -147,3 +147,34 @@
 .cam-odd { color: var(--warning); font-weight: 640; }
 #cam-fin .opt-row { margin-top: var(--s2); }
 #cam-how { min-height: 1.4em; margin-top: var(--s4); }
+
+/* ---------- over a document that is open (js/scanin.js) ---------- */
+.is-one .cam-last { visibility: hidden; }
+.si { position: fixed; inset: 0; z-index: 80; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); background: #021211; outline: none; }
+.is-scanning .toast { z-index: 88; }
+.si-top { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: max(4px, env(safe-area-inset-top)) 12px 4px 6px; background: #021211; color: #F7FFFC; }
+.si-top b { min-width: 0; font-size: var(--fs-body); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si-top .icon-btn { flex: none; width: 44px; height: 44px; color: #F7FFFC; }
+.si-room { position: relative; min-height: 0; }
+.si-ask { position: absolute; inset: 0; z-index: 5; display: grid; align-items: end; overflow: auto; background: rgba(2, 18, 17, .72); }
+.si-ask[hidden] { display: none; }
+.si-card { display: grid; gap: 10px; width: min(100%, 560px); margin-inline: auto; padding: 22px 18px max(18px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: var(--bg-2); color: var(--text); }
+.si-card h2 { font-size: var(--fs-h3); line-height: 1.3; }
+.si-card p { font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); }
+.si-card .btn { width: 100%; }
+.si-way { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); text-align: left; }
+.si-way .glyph { width: 42px; height: 42px; border-radius: 13px; }
+.si-way b { display: block; font-size: var(--fs-body); font-weight: 650; }
+.si-way small { display: block; margin-top: 2px; font-size: var(--fs-sm); line-height: 1.4; color: var(--text-2); }
+.si-bar { height: 6px; border-radius: 9px; overflow: hidden; background: var(--surface-2); }
+.si-bar i { display: block; width: 0; height: 100%; border-radius: 9px; background: var(--accent); transition: width .2s; }
+@media (min-width: 700px) { .si-ask { align-items: center; } .si-card { border-radius: 26px; } }
+
+/* ---------- a bill read from paper (js/billread.js) ---------- */
+.br-list { display: grid; gap: 4px; margin-top: var(--s3); }
+.br-row { padding: 6px 0; }
+.br-row span { min-width: 0; overflow-wrap: anywhere; }
+.br-warn { color: var(--warning) !important; font-weight: 640; }
+.br-sum { margin-top: var(--s4); font-size: var(--fs-sm); line-height: 1.5; }
+.br-sum[data-tone="ok"] { color: var(--accent); font-weight: 640; }
+.br-sum[data-tone="warn"] { color: var(--warning); font-weight: 640; }

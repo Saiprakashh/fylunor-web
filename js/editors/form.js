@@ -71,7 +71,7 @@ EDITORS.form = () => ({
   first() {
     return `<div class="fq-first"><img src="assets/kinds/form.webp" alt="" width="84" height="84" draggable="false"><h2>Make a form</h2>
       <p>Start with one that is ready, or add your own questions.</p>
-      <div class="fq-go"><button type="button" class="btn btn-primary" data-fm="add">${icon('i-plus')}Add a question</button><button type="button" class="btn btn-ghost" data-fm="text">${icon('i-write')}From a list</button></div>
+      <div class="fq-go"><button type="button" class="btn btn-primary" data-fm="add">${icon('i-plus')}Add a question</button><button type="button" class="btn btn-ghost" data-fm="text">${icon('i-write')}From a list</button><button type="button" class="btn btn-ghost" data-fm="paper">${icon('i-scan')}From a paper form</button></div>
       <p class="dp-label">Ready-made · ${Object.keys(FORM_STARTS).length}</p>
       <label class="fq-find">${icon('i-search')}<input type="search" id="fq-find" placeholder="Find a form: rent, school, order" aria-label="Find a ready-made form" autocomplete="off"></label>
       <div class="lb-langs fq-langs" id="fq-langs" role="radiogroup" aria-label="Language of the form">${this.langs(Library.lang(), 'tongue')}</div>
@@ -171,6 +171,7 @@ EDITORS.form = () => ({
       case 'tongue': { try { localStorage.setItem('fylunor.tpl.lang', v); } catch { /* private mode */ } $('#fq-langs').innerHTML = this.langs(v, 'tongue'); $(`#fq-langs [data-v="${v}"]`).focus({ preventScroll: true }); if (!await this.tongue(v)) toast('That language could not be opened'); const el = $('#fq-starts'); if (el) el.innerHTML = this.starts($('#fq-find').value.trim()); return; }
       case 'shelf': { this.shelf = +v; const row = $('#fq-shelves'); $$('button', row).forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#fq-starts').innerHTML = this.starts(); return; }
       case 'text': return this.fromText();
+      case 'paper': Sheet.close(); return ScanIn.into.form(this);
       case 'look': return this.lookSheet();
       case 'give': return this.giveSheet();
       case 'kind': return this.changeKind(f);
@@ -223,13 +224,13 @@ EDITORS.form = () => ({
     const t = $('#editor-title'); if (/^Untitled form/.test(t.value)) t.value = s.name; this.open = null; this.commit(); this.host.scrollTo?.({ top: 0 });
   },
   /** Questions typed or pasted as plain lines, or taken from a file. */
-  fromText() {
-    Sheet.open(`<div id="fq-text"><h2 id="sheet-title">Questions from a list</h2><p class="sheet-sub">One question on each line. Put choices under it, each starting with a dash. The kind of answer is chosen for you, and you can change it.</p>
-      <textarea class="ds-input" id="fq-lines" rows="9" style="margin-top:var(--s4)" placeholder="Full name *&#10;Phone number&#10;How did you hear about us?&#10;- Friend&#10;- Poster&#10;- Internet" aria-label="Your questions"></textarea>
+  fromText(given = '', left = 0) {
+    Sheet.open(`<div id="fq-text"><h2 id="sheet-title">${given ? 'Found on the paper' : 'Questions from a list'}</h2><p class="sheet-sub">${given ? `Take out what is not a question, and put right what was read wrong.${ScanKit.left(left)} ` : ''}One question on each line. Put choices under it, each starting with a dash. The kind of answer is chosen for you, and you can change it.</p>
+      <textarea class="ds-input" id="fq-lines" rows="9" style="margin-top:var(--s4)" placeholder="Full name *&#10;Phone number&#10;How did you hear about us?&#10;- Friend&#10;- Poster&#10;- Internet" aria-label="Your questions">${esc(given)}</textarea>
       <p class="tiny" id="fq-found" style="margin-top:var(--s2)">A star at the end means it has to be answered.</p>
       <button type="button" class="btn btn-primary" data-go style="width:100%;margin-top:var(--s4)" disabled>Add them</button><button type="button" class="btn btn-ghost" data-file style="width:100%;margin-top:var(--s2)">${icon('i-files')}Take them from a file</button></div>`);
     const box = $('#fq-text'), t = $('#fq-lines'), see = () => { const l = FormKit.fromText(t.value), n = l.filter(f => FormKit.asks(f)).length; $('[data-go]', box).disabled = !l.length; $('#fq-found').textContent = l.length ? `${n} question${n === 1 ? '' : 's'}: ${l.slice(0, 4).map(f => FormKit.TYPES[f.type].label).join(', ')}${l.length > 4 ? '…' : ''}` : 'A star at the end means it has to be answered.'; };
-    t.oninput = see;
+    t.oninput = see; if (given) see();
     box.onclick = async e => {
       if (e.target.closest('[data-go]')) { const l = FormKit.fromText(t.value).slice(0, 300 - this.d.fields.length); Sheet.close(); this.d.fields.push(...l); this.open = null; this.commit(); return toast(`Added ${l.length}`); }
       if (e.target.closest('[data-file]')) { const f = await pickFile('.txt,.docx,.doc,.odt,.rtf,.pdf,.xlsx,.csv,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); if (!f) return; $('#fq-found').textContent = 'Reading…'; try { t.value = await this.linesOf(f); see(); if (!t.value.trim()) $('#fq-found').textContent = 'No words were found in that file.'; } catch (err) { console.warn(err); $('#fq-found').textContent = 'That file could not be read.'; } }
@@ -345,7 +346,7 @@ EDITORS.form = () => ({
       <p class="dp-label">Let people fill it in</p><div class="dp-tiles">${t('hand', 'i-people', 'Hand over the phone')}${t('send', 'i-pdf', 'PDF to send')}${t('blank', 'i-print', 'Print it empty')}</div>
       <p class="tiny" style="margin-top:var(--s2)">“PDF to send” has boxes people type in on their own phone. They send the file back to you, and “Read PDFs sent back” puts the answers here.</p>
       <p class="dp-label">The answers</p><div class="dp-tiles">${t('readback', 'i-import', 'Read PDFs sent back')}${n ? t('sheet', 'i-sheet', 'As a spreadsheet') + t('report', 'i-chart', 'Report') : ''}${n || Object.keys(d.answers).length ? t('pdf', 'i-pdf', 'Answers as PDF') : ''}</div>
-      <p class="dp-label">The form</p><div class="dp-tiles">${t('doc', 'i-doc', 'As a document')}${t('text', 'i-write', 'Questions from a list')}</div></div>`);
+      <p class="dp-label">The form</p><div class="dp-tiles">${t('doc', 'i-doc', 'As a document')}${t('text', 'i-write', 'Questions from a list')}${t('paper', 'i-scan', 'Questions from a paper form')}</div></div>`);
     $('#fq-give').onclick = e => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; Sheet.close(); if (v === 'text') { if (this.mode !== 'build') { this.mode = 'build'; this.draw(); } return this.fromText(); } this.out(v); };
   },
   /** Make a file, then ask where it should go, as every other tool does. */

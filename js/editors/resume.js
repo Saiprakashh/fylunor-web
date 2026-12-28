@@ -189,8 +189,9 @@ EDITORS.resume = () => ({
   /* ---------- an old resume ---------- */
   bring() {
     this.panel(); Sheet.open(`<h2 id="sheet-title">Bring in an old resume</h2><p class="sheet-sub">From a PDF, Word or text file, or pasted words. It is read on this phone and sorted into parts as well as can be. Check it after.</p>
-      <button type="button" class="btn btn-ghost" id="cv-file">${icon('i-import')} Choose a file</button><label class="fld" style="margin-top:var(--s4)"><span>Or paste it here</span><textarea id="cv-paste" rows="6"></textarea></label><button type="button" class="btn btn-primary" id="cv-go" style="margin-top:var(--s4)">Sort it into parts</button><button type="button" class="btn btn-quiet" data-act="close-sheet">Cancel</button>`);
+      <button type="button" class="btn btn-ghost" id="cv-file" style="margin-top:var(--s3)">${icon('i-import')} Choose a file</button><button type="button" class="btn btn-ghost" id="cv-scan" style="margin-top:var(--s2)">${icon('i-scan')} Scan one on paper</button><label class="fld" style="margin-top:var(--s4)"><span>Or paste it here</span><textarea id="cv-paste" rows="6"></textarea></label><button type="button" class="btn btn-primary" id="cv-go" style="margin-top:var(--s4)">Sort it into parts</button><button type="button" class="btn btn-quiet" data-act="close-sheet">Cancel</button>`);
     const take = text => { if (text.trim().length < 20) return toast('There are no words in it to read. It may be a picture.'); const got = CvRead.sort(text); Sheet.close(); this.change(() => { const { design, look, paper, lang, photo } = this.data; this.data = Cv.read({ ...got, v: 2, design, look, paper, lang, photo }); this.openSec = new Set(['about', 'experience']); }); this.look2('page'); toast('Sorted into parts. Please check each one; Undo brings the old page back.'); };
+    $('#cv-scan').addEventListener('click', async () => { const r = await ScanIn.open({ title: 'Scan a resume', say: 'Read it', only: ['doc', 'photo'], ways: [{ k: 'words', read: true }] }); if (r) take(ScanIn.lines(r.pages).join('\n')); });
     $('#cv-go').addEventListener('click', () => take($('#cv-paste').value));
     $('#cv-file').addEventListener('click', () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.pdf,.docx,.doc,.odt,.rtf,.txt'; i.addEventListener('change', async () => { try { toast('Reading…'); take(await CvRead.file(i.files[0])); } catch (err) { console.warn(err); toast(err.message || 'That file could not be read'); } }); i.click(); });
   },
@@ -249,7 +250,7 @@ const CvRead = {
       else {
         const out = []; let e = null;
         for (const x of list) {
-          const point = /^[•●▪◦‣⁃*➢✓–-]\s*/.test(x), d = !point && this.DATE.exec(x)?.[0], bare = clean(d ? x.replace(d, '').replace(/[\s,|()–-]+$/, '').replace(/^[\s,|()–-]+/, '') : x);
+          const said = !!e?.[p.a[0]] && x.split(' ').length > 3 && /[.।]$/.test(x) && !/\b(ltd|inc|co|corp|pvt|llp|dept|govt|etc)\.$/i.test(x) && (e.period || !this.DATE.test(x)), point = said || /^[•●▪◦‣⁃*➢✓–-]\s*/.test(x), d = !point && this.DATE.exec(x)?.[0], bare = clean(d ? x.replace(d, '').replace(/[\s,|()–-]+$/, '').replace(/^[\s,|()–-]+/, '') : x);
           if (!point && (!e || e.detail || (e[p.a[0]] && e.org && (d ? e.period : x.length < 60)) || d && e.period)) { if (!e || !(d && !e.period && !e.detail)) { if (e?.detail && !d && x.length > 60) { e.detail += `\n${bare}`; continue; } e = Cv.blank(k); out.push(e); } }
           if (!e) { e = Cv.blank(k); out.push(e); }
           if (d) e.period ||= d.trim(); if (point) { e.detail += `${e.detail ? '\n' : ''}${bare}`; continue; } if (!bare) continue;

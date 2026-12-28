@@ -24,7 +24,7 @@ EDITORS.image = () => ({
   async mount(host, rec, content) {
     host.innerHTML = `<div class="im-stage"><canvas id="img-canvas" role="img" aria-label="The picture" hidden></canvas>
         <div class="pdf-empty" id="img-empty"><span class="glyph">${icon('i-image')}</span><p class="tiny">Choose a picture to crop, resize or clean up.</p>
-          <button class="btn btn-primary btn-sm" type="button" style="margin-top:var(--s3)" data-img="replace">Choose picture</button></div></div>
+          <button class="btn btn-primary btn-sm" type="button" style="margin-top:var(--s3)" data-img="replace">Choose picture</button><button class="btn btn-ghost btn-sm" type="button" style="margin-top:var(--s2)" data-img="snap">Take or scan one</button></div></div>
       <div class="doc-status im-status" id="im-status" hidden><span class="doc-history"><button type="button" data-img="undo" aria-label="Undo">${icon('i-undo')}</button><button type="button" data-img="redo" aria-label="Redo">${icon('i-redo')}</button></span><span id="img-info"></span></div>`;
     this.canvas = $('#img-canvas', host);
     this.off = [];
@@ -43,8 +43,8 @@ EDITORS.image = () => ({
   back() { if (!this.panel) return false; this.closePanel(); return true; },
   start(panel) { if (!this.source) return; this.openPanel(panel); if (panel === 'back' && !this.now.bg) this.act('bg'); },
 
-  async pick() {
-    const file = await pickFile('image/*');
+  async pick(file = null) {
+    file ||= await pickFile('image/*');
     if (!file || !await this.load(file)) return;
     if (/^(Image|Untitled)\b/.test($('#editor-title').value)) $('#editor-title').value = file.name.replace(/\.[^.]+$/, '');
     this.past = []; this.ahead = []; this.buttons(); Editor.markDirty();
@@ -207,6 +207,7 @@ EDITORS.image = () => ({
 
   async act(a, val) {
     if (a === 'replace') { this.closePanel(); return this.pick(); }
+    if (a === 'snap') { this.closePanel(); const f = await ScanIn.photo({ title: 'Take or scan a picture', place: 'image' }); return f && this.pick(f); }
     if (a === 'panel') return this.panel === val ? this.closePanel() : this.openPanel(val);
     if (!this.source) return;
     switch (a) {

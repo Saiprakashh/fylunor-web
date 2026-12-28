@@ -72,15 +72,21 @@ const ScanWork = {
       const inn = []; for (const v of [.15, .3, .5, .7, .85]) for (let k = 0; k < 16; k++) { const u = .03 + .94 * k / 15, x = Math.round((a[0] * (1 - v) + p[0] * v) * (1 - u) + (b[0] * (1 - v) + r[0] * v) * u), y = Math.round((a[1] * (1 - v) + p[1] * v) * (1 - u) + (b[1] * (1 - v) + r[1] * v) * u); if (x >= 0 && y >= 0 && x < w && y < h) inn.push((y * w + x) * 4); }
       const mid = [0, 1, 2].map(c => inn.map(i => D[i + c]).sort((x, y) => x - y)[inn.length >> 1]); return inn.filter(i => Math.abs(D[i] - mid[0]) + Math.abs(D[i + 1] - mid[1]) + Math.abs(D[i + 2] - mid[2]) < 66).length / inn.length > .6;
     };
+    /* And it is not the table: past its outer edge comes another colour, and inside its inner edge too. */
+    const hue = (a, b, nx, ny, bow, off) => { const v = [[], [], []], L = len(a, b); for (let k = 0; k < 24; k++) { const t = .06 + .88 * k / 23, o = bow * L * 4 * t * (1 - t) + off, x = Math.round(a[0] + (b[0] - a[0]) * t + nx * o), y = Math.round(a[1] + (b[1] - a[1]) * t + ny * o); if (x < 0 || y < 0 || x >= w || y >= h) continue; const i = (y * w + x) * 4; for (let c = 0; c < 3; c++) v[c].push(D[i + c]); } return v[0].length > 9 ? v.map(s => s.sort((p, r) => p - r)[s.length >> 1]) : null; };
+    const apart = (p, r) => p && r ? Math.abs(p[0] - r[0]) + Math.abs(p[1] - r[1]) + Math.abs(p[2] - r[2]) : 0;
+    const dusk = (p, r) => { if (!p || !r) return true; const a = p[0] * .3 + p[1] * .59 + p[2] * .11 + 4, b = r[0] * .3 + r[1] * .59 + r[2] * .11 + 4; return a < b && a > b * .35 && Math.hypot(...p.map((v, c) => v / a - r[c] / b)) < .18; }; // the same colour, only darker: a shadow
+    const band = (a, b, p, r, bow) => { const L = len(p, r), nx = -(r[1] - p[1]) / L, ny = (r[0] - p[0]) / L, deep = Math.min(len(a, p), len(b, r)), s = Math.sign((a[0] - p[0]) * nx + (a[1] - p[1]) * ny) || 1, step = Math.max(6 * w / 600, 5), I = hue(p, r, nx, ny, bow, s * Math.min(deep * .5, step * 2)), O1 = hue(p, r, nx, ny, bow, -s * step * 1.3), O2 = hue(p, r, nx, ny, bow, -s * step * 2.6), N = hue(a, b, nx, ny, 0, s * step * 3); return deep > step * 2 && !dusk(I, O1) && !dusk(I, O2 || O1) && apart(I, O1) > 58 && (!O2 || apart(I, O2) > 58) && apart(I, N) > 60; };
     let P = q.map(([x, y]) => [x * w, y * h]); const done = new Set();
     for (let round = 0; round < 4; round++) {
-      let best = null; for (let s = 0; s < 4; s++) {
-        if (done.has(s)) continue; const a = P[s], b = P[(s + 1) % 4], c = P[(s + 2) % 4], d = P[(s + 3) % 4], La = len(a, d), Lb = len(b, c), ua = [(a[0] - d[0]) / La, (a[1] - d[1]) / La], ub = [(b[0] - c[0]) / Lb, (b[1] - c[1]) / Lb], N = Math.floor(Math.max(La, Lb) * .36 / one);
-        const run = (p, u) => { const n = [0], k = [0]; let out = 0; for (let i = 1; i <= N; i++) { const x = p[0] + u[0] * i * one, y = p[1] + u[1] * i * one; if (x < 1 || y < 1 || x > w - 2 || y > h - 2) out ||= i; const g = out ? 0 : edge(x, y, -u[1], u[0], Math.round((1 + i * one * .025) + one)); n.push(n[i - 1] + (g ? 1 : 0)); k.push(k[i - 1] + g); } return { n, k, end: out ? out - 1 : N }; }, A = run(a, ua), B = run(b, ub), low = Math.max(4, Math.floor(6 / 1));
-        for (let i = low; i <= A.end; i++) { const ca = A.n[i] / i * (.6 + .4 * Math.abs(A.k[i]) / Math.max(1, A.n[i])); if (ca < .55) continue; for (let j = Math.max(low, Math.floor(i * .75) - 3); j <= Math.min(B.end, Math.ceil(i * 1.33) + 3); j++) { const cb = B.n[j] / j * (.6 + .4 * Math.abs(B.k[j]) / Math.max(1, B.n[j])); if (cb < .55) continue;
-          const x0 = a[0] + ua[0] * i * one, y0 = a[1] + ua[1] * i * one, x1 = b[0] + ub[0] * j * one, y1 = b[1] + ub[1] * j * one, L = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / L, ny = (x1 - x0) / L; let hit = 0, way = 0; for (let k = 0; k < 28; k++) { const t = .03 + .94 * k / 27, g = edge(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, nx, ny, 1); if (g) { hit++; way += g; } if (k === 11 && hit < 5) break; }
-          const side = hit / 28 * (.6 + .4 * Math.abs(way) / Math.max(1, hit)); if (side < .6) continue; const v = Math.min(ca, cb) * .6 + (ca + cb) * .2 + side; if ((!best || v > best.v) && even(a, b, [x0, y0], [x1, y1])) best = { v, s, x0, y0, x1, y1 }; } }
-      }
+      // First a straight outer edge is looked for; when there is none, one that bows, as on a curled sheet.
+      let best = null; for (const bows of [[0], [-.03, -.022, -.014, -.007, .007, .014, .022, .03]]) { if (best && best.v >= 1.45) break; const bowed = bows.length > 1, jump = bowed ? 2 : 1; for (let s = 0; s < 4; s++) {
+        if (done.has(s)) continue; const a = P[s], b = P[(s + 1) % 4], c = P[(s + 2) % 4], d = P[(s + 3) % 4], La = len(a, d), Lb = len(b, c), ua = [(a[0] - d[0]) / La, (a[1] - d[1]) / La], ub = [(b[0] - c[0]) / Lb, (b[1] - c[1]) / Lb], N = Math.floor(Math.max(La, Lb) * .36 / one), loose = bowed ? Math.max(La, Lb) * .022 : 0; // a curled side leaves its straight line most at the corners
+        const run = (p, u) => { const n = [0], k = [0]; let out = 0; for (let i = 1; i <= N; i++) { const x = p[0] + u[0] * i * one, y = p[1] + u[1] * i * one; if (x < 1 || y < 1 || x > w - 2 || y > h - 2) out ||= i; const g = out ? 0 : edge(x, y, -u[1], u[0], Math.round((1 + i * one * .025) + one + loose)); n.push(n[i - 1] + (g ? 1 : 0)); k.push(k[i - 1] + g); } return { n, k, end: out ? out - 1 : N }; }, A = run(a, ua), B = run(b, ub), low = Math.max(4, Math.floor(6 / 1));
+        for (let i = low; i <= A.end; i += jump) { const ca = A.n[i] / i * (.6 + .4 * Math.abs(A.k[i]) / Math.max(1, A.n[i])); if (ca < .55) continue; for (let j = Math.max(low, Math.floor(i * .75) - 3); j <= Math.min(B.end, Math.ceil(i * 1.33) + 3); j += jump) { const cb = B.n[j] / j * (.6 + .4 * Math.abs(B.k[j]) / Math.max(1, B.n[j])); if (cb < .55) continue;
+          const x0 = a[0] + ua[0] * i * one, y0 = a[1] + ua[1] * i * one, x1 = b[0] + ub[0] * j * one, y1 = b[1] + ub[1] * j * one, L = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / L, ny = (x1 - x0) / L; for (const bow of bows) { let hit = 0, way = 0; for (let k = 0; k < 28; k++) { const t = .03 + .94 * k / 27, o = bow * L * 4 * t * (1 - t), g = edge(x0 + (x1 - x0) * t + nx * o, y0 + (y1 - y0) * t + ny * o, nx, ny, 1 + jump >> 1 || 1); if (g) { hit++; way += g; } if (k === 11 && hit < (bowed ? 8 : 5)) break; }
+          const side = hit / 28 * (.6 + .4 * Math.abs(way) / Math.max(1, hit)); if (side < (bowed ? .8 : .6)) continue; const v = Math.min(ca, cb) * .6 + (ca + cb) * .2 + side; if ((!best || v > best.v) && even(a, b, [x0, y0], [x1, y1]) && (!bowed || band(a, b, [x0, y0], [x1, y1], bow))) best = { v, s, x0, y0, x1, y1 }; } } }
+      } }
       if (!best || best.v < 1.45) break; const Q = P.slice(); Q[best.s] = [best.x0, best.y0]; Q[(best.s + 1) % 4] = [best.x1, best.y1]; if (!this.fair(Q)) { done.add(best.s); continue; } P = Q; done.add(best.s);
     }
     return done.size ? P.map(([x, y]) => [Math.max(0, Math.min(1, x / w)), Math.max(0, Math.min(1, y / h))]) : q;
@@ -89,16 +95,74 @@ const ScanWork = {
    * White paper on a white table: the print is wiped away, the light made even and what little is left of the sheet's edge made strong.
    * Only looked at when nothing is found the plain way.
    */
-  pale(im) {
-    const s = this.small(im, 300), { w, h, d } = s, n = w * h, r = Math.max(3, Math.round(Math.max(w, h) / 80)); let L = new Float32Array(n); for (let i = 0; i < n; i++) L[i] = this.lum(d, i * 4); L = this.reach(this.reach(L, w, h, r, true), w, h, r, false);
-    const soft = (a, k) => { const t = new Float32Array(n), o = new Float32Array(n); for (let y = 0; y < h; y++) { let sum = 0, c = 0; for (let x = -k; x < w; x++) { if (x + k < w) { sum += a[y * w + x + k]; c++; } if (x - k - 1 >= 0) { sum -= a[y * w + x - k - 1]; c--; } if (x >= 0) t[y * w + x] = sum / c; } } for (let x = 0; x < w; x++) { let sum = 0, c = 0; for (let y = -k; y < h; y++) { if (y + k < h) { sum += t[(y + k) * w + x]; c++; } if (y - k - 1 >= 0) { sum -= t[(y - k - 1) * w + x]; c--; } if (y >= 0) o[y * w + x] = sum / c; } } return o; };
-    const fine = soft(L, 1), wide = soft(L, Math.round(Math.max(w, h) / 9)), o = new Uint8ClampedArray(n * 4); for (let i = 0; i < n; i++) { const v = 150 + (fine[i] / Math.max(12, wide[i]) - 1) * 900; o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = v; o[i * 4 + 3] = 255; } return { d: o, w, h };
+  pale(im, shade = false) {
+    const s = this.small(im, 300), { w, h, d } = s, n = w * h, r = Math.max(3, Math.round(Math.max(w, h) / 80)); let L = new Float32Array(n); for (let i = 0; i < n; i++) L[i] = this.lum(d, i * 4); L = this.reach(this.reach(L, w, h, r, true), w, h, r, false); if (shade && !(L = this.unshade(L, w, h))) return null;
+    const soft = (a, k) => this.mean(a, w, h, k);
+    const fine = soft(L, 1), wide = soft(L, Math.round(Math.max(w, h) / (shade ? 18 : 9))), o = new Uint8ClampedArray(n * 4); for (let i = 0; i < n; i++) { const v = 150 + (fine[i] / Math.max(12, wide[i]) - 1) * 900; o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = v; o[i * 4 + 3] = 255; } return { d: o, w, h };
+  },
+  /** Puts a picture together from its steps: small first, then finer and finer. */
+  join(v, w, h) {
+    const u = new Float32Array(w * h), W = (w + 1) >> 1, H = (h + 1) >> 1, least = Math.max(w, h) < 48;
+    if (!least) { const V = new Float32Array(W * H), c = new Uint8Array(W * H); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = (y >> 1) * W + (x >> 1); V[k] += v[y * w + x]; c[k]++; } for (let k = 0; k < V.length; k++) V[k] *= 4 / c[k]; const U = this.join(V, W, H); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const fx = Math.max(0, Math.min(W - 1, x / 2 - .25)), fy = Math.max(0, Math.min(H - 1, y / 2 - .25)), a = fx | 0, b = fy | 0, a2 = Math.min(W - 1, a + 1), b2 = Math.min(H - 1, b + 1), p = fx - a, q = fy - b; u[y * w + x] = (U[b * W + a] * (1 - p) + U[b * W + a2] * p) * (1 - q) + (U[b2 * W + a] * (1 - p) + U[b2 * W + a2] * p) * q; } }
+    const k = least ? 1.85 : 1.75; for (let go = least ? 90 : 36; go; go--) for (let odd = 0; odd < 2; odd++) for (let y = 0; y < h; y++) for (let x = (y + odd) & 1; x < w; x += 2) { const i = y * w + x; let t = 0, c = 0; if (x) { t += u[i - 1]; c++; } if (x < w - 1) { t += u[i + 1]; c++; } if (y) { t += u[i - w]; c++; } if (y < h - 1) { t += u[i + w]; c++; } u[i] += k * ((t - v[i]) / c - u[i]); } return u;
+  },
+  /** The usual value round every dot, k to each side. */
+  mean(a, w, h, k) { const n = w * h; const t = new Float32Array(n), o = new Float32Array(n); for (let y = 0; y < h; y++) { let sum = 0, c = 0; for (let x = -k; x < w; x++) { if (x + k < w) { sum += a[y * w + x + k]; c++; } if (x - k - 1 >= 0) { sum -= a[y * w + x - k - 1]; c--; } if (x >= 0) t[y * w + x] = sum / c; } } for (let x = 0; x < w; x++) { let sum = 0, c = 0; for (let y = -k; y < h; y++) { if (y + k < h) { sum += t[(y + k) * w + x]; c++; } if (y - k - 1 >= 0) { sum -= t[(y - k - 1) * w + x]; c--; } if (y >= 0) o[y * w + x] = sum / c; } } return o; },
+  /**
+   * The shadow of a hand or a phone darkens paper and table alike, by far more than the two differ. So the big steps of light are taken out and only the
+   * small ones stay, and the picture is put together again from those.
+   */
+  unshade(L, w, h) {
+    const n = w * h, G = new Float32Array(n), gx = new Float32Array(n), gy = new Float32Array(n), big = new Uint8Array(n), lim = .05; let many = 0; for (let i = 0; i < n; i++) G[i] = Math.log(Math.max(6, L[i]));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (x < w - 1) gx[i] = G[i + 1] - G[i]; if (y < h - 1) gy[i] = G[i + w] - G[i]; } for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) { const i = y * w + x; if (Math.hypot(G[i + 2] - G[i - 2], G[i + 2 * w] - G[i - 2 * w]) > lim * 2.4) { big[i] = 1; many++; } } // A soft shadow has no step: it is dark on one side and light on the other, a good way apart.
+    let slow = 0; const S = 18; for (let y = S; y < h - S; y += 2) for (let x = S; x < w - S; x += 2) { const i = y * w + x; if (Math.hypot(G[i + S] - G[i - S], G[i + S * w] - G[i - S * w]) > .2) slow++; } if (many > n * .12) return null; const soft = many < n * .009; // steps everywhere are a pattern if (soft && slow * 4 < n * .05) return null; // there is no shadow
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (!soft && (big[i] || big[i - 1] || big[i + 1] || big[i - w] || big[i + w])) gx[i] = gy[i] = 0; }
+    if (soft) { const mx = this.mean(gx, w, h, 7), my = this.mean(gy, w, h, 7); for (let i = 0; i < n; i++) if (Math.hypot(mx[i], my[i]) > .0055) gx[i] = gy[i] = 0; } // the strip where the light changes little by little
+    const v = new Float32Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; v[i] = gx[i] - (x ? gx[i - 1] : 0) + gy[i] - (y ? gy[i - w] : 0); }
+    const u = this.join(v, w, h);
+    let mid = 0; for (let i = 0; i < n; i++) mid += u[i]; mid /= n; for (let i = 0; i < n; i++) u[i] = 170 * Math.exp(Math.max(-1, Math.min(1, u[i] - mid))); return u;
   },
   /** @returns what `rough` gives, or null: a pale sheet has to fill a good part of the picture and to be shaped like paper */
-  faint(im, not = []) { const p = this.pale(im), f = this.rough(p, not); if (!f || f.rims || f.score < .9) return null; const a = this.area(f.q); return a > .16 && a < .97 ? { ...f, pale: true } : null; },
+  faint(im, not = [], shade = false) { const p = this.pale(im, shade), f = p && this.rough(p, not); if (!f || f.rims || f.score < (shade ? .85 : .9)) return null; const a = this.area(f.q); return a > .16 && a < .97 ? { ...f, pale: true, shade } : null; },
+  /** The plain way first, then with the shadow of a hand taken out. */
+  dim(im, not = []) { return this.faint(im, not) || this.faint(im, not, true); },
+  /**
+   * A sheet on a patterned cloth. The squares of the cloth have edges as strong as the sheet's, and lines are found everywhere. But a sheet is calm once
+   * its print is wiped away, and the cloth is not: so the calm part is looked for, and the four sides round it.
+   * @returns four corners, or null when what lies round the sheet is not busy all over
+   */
+  busy(im) {
+    const s = this.small(im, 300), { w, h, d } = s, n = w * h, r = Math.max(3, Math.round(Math.max(w, h) / 75)), hot = new Float32Array(n);
+    for (let c = 0; c < 3; c++) { let a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = d[i * 4 + c]; const p = this.blur(this.reach(this.reach(a, w, h, r, true), w, h, r, false), w, h, 1), q = this.blur(this.reach(this.reach(a, w, h, r, false), w, h, r, true), w, h, 1); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, g = Math.min(Math.abs(p[i + 1] - p[i - 1]) + Math.abs(p[i + w] - p[i - w]), Math.abs(q[i + 1] - q[i - 1]) + Math.abs(q[i + w] - q[i - w])); if (g > hot[i]) hot[i] = g; } } // dark print is wiped in the one, bright print in the other: a real edge is in both
+    for (const D of [3, 5, 7, 11]) {
+      const m = new Float32Array(n); for (let i = 0; i < n; i++) m[i] = hot[i] > 13 ? 1 : 0; const wide = this.reach(m, w, h, D, true), calm = new Uint8Array(n); for (let y = D; y < h - D; y++) for (let x = D; x < w - D; x++) if (!wide[y * w + x]) calm[y * w + x] = 1;
+      const pts = [], seen = new Uint8Array(n), stack = []; let all = 0; for (let i = 0; i < n; i++) { if (!calm[i] || seen[i]) continue; const one = [i]; stack.push(i); seen[i] = 1; while (stack.length) { const p = stack.pop(); for (const q of [p - 1, p + 1, p - w, p + w]) if (calm[q] && !seen[q]) { seen[q] = 1; stack.push(q); one.push(q); } } if (one.length < 50) continue; all += one.length; for (const p of one) if (!calm[p - 1] || !calm[p + 1] || !calm[p - w] || !calm[p + w]) pts.push([p % w, p / w | 0]); }
+      if (all < n * .06) continue; let H = this.hull(pts); if (H.length < 4) continue; const cross = (a, b, c, e) => { const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = e[0] - c[0], y2 = e[1] - c[1], z = x1 * y2 - y1 * x2; if (Math.abs(z) < 1e-6) return null; const t = ((c[0] - a[0]) * y2 - (c[1] - a[1]) * x2) / z; return t < 1 ? null : [a[0] + x1 * t, a[1] + y1 * t]; };
+      // One side after another is left out, always the one that adds least, until four are left.
+      while (H.length > 4) { let best = null; for (let i = 0; i < H.length; i++) { const N = H.length, a = H[(i + N - 1) % N], b = H[i], c = H[(i + 1) % N], e = H[(i + 2) % N], p = cross(a, b, e, c); if (!p) continue; const more = Math.abs((b[0] - p[0]) * (c[1] - p[1]) - (b[1] - p[1]) * (c[0] - p[0])) / 2; if (!best || more < best.more) best = { more, i, p }; } if (!best) break; H[best.i] = best.p; H.splice((best.i + 1) % H.length, 1); }
+      if (H.length !== 4) continue; let mid = [0, 1].map(k => H.reduce((v, p) => v + p[k], 0) / 4); H.sort((a, b) => Math.atan2(a[1] - mid[1], a[0] - mid[0]) - Math.atan2(b[1] - mid[1], b[0] - mid[0])); const first = H.reduce((b, p, i) => (p[0] + p[1] < H[b][0] + H[b][1] ? i : b), 0); H = [...H.slice(first), ...H.slice(0, first)];
+      // Each side is then laid along where the calm begins, so that one leak does not push it out.
+      let firm = 1; const line = i => { const a = H[i], b = H[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L; let pts = []; for (let k = 0; k < 50; k++) { const t = .08 + .84 * k / 49; for (let o = 3; o > -22; o -= .5) { const x = Math.round(a[0] + (b[0] - a[0]) * t + nx * o), y = Math.round(a[1] + (b[1] - a[1]) * t + ny * o); if (x > 0 && y > 0 && x < w && y < h && calm[y * w + x]) { pts.push([t, o]); break; } } }
+        let c = 0, m = 0; for (let pass = 0; pass < 4 && pts.length > 12; pass++) { const N = pts.length, sx = pts.reduce((v, p) => v + p[0], 0) / N, sy = pts.reduce((v, p) => v + p[1], 0) / N; let xy = 0, xx = 0; for (const p of pts) { xy += (p[0] - sx) * (p[1] - sy); xx += (p[0] - sx) ** 2; } m = xx ? xy / xx : 0; c = sy - m * sx; const off = pts.map(p => Math.abs(p[1] - c - m * p[0])), lim = Math.max(1.5, off.slice().sort((x, y) => x - y)[N * .75 | 0] * 1.5); pts = pts.filter((_, i) => off[i] <= lim); }
+        firm = Math.min(firm, pts.length / 50); const u = c + D + 1, v = c + m + D + 1; return [[a[0] + nx * u, a[1] + ny * u], [b[0] + nx * v, b[1] + ny * v]]; }, meet = ([a, b], [c, e]) => { const z = (a[0] - b[0]) * (c[1] - e[1]) - (a[1] - b[1]) * (c[0] - e[0]); if (Math.abs(z) < 1e-6) return null; const u = a[0] * b[1] - a[1] * b[0], v = c[0] * e[1] - c[1] * e[0]; return [(u * (c[0] - e[0]) - (a[0] - b[0]) * v) / z, (u * (c[1] - e[1]) - (a[1] - b[1]) * v) / z]; }, S = [0, 1, 2, 3].map(line); if (firm < .5) continue; const Q = [0, 1, 2, 3].map(i => meet(S[(i + 3) % 4], S[i]));
+      if (Q.some(p => !p || p[0] < -w * .03 || p[1] < -h * .03 || p[0] > w * 1.03 || p[1] > h * 1.03) || !this.fair(Q)) continue; const area = this.area(Q) / n; if (area < .1 || area > .94) continue; // A pattern has to be there, and well away from the sheet: its shadow, or the grain of a board, is none.
+      let out = 0, loud = 0, off = 0, marks = 0; for (let y = 2; y < h - 2; y += 2) for (let x = 2; x < w - 2; x += 2) if (!this.within([x, y], Q, 2)) { const i = y * w + x, inn = x >= D && y >= D && x < w - D && y < h - D; if (inn) { out++; if (wide[i]) loud++; } if (!this.within([x, y], Q, 12)) { off++; if (m[i]) marks++; } } const near = area > .7 && off * 4 < n * .03; if (near ? out < 20 || loud / out < .93 || Q.some(([x, y]) => x < w * .012 || y < h * .012 || x > w * .988 || y > h * .988) : out < 40 || loud / out < .93 || off * 4 < n * .03 || marks / off < .22) continue; if (all < this.area(H) * .5) continue; const lim = v => Math.max(0, Math.min(1, v));
+      const got = Q.map(([x, y]) => [lim((x + .5) / w), lim((y + .5) / h)]); got.near = near; return got;
+    } return null;
+  },
+  /** On a busy cloth the calm part is trusted, unless the lines agree with it or go round it: a printed band is not in the calm part. */
+  calmer(f, b) { if (!f) return !b.near; const q = f.q; if (b.near) return this.area(q) < this.area(b) * .88 && q.every(p => this.within(p, b, .03)); /* held so close that no cloth is seen: only when the lines took a part of it */ if (Math.max(...q.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1]))) < .035) return false; return !(f.score > .95 && !f.rims && this.area(q) < this.area(b) * 1.5 && b.every(p => this.within(p, q, .03))); },
   /** The sheet as it is shown live: bands and all. */
   find(im, not = [], card = false) {
-    im = this.small(im, 300); const e = this.slopes(im, Math.max(3, Math.round(Math.max(im.w, im.h) / 75))), f = this.rough(im, not, card, e); if (!card && (!f || f.score < .86)) { const p = this.faint(im, not); if (p && (!f || (p.score > f.score && this.area(p.q) > this.area(f.q) * .8))) return p; } return !f || card ? f : { ...f, q: this.outer(im, this.whole(im, f.q, e), e, im) };
+    if (!card && !not.length) {
+      im = this.small(im, 300); const e = this.slopes(im, Math.max(3, Math.round(Math.max(im.w, im.h) / 75))), f = this.rough(im, not, card, e), weak = !f || f.score < .86, b = weak || this.stir(im, e, f.q) ? this.busy(im) : null; if (b && weak && this.calmer(f, b)) return { q: b, score: Math.max(1, f?.score || 0), busy: true };
+      const got = this.seek(im, not, card, e, f); return b && this.calmer(got, b) ? { q: b, score: Math.max(1, got?.score || 0), busy: true } : got;
+    } return this.seek(im, not, card);
+  },
+  /** @returns whether something goes on outside these four corners, more than a plain table shows */
+  stir(im, e, q) { const { w, h } = im, Q = q.map(([x, y]) => [x * w, y * h]); let off = 0, marks = 0; for (let y = 2; y < h - 2; y += 3) for (let x = 2; x < w - 2; x += 3) if (!this.within([x, y], Q, 10)) { off++; if (e.mag[y * w + x] > 13) marks++; } return off < 60 || marks / off > .12; },
+  seek(im, not = [], card = false, e = null, f = null) {
+    im = this.small(im, 300); if (!e) { e = this.slopes(im, Math.max(3, Math.round(Math.max(im.w, im.h) / 75))); f = this.rough(im, not, card, e); } if (!card && (!f || f.score < .86)) { const p = this.dim(im, not); if (p && (!f || (p.score > f.score && this.area(p.q) > this.area(f.q) * .8))) return p; } return !f || card ? f : { ...f, q: this.outer(im, this.whole(im, f.q, e), e, im) };
   },
   /** The sheet of paper in a picture of about 300 dots. @returns { q, score } or null */
   rough(im, not = [], card = false, e = null, inn = null) {
@@ -173,15 +237,18 @@ const ScanWork = {
   },
   /** Found, checked and placed exactly. A shadow has soft edges and paper has sharp ones, so a side that is soft is looked for again. */
   locate(im, card = false) {
+    const got = this.lines(im, card), b = card ? null : this.busy(im); if (!b || !this.calmer(got, b)) return got; const big = this.small(im, 800), e = this.slopes(big, 5), x = this.exact(big, b, e).q, near = Math.max(...x.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1]))) < .035 ? x : b, o = this.whole(big, near, e); return { q: o === near ? near : this.exact(big, o, e).q, score: Math.max(1, got?.score || 0), busy: true };
+  },
+  lines(im, card = false) {
     const big = this.small(im, 800), e = this.slopes(big, 5), tiny = this.small(big, 300), not = []; let first = null;
     if (card) { // looked for twice, as a card and as any sheet: of two that fit, the outer one is the card and the other is something printed on it
       const got = [this.rough(tiny, [], true), this.rough(tiny)].filter(Boolean).map(f => ({ ...this.card(big, f.q, e), score: f.score })); if (!got.length) return null; const [a, b] = got.sort((x, y) => this.area(y.q) - this.area(x.q)); return !b || a.v > b.v - .12 ? a : b;
     }
     for (let go = 0; go < 4; go++) {
-      const f = this.rough(tiny, not, card); if (!f) break; const x = this.exact(big, f.q, e), soft = x.held.findIndex(v => v < .3), full = q => { const o = this.whole(big, q, e); return this.outer(big, o === q ? q : this.exact(big, o, e).q, e, tiny); }; if (soft < 0) { const p = f.score < .86 && this.faint(big); if (p && p.score > f.score && this.area(p.q) > this.area(f.q) * .8) break; return { q: full(x.q), score: f.score }; } first ||= { q: full(x.q), score: f.score }; const a = f.q[soft], b = f.q[(soft + 1) % 4]; not.push([...a, ...b]);
+      const f = this.rough(tiny, not, card); if (!f) break; const x = this.exact(big, f.q, e), soft = x.held.findIndex(v => v < .3), full = q => { const o = this.whole(big, q, e); return this.outer(big, o === q ? q : this.exact(big, o, e).q, e, tiny); }; if (soft < 0) { const p = f.score < .86 && this.dim(big); if (p && p.score > f.score && this.area(p.q) > this.area(f.q) * .8) break; return { q: full(x.q), score: f.score }; } first ||= { q: full(x.q), score: f.score }; const a = f.q[soft], b = f.q[(soft + 1) % 4]; not.push([...a, ...b]);
     }
     if (first && first.score > 1.02) return first;
-    const f = this.faint(big); if (!f) return null; const p = this.pale(big), x = this.exact(p, f.q, this.slopes(p, 3)); return { q: x.held.every(v => v > .3) ? x.q : f.q, score: f.score, pale: true };
+    const f = this.dim(big); if (!f) return first; const p = this.pale(big, f.shade), x = this.exact(p, f.q, this.slopes(p, 3)); return { q: x.held.every(v => v > .3) ? x.q : f.q, score: f.score, pale: true };
   },
   /** A bank or ID card often has a coloured band, and its edge is easily taken for the card's own. Each side is tried further out and in, and the one that gives a card's shape is kept. */
   card(im, q, e) {
@@ -541,6 +608,27 @@ const ScanWork = {
    * and they are kept as numbers: they say exactly where each row and column is.
    * @returns { im, grids: [{ xs, ys }] } or null when the page has none
    */
+  /**
+   * Lines of ink that no word was read from: a title standing alone, a line at the very foot.
+   * @param boxes the words that were read, and the tables, as [x0, y0, x1, y1] in the dots of this picture
+   * @returns lines of the same kind, from the top down. Drawings and photos are too tall, too dense or too thin to be among them.
+   */
+  loose({ d, w, h }, boxes) {
+    const L = new Uint8Array(w * h), B = 32, bw = Math.ceil(w / B), bh = Math.ceil(h / B), bed = new Uint8Array(bw * bh), ink = new Uint8Array(w * h); for (let i = 0; i < L.length; i++) L[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8;
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { const n = new Uint16Array(256); let all = 0; for (let v = y * B; v < Math.min(h, y * B + B); v++) for (let u = x * B; u < Math.min(w, x * B + B); u++) { n[L[v * w + u]]++; all++; } let q = 0, v = 255; while (v > 0 && (q += n[v]) < all * .2) v--; bed[y * bw + x] = v; }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const b = bed[(y / B | 0) * bw + (x / B | 0)]; if (b > 90 && L[y * w + x] < b * .7) ink[y * w + x] = 1; }
+    const tall = boxes.filter(b => !b.whole).map(b => b[3] - b[1]).sort((a, b) => a - b), m = Math.max(9, tall.length ? tall[tall.length >> 1] : h / 70); for (const b of boxes) { const g = b.whole ? 3 : (b[3] - b[1]) * .22, x0 = Math.max(0, b[0] - g | 0), x1 = Math.min(w, b[2] + g | 0); for (let y = Math.max(0, b[1] - g | 0); y < Math.min(h, b[3] + g); y++) ink.fill(0, y * w + x0, y * w + x1); }
+    const bits = [], stack = new Int32Array(w * h); for (let s = 0; s < ink.length; s++) {
+      if (!ink[s]) continue; let n = 0, k = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; stack[k++] = s; ink[s] = 0; while (k) { const p = stack[--k], x = p % w, y = (p - x) / w; n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; for (let v = Math.max(0, y - 1); v <= Math.min(h - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(w - 1, x + 1); u++) if (ink[v * w + u]) { ink[v * w + u] = 0; stack[k++] = v * w + u; } }
+      const W = x1 - x0 + 1, H = y1 - y0 + 1; if (H < m * .4 || H > m * 6 || W > H * 14 || n < W * H * .08 || x0 < 2 || y0 < 2 || x1 > w - 3 || y1 > h - 3) continue; bits.push({ x0, y0, x1: x1 + 1, y1: y1 + 1, n, c: 1 });
+    }
+    bits.sort((a, b) => a.x0 - b.x0); const lines = []; for (const b of bits) {
+      const H = b.y1 - b.y0, on = lines.filter(l => { const z = l.y1 - l.y0, o = Math.min(l.y1, b.y1) - Math.max(l.y0, b.y0); return o > Math.min(z, H) * .5 && b.x0 - l.x1 < Math.max(z, H) * 1.6 && Math.max(z, H) < Math.min(z, H) * 3; }).sort((p, q) => q.x1 - p.x1)[0];
+      if (on) { on.x1 = Math.max(on.x1, b.x1); on.y0 = Math.min(on.y0, b.y0); on.y1 = Math.max(on.y1, b.y1); on.n += b.n; on.c++; } else lines.push({ ...b });
+    }
+    return lines.filter(l => { const W = l.x1 - l.x0, H = l.y1 - l.y0, f = l.n / (W * H); return (l.c > 1 || W > H * 1.8) && W > H * .9 && f > .06 && f < .72; }).sort((a, b) => a.y0 - b.y0).map(l => [l.x0, l.y0, l.x1, l.y1]);
+  },
+
   grid(im) {
     const { d, w, h } = im, n = w * h, L = new Float32Array(n); for (let i = 0; i < n; i++) L[i] = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
     const near = this.blur(L, w, h, Math.max(8, Math.round(Math.max(w, h) / 90))), ink = new Uint8Array(n); for (let i = 0; i < n; i++) ink[i] = L[i] < near[i] - 14 && L[i] < 232 ? 1 : 0; const T = Math.max(3, Math.round(Math.max(w, h) / 260)), S = Math.max(9, Math.round(Math.max(w, h) / 110));

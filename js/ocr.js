@@ -146,22 +146,45 @@ const OCR = {
     } finally { await worker.setParameters({ tessedit_char_whitelist: '' }); }
   },
 
+  /** Lines the engine passed over, as it does with a title that stands alone, are each read again by themselves. @returns [{ text, bbox, words }] */
+  async missedLines(worker, src, words, grids) {
+    const out = []; if (typeof ScanKit === 'undefined') return out; let page = null;
+    try {
+      page = src instanceof Blob ? await createImageBitmap(src) : src; if (!(page.width > 60 && page.height > 40)) return out; const k = Math.min(1, 1500 / Math.max(page.width, page.height)), boxes = words.map(w => [w.bbox.x0 * k, w.bbox.y0 * k, w.bbox.x1 * k, w.bbox.y1 * k]); for (const g of grids || []) boxes.push(Object.assign([g.xs[0] * k, g.ys[0] * k, g.xs.at(-1) * k, g.ys.at(-1) * k], { whole: true }));
+      const lines = await ScanKit.run('loose', ScanKit.dots(page, 1500), boxes); if (!lines.length || lines.length > 60) return out; await worker.setParameters({ tessedit_pageseg_mode: '7' });
+      for (const l of lines.slice(0, 24)) {
+        const pad = (l[3] - l[1]) * .3, x0 = Math.max(0, (l[0] - pad) / k), y0 = Math.max(0, (l[1] - pad) / k), W = Math.min(page.width, (l[2] + pad) / k) - x0, H = Math.min(page.height, (l[3] + pad) / k) - y0, z = Math.min(4, 62 / H), t = document.createElement('canvas'), b = 10; t.width = Math.round(W * z) + b * 2; t.height = Math.round(H * z) + b * 2; const g = t.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = 'high'; g.drawImage(page, x0, y0, W, H, b, b, W * z, H * z);
+        const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(q => q.paragraphs || []).flatMap(p => p.lines || []).flatMap(q => q.words || []).filter(w => w.text?.trim()), text = got.map(w => w.text).join(' '), real = (text.match(/[\p{L}\p{N}]/gu) || []).length; if (data.confidence < 62 || real < 2 || real < text.replace(/\s/g, '').length * .7) continue;
+        const list = got.map(w => ({ text: w.text, confidence: w.confidence, bbox: { x0: x0 + (w.bbox.x0 - b) / z, y0: y0 + (w.bbox.y0 - b) / z, x1: x0 + (w.bbox.x1 - b) / z, y1: y0 + (w.bbox.y1 - b) / z } })); out.push({ text, words: list, bbox: { x0, y0, x1: x0 + W, y1: y0 + H } });
+      }
+    } catch (err) { console.warn('Missed lines could not be looked for', err); } finally { if (src instanceof Blob) page?.close?.(); await worker.setParameters({ tessedit_pageseg_mode: '6' }).catch(() => {}); }
+    return out;
+  },
+
   async recognize(source, onProgress) {
     const worker = await this.getWorker(onProgress), plain = await this.strips(source) || source, ruled = await this.tableLines(plain);
     const { data } = await worker.recognize(ruled ? ruled.canvas : plain, {}, { blocks: true });
 
-    const words = [];
+    const words = [], rows = [];
     for (const block of data.blocks || []) {
       for (const para of block.paragraphs || []) {
         for (const line of para.lines || []) {
+          const row = { text: line.text?.trim() || '', bbox: line.bbox, first: null };
           for (const w of line.words || []) {
-            if (w.text?.trim()) words.push({ text: w.text, bbox: w.bbox, confidence: w.confidence });
+            if (w.text?.trim()) { words.push({ text: w.text, bbox: w.bbox, confidence: w.confidence }); row.first ||= words.at(-1); }
           }
+          if (row.first) rows.push(row);
         }
+        if (rows.length) rows.at(-1).end = true;
       }
     }
 
     if (ruled) await this.missedCells(worker, ruled, words);
+    // A line found late goes in before the nearest line that stands under it.
+    const late = await this.missedLines(worker, ruled ? ruled.canvas : plain, words, ruled?.grids); for (const l of late) {
+      const mid = (l.bbox.y0 + l.bbox.y1) / 2, under = rows.filter(r => r.bbox && (r.bbox.y0 + r.bbox.y1) / 2 > mid && Math.min(r.bbox.x1, l.bbox.x1) > Math.max(r.bbox.x0, l.bbox.x0)).sort((a, b) => a.bbox.y0 - b.bbox.y0)[0], at = under ? words.indexOf(under.first) : -1, row = { text: l.text, bbox: l.bbox, first: l.words[0], end: true };
+      if (at >= 0) { words.splice(at, 0, ...l.words); rows.splice(rows.indexOf(under), 0, row); } else { words.push(...l.words); rows.push(row); }
+    }
     this.scheduleIdleRelease();
 
     /* Word boxes are in the source image's own pixels. Without its size they
@@ -175,7 +198,7 @@ const OCR = {
     } catch { /* not something we can measure; the review falls back */ }
 
     /* With cells read by themselves, the text is put together again from where the words are. */
-    const text = ruled ? OcrStruct.lines(words).map(l => l.text).join('\n') : (data.text || '').trim();
+    const text = ruled ? OcrStruct.lines(words).map(l => l.text).join('\n') : late.length ? rows.map(r => r.text + (r.end ? '\n' : '')).join('\n').trim() : (data.text || '').trim();
     return {
       ...(ruled ? { grids: ruled.grids } : {}),
       text,

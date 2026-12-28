@@ -701,6 +701,7 @@ EDITORS.sheet = () => ({
         if (a === 'cut') this.wipe();
         this.closePanel(); return toast(a === 'cut' ? 'Cut' : 'Copied');
       }
+      case 'scan': return ScanIn.into.sheet(this);
       case 'paste': { let t = ''; try { t = (await navigator.clipboard.readText()).replace(/\r/g, ''); } catch { /* not allowed: use what was copied here */ } this.closePanel(); return this.paste(t); }
       case 'wipe': this.closePanel(); return this.wipe();
       case 'tab': return this.goTab(+val);

@@ -116,7 +116,7 @@ EDITORS.invoice = () => ({
     },
     help() {
       const t = (a, ic, l, v = '') => `<button type="button" class="dp-tile" data-sd="${a}"${v ? ` data-v="${v}"` : ''}>${icon(ic)}${l}</button>`, paid = this.data.status === 'paid';
-      return `<div class="dp-tiles">${t('check', 'i-check', 'Check it')}${t('make', 'i-copy', 'Make another from it')}${t('paid', 'i-receipt', paid ? 'Not paid yet' : 'Mark as paid')}${t('message', 'i-write', 'Message to send with it')}${t('remember', 'i-id', 'Remember my details')}${t('near', 'i-plus', 'Larger view', '+')}${t('near', 'i-minus', 'Smaller view', '-')}</div>`;
+      return `<div class="dp-tiles">${t('check', 'i-check', 'Check it')}${t('read-paper', 'i-scan', 'Read a bill on paper')}${t('make', 'i-copy', 'Make another from it')}${t('paid', 'i-receipt', paid ? 'Not paid yet' : 'Mark as paid')}${t('message', 'i-write', 'Message to send with it')}${t('remember', 'i-id', 'Remember my details')}${t('near', 'i-plus', 'Larger view', '+')}${t('near', 'i-minus', 'Smaller view', '-')}</div>`;
     }
   },
 
@@ -136,6 +136,7 @@ EDITORS.invoice = () => ({
       }
       case 'paid': this.panel(); this.change(() => { if (d.status === 'paid') { d.status = ''; d.paid = 0; } else { d.status = 'paid'; d.paid = 0; } }); this.look2('page'); return;
       case 'check': return this.check();
+      case 'read-paper': return ScanIn.into.invoice(this);
       case 'make': return this.another();
       case 'message': return this.message();
     }

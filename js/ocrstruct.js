@@ -105,6 +105,19 @@ const OcrStruct = {
    * fixed number of pixels, because a scan's pixel scale depends entirely on
    * the resolution it was captured at.
    */
+  /** Whether a line was ended on purpose, and the next one is a line of its own. */
+  _apart(a, b, right) {
+    const first = b.words.reduce((p, w) => (w.bbox.x0 < p.bbox.x0 ? w : p)).bbox;
+    if (right - this._ends(a)[1] > (first.x1 - first.x0) + (b.y1 - b.y0)) return true;
+    // Letters of another size: a title over the text.
+    const tall = l => Math.max(0, ...l.words.filter(w => /[\p{Lu}bdfhklt\d]/u.test(w.text)).map(w => this._height(w))), x = tall(a), y = tall(b);
+    if (x && y && Math.max(x, y) > Math.min(x, y) * 1.38) return true;
+    // A short heading after a full sentence, and amounts one under another.
+    return (b.words.length <= 3 && /[.!?:]$/.test(a.text) && /^\p{Lu}/u.test(b.text)) || (/\d[.,]\d\d$/.test(a.text) && /\d[.,]\d\d$/.test(b.text));
+  },
+
+  _ends(l) { return [Math.min(...l.words.map(w => w.bbox.x0)), Math.max(...l.words.map(w => w.bbox.x1))]; },
+
   paragraphs(lines) {
     if (!lines.length) return [];
     const gaps = [];
@@ -118,7 +131,18 @@ const OcrStruct = {
       if (gap > breakAt) paras.push([lines[i]]);
       else paras[paras.length - 1].push(lines[i]);
     }
-    return paras.map(p => ({ lines: p, text: p.map(l => l.text).join(' ') }));
+    /* Lines close together are not always one paragraph: the questions of a form
+       and an address stand line by line. When the next word would have fitted on
+       a line, the line was ended on purpose. */
+    const out = [];
+    for (const p of paras) {
+      const right = Math.max(...p.map(l => this._ends(l)[1])); let part = [p[0]], near = false;
+      for (let i = 1; i < p.length; i++) {
+        if (this._apart(p[i - 1], p[i], right)) { out.push({ lines: part, near }); part = [p[i]]; near = true; } else part.push(p[i]);
+      }
+      out.push({ lines: part, near });
+    }
+    return out.map(p => ({ ...p, text: p.lines.map(l => l.text).join(' ') }));
   },
 
   /**
@@ -345,6 +369,11 @@ const OcrStruct = {
    * they were measured at, so the output reads down the page like the page.
    */
   toHtml(analysis) {
+    return this.blocks(analysis).map(b => b.html).join('') || '<p>&nbsp;</p>';
+  },
+
+  /** The same, as { at, html, text, near }; near when it is only the next line and not a new paragraph. */
+  blocks(analysis) {
     const tables = analysis.tables || (analysis.table ? [analysis.table] : []);
     const blocks = [];
 
@@ -354,21 +383,26 @@ const OcrStruct = {
         : '';
       const body = t.rows.slice(t.headerRow ? 1 : 0)
         .map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
-      blocks.push({ at: t.top ?? 0, html: `<table>${head}${body}</table>` });
+      blocks.push({ at: t.top ?? 0, html: `<table>${head}${body}</table>`, text: t.rows.map(r => r.join('\t')).join('\n') });
     }
 
     /* A paragraph whose lines were already taken into a table would otherwise
        appear twice — once as rows, once as a run-on sentence underneath. */
-    const inTable = (p) => tables.some(t =>
-      p.lines[0].y0 >= (t.top ?? 0) - 1 && p.lines[p.lines.length - 1].y1 <= (t.bottom ?? 0) + 1);
+    const inTable = (l) => tables.some(t => (l.y0 + l.y1) / 2 > (t.top ?? 0) - 1 && (l.y0 + l.y1) / 2 < (t.bottom ?? 0) + 1);
 
-    for (const p of analysis.paragraphs) {
-      if (!p.text.trim() || inTable(p)) continue;
-      blocks.push({ at: p.lines[0].y0, html: `<p>${esc(p.text)}</p>` });
+    /* Line by line: a paragraph can begin above a table and run on into it. */
+    const loose = analysis.paragraphs.flatMap(p => {
+      const parts = []; let open = null;
+      for (const l of p.lines) { if (inTable(l)) { open = null; continue; } if (!open) parts.push(open = { lines: [], near: p.near && !parts.length }); open.lines.push(l); }
+      return parts.map(x => ({ ...x, text: x.lines.map(l => l.text).join(' ') }));
+    });
+    for (const p of loose) {
+      if (!p.text.trim()) continue;
+      blocks.push({ at: p.lines[0].y0, html: `<p>${esc(p.text)}</p>`, text: p.text, near: p.near });
     }
 
     blocks.sort((a, b) => a.at - b.at);
-    return blocks.map(b => b.html).join('') || '<p>&nbsp;</p>';
+    return blocks;
   },
 
   /**

@@ -140,7 +140,7 @@ EDITORS.doc = () => ({
       return `
         <p class="dp-label">Things</p>
         <div class="dp-tiles">
-          ${it('table-pick', 'i-sheet', 'Table')}${it('picture', 'i-image', 'Picture')}${it('shp-box', 'i-textbox', 'Text box')}
+          ${it('table-pick', 'i-sheet', 'Table')}${it('picture', 'i-image', 'Picture')}${it('scan', 'i-scan', 'Scan')}${it('shp-box', 'i-textbox', 'Text box')}
           ${it('notes', 'i-notebox', 'Tip or warning')}${it('shapes', 'i-shapes', 'Shapes')}${it('chart', 'i-chart', 'Chart')}
           ${it('qr', 'i-qr', 'QR code')}${it('equation', 'i-equation', 'Equation')}${it('symbols', 'i-smile', 'Symbols and emoji')}
           ${it('rule', 'i-minus', 'Line')}
@@ -1235,6 +1235,7 @@ EDITORS.doc = () => ({
         break;
       }
       case 'picture': return this.pickPicture();
+      case 'scan': return void ScanIn.into.doc(this).catch(err => { console.warn(err); toast('That scan could not be put in'); });
       case 'pic-size': if (this.pic) this.pic.style.width = `${val}%`; break;
       case 'pic-align': { const p = this.pic && this.up(this.pic, this.LEAF); if (p) p.style.textAlign = val === 'left' ? '' : val; break; }
       case 'pic-del': { const p = this.up(this.pic, 'p'); if (this.pic && this.page.track) DocTrack.gone([this.pic]); else this.pic?.remove(); this.pic = null; if (p && !p.childNodes.length) p.innerHTML = '<br>'; if (p) this.caretIn(p); break; }
