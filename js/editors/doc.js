@@ -281,6 +281,7 @@ EDITORS.doc = () => ({
         <span class="doc-history"><button type="button" data-doc="undo" aria-label="Undo">${icon('i-undo')}</button><button type="button" data-doc="redo" aria-label="Redo">${icon('i-redo')}</button></span>
         <button type="button" data-doc="stats" id="doc-count">0 words</button>
         <button type="button" class="doc-blanks" data-doc="fill-in" id="doc-blanks" hidden></button>
+        <button type="button" class="doc-near" data-doc="near" id="doc-fit" hidden></button>
         <button type="button" class="doc-track" data-doc="track" id="doc-track" hidden></button>
         <button type="button" class="doc-loud" data-doc="quiet">Done</button>
       </div><style id="doc-calm"></style>`;
@@ -348,7 +349,7 @@ EDITORS.doc = () => ({
     on($('#doc-cols', host), 'touchstart', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
     on($('#doc-hold', host), 'pointerdown', e => this.dragShape(e));
     on($('#doc-hold', host), 'touchstart', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-    on(window, 'resize', () => this.refresh());
+    on(window, 'resize', () => { this.refresh(); this.fitPage(); });
     const grown = new ResizeObserver(() => { this.drawFrame(); this.hold(); }); grown.observe($('#doc-paper')); this.off.push(() => grown.disconnect());
     on($('.doc-status', host), 'pointerdown', e => e.preventDefault());
     on($('.doc-status', host), 'mousedown', e => e.preventDefault());
@@ -362,7 +363,7 @@ EDITORS.doc = () => ({
   applyPage() {
     const paper = $('#doc-paper'), s = paper.style, p = DocHtml.paint(s, this.page);
     this.el.toggleAttribute('data-land', p.orient === 'landscape');
-    this.type = DocHtml.type(this.page);
+    this.type = DocHtml.type(this.page); this.fitPage();
     this.drawFrame(true); DocCover.card(this);
     const mark = DocHtml.mark(p);
     s.backgroundImage = mark ? `url(${mark})` : '';
@@ -376,6 +377,15 @@ EDITORS.doc = () => ({
       head.innerHTML = `${l.logo ? `<img src="${esc(l.logo)}" alt="">` : ''}<span>${l.name ? `<b>${esc(l.name)}</b>` : ''}${DocHtml.headLines(l).map(t => `<i>${esc(t)}</i>`).join('')}</span>`;
     }
   },
+
+  /** A copied sheet is shown whole, with everything as large to the paper as it will be printed. */
+  fitPage() {
+    const paper = $('#doc-paper'), on = Boolean(this.page.fit), b = $('#doc-fit'); if (!paper) return; paper.classList.toggle('is-fit', on); if (b) { b.hidden = !on; b.textContent = this.near ? 'Whole page' : 'Larger'; }
+    if (!on) { paper.style.zoom = ''; return; } const room = paper.parentElement.clientWidth - 16, wide = DocHtml.page(this.page).w * 96 / 72; paper.style.zoom = Math.min(1.5, Math.max(.2, room / wide)) * (this.near ? 2 : 1); DocHtml.rows(this.el);
+  },
+
+  /** Nothing was written yet. */
+  blank() { return !this.el.textContent.trim() && !this.el.querySelector('img,table,hr,.shp,.eq'); },
 
   /** The border, round the whole of what is written rather than each page. */
   drawFrame(again = false) {
@@ -758,7 +768,7 @@ EDITORS.doc = () => ({
       const b = (act, l, id, val = '') => `<button type="button" class="dp-chip" data-doc="${act}" data-val="${val}">${id ? icon(id) : ''}${l}</button>`;
       const tool = (name, l, id) => `<button type="button" class="dp-chip" data-doc="panel" data-panel="${name}" aria-expanded="${this.panel === name}">${icon(id)}${l}</button>`;
       host.innerHTML = want === 'pic'
-        ? `${b('x-pic', 'Adjust', 'i-adjust')}${b('crop', 'Crop', 'i-crop')}${b('caption', 'Caption', 'i-caption')}${b('caption-no', 'Numbered caption', 'i-caption')}<span class="doc-sep"></span>${b('pic-size', '25%', '', 25)}${b('pic-size', '50%', '', 50)}${b('pic-size', '75%', '', 75)}${b('pic-size', 'Full', '', 100)}<span class="doc-sep"></span>${b('pic-align', 'Left', 'i-align-l', 'left')}${b('pic-align', 'Centre', 'i-align-c', 'center')}${b('pic-align', 'Right', 'i-align-r', 'right')}<span class="doc-sep"></span>${b('pic-alt', 'Describe', 'i-write')}${b('pic-del', 'Remove', 'i-erase')}`
+        ? `${b('pic-words', 'Change words', 'i-type')}${b('x-pic', 'Adjust', 'i-adjust')}${b('crop', 'Crop', 'i-crop')}${b('caption', 'Caption', 'i-caption')}${b('caption-no', 'Numbered caption', 'i-caption')}<span class="doc-sep"></span>${b('pic-size', '25%', '', 25)}${b('pic-size', '50%', '', 50)}${b('pic-size', '75%', '', 75)}${b('pic-size', 'Full', '', 100)}<span class="doc-sep"></span>${b('pic-align', 'Left', 'i-align-l', 'left')}${b('pic-align', 'Centre', 'i-align-c', 'center')}${b('pic-align', 'Right', 'i-align-r', 'right')}<span class="doc-sep"></span>${b('pic-alt', 'Describe', 'i-write')}${b('pic-del', 'Remove', 'i-erase')}`
         : want === 'table'
           ? `${b('row', 'Row', 'i-plus', 'below')}${b('col', 'Column', 'i-plus', 'right')}${tool('design', 'Design', 'i-brush')}${tool('sums', 'Totals', 'i-sum')}${tool('sort', 'Sort', 'i-sort')}${b('chart-table', 'Chart', 'i-chart')}${b('caption-no', 'Caption', 'i-caption')}${tool('fill', 'Colour', 'i-ink')}${tool('cells', 'More', 'i-more')}`
           : want === 'shp' && DocShape.DATA.test(this.shp.dataset.k) ? `${b('shp-data', this.shp.dataset.k === 'chart' ? 'Edit chart' : 'Edit code', 'i-write')}${tool('place', 'Place', 'i-move')}${this.shp.closest('.free') ? '' : b('caption-no', 'Caption', 'i-caption')}${b('shp-copy', 'Copy', 'i-copy')}${b('shp-del', 'Remove', 'i-erase')}`
@@ -1205,6 +1215,8 @@ EDITORS.doc = () => ({
       case 'paste-style': this.pasteStyle(); break;
       case 'brush-off': this.brush = null; return this.refresh();
       case 'quiet': return this.quiet();
+      case 'near': { this.near = !this.near; this.fitPage(); return this.refresh(); }
+      case 'pic-words': return this.pic && ScanSheet.edit(this, this.pic);
       case 'crop': return this.pic && DocSheets.crop(this, this.pic);
       case 'caption': {
         const im = this.pic, cell = this.up(im, 'td,th');

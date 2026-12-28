@@ -53,11 +53,10 @@ const OCR = {
       corePath: `${OCR_BASE}/core/tesseract-core-simd-lstm.wasm.js`,
       langPath: `${OCR_BASE}/lang`,
       logger: m => {
-        if (!onProgress) return;
         const stage = { loading_tesseract_core: 'Loading engine', initializing_tesseract: 'Starting engine',
                         loading_language_traineddata: 'Loading language', initializing_api: 'Preparing',
                         recognizing_text: 'Reading text' }[m.status] || m.status;
-        onProgress({ stage, progress: m.progress ?? 0 });
+        this.tell?.({ stage, progress: m.progress ?? 0, reading: m.status === 'recognizing_text' });
       }
     }).then(ok, no));
     // Given a canvas, the engine makes a file of it with toBlob, which waits seconds each time on a phone. See canvasBlob.
@@ -111,13 +110,16 @@ const OCR = {
       const found = []; if (light > L.length * .45) {
         // A strip is a run of rows in which one long stretch is dark at both its top and its foot.
         const run = y => { let best = null, a = -1, gap = 0; for (let x = 0; x <= w; x++) { const dark = x < w && L[y * w + x] < 125; if (dark) { if (a < 0) a = x; gap = 0; } else if (a >= 0 && (++gap > 2 || x === w)) { const b = x - gap + 1; if (b - a > w * .18 && (!best || b - a > best[1] - best[0])) best = [a, b]; a = -1; gap = 0; } } return best; };
-        for (let y = 0; y < h; y++) { const top = run(y); if (!top) continue; const [a, b] = top; let foot = y, off = 0; for (let q = y + 1; q < h && off <= Math.max(14, h * .05); q++) { let n = 0; for (let x = a; x < b; x++) if (L[q * w + x] < 125) n++; const part = n / (b - a); if (part > .93) { foot = q; off = 0; } else if (part < .3) break; else off++; } if (foot - y >= 7 && foot - y < h * .3) found.push([a, y, b, foot + 1]); y = Math.max(y, foot); }
+        for (let y = 0; y < h; y++) { const top = run(y); if (!top) continue; const [a, b] = top; let foot = y, off = 0; for (let q = y + 1; q < h && off <= Math.max(14, h * .05); q++) { let n = 0; for (let x = a; x < b; x++) if (L[q * w + x] < 125) n++; const part = n / (b - a); if (part > .93) { foot = q; off = 0; } else if (part < .3) break; else off++; } if (foot - y >= 7 && foot - y < h * .3) { // letters can cut the strip short: it goes on to both sides as long as it is dark
+            const on = x => { let n = 0; for (let q = y + 1; q < foot; q++) if (L[q * w + x] < 125) n++; return n > (foot - y - 1) * .3; }, go = (x, s) => { let end = x; for (let k = x + s, off = 0; k >= 0 && k < w && off < 4; k += s) if (on(k)) { end = k; off = 0; } else off++; return end; }; found.push([go(a, -1), y, go(b - 1, 1) + 1, foot + 1]); } y = Math.max(y, foot); }
       }
       if (!found.length) { if (source instanceof Blob) src.close?.(); return null; } const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0); if (source instanceof Blob) src.close?.(); let done = 0;
       for (const [a, y, b, z] of found) {
         const x0 = Math.max(0, Math.floor(a / k)), y0 = Math.max(0, Math.floor(y / k)), pw = Math.min(W, Math.ceil(b / k)) - x0, ph = Math.min(H, Math.ceil(z / k)) - y0, im = g.getImageData(x0, y0, pw, ph), p = im.data, n = new Uint32Array(256); for (let i = 0; i < p.length; i += 4) n[(p[i] * 77 + p[i + 1] * 151 + p[i + 2] * 28) >> 8]++; const at = f => { let q = 0; for (let v = 0; v < 256; v++) { q += n[v]; if (q >= pw * ph * f) return v; } return 255; }; let bed = 0; for (let v = 0; v < 150; v++) if (n[v] > n[bed]) bed = v; const ink = at(.985); if (ink - bed < 70) continue; done++;
         // The lines drawn on the strip stay lines, the strip becomes paper, the words become ink.
-        for (let i = 0; i < p.length; i += 4) { const v = (p[i] * 77 + p[i + 1] * 151 + p[i + 2] * 28) >> 8; p[i] = p[i + 1] = p[i + 2] = v < bed - 12 ? 0 : 255 - Math.max(0, Math.min(255, (v - bed - 8) * 255 / (ink - bed - 8))); } g.putImageData(im, x0, y0);
+        // Close to a letter there are darker specks from the sharpening, which are no lines.
+        const by = new Uint8Array(pw * ph), R = Math.max(3, Math.round(ph / 9)); for (let v = 0; v < ph; v++) for (let u = 0; u < pw; u++) { const i = (v * pw + u) * 4; if (((p[i] * 77 + p[i + 1] * 151 + p[i + 2] * 28) >> 8) > bed + (ink - bed) * .55) for (let q = Math.max(0, v - R); q <= Math.min(ph - 1, v + R); q++) by.fill(1, q * pw + Math.max(0, u - R), q * pw + Math.min(pw, u + R + 1)); }
+        for (let i = 0; i < p.length; i += 4) { const v = Math.max(by[i / 4] ? bed : 0, (p[i] * 77 + p[i + 1] * 151 + p[i + 2] * 28) >> 8); p[i] = p[i + 1] = p[i + 2] = v < bed - 12 ? 0 : 255 - Math.max(0, Math.min(255, (v - bed - 8) * 255 / (ink - bed - 8))); } g.putImageData(im, x0, y0);
       } return done ? c : null;
     } catch (err) { console.warn('Dark strips could not be looked for', err); return null; }
   },
@@ -126,11 +128,11 @@ const OCR = {
   async missedCells(worker, ruled, words) {
     let left = 90; const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2;
     for (const g of ruled.grids) for (const c of ScanWork.filled(ruled.im, g)) {
-      const inside = words.filter(w => cx(w) > g.xs[c.c] && cx(w) < g.xs[c.c + 1] && cy(w) > g.ys[c.r] && cy(w) < g.ys[c.r + 1]), poor = inside.length && inside.reduce((s, w) => s + w.confidence, 0) / inside.length < 55;
+      const inside = words.filter(w => cx(w) > g.xs[c.c] && cx(w) < g.xs[c.c + 1] && cy(w) > g.ys[c.r] && cy(w) < g.ys[c.r + 1]), sure = inside.reduce((s, w) => s + w.confidence, 0) / (inside.length || 1), poor = inside.length && sure < 55, weak = !poor && inside.length > 1 && inside.some(w => w.confidence < 45); // one word of several that makes no sense: two lines in a cell were read as one
       // Ink beside the words that belongs to none of them: a letter or a digit was missed. A number in two halves is no better.
-      const tall = c.y1 - c.y0, said = inside.map(w => w.text).join(''), few = /^[\d.,]+$/.test(said) && c.x1 - c.x0 > tall * (.8 * said.replace(/\D/g, '').length + .4 * said.replace(/\d/g, '').length + .3), cut = !poor && inside.length && (few || Math.min(...inside.map(w => w.bbox.x0)) - c.x0 > tall * .32 || c.x1 - Math.max(...inside.map(w => w.bbox.x1)) > tall * .32), torn = !poor && inside.length === 2 && inside.every(w => /^[\d.,]+$/.test(w.text)) && !inside.some(w => /\d{3}/.test(w.text)); if ((inside.length && !poor && !cut && !torn) || left-- <= 0) continue;
+      const tall = c.y1 - c.y0, said = inside.map(w => w.text).join(''), few = /^[\d.,]+$/.test(said) && c.x1 - c.x0 > tall * (.8 * said.replace(/\D/g, '').length + .4 * said.replace(/\d/g, '').length + .3), cut = !poor && inside.length && (few || Math.min(...inside.map(w => w.bbox.x0)) - c.x0 > tall * .32 || c.x1 - Math.max(...inside.map(w => w.bbox.x1)) > tall * .32), torn = !poor && inside.length === 2 && inside.every(w => /^[\d.,]+$/.test(w.text)) && !inside.some(w => /\d{3}/.test(w.text)); if ((inside.length && !poor && !weak && !cut && !torn) || left-- <= 0) continue;
       const W = c.x1 - c.x0, H = c.y1 - c.y0, k = Math.max(1, Math.min(4, 44 / H)), pad = 16, t = document.createElement('canvas'); t.width = Math.round(W * k) + pad * 2; t.height = Math.round(H * k) + pad * 2; const x = t.getContext('2d'); x.fillStyle = this.paperAt(ruled.im, c); x.fillRect(0, 0, t.width, t.height); x.imageSmoothingQuality = 'high'; x.drawImage(ruled.canvas, c.x0, c.y0, W, H, pad, pad, W * k, H * k);
-      const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(b => b.paragraphs || []).flatMap(p => p.lines || []).flatMap(l => l.words || []).filter(w => w.text?.trim()); if (!got.length || (poor && data.confidence < 55)) continue; if ((cut || torn) && (data.confidence < 50 || got.map(w => w.text).join('').length < said.length)) continue;
+      const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(b => b.paragraphs || []).flatMap(p => p.lines || []).flatMap(l => l.words || []).filter(w => w.text?.trim()); if (!got.length || (poor && data.confidence < Math.min(55, sure + 15)) || (weak && got.reduce((s, w) => s + w.confidence, 0) / got.length < sure + 3)) continue; if ((cut || torn) && (data.confidence < 50 || got.map(w => w.text).join('').length < said.length)) continue;
       for (const w of inside) words.splice(words.indexOf(w), 1); for (const w of got) words.push({ text: w.text, confidence: w.confidence, bbox: { x0: c.x0 + (w.bbox.x0 - pad) / k, y0: c.y0 + (w.bbox.y0 - pad) / k, x1: c.x0 + (w.bbox.x1 - pad) / k, y1: c.y0 + (w.bbox.y1 - pad) / k } });
     }
     await this.oddNumbers(worker, ruled, words);
@@ -145,6 +147,46 @@ const OCR = {
       for (const { c, on } of odd.slice(0, 30)) { const W = c.x1 - c.x0, H = c.y1 - c.y0, k = Math.min(4, 36 / H), pad = 18, t = document.createElement('canvas'); t.width = Math.round(W * k) + pad * 2; t.height = Math.round(H * k) + pad * 2; const x = t.getContext('2d'); x.fillStyle = this.paperAt(ruled.im, c); x.fillRect(0, 0, t.width, t.height); x.imageSmoothingQuality = 'high'; x.drawImage(ruled.canvas, c.x0, c.y0, W, H, pad, pad, W * k, H * k); const { data } = await worker.recognize(t), s = (data.text || '').trim(); if (data.confidence < 70 || !/^-?\d[\d.,]*%?$/.test(s)) continue; for (const w of on) words.splice(words.indexOf(w), 1); words.push({ text: s, confidence: data.confidence, bbox: { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } }); }
     } finally { await worker.setParameters({ tessedit_char_whitelist: '' }); }
   },
+
+  /** A piece of a line in which something was read badly is read once more by itself, larger. The better reading stays. */
+  async poorLines(worker, src, words, grids = []) {
+    const cx = w => (w.bbox.x0 + w.bbox.x1) / 2, cy = w => (w.bbox.y0 + w.bbox.y1) / 2, out = words.filter(w => !grids.some(g => cx(w) > g.xs[0] && cx(w) < g.xs.at(-1) && cy(w) > g.ys[0] && cy(w) < g.ys.at(-1))), list = [];
+    for (const l of OcrStruct.lines(out)) for (const part of OcrStruct.apart(l.words)) if (part.some(w => w.confidence < 62 && /[\p{L}\p{N}]/u.test(w.text)) && part.map(w => w.text).join('').length > 3) list.push(part); if (!list.length) return; let page = null;
+    try {
+      page = src instanceof Blob ? await createImageBitmap(src) : src; await worker.setParameters({ tessedit_pageseg_mode: '7' });
+      for (const part of list.slice(0, 18)) {
+        const y0 = Math.min(...part.map(w => w.bbox.y0)), y1 = Math.max(...part.map(w => w.bbox.y1)), x0 = Math.min(...part.map(w => w.bbox.x0)), x1 = Math.max(...part.map(w => w.bbox.x1)), H = y1 - y0, pad = H * .28, X = Math.max(0, x0 - pad), Y = Math.max(0, y0 - pad), W = Math.min(page.width, x1 + pad) - X, T = Math.min(page.height, y1 + pad) - Y, z = Math.min(4, 64 / T), b = 12, t = document.createElement('canvas'); if (H > page.height / 12) continue;
+        t.width = Math.round(W * z) + b * 2; t.height = Math.round(T * z) + b * 2; const g = t.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = 'high'; g.drawImage(page, X, Y, W, T, b, b, W * z, T * z);
+        const { data } = await worker.recognize(t, {}, { blocks: true }), got = (data.blocks || []).flatMap(q => q.paragraphs || []).flatMap(p => p.lines || []).flatMap(q => q.words || []).filter(w => w.text?.trim()), sure = l => l.reduce((s, w) => s + w.confidence * w.text.length, 0) / l.reduce((s, w) => s + w.text.length, 0), size = l => l.map(w => w.text).join('').length;
+        if (!got.length || sure(got) < sure(part) + (sure(got) < 62 ? 14 : 4) || size(got) < size(part) * .7) continue; const at = words.indexOf(part[0]); for (const w of part) words.splice(words.indexOf(w), 1);
+        words.splice(at, 0, ...got.map(w => ({ text: w.text, confidence: w.confidence, bbox: { x0: X + (w.bbox.x0 - b) / z, y0: Y + (w.bbox.y0 - b) / z, x1: X + (w.bbox.x1 - b) / z, y1: Y + (w.bbox.y1 - b) / z } }))); this.better = true;
+      }
+    } catch (err) { console.warn('Doubtful lines could not be read again', err); } finally { if (src instanceof Blob) page?.close?.(); await worker.setParameters({ tessedit_pageseg_mode: '6' }).catch(() => {}); }
+  },
+
+  /** A number has as many digits as fit in its width. One that was read with a digit too many or too few is read again by itself. */
+  async digits(worker, src, words, grids = []) {
+    const size = t => [...t].reduce((s, c) => s + (/\d/.test(c) ? 1 : .5), 0), list = words.filter(w => /^\d[\d.,]*$/.test(w.text)).map(w => ({ w, n: size(w.text), k: (w.bbox.x1 - w.bbox.x0) / Math.max(1, w.bbox.y1 - w.bbox.y0 - (/,/.test(w.text) ? (w.bbox.y1 - w.bbox.y0) * .17 : 0)) + .12 })), whole = list.filter(l => l.n >= 2 && l.w.confidence > 80).map(l => l.k / l.n).sort((a, b) => a - b), pitch = whole.length < 6 ? 0 : whole[whole.length >> 1], off = (n, k) => Math.abs(k / pitch - n), odd = pitch ? list.filter(l => l.n >= 2 && l.n < 9 && off(l.n, l.k) > Math.max(.68, l.n * .13)) : []; if (odd.length > list.length * .4) odd.length = 0; let page = null;
+    // Money in a column has its two decimals in every row: where one has none, its dot was not seen.
+    for (const g of grids) for (let c = 0; c < g.xs.length - 1; c++) { const col = list.filter(l => { const x = (l.w.bbox.x0 + l.w.bbox.x1) / 2, y = (l.w.bbox.y0 + l.w.bbox.y1) / 2; return x > g.xs[c] && x < g.xs[c + 1] && y > g.ys[0] && y < g.ys.at(-1); }), cents = col.filter(l => /\.\d\d$/.test(l.w.text)); if (cents.length > 2 && cents.length >= col.length * .7) for (const l of col) if (!/[.]\d\d$/.test(l.w.text)) { l.cents = true; if (!odd.includes(l)) odd.push(l); } }
+    if (!odd.length) return;
+    try {
+      page = src instanceof Blob ? await createImageBitmap(src) : src; for (const l of odd.slice(0, 12)) {
+        const b = l.w.bbox, H = b.y1 - b.y0, pad = H * .22, X = Math.max(0, b.x0 - pad), Y = Math.max(0, b.y0 - pad), W = Math.min(page.width, b.x1 + pad) - X, T = Math.min(page.height, b.y1 + pad) - Y; let best = null;
+        for (const [z0, mode] of [[56, '8'], [84, '7']]) { const z = z0 / T, m = 16, t = document.createElement('canvas'); t.width = Math.round(W * z) + m * 2; t.height = Math.round(T * z) + m * 2; const g = t.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = 'high'; g.drawImage(page, X, Y, W, T, m, m, W * z, T * z); await worker.setParameters({ tessedit_pageseg_mode: mode }); const { data } = await worker.recognize(t, {}, { blocks: true }), text = (data.text || '').trim(); if (l.cents) { if (/^\d[\d.,]*\.\d\d$/.test(text) && data.confidence > 40 && text.replace(/\D/g, '') === l.w.text.replace(/\D/g, '')) { best = { text, o: 0, c: data.confidence }; break; } continue; } if (data.confidence >= 72 && /^\d[\d.,]*\d$/.test(text) && off(size(text), l.k) < .55 && off(size(text), l.k) < off(l.n, l.k) - .4 && (!best || off(size(text), l.k) < best.o)) best = { text, o: off(size(text), l.k), c: data.confidence }; }
+        if (best) { l.w.text = best.text; l.w.confidence = Math.max(50, Math.round(best.c)); this.better = true; }
+        else l.w.confidence = Math.min(l.w.confidence, 45); // it is shown as doubtful, not guessed
+      }
+    } catch (err) { console.warn('Numbers could not be read again', err); } finally { if (src instanceof Blob) page?.close?.(); await worker.setParameters({ tessedit_pageseg_mode: '6' }).catch(() => {}); }
+  },
+
+  /** A part of a word that was given twice, once with the word and once alone, is taken out. */
+  twice(words) {
+    for (let i = words.length - 1; i >= 0; i--) { const w = words[i], b = w.bbox, W = b.x1 - b.x0, H = b.y1 - b.y0; if (words.some(q => { if (q === w) return false; const c = q.bbox, x = Math.min(b.x1, c.x1) - Math.max(b.x0, c.x0), y = Math.min(b.y1, c.y1) - Math.max(b.y0, c.y0), same = q.text.length === w.text.length; return x > W * .6 && y > Math.min(H, c.y1 - c.y0) * .6 && (same ? q.confidence > w.confidence : q.text.length > w.text.length) && c.x1 - c.x0 >= W * .95; })) { words.splice(i, 1); this.better = true; } }
+  },
+
+  /** The one before the last letter of a GST number is always a Z, which is easily read as a 2. */
+  gstin(words) { for (const w of words) w.text = w.text.replace(/\b(\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d])[2z](?=[A-Z\d]\b)/g, '$1Z'); },
 
   /** Lines the engine passed over, as it does with a title that stands alone, are each read again by themselves. @returns [{ text, bbox, words }] */
   async missedLines(worker, src, words, grids) {
@@ -162,7 +204,9 @@ const OCR = {
   },
 
   async recognize(source, onProgress) {
-    const worker = await this.getWorker(onProgress), plain = await this.strips(source) || source, ruled = await this.tableLines(plain);
+    // Getting ready, the page itself, then what was hard to read: one bar for all three, which never goes back.
+    let far = 0, part = 0; const tell = (stage, v) => { far = Math.max(far, Math.min(1, v)); onProgress?.({ stage, progress: far }); }; this.tell = m => m.reading && part === 1 ? tell(m.stage, .1 + m.progress * .6) : part === 2 ? tell('Reading text', far + .008) : tell(m.stage, .06);
+    const worker = await this.getWorker(onProgress), plain = await this.strips(source) || source, ruled = await this.tableLines(plain); part = 1; this.better = false;
     const { data } = await worker.recognize(ruled ? ruled.canvas : plain, {}, { blocks: true });
 
     const words = [], rows = [];
@@ -179,13 +223,13 @@ const OCR = {
       }
     }
 
-    if (ruled) await this.missedCells(worker, ruled, words);
+    part = 2; this.twice(words); if (ruled) await this.missedCells(worker, ruled, words); await this.poorLines(worker, ruled ? ruled.canvas : plain, words, ruled?.grids); await this.digits(worker, ruled ? ruled.canvas : plain, words, ruled?.grids); this.twice(words); this.gstin(words);
     // A line found late goes in before the nearest line that stands under it.
     const late = await this.missedLines(worker, ruled ? ruled.canvas : plain, words, ruled?.grids); for (const l of late) {
       const mid = (l.bbox.y0 + l.bbox.y1) / 2, under = rows.filter(r => r.bbox && (r.bbox.y0 + r.bbox.y1) / 2 > mid && Math.min(r.bbox.x1, l.bbox.x1) > Math.max(r.bbox.x0, l.bbox.x0)).sort((a, b) => a.bbox.y0 - b.bbox.y0)[0], at = under ? words.indexOf(under.first) : -1, row = { text: l.text, bbox: l.bbox, first: l.words[0], end: true };
       if (at >= 0) { words.splice(at, 0, ...l.words); rows.splice(rows.indexOf(under), 0, row); } else { words.push(...l.words); rows.push(row); }
     }
-    this.scheduleIdleRelease();
+    tell('Reading text', 1); this.tell = null; this.scheduleIdleRelease();
 
     /* Word boxes are in the source image's own pixels. Without its size they
        cannot be placed on a displayed copy at any other scale, so it is
@@ -198,7 +242,7 @@ const OCR = {
     } catch { /* not something we can measure; the review falls back */ }
 
     /* With cells read by themselves, the text is put together again from where the words are. */
-    const text = ruled ? OcrStruct.lines(words).map(l => l.text).join('\n') : late.length ? rows.map(r => r.text + (r.end ? '\n' : '')).join('\n').trim() : (data.text || '').trim();
+    const text = ruled || this.better ? OcrStruct.lines(words).map(l => l.text).join('\n') : late.length ? rows.map(r => r.text + (r.end ? '\n' : '')).join('\n').trim() : (data.text || '').trim();
     return {
       ...(ruled ? { grids: ruled.grids } : {}),
       text,

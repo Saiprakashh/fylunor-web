@@ -40,7 +40,7 @@ const Ads = {
    * above the whole WebView, so it would sit on top of all of these. Its space is
    * kept, or the page behind would jump each time a sheet opened. The keyboard is
    * the exception: it has already moved everything and the room is needed. */
-  covered() { return Sheet.isOpen || Boolean(FormHand.el) || Boolean(ScanIn.on) || Tour.running || this.keyboardUp(); },
+  covered() { return Sheet.isOpen || Boolean(FormHand.el) || Boolean(ScanIn.on || ScanSheet.on) || Tour.running || this.keyboardUp(); },
 
   keyboardUp() {
     const vv = window.visualViewport;

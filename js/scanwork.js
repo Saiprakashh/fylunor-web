@@ -332,7 +332,9 @@ const ScanWork = {
   ratio(q, w, h) {
     const P = q.map(([x, y]) => [x * w - w / 2, y * h - h / 2]), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), plain = (len(P[0], P[1]) + len(P[3], P[2])) / (len(P[0], P[3]) + len(P[1], P[2])), [m1, m2, m4, m3] = P.map(p => [...p, 1]);
     const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], k2 = dot(cr(m1, m4), m3) / dot(cr(m2, m4), m3), k3 = dot(cr(m1, m4), m2) / dot(cr(m3, m4), m2), n2 = m2.map((v, i) => k2 * v - m1[i]), n3 = m3.map((v, i) => k3 * v - m1[i]);
-    if (Math.abs(n2[2]) < .02 || Math.abs(n3[2]) < .02) return plain; const f2 = -(n2[0] * n3[0] + n2[1] * n3[1]) / (n2[2] * n3[2]), size = Math.max(w, h); if (!(f2 > (size * .45) ** 2 && f2 < (size * 3) ** 2)) return plain;
+    /* How wide the camera sees can be told from the sheet only when it is tilted both ways. Tilted one way, as a phone mostly is,
+       it is taken to see as the main camera of a phone does: without that the sheet would come out too short. */
+    const size = Math.max(w, h), usual = (size * .75) ** 2; let f2 = Math.abs(n2[2]) < .06 || Math.abs(n3[2]) < .06 ? usual : -(n2[0] * n3[0] + n2[1] * n3[1]) / (n2[2] * n3[2]); if (!(f2 > (size * .6) ** 2 && f2 < (size * 1.7) ** 2)) f2 = usual;
     const r = Math.sqrt(((n2[0] ** 2 + n2[1] ** 2) / f2 + n2[2] ** 2) / ((n3[0] ** 2 + n3[1] ** 2) / f2 + n3[2] ** 2)); return r > plain * .7 && r < plain * 1.45 ? r : plain;
   },
   SHEETS: [['a4', 210 / 297], ['letter', 8.5 / 11], ['legal', 8.5 / 14], ['card', 85.6 / 53.98]],
@@ -344,7 +346,7 @@ const ScanWork = {
   /** Corners that go round in order, without crossing. */
   round: q => q.every((p, i) => { const a = q[(i + 3) % 4], b = q[(i + 1) % 4]; return (b[0] - p[0]) * (a[1] - p[1]) - (b[1] - p[1]) * (a[0] - p[0]) > 0; }),
   /** A sheet that is nearly A4 is A4. */
-  tidy(r) { let best = null; for (const [n, s] of this.SHEETS) for (const v of [s, 1 / s]) { const o = Math.abs(Math.log(r / v)); if (o < .045 && (!best || o < best.o)) best = { o, r: v, n }; } return best || { r, n: '' }; },
+  tidy(r) { let best = null; for (const [n, s] of this.SHEETS) for (const v of [s, 1 / s]) { const o = Math.abs(Math.log(r / v)) * (n === 'a4' ? .75 : 1); if (o < .045 && (!best || o < best.o)) best = { o, r: v, n }; } return best || { r, n: '' }; },
   /** The sheet laid flat. */
   warp(im, q, W, H) {
     const { d, w, h } = im, P = q.map(([x, y]) => [x * w, y * h]), U = [[0, 0], [W, 0], [W, H], [0, H]], A = [], b = []; U.forEach(([X, Y], i) => { const [x, y] = P[i]; A.push([X, Y, 1, 0, 0, 0, -X * x, -Y * x]); b.push(x); A.push([0, 0, 0, X, Y, 1, -X * y, -Y * y]); b.push(y); });
@@ -629,7 +631,8 @@ const ScanWork = {
     return lines.filter(l => { const W = l.x1 - l.x0, H = l.y1 - l.y0, f = l.n / (W * H); return (l.c > 1 || W > H * 1.8) && W > H * .9 && f > .06 && f < .72; }).sort((a, b) => a.y0 - b.y0).map(l => [l.x0, l.y0, l.x1, l.y1]);
   },
 
-  grid(im) {
+  /** @param few boxes of a single row or column count as well */
+  grid(im, few = false) {
     const { d, w, h } = im, n = w * h, L = new Float32Array(n); for (let i = 0; i < n; i++) L[i] = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
     const near = this.blur(L, w, h, Math.max(8, Math.round(Math.max(w, h) / 90))), ink = new Uint8Array(n); for (let i = 0; i < n; i++) ink[i] = L[i] < near[i] - 14 && L[i] < 232 ? 1 : 0; const T = Math.max(3, Math.round(Math.max(w, h) / 260)), S = Math.max(9, Math.round(Math.max(w, h) / 110));
     const find = (W, H, at) => {
@@ -643,14 +646,14 @@ const ScanWork = {
       return [...done, ...open].filter(o => o.p.length >= 3).map(o => ({ p: o.p, a: o.p[0][0] - S / 2, b: o.p[o.p.length - 1][0] + S / 2, len: o.p.length * S }));
     };
     const at = (l, x) => { const p = l.p; if (x <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const t = (x - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t; } return p[p.length - 1][1]; };
-    const H = find(w, h, (x, y) => y * w + x).filter(l => l.len > w * .06), V = find(h, w, (x, y) => x * w + y).filter(l => l.len >= S * 3); if (H.length < 3 || V.length < 2) return null;
+    const H = find(w, h, (x, y) => y * w + x).filter(l => l.len > w * .06), V = find(h, w, (x, y) => x * w + y).filter(l => l.len >= S * 3); const least = few ? 2 : 3; if (H.length < least || V.length < 2) return null;
     const all = [...H, ...V], up = all.map((_, i) => i), top = i => up[i] === i ? i : (up[i] = top(up[i])), tol = S * 1.3; for (const [i, a] of H.entries()) for (const [j, b] of V.entries()) { const y = at(a, at(b, (b.a + b.b) / 2)), x = at(b, y); if (x > a.a - tol && x < a.b + tol && y > b.a - tol && y < b.b + tol) up[top(i)] = top(H.length + j); }
     const sets = new Map(); all.forEach((l, i) => { const t = top(i); if (!sets.has(t)) sets.set(t, { H: [], V: [] }); sets.get(t)[i < H.length ? 'H' : 'V'].push(l); });
     const grids = [], gone = []; for (const s of sets.values()) {
-      if (s.H.length < 3 || s.V.length < 2) continue; const x0 = Math.min(...s.H.map(l => l.a)), x1 = Math.max(...s.H.map(l => l.b)), y0 = Math.min(...s.V.map(l => l.a)), y1 = Math.max(...s.V.map(l => l.b));
+      if (s.H.length < least || s.V.length < 2) continue; const x0 = Math.min(...s.H.map(l => l.a)), x1 = Math.max(...s.H.map(l => l.b)), y0 = Math.min(...s.V.map(l => l.a)), y1 = Math.max(...s.V.map(l => l.b));
       const some = (v, gap) => v.sort((a, b) => a - b).reduce((o, x) => { if (o.length && x - o[o.length - 1] < gap) return o; o.push(x); return o; }, []), ys = some(s.H.map(l => at(l, (x0 + x1) / 2)), S * .9), xs = some(s.V.map(l => at(l, (y0 + y1) / 2)), S * .9);
       // A table is often open at its sides.
-      if (xs[0] - x0 > S * 3) xs.unshift(x0); if (x1 - xs[xs.length - 1] > S * 3) xs.push(x1); if (ys.length < 3 || xs.length < 3) continue; grids.push({ xs: xs.map(Math.round), ys: ys.map(Math.round) }); gone.push([s.H, true], [s.V, false]);
+      if (xs[0] - x0 > S * 3) xs.unshift(x0); if (x1 - xs[xs.length - 1] > S * 3) xs.push(x1); if (ys.length < least || xs.length < least || (few && ys.length * xs.length < 5 && (x1 - x0) * (y1 - y0) > w * h * .3)) continue; grids.push({ xs: xs.map(Math.round), ys: ys.map(Math.round) }); gone.push([s.H, true], [s.V, false]);
     }
     if (!grids.length) return null; const o = new Uint8ClampedArray(d);
     for (const [list, flat] of gone) for (const l of list) for (let x = Math.max(0, Math.floor(l.a) - 3); x < Math.min(flat ? w : h, l.b + 3); x++) {

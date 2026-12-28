@@ -42,7 +42,7 @@ EDITORS.scan = () => ({
       <div class="cam" id="cam" data-view="camera">
         <div class="cam-live">
           <div class="cam-see">
-            <video id="cam-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" playsinline muted autoplay aria-label="What the camera sees"></video><canvas class="cam-over" aria-hidden="true"></canvas><i class="cam-flash" aria-hidden="true"></i>
+            <video id="cam-video" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" playsinline muted autoplay aria-hidden="true"></video><span class="sr-only" role="img" aria-label="What the camera sees"></span><canvas class="cam-over" aria-hidden="true"></canvas><i class="cam-flash" aria-hidden="true"></i>
             <div class="cam-top">
               <button type="button" class="cam-pill" data-cam="auto" aria-pressed="${this.auto}">${icon('i-autofix')}<span></span></button>
               <button type="button" class="cam-pill" data-cam="torch" aria-pressed="false" hidden>${icon('i-sun')}<span>Light</span></button>

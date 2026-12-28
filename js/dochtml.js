@@ -16,6 +16,8 @@
  *          hr.turn and hr.back (pages turned sideways start, end)
  *          h1-h3[data-id]      a heading something in the text points at
  *          table.bx (a text box), p.free (holds a shape laid anywhere)
+ *          table[data-sc]      copied from paper (js/scansheet.js): close cells; tr[data-h]
+ *                              is how tall a row is in points, td[data-nb] has no lines
  *          js/docplus.js: table designs, bookmarks, lists of tables, dotted tabs
  * Inline:  b i u s sub sup a span br img
  *          sup.fn[data-note]   a footnote. Its words travel with its mark, so
@@ -330,6 +332,8 @@ const DocHtml = {
         if (cls.length) el.className = cls[0];
         if (cls[0] === 'toc' && n.classList.contains('refs')) { el.className = 'toc refs'; if (DocCite.STYLES[n.getAttribute('data-st')]) el.setAttribute('data-st', n.getAttribute('data-st')); }
         if (cls[0] === 'toc' && n.classList.contains('figs') && DocRefs.LABEL.test(n.getAttribute('data-l') || '')) { el.className = 'toc figs'; el.setAttribute('data-l', n.getAttribute('data-l')); }
+        if (tag === 'table' && n.hasAttribute('data-sc') && !n.classList.contains('bx')) el.setAttribute('data-sc', '');
+        if (tag === 'tr' && /^\d{1,3}(\.\d)?$/.test(n.getAttribute('data-h') || '')) el.setAttribute('data-h', n.getAttribute('data-h'));
         if (tag === 'table' && !cls.length) DocDesign.set(el, n.getAttribute('data-ds'), n.getAttribute('data-dc'));
         if (n.hasAttribute('data-bk') && DocSpot.ON.test(tag) && !to.closest('.toc')) { const k = DocSpot.name(n.getAttribute('data-bk')); if (k) el.setAttribute('data-bk', k); }
         if (/^h[1-3]$/.test(tag) && DocRefs.ID.test(n.getAttribute('data-id') || '')) el.setAttribute('data-id', n.getAttribute('data-id'));
@@ -351,6 +355,7 @@ const DocHtml = {
             if (v > 1 && v < 100) el.setAttribute(a, v);
           }
           if (n.hasAttribute('data-sum')) el.setAttribute('data-sum', DocSums.of(n));
+          if (n.hasAttribute('data-nb')) el.setAttribute('data-nb', '');
         }
         if (tag === 'ol' && parseInt(n.getAttribute('start'), 10) > 1) el.setAttribute('start', parseInt(n.getAttribute('start'), 10));
         to.append(el);
@@ -522,7 +527,7 @@ const DocHtml = {
     const s = PAPER_SIZES[d.size], land = d.orient === 'landscape';
     const w = land ? s.h : s.w, h = land ? s.w : s.h;
     let [mt, mr, mb, ml] = ['t', 'r', 'b', 'l'].map(k => d.margin === 'custom'
-      ? Math.max(.5, Math.min(12, Number(d.sides[k]) || 0)) * this.CM : this.MARGINS[d.margin]);
+      ? Math.max(d.bare ? 0 : .5, Math.min(12, Number(d.sides[k]) || 0)) * this.CM : this.MARGINS[d.margin]);
     d.border = DocFrame.of(d.border);
     if (d.border) {                                     // the words stay inside it
       const i = DocFrame.inside(d.border);
@@ -534,6 +539,8 @@ const DocHtml = {
     [ml, mr] = fit(ml, mr, w); [mt, mb] = fit(mt, mb, h);
     return { ...d, w, h, mt, mr, mb, ml, tw: w - ml - mr, th: h - mt - mb };
   },
+  /** Rows copied from paper are as tall on the screen as they are there. */
+  rows(root) { for (const r of root.querySelectorAll('table[data-sc] tr')) r.style.height = r.dataset.h ? `${r.dataset.h}pt` : ''; },
   /** The size of the paper and every style, written where css/doc.css looks for them. */
   paint(s, page) {
     const p = this.page(page), type = this.type(page);

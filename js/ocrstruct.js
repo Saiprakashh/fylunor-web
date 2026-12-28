@@ -63,6 +63,11 @@ const OcrStruct = {
     return out;
   },
 
+  /** The words of one line, cut where a wide gap stands between them. */
+  apart(words) {
+    const l = [...words].sort((a, b) => a.bbox.x0 - b.bbox.x0), out = [[l[0]]]; for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; if (b.bbox.x0 - a.bbox.x1 > Math.max(this._height(a), this._height(b)) * 1.25) out.push([b]); else out.at(-1).push(b); } return out;
+  },
+
   /**
    * Vertical bands that no word crosses — the gutters between columns.
    *
@@ -218,7 +223,8 @@ const OcrStruct = {
          promoting it would relabel someone's data. */
       headerRow: this._looksLikeHeader(rows),
       top: runLines[0].y0,
-      bottom: runLines[runLines.length - 1].y1
+      bottom: runLines[runLines.length - 1].y1,
+      words: new Set(runLines.flatMap(l => l.words))
     };
   },
 
@@ -228,7 +234,7 @@ const OcrStruct = {
     const cells = g.ys.slice(1).map(() => g.xs.slice(1).map(() => [])); for (const w of words) { const r = place(g.ys, cy(w)), c = place(g.xs, cx(w)); if (r < 0 || c < 0 || /^[|_~—–.,'‘’`-]$/.test(w.text) || !/[\p{L}\p{N}\p{M}₹$€£%✓✔✗*+-]/u.test(w.text)) continue; /* What is left of a printed line reads as a short, unsure mark right beside it. */ const edge = Math.min(Math.abs(w.bbox.x0 - g.xs[c]), Math.abs(w.bbox.x1 - g.xs[c + 1])); if (w.text.length < 3 && w.confidence < 60 && edge < 10) continue; cells[r][c].push(w); }
     let rows = cells.map(r => r.map(c => this.lines(c).map(l => l.text).join(' ').replace(/^[\s:;|=_~.,'‘’`]+(?=[\p{L}\p{N}₹$€£(+-])/u, '').replace(/^((?:[₹$€£]\s*)?\d{1,3}(?:[.,]\d{2,3})*[.,]\d{3})(\.\d{2})$/, (_, a, b) => a.replace(/\./g, ',') + b))); // an amount has one point: the marks before it were commas rows = rows.filter(r => r.some(Boolean)); if (rows.length < 2) return null;
     const keep = g.xs.slice(1).map((_, c) => rows.some(r => r[c])); rows = rows.map(r => r.filter((_, c) => keep[c])); if (rows[0].length < 2) return null;
-    return { rows, columns: rows[0].length, headerRow: this._looksLikeHeader(rows), top: g.ys[0], bottom: g.ys[g.ys.length - 1] };
+    return { rows, columns: rows[0].length, headerRow: this._looksLikeHeader(rows), top: g.ys[0], bottom: g.ys[g.ys.length - 1], left: g.xs[0], right: g.xs[g.xs.length - 1] };
   },
 
   _looksLikeHeader(rows) {
@@ -388,7 +394,8 @@ const OcrStruct = {
 
     /* A paragraph whose lines were already taken into a table would otherwise
        appear twice — once as rows, once as a run-on sentence underneath. */
-    const inTable = (l) => tables.some(t => (l.y0 + l.y1) / 2 > (t.top ?? 0) - 1 && (l.y0 + l.y1) / 2 < (t.bottom ?? 0) + 1);
+    /* What stands beside a table is not in it: the bank details left of the totals. */
+    const inTable = (l) => tables.some(t => t.words ? l.words.some(w => t.words.has(w)) : (l.y0 + l.y1) / 2 > (t.top ?? 0) - 1 && (l.y0 + l.y1) / 2 < (t.bottom ?? 0) + 1 && (t.left === undefined || ((l.x0 + l.x1) / 2 > t.left && (l.x0 + l.x1) / 2 < t.right)));
 
     /* Line by line: a paragraph can begin above a table and run on into it. */
     const loose = analysis.paragraphs.flatMap(p => {

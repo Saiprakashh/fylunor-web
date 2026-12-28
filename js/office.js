@@ -538,16 +538,17 @@ const Office = {
     const g = DocHtml.grid(node);
     if (!g.rows) return '';
     const wide = Math.round(ctx.wide * 20), w = DocHtml.widths(node, g.cols).map(x => Math.floor(x * wide)), full = ctx.wide;
-    const design = DocDesign.of(node), border = design || node.classList.contains('plain') ? s => `<w:${s} w:val="nil"/>` : s => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="A9B9B6"/>`;
+    const sc = node.hasAttribute('data-sc') && (node.classList.contains('plain') ? [0, 0] : [30, 60]), line = sc ? '5F6B69' : 'A9B9B6';
+    const design = DocDesign.of(node), border = design || node.classList.contains('plain') ? s => `<w:${s} w:val="nil"/>` : s => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="${line}"/>`;
 
     let out = `<w:tbl><w:tblPr><w:tblW w:w="${wide}" w:type="dxa"/>` +
       `<w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(border).join('')}</w:tblBorders>` +
-      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar>' + (design ? `<w:tblCaption w:val="${DocDesign.said(design)}"/>` : '') + '</w:tblPr>' +
+      `<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${sc ? sc[0] : 70}" w:type="dxa"/><w:left w:w="${sc ? sc[1] : 120}" w:type="dxa"/><w:bottom w:w="${sc ? 0 : 30}" w:type="dxa"/><w:right w:w="${sc ? sc[1] : 120}" w:type="dxa"/></w:tblCellMar>` + (design ? `<w:tblCaption w:val="${DocDesign.said(design)}"/>` : '') + '</w:tblPr>' +
       `<w:tblGrid>${w.map(x => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`;
 
     g.trs.forEach((tr, r) => {
       const head = tr.children.length && [...tr.children].every(c => c.tagName === 'TH');
-      const how = (head ? '<w:tblHeader/>' : node.classList.contains('plain') ? '<w:cantSplit/>' : '') + DocTrack.wordMark(g.trs[r], ctx);
+      const how = (sc && +tr.dataset.h ? `<w:trHeight w:val="${Math.round(tr.dataset.h * 20)}" w:hRule="atLeast"/>` : '') + (head ? '<w:tblHeader/>' : node.classList.contains('plain') ? '<w:cantSplit/>' : '') + DocTrack.wordMark(g.trs[r], ctx);
       out += `<w:tr>${how && `<w:trPr>${how}</w:trPr>`}`;
       for (let c = 0; c < g.cols;) {
         const td = g.at[r][c], at = td && g.pos.get(td), span = at ? at.cs : 1;
@@ -572,6 +573,7 @@ const Office = {
         out += `<w:tc><w:tcPr><w:tcW w:w="${w.slice(c, c + span).reduce((a, b) => a + b, 0)}" w:type="dxa"/>${span > 1 ? `<w:gridSpan w:val="${span}"/>` : ''}` +
           `${at?.rs > 1 ? (own ? '<w:vMerge w:val="restart"/>' : '<w:vMerge/>') : ''}` +
           (look ? `<w:tcBorders>${[['t', 'top'], ['l', 'left'], ['b', 'bottom'], ['r', 'right']].map(([k, n]) => look.edge[k] ? `<w:${n} w:val="single" w:sz="${Math.round(look.edge[k][0] * 8)}" w:space="0" w:color="${look.edge[k][1].slice(1).toUpperCase()}"/>` : '').join('')}</w:tcBorders>` : '') +
+          (!look && td?.hasAttribute('data-nb') ? `<w:tcBorders>${['top', 'left', 'bottom', 'right'].map(n => `<w:${n} w:val="nil"/>`).join('')}</w:tcBorders>` : '') +
           `${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill.slice(1).toUpperCase()}"/>` : ''}</w:tcPr>${inner}</w:tc>`;
         c += span;
       }

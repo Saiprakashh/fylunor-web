@@ -183,7 +183,7 @@ const Swipes = {
 
   /* Nothing left to go back to: the home tab with no sheet or editor over it. */
   atRoot() {
-    if (ScanIn.on) return false;
+    if (ScanIn.on || ScanSheet.on) return false;
     if (App.screen === 'login') return !Sheet.isOpen && LoginUI.step === 'choose';
     return !Sheet.isOpen
       && App.screen !== 'editor'
@@ -194,6 +194,7 @@ const Swipes = {
   },
 
   back() {
+    if (ScanSheet.on) return ScanSheet.back();
     if (ScanIn.on) return ScanIn.back();
     if (Sheet.isOpen) return Sheet.close();
     if (App.screen === 'login') return LoginUI.back();

@@ -578,7 +578,7 @@ const DocPdf = {
       const t = (job.type || DOC_TYPE)[kind], quote = kind === 'blockquote', pre = kind === 'pre';
       const indent = x + DocHtml.pt(node.style?.marginLeft);
       const inset = quote ? 14 : pre ? 9 : 0;
-      const w = Math.max(40, width - indent - inset - (pre ? 9 : 0));
+      const w = Math.max(Math.min(40, width), width - indent - inset - (pre ? 9 : 0)); // a narrow column is as wide as it is, or its words stand outside it
       const base = { size: ctx.size && kind === 'p' ? ctx.size : t.size, font: t.font || ctx.font, b: t.bold || ctx.b, i: t.italic, quote, color: (!ctx.ink && t.color) || ctx.ink || '#111111' };
       const lh = parseFloat(node.style?.lineHeight) || t.lh;
       const align = node.style?.textAlign || ctx.align || t.align || 'left';
@@ -684,7 +684,7 @@ const DocPdf = {
         out.push(Object.assign(DocShape.loose(job, s, width * s.w / 100, h, width, (p, x, y) => { for (const b of bands) { b.draw(p, x, y); y -= b.h; } }, bands.flatMap(b => b.notes)), { ids: bands.flatMap(b => b.ids) }));
       }
       else if (tag === 'ul' || tag === 'ol') { list(node, depth); gap(6); }
-      else if (tag === 'table') { gap(4); out.push(...this.table(job, node, width, ctx)); gap(12); }
+      else if (tag === 'table') { const sc = node.hasAttribute('data-sc'); if (!sc) gap(4); out.push(...this.table(job, node, width, ctx)); if (!sc) gap(12); }
       else if (tag === 'hr') {
         if (node.matches('.pb,.cb')) out.push({ h: 0, br: true, col: node.classList.contains('cb'), draw() {} });
         else out.push({ h: 20, draw: (p, x, y) => p.drawLine({ start: { x, y: y - 10 }, end: { x: x + width, y: y - 10 }, thickness: .8, color: this.colour('#b9c7c4') }) });
@@ -701,7 +701,7 @@ const DocPdf = {
    */
   table(job, node, width, ctx) {
     const bx = node.matches('.bx') ? DocShape.read(node) : null;
-    const g = DocHtml.grid(node), padX = bx ? 8 : 6, padY = bx ? 7 : 5, plain = node.classList.contains('plain');
+    const g = DocHtml.grid(node), plain = node.classList.contains('plain'), sc = !bx && node.hasAttribute('data-sc') ? g.trs.map(r => +r.getAttribute('data-h') || 0) : null, padX = bx ? 8 : sc ? plain ? 0 : 3 : 6, padY = bx ? 7 : sc ? plain ? 0 : 1.5 : 5;
     const from = bx && !bx.free ? width * (1 - bx.w / 100) * ({ center: .5, right: 1 }[bx.at] || 0) : 0;
     if (bx) width *= bx.w / 100;
     const edge = [0];
@@ -709,7 +709,7 @@ const DocPdf = {
 
     const cells = [...g.pos].map(([td, at]) => {
       const head = td.tagName === 'TH', look = DocDesign.look(node, g, td);
-      const cell = { r: at.r, rs: at.rs, x: edge[at.c], w: edge[Math.min(g.cols, at.c + at.cs)] - edge[at.c], fill: look ? look.fill : DocHtml.hex(td.style.backgroundColor) || (head ? '#e3efec' : ''), edge: look?.edge };
+      const cell = { r: at.r, rs: at.rs, x: edge[at.c], w: edge[Math.min(g.cols, at.c + at.cs)] - edge[at.c], fill: look ? look.fill : DocHtml.hex(td.style.backgroundColor) || (head ? '#e3efec' : ''), edge: look?.edge || (td.hasAttribute('data-nb') ? {} : undefined) };
       // A cell holds either loose text or blocks. Text is given a paragraph.
       let host = td;
       if (![...td.children].some(k => k.matches('p,h1,h2,h3,ul,ol,blockquote,pre'))) {
@@ -718,7 +718,7 @@ const DocPdf = {
         for (const n of td.childNodes) q.append(n.cloneNode(true));
         host.append(q);
       }
-      cell.lines = this.blocks(job, host, Math.max(12, cell.w - padX * 2), { ...ctx, top: false, kids: null, lead: false, size: bx ? 0 : 10, ink: bx ? DocShape.on(bx.fill).replace('#111111', '') : look?.ink || ctx.ink, b: look ? look.bold : head || td.hasAttribute('data-sum'), align: td.style.textAlign });
+      cell.lines = this.blocks(job, host, Math.max(12, cell.w - padX * 2), { ...ctx, top: false, kids: null, lead: Boolean(sc), size: bx ? 0 : 10, ink: bx ? DocShape.on(bx.fill).replace('#111111', '') : look?.ink || ctx.ink, b: look ? look.bold : head || td.hasAttribute('data-sum'), align: td.style.textAlign });
       while (cell.lines.length && cell.lines[cell.lines.length - 1].gap) cell.lines.pop();
       return cell;
     });
@@ -726,8 +726,8 @@ const DocPdf = {
     g.at.forEach((row, r) => { for (let c = 0; c < g.cols; c++) if (!row[c]) cells.push({ r, rs: 1, x: edge[c], w: edge[c + 1] - edge[c], fill: '', lines: [] }); });
 
     const tall = c => c.lines.reduce((a, l) => a + l.h, 0) + padY * 2;
-    const band = (list, n, head) => {
-      const hs = Array(n).fill(22);
+    const band = (list, n, head, from0 = 0) => {
+      const hs = Array.from({ length: n }, (_, i) => sc ? sc[from0 + i] || 4 : 22);
       for (const c of list) if (c.rs === 1) hs[c.r] = Math.max(hs[c.r], tall(c));
       // What a merged cell still needs is given to the last row it covers.
       for (const c of list) {
@@ -743,7 +743,7 @@ const DocPdf = {
           for (const c of list) {
             const cy = y - top[c.r], h = size(c);
             if (bx) DocShape.panel(p, bx, x + from, cy, c.w, h); else if (c.edge) { if (c.fill) p.drawRectangle({ x: x + c.x, y: cy - h, width: c.w, height: h, color: this.colour(c.fill) }); } else
-            if (!plain || c.fill) p.drawRectangle({ x: x + c.x, y: cy - h, width: c.w, height: h, ...(plain ? {} : { borderWidth: .6, borderColor: this.colour('#a9b9b6') }), ...(c.fill ? { color: this.colour(c.fill) } : {}) });
+            if (!plain || c.fill) p.drawRectangle({ x: x + c.x, y: cy - h, width: c.w, height: h, ...(plain ? {} : { borderWidth: .6, borderColor: this.colour(sc ? '#5f6b69' : '#a9b9b6') }), ...(c.fill ? { color: this.colour(c.fill) } : {}) });
             let ly = cy - padY;
             for (const l of c.lines) { l.draw(p, x + from + c.x + padX, ly); ly -= l.h; }
           }
@@ -769,7 +769,7 @@ const DocPdf = {
             b.push({ ...c, r: 0, rs: through ? c.rs : end - at, lines: c.lines.slice(m) });
           }
           if (through && !a.some(c => c.lines.length)) return null;
-          return [band(a, at, head), band(b, through ? n : n - at, head)];
+          return [band(a, at, head, from0), band(b, through ? n : n - at, head, from0 + (through ? 0 : at))];
         }
       };
     };
@@ -781,7 +781,7 @@ const DocPdf = {
       for (let q = r; q < end; q++) for (const c of cells) if (c.r === q) end = Math.max(end, c.r + c.rs);
       const at = r, tr = [...Array(end - r).keys()].map(i => g.trs[at + i]);
       bands.push(band(cells.filter(c => c.r >= at && c.r < end).map(c => ({ ...c, r: c.r - at })), end - r,
-        tr.every(t => t.children.length && [...t.children].every(k => k.tagName === 'TH'))));
+        tr.every(t => t.children.length && [...t.children].every(k => k.tagName === 'TH')), at));
       r = end;
     }
     const heads = [];

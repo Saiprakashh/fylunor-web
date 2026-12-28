@@ -178,3 +178,24 @@
 .br-sum { margin-top: var(--s4); font-size: var(--fs-sm); line-height: 1.5; }
 .br-sum[data-tone="ok"] { color: var(--accent); font-weight: 640; }
 .br-sum[data-tone="warn"] { color: var(--warning); font-weight: 640; }
+
+/* Changing words on the scan itself (js/scansheet.js) */
+.ss { grid-template-rows: auto minmax(0, 1fr) auto; }
+.ss .si-top b { flex: 1; }
+.ss .si-top .icon-btn:disabled { opacity: .4; }
+.ss-done { width: auto; min-height: 44px; padding: 0 18px; }
+.ss-room { min-height: 0; overflow: auto; overscroll-behavior: contain; background: #0A1F1D; touch-action: pan-x pan-y; }
+.ss-page { position: relative; width: 100%; }
+.ss-page canvas { display: block; width: 100%; height: auto; }
+.ss-page button { position: absolute; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 3px; background: rgba(20, 184, 146, .1); box-shadow: 0 0 0 1px rgba(11, 97, 87, .38); }
+.ss-page button.on { background: rgba(20, 184, 146, .2); box-shadow: 0 0 0 2px #0E9C7C; }
+.ss-foot { position: relative; display: grid; gap: 10px; padding: 12px 14px max(12px, env(safe-area-inset-bottom)); background: var(--bg-2); color: var(--text); }
+.ss-say { min-height: 44px; display: flex; align-items: center; padding-right: 104px; font-size: var(--fs-sm); line-height: 1.45; }
+.ss-say[hidden], .ss-form[hidden], .ss-foot .si-bar[hidden] { display: none; }
+.ss-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+.ss-form input { min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-body); }
+.ss-form .btn { width: auto; min-height: 48px; padding: 0 14px; }
+.ss-zoom { position: absolute; right: 12px; top: 12px; display: flex; gap: 6px; }
+.ss-form:not([hidden]) ~ .ss-zoom { top: -58px; }
+.ss-zoom .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--bg-2); color: var(--text); font-size: 24px; font-weight: 600; line-height: 1; }
+@media (max-width: 420px) { .ss-form { grid-template-columns: minmax(0, 1fr) auto; } .ss-form input { grid-column: 1 / -1; } }

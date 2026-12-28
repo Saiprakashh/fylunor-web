@@ -85,7 +85,7 @@ const ScanKit = {
   },
   /** The same page small, to be looked at while the real one is made. @param im the open photo */
   async quick(p, im) { const [o] = await this.run('page', this.dots(im, 1500), { q: p.q, hug: p.hug, r: p.r, side: 1100, turn: p.turn, look: p.look, more: p.more, flat: p.flat, fingers: p.fingers, halves: p.half ? { x: p.fold } : null, only: p.half === 'r' ? 1 : 0, quick: true }); return { c: this.canvas(o.im), sharp: o.note.sharp }; },
-  async blobOf(c, look, q = .86) { return canvasBlob(c, 'image/jpeg', look === 'bw' ? Math.min(q, .8) : q); },
+  async blobOf(c, look, q = .92) { return canvasBlob(c, 'image/jpeg', look === 'bw' ? Math.min(q, .8) : q); },
 
   /* ================= on paper ================= */
   MM: 72 / 25.4, A4: [595.28, 841.89],

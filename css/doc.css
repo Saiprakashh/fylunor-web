@@ -108,13 +108,13 @@
 /* A phone is much narrower than the paper, so tables are drawn smaller here to keep
    words whole. The saved page is drawn by DocPdf and Office and does not change. */
 @media (max-width: 599px) {
-  .doc-surface :is(td, th) { padding: 4pt 2.5pt; }
-  .doc-surface :is(td, th), .doc-surface :is(td, th) :is(p, li) { font-size: 8.25pt; }
+  .doc-paper:not(.is-fit) .doc-surface :is(td, th) { padding: 4pt 2.5pt; }
+  .doc-paper:not(.is-fit) .doc-surface :is(td, th), .doc-paper:not(.is-fit) .doc-surface :is(td, th) :is(p, li) { font-size: 8.25pt; }
   /* Many columns: smaller still, and a word that cannot fit is split with a hyphen. */
-  .doc-page .doc-surface table:not(.bx) { hyphens: auto; }
-  .doc-page .doc-surface table:not(.bx):has(> * > tr > :nth-child(5)) :is(td, th, td p, td li, th p) { font-size: 7pt; }
-  .doc-page .doc-surface table:not(.bx):has(> * > tr > :nth-child(7)) :is(td, th, td p, td li, th p) { font-size: 6pt; }
-  .doc-page .doc-surface table:not(.bx):has(> * > tr > :nth-child(7)) :is(td, th) { padding: 3pt 1pt; }
+  .doc-paper:not(.is-fit) .doc-surface table:not(.bx) { hyphens: auto; }
+  .doc-paper:not(.is-fit) .doc-surface table:not(.bx):has(> * > tr > :nth-child(5)) :is(td, th, td p, td li, th p) { font-size: 7pt; }
+  .doc-paper:not(.is-fit) .doc-surface table:not(.bx):has(> * > tr > :nth-child(7)) :is(td, th, td p, td li, th p) { font-size: 6pt; }
+  .doc-paper:not(.is-fit) .doc-surface table:not(.bx):has(> * > tr > :nth-child(7)) :is(td, th) { padding: 3pt 1pt; }
 }
 .doc-surface img { display: inline-block; max-width: 100%; height: auto; vertical-align: bottom; cursor: pointer; }
 .doc-surface img.is-picked { outline: 3px solid #14B892; outline-offset: 2px; }
@@ -413,9 +413,9 @@ textarea.ds-input { height: auto; padding-block: 11px; line-height: 1.4; resize:
    Only what is seen is smaller: the size kept, printed and shown in the
    toolbar is still the real one. */
 @media (max-width: 699px) {
-  .doc-page .doc-surface [style*="font-size:2"], .doc-page .doc-surface [style*="font-size: 2"] { font-size: min(24pt, 7.200vw) !important; }
-  .doc-page .doc-surface [style*="font-size:3"], .doc-page .doc-surface [style*="font-size: 3"], .doc-page .doc-surface [style*="font-size:4"], .doc-page .doc-surface [style*="font-size: 4"] { font-size: min(34pt, 8.200vw) !important; }
-  .doc-page .doc-surface [style*="font-size:5"], .doc-page .doc-surface [style*="font-size: 5"], .doc-page .doc-surface [style*="font-size:60"], .doc-page .doc-surface [style*="font-size: 60"], .doc-page .doc-surface [style*="font-size:64"], .doc-page .doc-surface [style*="font-size: 64"], .doc-page .doc-surface [style*="font-size:66"], .doc-page .doc-surface [style*="font-size: 66"], .doc-page .doc-surface [style*="font-size:72"], .doc-page .doc-surface [style*="font-size: 72"], .doc-page .doc-surface [style*="font-size:80"], .doc-page .doc-surface [style*="font-size: 80"], .doc-page .doc-surface [style*="font-size:84"], .doc-page .doc-surface [style*="font-size: 84"], .doc-page .doc-surface [style*="font-size:88"], .doc-page .doc-surface [style*="font-size: 88"], .doc-page .doc-surface [style*="font-size:90"], .doc-page .doc-surface [style*="font-size: 90"], .doc-page .doc-surface [style*="font-size:96"], .doc-page .doc-surface [style*="font-size: 96"] { font-size: min(48pt, 10vw) !important; }
+  .doc-paper:not(.is-fit) .doc-surface [style*="font-size:2"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 2"] { font-size: min(24pt, 7.200vw) !important; }
+  .doc-paper:not(.is-fit) .doc-surface [style*="font-size:3"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 3"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:4"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 4"] { font-size: min(34pt, 8.200vw) !important; }
+  .doc-paper:not(.is-fit) .doc-surface [style*="font-size:5"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 5"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:60"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 60"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:64"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 64"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:66"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 66"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:72"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 72"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:80"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 80"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:84"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 84"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:88"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 88"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:90"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 90"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size:96"], .doc-paper:not(.is-fit) .doc-surface [style*="font-size: 96"] { font-size: min(48pt, 10vw) !important; }
 }
 .fr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: var(--s2); margin-top: var(--s4); }
 .fr-grid button { display: grid; justify-items: center; align-content: end; gap: 8px; padding: 12px 4px 10px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); font-size: var(--fs-xs); }
@@ -652,3 +652,13 @@ textarea.ds-input { height: auto; padding-block: 11px; line-height: 1.4; resize:
 .lk-hand { margin-top: var(--s4); }
 .hs-list { display: grid; gap: var(--s2); margin-top: var(--s4); }
 .hs-go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* A sheet copied from paper (js/scansheet.js) is shown as the whole page, in its true proportions. */
+.doc-paper.is-fit { width: var(--page-w); max-width: none; border-radius: 2px; }
+.doc-page:has(.is-fit) { justify-items: safe center; overflow-x: auto; padding-inline: 8px; }
+.doc-paper.is-fit .doc-surface { min-height: var(--page-h); padding: var(--page-m); }
+.doc-surface table[data-sc] { margin: 0; }
+.doc-surface table[data-sc] :is(td, th) { padding: 1.5pt 3pt; border-color: #5F6B69; line-height: 1.15; }
+.doc-surface table[data-sc].plain :is(td, th) { padding: 0; }
+.doc-surface table[data-sc] td[data-nb] { border: 0; }
+.doc-near { font-weight: 650; }

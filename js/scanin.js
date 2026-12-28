@@ -108,8 +108,9 @@ const ScanIn = {
   WORDS: { k: 'words', icon: 'i-type', t: 'As words', d: 'To change as you like. Reads printed English.', read: true },
   into: {
     async doc(ed) {
-      ed.closePanel(); const r = await ScanIn.open({ title: 'Scan into the document', ways: [ScanIn.WORDS, { k: 'pic', icon: 'i-image', t: 'As a picture', d: 'It looks just like the paper.' }] }); if (!r || ed.gone) return; const n = r.pages.length;
-      if (r.way === 'pic') { const list = []; for (const [i, p] of r.pages.entries()) { const b = document.createElement('p'), im = document.createElement('img'); im.src = await DocHtml.picture(p.blob); im.alt = `Scanned page ${i + 1}`; im.style.width = p.mode === 'receipt' && p.w < p.h * .8 ? '50%' : '100%'; b.append(im); list.push(b); } ed.putBlocks(list); ed.commit(); return toast(n === 1 ? 'The page is in' : `${n} pages are in`); }
+      ed.closePanel(); const r = await ScanIn.open({ title: 'Scan into the document', ways: [{ k: 'pic', icon: 'i-image', t: 'The exact sheet', d: 'Just as it is on the paper. You can change its words afterwards.' }, { k: 'look', icon: 'i-doc', t: 'Typed again, with the same look', d: 'Real words and tables in the sizes and colours of the paper. Reads printed English.', read: true }, { ...ScanIn.WORDS, t: 'Only the words', d: 'Plain text in your own style. Reads printed English.' }] }); if (!r || ed.gone) return; const n = r.pages.length, empty = ed.blank();
+      if (r.way === 'look') { const out = []; for (const p of r.pages.filter(p => p.words)) out.push(await ScanSheet.flow(p)); if (ed.gone) return; const one = empty && out.find(o => o.page); if (one) ed.setPage(one.page); ScanSheet.put(ed, out.map(o => o.html), empty); return toast(`The page is typed again. ${ScanIn.check(r)}`); }
+      if (r.way === 'pic') { await ScanSheet.exact(ed, r.pages, empty); return toast(n === 1 ? 'The sheet is in. Tap it to change its words.' : `${n} sheets are in. Tap one to change its words.`); }
       const d = document.implementation.createHTMLDocument(''); d.body.innerHTML = DocHtml.clean(r.pages.filter(p => p.words).map(p => OcrStruct.toHtml(ScanIn.seen(p))).join('')); const nodes = [...d.body.children].filter(x => x.textContent.trim()).map(x => document.importNode(x, true)); ed.putBlocks(nodes); ed.commit(); toast(`The words are in. ${ScanIn.check(r)}`);
     },
     async sheet(ed) {
